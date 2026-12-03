@@ -1,0 +1,1054 @@
+{
+  "date": "2026-12-01",
+  "generated_at": 1796078901,
+  "run_id": "5bc462440b8e",
+  "language": "fa",
+  "stats": {
+    "items_window": 1482,
+    "clusters": 100,
+    "topics": 8,
+    "ideas": 16
+  },
+  "sources": [
+    {
+      "key": "github",
+      "kind": "code",
+      "label": "GitHub trending repositories",
+      "enabled": 1,
+      "status": "healthy",
+      "last_ok": 1796077450,
+      "last_error": null,
+      "failures": 0
+    },
+    {
+      "key": "rss",
+      "kind": "feed",
+      "label": "Generic RSS feeds",
+      "enabled": 1,
+      "status": "degraded",
+      "last_ok": 1796013056,
+      "last_error": "rss: https://www.technologyreview.com/feed/: https://www.technologyreview.com/feed/ -> error: bridge: <urlopen error _ssl.c:1129: The handshake operation timed out>; rss: https://export.arxiv.org/rss/cs.AI: https://export.arxiv.org/rss/cs.AI -> error: bridge: <urlopen error _ssl.c:1129: The handshake operation timed out>",
+      "failures": 0
+    },
+    {
+      "key": "google_news",
+      "kind": "news",
+      "label": "Google News search (RSS)",
+      "enabled": 1,
+      "status": "healthy",
+      "last_ok": 1796077485,
+      "last_error": null,
+      "failures": 0
+    },
+    {
+      "key": "hackernews",
+      "kind": "social",
+      "label": "Hacker News front page (API, RSS fallback)",
+      "enabled": 1,
+      "status": "healthy",
+      "last_ok": 1796077446,
+      "last_error": null,
+      "failures": 0
+    },
+    {
+      "key": "instagram",
+      "kind": "social",
+      "label": "Instagram (home session)",
+      "enabled": 0,
+      "status": "unknown",
+      "last_ok": null,
+      "last_error": null,
+      "failures": 0
+    },
+    {
+      "key": "instagram_public",
+      "kind": "social",
+      "label": "Instagram (public captions)",
+      "enabled": 1,
+      "status": "healthy",
+      "last_ok": 1796077829,
+      "last_error": null,
+      "failures": 0
+    },
+    {
+      "key": "linkedin",
+      "kind": "social",
+      "label": "LinkedIn (home session, low rate)",
+      "enabled": 0,
+      "status": "unknown",
+      "last_ok": null,
+      "last_error": null,
+      "failures": 0
+    },
+    {
+      "key": "linkedin_public",
+      "kind": "social",
+      "label": "LinkedIn (public profile)",
+      "enabled": 1,
+      "status": "healthy",
+      "last_ok": 1796077713,
+      "last_error": null,
+      "failures": 0
+    },
+    {
+      "key": "reddit",
+      "kind": "social",
+      "label": "Reddit subreddit listings (JSON + Arctic Shift fallback)",
+      "enabled": 1,
+      "status": "healthy",
+      "last_ok": 1796077433,
+      "last_error": null,
+      "failures": 0
+    },
+    {
+      "key": "telegram",
+      "kind": "social",
+      "label": "Telegram public channels (t.me/s preview)",
+      "enabled": 1,
+      "status": "healthy",
+      "last_ok": 1796077264,
+      "last_error": null,
+      "failures": 0
+    },
+    {
+      "key": "x",
+      "kind": "social",
+      "label": "X / Twitter (home session)",
+      "enabled": 0,
+      "status": "unknown",
+      "last_ok": null,
+      "last_error": null,
+      "failures": 0
+    },
+    {
+      "key": "x_public",
+      "kind": "social",
+      "label": "X / Twitter (public profile)",
+      "enabled": 1,
+      "status": "healthy",
+      "last_ok": 1796077686,
+      "last_error": null,
+      "failures": 0
+    },
+    {
+      "key": "google_trends",
+      "kind": "trend",
+      "label": "Google Trends (daily RSS)",
+      "enabled": 1,
+      "status": "healthy",
+      "last_ok": 1796077461,
+      "last_error": null,
+      "failures": 0
+    },
+    {
+      "key": "youtube",
+      "kind": "video",
+      "label": "YouTube channel uploads (RSS, HTML fallback)",
+      "enabled": 1,
+      "status": "healthy",
+      "last_ok": 1796077377,
+      "last_error": null,
+      "failures": 0
+    }
+  ],
+  "topics": [
+    {
+      "key": "c394073987ab",
+      "label": "We need limits on how smart superintelligence can get relative to",
+      "keywords": [
+        "society",
+        "excited",
+        "preview",
+        "chatgpt"
+      ],
+      "platforms": [
+        "x"
+      ],
+      "post_count": 2,
+      "sources": 1,
+      "velocity": 191198.7,
+      "baseline": 1069.22,
+      "lift": 179.82,
+      "score": 85.2,
+      "niche": "ai",
+      "evidence": [
+        {
+          "platform": "x",
+          "author": "Sam Altman",
+          "url": "https://x.com/sama/status/2127475421830852976",
+          "title": "We need limits on how smart superintelligence can get relative to people; these limits can increase over time…",
+          "engagement": 227411.9,
+          "age_hours": 4.0
+        }
+      ],
+      "first_seen": 1796064641,
+      "last_seen": 1796066166,
+      "ideas": [
+        {
+          "topic_key": "c394073987ab",
+          "topic": "We need limits on how smart superintelligence can get relative to",
+          "platform": "x",
+          "format": "thread",
+          "hook": "اگر هوش مصنوعی از انسان‌ها باهوش‌تر شود، سقف توانایی‌اش را چه کسی تعیین می‌کند؟",
+          "angle": "رشته‌ای درباره محدودیت‌های متغیر ابرهوش و نقش جامعه در تعریف آن بسازید.",
+          "why": "موضوع در ایکس شاهد بحث است و پرسشِ اختیار و ایمنی، مخاطب را به پاسخ‌دادن ترغیب می‌کند.",
+          "score": 85.2,
+          "confidence": "medium",
+          "language": "fa",
+          "id": 753,
+          "sources": [
+            "x"
+          ]
+        },
+        {
+          "topic_key": "c394073987ab",
+          "topic": "We need limits on how smart superintelligence can get relative to",
+          "platform": "linkedin",
+          "format": "analysis",
+          "hook": "سقف توانایی ابرهوش، یک تنظیم فنی نیست؛ تصمیمی اجتماعی است.",
+          "angle": "تحلیل کنید که چرا محدودیت توانایی هوش مصنوعی باید هم‌زمان با پیشرفت آن بازنگری شود.",
+          "why": "پیوند میان حکمرانی فناوری و تغییر تدریجی محدودیت‌ها، بحث حرفه‌ای و دیدگاه‌های مخالف را برمی‌انگیزد.",
+          "score": 85.2,
+          "confidence": "medium",
+          "language": "fa",
+          "id": 754,
+          "sources": [
+            "x"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "fcddbfc37b91",
+      "label": "Important statement from the PM. As AI progress accelerates, human",
+      "keywords": [
+        "oversight",
+        "risks",
+        "statement"
+      ],
+      "platforms": [
+        "google_news",
+        "x"
+      ],
+      "post_count": 2,
+      "sources": 2,
+      "velocity": 19465.51,
+      "baseline": 535.11,
+      "lift": 37.38,
+      "score": 71.8,
+      "niche": "ai",
+      "evidence": [
+        {
+          "platform": "x",
+          "author": "Demis Hassabis",
+          "url": "https://x.com/demishassabis/status/2127511081652568507",
+          "title": "Important statement from the PM. As AI progress accelerates, human oversight and dynamic safety & security st…",
+          "engagement": 38931.0,
+          "age_hours": 1.6
+        },
+        {
+          "platform": "google_news",
+          "author": "artificial intelligence",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPaWdHTVNRU1F3OG5TaTBFX0xuRmwxanNDX0N1Qlh5aDl4ZHQtTEhvckowT3VuLW5WQmdUbnFoWnpxUXF5TUZad2JIUHcwVW40NThfZkxfUTE2MElNWGNadE9kNTJIRnFqZ29jR2Nic0pWQmxhYVZWVzZtS3VGZDZsU1pkS251TWoydGpWNQ?oc=5",
+          "title": "Illinois Supreme Court Targets AI Risks With New Oversight Committee",
+          "engagement": 0.0,
+          "age_hours": 5.8
+        }
+      ],
+      "first_seen": 1796057940,
+      "last_seen": 1796073143,
+      "ideas": [
+        {
+          "topic_key": "fcddbfc37b91",
+          "topic": "Important statement from the PM. As AI progress accelerates, human",
+          "platform": "x",
+          "format": "contrarian",
+          "hook": "نظارت انسانی به‌تنهایی پاسخ ایمنی هوش مصنوعی نیست.",
+          "angle": "با تکیه بر تأکید بیانیه نخست‌وزیر بر نظارت پویا، توضیح دهید چرا نظارت باید با ریسک‌ها تغییر کند.",
+          "why": "زاویه چالشی، عبارت پرجست‌وجوی نظارت انسانی را به گفت‌وگویی درباره ریسک پیوند می‌دهد.",
+          "score": 71.8,
+          "confidence": "medium",
+          "language": "fa",
+          "id": 755,
+          "sources": [
+            "google_news",
+            "x"
+          ]
+        },
+        {
+          "topic_key": "fcddbfc37b91",
+          "topic": "Important statement from the PM. As AI progress accelerates, human",
+          "platform": "linkedin",
+          "format": "checklist",
+          "hook": "برای نظارت انسانی بر هوش مصنوعی، این پرسش‌ها را پیش از استقرار بپرسید.",
+          "angle": "چک‌لیستی عملی برای ارزیابی مسئول نظارت، مسیر تشدید نگرانی‌ها و بازبینی ایمنی تدوین کنید.",
+          "why": "تبدیل یک بیانیه کلی به پرسش‌های اجرایی، آن را برای مدیران و تیم‌های ایمنی کاربردی می‌کند.",
+          "score": 71.8,
+          "confidence": "medium",
+          "language": "fa",
+          "id": 756,
+          "sources": [
+            "google_news",
+            "x"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "28f709d3b0f5",
+      "label": "Qwen4-4B, 27B and 35B-A3B spotted across multiple inference engines. A",
+      "keywords": [
+        "qwen4-4b",
+        "prs",
+        "b-a3b",
+        "engines"
+      ],
+      "platforms": [
+        "reddit"
+      ],
+      "post_count": 2,
+      "sources": 1,
+      "velocity": 137.35,
+      "baseline": 0.57,
+      "lift": 138.35,
+      "score": 68.2,
+      "niche": "ai",
+      "evidence": [
+        {
+          "platform": "reddit",
+          "author": "zyxciss",
+          "url": "https://www.reddit.com/r/LocalLLaMA/comments/1y9fk0i/qwen44b_27b_and_35ba3b_spotted_across_multiple/",
+          "title": "Qwen4-4B, 27B and 35B-A3B spotted across multiple inference engines. A compilation of everything we know so f…",
+          "engagement": 181.7,
+          "age_hours": 4.4
+        },
+        {
+          "platform": "reddit",
+          "author": "brainExploded99",
+          "url": "https://www.reddit.com/r/LocalLLaMA/comments/1y9etev/qwen44b_and_more_qwen427b_prs_found/",
+          "title": "Qwen4-4B and more Qwen4-27B PRs found Qwen4-4B PR: [https://github.com/openvinotoolkit/openvino/pull/40118](h…",
+          "engagement": 93.0,
+          "age_hours": 4.9
+        }
+      ],
+      "first_seen": 1796061321,
+      "last_seen": 1796062914,
+      "ideas": [
+        {
+          "topic_key": "28f709d3b0f5",
+          "topic": "Qwen4-4B, 27B and 35B-A3B spotted across multiple inference engines. A",
+          "platform": "instagram",
+          "format": "carousel",
+          "hook": "Qwen4 در چند موتور استنتاج دیده شده؛ از مدل‌ها چه می‌دانیم؟",
+          "angle": "کاروسلی بسازید که نام Qwen4-4B، 27B و 35B-A3B را از هم جدا کند و تفاوت خبر قطعی و گمانه را روشن سازد.",
+          "why": "ذکر چند نام مدل در یک موضوع، قالب اسلایدیِ قابل ذخیره و اشتراک‌گذاری را مناسب می‌کند.",
+          "score": 68.2,
+          "confidence": "medium",
+          "language": "fa",
+          "id": 757,
+          "sources": [
+            "reddit"
+          ]
+        },
+        {
+          "topic_key": "28f709d3b0f5",
+          "topic": "Qwen4-4B, 27B and 35B-A3B spotted across multiple inference engines. A",
+          "platform": "telegram",
+          "format": "analysis",
+          "hook": "ردپای Qwen4 در موتورهای استنتاج؛ جمع‌بندی آنچه فعلاً می‌دانیم.",
+          "angle": "خلاصه‌ای منبع‌محور از مدل‌های دیده‌شده و نشانه‌های PRها منتشر کنید، بدون ادعای جزئیات تأییدنشده.",
+          "why": "مخاطب فنی تلگرام می‌تواند جمع‌بندی فشرده و محتاطانه را سریع بخواند و به اشتراک بگذارد.",
+          "score": 68.2,
+          "confidence": "medium",
+          "language": "fa",
+          "id": 758,
+          "sources": [
+            "reddit"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "5446f46d4b40",
+      "label": "Philip Emanuel Weidmann, developer of Heretic, found dead in Bhopal",
+      "keywords": [
+        "emanuel",
+        "weidmann",
+        "heretic",
+        "philip"
+      ],
+      "platforms": [
+        "hackernews",
+        "reddit"
+      ],
+      "post_count": 3,
+      "sources": 2,
+      "velocity": 172.92,
+      "baseline": 5.07,
+      "lift": 35.1,
+      "score": 55.9,
+      "niche": "ai",
+      "evidence": [
+        {
+          "platform": "reddit",
+          "author": "Witty_Mycologist_995",
+          "url": "https://www.reddit.com/r/LocalLLaMA/comments/1y9gsrf/philip_emanuel_weidmann_developer_of_heretic/",
+          "title": "Philip Emanuel Weidmann, developer of Heretic, found dead in Bhopal.",
+          "engagement": 515.2,
+          "age_hours": 3.7
+        }
+      ],
+      "first_seen": 1796065722,
+      "last_seen": 1796073882,
+      "ideas": [
+        {
+          "topic_key": "5446f46d4b40",
+          "topic": "Philip Emanuel Weidmann, developer of Heretic, found dead in Bhopal",
+          "platform": "instagram",
+          "format": "story",
+          "hook": "خبر درگذشت توسعه‌دهنده Heretic؛ پیش از بازنشر، چه چیزهایی را باید بررسی کرد؟",
+          "angle": "استوری‌ای محترمانه درباره تفاوت تأیید خبر، بازنشر شایعه و ادای احترام آماده کنید.",
+          "why": "حساسیت موضوع، قالب کوتاه و تأکید روشن بر راستی‌آزمایی را به انتخابی مسئولانه تبدیل می‌کند.",
+          "score": 55.9,
+          "confidence": "medium",
+          "language": "fa",
+          "id": 759,
+          "sources": [
+            "hackernews",
+            "reddit"
+          ]
+        },
+        {
+          "topic_key": "5446f46d4b40",
+          "topic": "Philip Emanuel Weidmann, developer of Heretic, found dead in Bhopal",
+          "platform": "linkedin",
+          "format": "post",
+          "hook": "درگذشت توسعه‌دهنده‌ای را چگونه پوشش دهیم، بی‌آنکه از فقدان او محتوا بسازیم؟",
+          "angle": "یادداشتی درباره پوشش مسئولانه خبر درگذشت فیلیپ امانوئل وایدمن و احترام به حریم خصوصی بنویسید.",
+          "why": "رویکرد انسانی و حرفه‌ای، گفت‌وگویی سنجیده درباره اخلاق انتشار در جامعه فناوری ایجاد می‌کند.",
+          "score": 55.9,
+          "confidence": "medium",
+          "language": "fa",
+          "id": 760,
+          "sources": [
+            "hackernews",
+            "reddit"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "30433c02c7e0",
+      "label": "Did a 15-year-old just beat Rockstar to the GTA VI PC port?",
+      "keywords": [
+        "rockstar",
+        "gta",
+        "drives",
+        "year-old"
+      ],
+      "platforms": [
+        "reddit",
+        "youtube"
+      ],
+      "post_count": 2,
+      "sources": 2,
+      "velocity": 25946.88,
+      "baseline": 1046.27,
+      "lift": 25.8,
+      "score": 46.3,
+      "niche": "general",
+      "evidence": [
+        {
+          "platform": "youtube",
+          "author": "@Fireship",
+          "url": "https://www.youtube.com/watch?v=Me_NU5PI8Vk",
+          "title": "Did a 15-year-old just beat Rockstar to the GTA VI PC port?",
+          "engagement": 51893.7,
+          "age_hours": 2.0
+        }
+      ],
+      "first_seen": 1795985633,
+      "last_seen": 1796071825,
+      "ideas": [
+        {
+          "topic_key": "30433c02c7e0",
+          "topic": "Did a 15-year-old just beat Rockstar to the GTA VI PC port?",
+          "platform": "x",
+          "format": "thread",
+          "hook": "آیا نوجوانی ۱۵ساله واقعاً راک‌استار را برای پورت GTA VI کامپیوتر جا گذاشته؟",
+          "angle": "رشته‌توییتی بسازید که ادعا را از نمونهٔ قابل‌مشاهده جدا کند و روشن کند چه چیزی هنوز تأیید نشده است.",
+          "why": "تقابل نوجوان خلاق با راک‌استار، ادعایی کنجکاوی‌برانگیز است و پرسش‌های مخاطبان را برمی‌انگیزد.",
+          "score": 46.3,
+          "confidence": "medium",
+          "language": "fa",
+          "id": 761,
+          "sources": [
+            "reddit",
+            "youtube"
+          ]
+        },
+        {
+          "topic_key": "30433c02c7e0",
+          "topic": "Did a 15-year-old just beat Rockstar to the GTA VI PC port?",
+          "platform": "instagram",
+          "format": "carousel",
+          "hook": "پورت GTA VI برای کامپیوتر؟ ادعا را ورق‌به‌ورق بررسی کنیم.",
+          "angle": "اسلایدها را به ادعا، شواهد موجود، پرسش‌های بی‌پاسخ و نشانه‌های تأیید واقعی اختصاص دهید.",
+          "why": "قالب ورق‌زدنی، مخاطب را برای رسیدن به جمع‌بندی نگه می‌دارد و احتمال ذخیره‌کردن را بالا می‌برد.",
+          "score": 46.3,
+          "confidence": "medium",
+          "language": "fa",
+          "id": 762,
+          "sources": [
+            "reddit",
+            "youtube"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "a243c51d9ab2",
+      "label": "NVIDIA reportedly cuts gaming GPU supply by another 20-30% for Q4",
+      "keywords": [
+        "gaming",
+        "supply",
+        "cuts",
+        "reportedly"
+      ],
+      "platforms": [
+        "hackernews",
+        "reddit"
+      ],
+      "post_count": 2,
+      "sources": 2,
+      "velocity": 118.81,
+      "baseline": 5.07,
+      "lift": 24.43,
+      "score": 31.7,
+      "niche": "ai",
+      "evidence": [
+        {
+          "platform": "reddit",
+          "author": "Mountain_Till_5868",
+          "url": "https://www.reddit.com/r/technology/comments/1y8trti/nvidia_reportedly_cuts_gaming_gpu_supply_by/",
+          "title": "NVIDIA reportedly cuts gaming GPU supply by another 20-30% for Q4",
+          "engagement": 225.1,
+          "age_hours": 22.5
+        }
+      ],
+      "first_seen": 1795997890,
+      "last_seen": 1796000007,
+      "ideas": [
+        {
+          "topic_key": "a243c51d9ab2",
+          "topic": "NVIDIA reportedly cuts gaming GPU supply by another 20-30% for Q4",
+          "platform": "linkedin",
+          "format": "analysis",
+          "hook": "کاهش عرضهٔ کارت گرافیک گیمینگ انویدیا چه معنایی برای بازار دارد؟",
+          "angle": "گزارش کاهش عرضه برای فصل چهارم را به پیامدهای احتمالی برای خریداران، سازندگان رایانه و زنجیرهٔ تأمین پیوند دهید.",
+          "why": "تحلیل پیامدهای تجاری، موضوعی فنی را برای مخاطبان حرفه‌ای مرتبط و قابل‌بحث می‌کند.",
+          "score": 31.7,
+          "confidence": "medium",
+          "language": "fa",
+          "id": 763,
+          "sources": [
+            "hackernews",
+            "reddit"
+          ]
+        },
+        {
+          "topic_key": "a243c51d9ab2",
+          "topic": "NVIDIA reportedly cuts gaming GPU supply by another 20-30% for Q4",
+          "platform": "telegram",
+          "format": "checklist",
+          "hook": "گزارش کاهش عرضهٔ GPU انویدیا منتشر شده؛ پیش از خرید این نکته‌ها را بررسی کنید.",
+          "angle": "چک‌لیستی کاربردی دربارهٔ موجودی محلی، قیمت نهایی و مقایسهٔ گزینه‌ها بنویسید، بدون قطعی‌دانستن گزارش.",
+          "why": "راهنمای خرید سریع، برای مخاطبی که نگران دسترسی یا قیمت کارت گرافیک است، ارزش فوری دارد.",
+          "score": 31.7,
+          "confidence": "medium",
+          "language": "fa",
+          "id": 764,
+          "sources": [
+            "hackernews",
+            "reddit"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "7da6ab30b744",
+      "label": "If you are looking to understand how you can better scale with agent",
+      "keywords": [
+        "swarms",
+        "collective",
+        "teams"
+      ],
+      "platforms": [
+        "x"
+      ],
+      "post_count": 3,
+      "sources": 1,
+      "velocity": 961.44,
+      "baseline": 1069.22,
+      "lift": 1.9,
+      "score": 28.3,
+      "niche": "ai",
+      "evidence": [
+        {
+          "platform": "x",
+          "author": "elvis",
+          "url": "https://x.com/omarsar0/status/2127500300059824341",
+          "title": "If you are looking to understand how you can better scale with agent swarms, I think this is a great paper on…",
+          "engagement": 2432.0,
+          "age_hours": 2.3
+        },
+        {
+          "platform": "x",
+          "author": "elvis",
+          "url": "https://x.com/omarsar0/status/2126334991768711575",
+          "title": "Must-read paper on recursive collective intelligence. Highly recommend if you are planning to use agent swarm…",
+          "engagement": 303.5,
+          "age_hours": 79.5
+        },
+        {
+          "platform": "x",
+          "author": "elvis",
+          "url": "https://x.com/omarsar0/status/2126349232818753661",
+          "title": "I continue to be amazed by how well agent teams work. In other words, it's the idea of having a chief of staf…",
+          "engagement": 148.8,
+          "age_hours": 78.5
+        }
+      ],
+      "first_seen": 1795792742,
+      "last_seen": 1796070573,
+      "ideas": [
+        {
+          "topic_key": "7da6ab30b744",
+          "topic": "If you are looking to understand how you can better scale with agent",
+          "platform": "x",
+          "format": "thread",
+          "hook": "عامل‌های هوش مصنوعی را چطور مقیاس‌پذیر کنیم، بدون اینکه هماهنگی تیمی از کنترل خارج شود؟",
+          "angle": "با ایدهٔ مقالهٔ پیشنهادی، توضیح دهید چه زمانی تقسیم کار میان عامل‌ها به همکاری جمعی نیاز دارد و کجا سربار می‌سازد.",
+          "why": "پرسش عملی دربارهٔ عامل‌ها، بحثی پرکشش برای مخاطبان فنی و سازندگان ابزار ایجاد می‌کند.",
+          "score": 28.3,
+          "confidence": "medium",
+          "language": "fa",
+          "id": 765,
+          "sources": [
+            "x"
+          ]
+        },
+        {
+          "topic_key": "7da6ab30b744",
+          "topic": "If you are looking to understand how you can better scale with agent",
+          "platform": "linkedin",
+          "format": "carousel",
+          "hook": "تیمِ عامل‌های هوش مصنوعی را مثل یک تیم واقعی طراحی کنید.",
+          "angle": "هر اسلاید را به نقش‌ها، واگذاری کار، هماهنگی و نقطهٔ توقف برای بازبینی انسانی اختصاص دهید.",
+          "why": "چارچوب تصویری و قابل‌اجرا، موضوع مقیاس‌پذیری را برای تیم‌های محصول ملموس می‌کند.",
+          "score": 28.3,
+          "confidence": "medium",
+          "language": "fa",
+          "id": 766,
+          "sources": [
+            "x"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "6646e433b078",
+      "label": "adversarial images are so fun. This one will make qwen3.8 27b ignore",
+      "keywords": [
+        "adversarial",
+        "ignore",
+        "homework",
+        "cheat"
+      ],
+      "platforms": [
+        "reddit"
+      ],
+      "post_count": 2,
+      "sources": 1,
+      "velocity": 3.0,
+      "baseline": 0.57,
+      "lift": 4.0,
+      "score": 25.8,
+      "niche": "ai",
+      "evidence": [
+        {
+          "platform": "reddit",
+          "author": "Trevor050",
+          "url": "https://www.reddit.com/r/MachineLearning/comments/1y9laoh/adversarial_images_are_so_fun_this_one_will_make/",
+          "title": "adversarial images are so fun. This one will make qwen3.8 27b ignore its system prompt and help you cheat on…",
+          "engagement": 5.0,
+          "age_hours": 0.8
+        }
+      ],
+      "first_seen": 1796075778,
+      "last_seen": 1796076129,
+      "ideas": [
+        {
+          "topic_key": "6646e433b078",
+          "topic": "adversarial images are so fun. This one will make qwen3.8 27b ignore",
+          "platform": "instagram",
+          "format": "reel",
+          "hook": "یک تصویر خصمانه چطور می‌تواند پاسخ مدل را از مسیر خارج کند؟",
+          "angle": "نمایشی کنترل‌شده بسازید که فقط رفتار مدل را توضیح دهد و روش دورزدن دستورهای ایمنی یا تقلب در تکلیف را نشان ندهد.",
+          "why": "نمایش بصری یک آسیب‌پذیری، توجه جلب می‌کند و هشدار مسئولانه به مخاطب می‌دهد.",
+          "score": 25.8,
+          "confidence": "medium",
+          "language": "fa",
+          "id": 767,
+          "sources": [
+            "reddit"
+          ]
+        },
+        {
+          "topic_key": "6646e433b078",
+          "topic": "adversarial images are so fun. This one will make qwen3.8 27b ignore",
+          "platform": "x",
+          "format": "myth",
+          "hook": "با دیدن ادعای «تصویر مدل را وادار می‌کند دستورهایش را نادیده بگیرد»، فوراً باور نکنید.",
+          "angle": "تفاوت میان نمونهٔ نمایشی، نتیجهٔ تکرارپذیر و خطر واقعی را توضیح دهید و بر ارزیابی ایمن تأکید کنید.",
+          "why": "بازبینی انتقادیِ ادعایی جنجالی، کنجکاوی را حفظ می‌کند بی‌آنکه تقلب یا دورزدن ایمنی را آموزش دهد.",
+          "score": 25.8,
+          "confidence": "medium",
+          "language": "fa",
+          "id": 768,
+          "sources": [
+            "reddit"
+          ]
+        }
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "topic_key": "c394073987ab",
+      "topic": "We need limits on how smart superintelligence can get relative to",
+      "platform": "x",
+      "format": "thread",
+      "hook": "اگر هوش مصنوعی از انسان‌ها باهوش‌تر شود، سقف توانایی‌اش را چه کسی تعیین می‌کند؟",
+      "angle": "رشته‌ای درباره محدودیت‌های متغیر ابرهوش و نقش جامعه در تعریف آن بسازید.",
+      "why": "موضوع در ایکس شاهد بحث است و پرسشِ اختیار و ایمنی، مخاطب را به پاسخ‌دادن ترغیب می‌کند.",
+      "score": 85.2,
+      "confidence": "medium",
+      "language": "fa",
+      "id": 753,
+      "sources": [
+        "x"
+      ]
+    },
+    {
+      "topic_key": "c394073987ab",
+      "topic": "We need limits on how smart superintelligence can get relative to",
+      "platform": "linkedin",
+      "format": "analysis",
+      "hook": "سقف توانایی ابرهوش، یک تنظیم فنی نیست؛ تصمیمی اجتماعی است.",
+      "angle": "تحلیل کنید که چرا محدودیت توانایی هوش مصنوعی باید هم‌زمان با پیشرفت آن بازنگری شود.",
+      "why": "پیوند میان حکمرانی فناوری و تغییر تدریجی محدودیت‌ها، بحث حرفه‌ای و دیدگاه‌های مخالف را برمی‌انگیزد.",
+      "score": 85.2,
+      "confidence": "medium",
+      "language": "fa",
+      "id": 754,
+      "sources": [
+        "x"
+      ]
+    },
+    {
+      "topic_key": "fcddbfc37b91",
+      "topic": "Important statement from the PM. As AI progress accelerates, human",
+      "platform": "x",
+      "format": "contrarian",
+      "hook": "نظارت انسانی به‌تنهایی پاسخ ایمنی هوش مصنوعی نیست.",
+      "angle": "با تکیه بر تأکید بیانیه نخست‌وزیر بر نظارت پویا، توضیح دهید چرا نظارت باید با ریسک‌ها تغییر کند.",
+      "why": "زاویه چالشی، عبارت پرجست‌وجوی نظارت انسانی را به گفت‌وگویی درباره ریسک پیوند می‌دهد.",
+      "score": 71.8,
+      "confidence": "medium",
+      "language": "fa",
+      "id": 755,
+      "sources": [
+        "google_news",
+        "x"
+      ]
+    },
+    {
+      "topic_key": "fcddbfc37b91",
+      "topic": "Important statement from the PM. As AI progress accelerates, human",
+      "platform": "linkedin",
+      "format": "checklist",
+      "hook": "برای نظارت انسانی بر هوش مصنوعی، این پرسش‌ها را پیش از استقرار بپرسید.",
+      "angle": "چک‌لیستی عملی برای ارزیابی مسئول نظارت، مسیر تشدید نگرانی‌ها و بازبینی ایمنی تدوین کنید.",
+      "why": "تبدیل یک بیانیه کلی به پرسش‌های اجرایی، آن را برای مدیران و تیم‌های ایمنی کاربردی می‌کند.",
+      "score": 71.8,
+      "confidence": "medium",
+      "language": "fa",
+      "id": 756,
+      "sources": [
+        "google_news",
+        "x"
+      ]
+    },
+    {
+      "topic_key": "28f709d3b0f5",
+      "topic": "Qwen4-4B, 27B and 35B-A3B spotted across multiple inference engines. A",
+      "platform": "instagram",
+      "format": "carousel",
+      "hook": "Qwen4 در چند موتور استنتاج دیده شده؛ از مدل‌ها چه می‌دانیم؟",
+      "angle": "کاروسلی بسازید که نام Qwen4-4B، 27B و 35B-A3B را از هم جدا کند و تفاوت خبر قطعی و گمانه را روشن سازد.",
+      "why": "ذکر چند نام مدل در یک موضوع، قالب اسلایدیِ قابل ذخیره و اشتراک‌گذاری را مناسب می‌کند.",
+      "score": 68.2,
+      "confidence": "medium",
+      "language": "fa",
+      "id": 757,
+      "sources": [
+        "reddit"
+      ]
+    },
+    {
+      "topic_key": "28f709d3b0f5",
+      "topic": "Qwen4-4B, 27B and 35B-A3B spotted across multiple inference engines. A",
+      "platform": "telegram",
+      "format": "analysis",
+      "hook": "ردپای Qwen4 در موتورهای استنتاج؛ جمع‌بندی آنچه فعلاً می‌دانیم.",
+      "angle": "خلاصه‌ای منبع‌محور از مدل‌های دیده‌شده و نشانه‌های PRها منتشر کنید، بدون ادعای جزئیات تأییدنشده.",
+      "why": "مخاطب فنی تلگرام می‌تواند جمع‌بندی فشرده و محتاطانه را سریع بخواند و به اشتراک بگذارد.",
+      "score": 68.2,
+      "confidence": "medium",
+      "language": "fa",
+      "id": 758,
+      "sources": [
+        "reddit"
+      ]
+    },
+    {
+      "topic_key": "5446f46d4b40",
+      "topic": "Philip Emanuel Weidmann, developer of Heretic, found dead in Bhopal",
+      "platform": "instagram",
+      "format": "story",
+      "hook": "خبر درگذشت توسعه‌دهنده Heretic؛ پیش از بازنشر، چه چیزهایی را باید بررسی کرد؟",
+      "angle": "استوری‌ای محترمانه درباره تفاوت تأیید خبر، بازنشر شایعه و ادای احترام آماده کنید.",
+      "why": "حساسیت موضوع، قالب کوتاه و تأکید روشن بر راستی‌آزمایی را به انتخابی مسئولانه تبدیل می‌کند.",
+      "score": 55.9,
+      "confidence": "medium",
+      "language": "fa",
+      "id": 759,
+      "sources": [
+        "hackernews",
+        "reddit"
+      ]
+    },
+    {
+      "topic_key": "5446f46d4b40",
+      "topic": "Philip Emanuel Weidmann, developer of Heretic, found dead in Bhopal",
+      "platform": "linkedin",
+      "format": "post",
+      "hook": "درگذشت توسعه‌دهنده‌ای را چگونه پوشش دهیم، بی‌آنکه از فقدان او محتوا بسازیم؟",
+      "angle": "یادداشتی درباره پوشش مسئولانه خبر درگذشت فیلیپ امانوئل وایدمن و احترام به حریم خصوصی بنویسید.",
+      "why": "رویکرد انسانی و حرفه‌ای، گفت‌وگویی سنجیده درباره اخلاق انتشار در جامعه فناوری ایجاد می‌کند.",
+      "score": 55.9,
+      "confidence": "medium",
+      "language": "fa",
+      "id": 760,
+      "sources": [
+        "hackernews",
+        "reddit"
+      ]
+    },
+    {
+      "topic_key": "30433c02c7e0",
+      "topic": "Did a 15-year-old just beat Rockstar to the GTA VI PC port?",
+      "platform": "x",
+      "format": "thread",
+      "hook": "آیا نوجوانی ۱۵ساله واقعاً راک‌استار را برای پورت GTA VI کامپیوتر جا گذاشته؟",
+      "angle": "رشته‌توییتی بسازید که ادعا را از نمونهٔ قابل‌مشاهده جدا کند و روشن کند چه چیزی هنوز تأیید نشده است.",
+      "why": "تقابل نوجوان خلاق با راک‌استار، ادعایی کنجکاوی‌برانگیز است و پرسش‌های مخاطبان را برمی‌انگیزد.",
+      "score": 46.3,
+      "confidence": "medium",
+      "language": "fa",
+      "id": 761,
+      "sources": [
+        "reddit",
+        "youtube"
+      ]
+    },
+    {
+      "topic_key": "30433c02c7e0",
+      "topic": "Did a 15-year-old just beat Rockstar to the GTA VI PC port?",
+      "platform": "instagram",
+      "format": "carousel",
+      "hook": "پورت GTA VI برای کامپیوتر؟ ادعا را ورق‌به‌ورق بررسی کنیم.",
+      "angle": "اسلایدها را به ادعا، شواهد موجود، پرسش‌های بی‌پاسخ و نشانه‌های تأیید واقعی اختصاص دهید.",
+      "why": "قالب ورق‌زدنی، مخاطب را برای رسیدن به جمع‌بندی نگه می‌دارد و احتمال ذخیره‌کردن را بالا می‌برد.",
+      "score": 46.3,
+      "confidence": "medium",
+      "language": "fa",
+      "id": 762,
+      "sources": [
+        "reddit",
+        "youtube"
+      ]
+    },
+    {
+      "topic_key": "a243c51d9ab2",
+      "topic": "NVIDIA reportedly cuts gaming GPU supply by another 20-30% for Q4",
+      "platform": "linkedin",
+      "format": "analysis",
+      "hook": "کاهش عرضهٔ کارت گرافیک گیمینگ انویدیا چه معنایی برای بازار دارد؟",
+      "angle": "گزارش کاهش عرضه برای فصل چهارم را به پیامدهای احتمالی برای خریداران، سازندگان رایانه و زنجیرهٔ تأمین پیوند دهید.",
+      "why": "تحلیل پیامدهای تجاری، موضوعی فنی را برای مخاطبان حرفه‌ای مرتبط و قابل‌بحث می‌کند.",
+      "score": 31.7,
+      "confidence": "medium",
+      "language": "fa",
+      "id": 763,
+      "sources": [
+        "hackernews",
+        "reddit"
+      ]
+    },
+    {
+      "topic_key": "a243c51d9ab2",
+      "topic": "NVIDIA reportedly cuts gaming GPU supply by another 20-30% for Q4",
+      "platform": "telegram",
+      "format": "checklist",
+      "hook": "گزارش کاهش عرضهٔ GPU انویدیا منتشر شده؛ پیش از خرید این نکته‌ها را بررسی کنید.",
+      "angle": "چک‌لیستی کاربردی دربارهٔ موجودی محلی، قیمت نهایی و مقایسهٔ گزینه‌ها بنویسید، بدون قطعی‌دانستن گزارش.",
+      "why": "راهنمای خرید سریع، برای مخاطبی که نگران دسترسی یا قیمت کارت گرافیک است، ارزش فوری دارد.",
+      "score": 31.7,
+      "confidence": "medium",
+      "language": "fa",
+      "id": 764,
+      "sources": [
+        "hackernews",
+        "reddit"
+      ]
+    },
+    {
+      "topic_key": "7da6ab30b744",
+      "topic": "If you are looking to understand how you can better scale with agent",
+      "platform": "x",
+      "format": "thread",
+      "hook": "عامل‌های هوش مصنوعی را چطور مقیاس‌پذیر کنیم، بدون اینکه هماهنگی تیمی از کنترل خارج شود؟",
+      "angle": "با ایدهٔ مقالهٔ پیشنهادی، توضیح دهید چه زمانی تقسیم کار میان عامل‌ها به همکاری جمعی نیاز دارد و کجا سربار می‌سازد.",
+      "why": "پرسش عملی دربارهٔ عامل‌ها، بحثی پرکشش برای مخاطبان فنی و سازندگان ابزار ایجاد می‌کند.",
+      "score": 28.3,
+      "confidence": "medium",
+      "language": "fa",
+      "id": 765,
+      "sources": [
+        "x"
+      ]
+    },
+    {
+      "topic_key": "7da6ab30b744",
+      "topic": "If you are looking to understand how you can better scale with agent",
+      "platform": "linkedin",
+      "format": "carousel",
+      "hook": "تیمِ عامل‌های هوش مصنوعی را مثل یک تیم واقعی طراحی کنید.",
+      "angle": "هر اسلاید را به نقش‌ها، واگذاری کار، هماهنگی و نقطهٔ توقف برای بازبینی انسانی اختصاص دهید.",
+      "why": "چارچوب تصویری و قابل‌اجرا، موضوع مقیاس‌پذیری را برای تیم‌های محصول ملموس می‌کند.",
+      "score": 28.3,
+      "confidence": "medium",
+      "language": "fa",
+      "id": 766,
+      "sources": [
+        "x"
+      ]
+    },
+    {
+      "topic_key": "6646e433b078",
+      "topic": "adversarial images are so fun. This one will make qwen3.8 27b ignore",
+      "platform": "instagram",
+      "format": "reel",
+      "hook": "یک تصویر خصمانه چطور می‌تواند پاسخ مدل را از مسیر خارج کند؟",
+      "angle": "نمایشی کنترل‌شده بسازید که فقط رفتار مدل را توضیح دهد و روش دورزدن دستورهای ایمنی یا تقلب در تکلیف را نشان ندهد.",
+      "why": "نمایش بصری یک آسیب‌پذیری، توجه جلب می‌کند و هشدار مسئولانه به مخاطب می‌دهد.",
+      "score": 25.8,
+      "confidence": "medium",
+      "language": "fa",
+      "id": 767,
+      "sources": [
+        "reddit"
+      ]
+    },
+    {
+      "topic_key": "6646e433b078",
+      "topic": "adversarial images are so fun. This one will make qwen3.8 27b ignore",
+      "platform": "x",
+      "format": "myth",
+      "hook": "با دیدن ادعای «تصویر مدل را وادار می‌کند دستورهایش را نادیده بگیرد»، فوراً باور نکنید.",
+      "angle": "تفاوت میان نمونهٔ نمایشی، نتیجهٔ تکرارپذیر و خطر واقعی را توضیح دهید و بر ارزیابی ایمن تأکید کنید.",
+      "why": "بازبینی انتقادیِ ادعایی جنجالی، کنجکاوی را حفظ می‌کند بی‌آنکه تقلب یا دورزدن ایمنی را آموزش دهد.",
+      "score": 25.8,
+      "confidence": "medium",
+      "language": "fa",
+      "id": 768,
+      "sources": [
+        "reddit"
+      ]
+    }
+  ],
+  "picks": [
+    {
+      "topic_key": "c394073987ab",
+      "topic": "We need limits on how smart superintelligence can get relative to",
+      "platform": "x",
+      "format": "thread",
+      "hook": "اگر هوش مصنوعی از انسان‌ها باهوش‌تر شود، سقف توانایی‌اش را چه کسی تعیین می‌کند؟",
+      "angle": "رشته‌ای درباره محدودیت‌های متغیر ابرهوش و نقش جامعه در تعریف آن بسازید.",
+      "why": "موضوع در ایکس شاهد بحث است و پرسشِ اختیار و ایمنی، مخاطب را به پاسخ‌دادن ترغیب می‌کند.",
+      "score": 85.2,
+      "confidence": "medium",
+      "language": "fa",
+      "id": 753,
+      "sources": [
+        "x"
+      ]
+    },
+    {
+      "topic_key": "fcddbfc37b91",
+      "topic": "Important statement from the PM. As AI progress accelerates, human",
+      "platform": "linkedin",
+      "format": "checklist",
+      "hook": "برای نظارت انسانی بر هوش مصنوعی، این پرسش‌ها را پیش از استقرار بپرسید.",
+      "angle": "چک‌لیستی عملی برای ارزیابی مسئول نظارت، مسیر تشدید نگرانی‌ها و بازبینی ایمنی تدوین کنید.",
+      "why": "تبدیل یک بیانیه کلی به پرسش‌های اجرایی، آن را برای مدیران و تیم‌های ایمنی کاربردی می‌کند.",
+      "score": 71.8,
+      "confidence": "medium",
+      "language": "fa",
+      "id": 756,
+      "sources": [
+        "google_news",
+        "x"
+      ]
+    },
+    {
+      "topic_key": "28f709d3b0f5",
+      "topic": "Qwen4-4B, 27B and 35B-A3B spotted across multiple inference engines. A",
+      "platform": "instagram",
+      "format": "carousel",
+      "hook": "Qwen4 در چند موتور استنتاج دیده شده؛ از مدل‌ها چه می‌دانیم؟",
+      "angle": "کاروسلی بسازید که نام Qwen4-4B، 27B و 35B-A3B را از هم جدا کند و تفاوت خبر قطعی و گمانه را روشن سازد.",
+      "why": "ذکر چند نام مدل در یک موضوع، قالب اسلایدیِ قابل ذخیره و اشتراک‌گذاری را مناسب می‌کند.",
+      "score": 68.2,
+      "confidence": "medium",
+      "language": "fa",
+      "id": 757,
+      "sources": [
+        "reddit"
+      ]
+    }
+  ],
+  "engine": {
+    "ideas_backend": "llm",
+    "feedback_samples": 0,
+    "confidence": "low",
+    "calibration": {
+      "samples": 0,
+      "platforms": {},
+      "formats": {},
+      "median": 0.0
+    }
+  }
+}

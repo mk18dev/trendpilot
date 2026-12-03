@@ -1,0 +1,201 @@
+# ---------------------------------------------------------------------------
+# TrendPilot configuration.
+# Copy to config.toml (or run `python -m trendpilot init`).
+# Every key is optional; defaults live in trendpilot/config.py.
+# ---------------------------------------------------------------------------
+
+[app]
+data_dir = "data"
+timezone = "Asia/Tehran"
+# "fa" or "en" - language of generated hooks and the digest text
+output_language = "fa"
+# "jalali" shows ۹ آذر ۱۴۰۵ in Persian digests; "gregorian" keeps ISO dates
+calendar = "jalali"
+# 0.15 means 15% of the ranking budget goes to topics outside your niches
+niche_exploration = 0.15
+min_cluster_size = 2
+cluster_window_hours = 96
+topic_window_hours = 72
+
+[ranking]
+velocity_exponent = 0.6
+platform_bonus = 1.0
+recency_half_life_hours = 18.0
+niche_floor = 0.5
+
+# Audience weight per platform: a topic backed by a platform you publish on
+# should outrank a wire-story cluster of the same size. 1.0 is neutral.
+[ranking.platform_weights]
+x = 1.60
+instagram = 1.55
+linkedin = 1.50
+telegram = 1.35
+youtube = 1.25
+reddit = 0.72
+hackernews = 0.70
+google_trends = 0.72
+google_news = 0.55
+rss = 0.45
+
+[digest]
+topics = 8
+ideas_per_topic = 2
+picks = 3
+# How many off-niche topics may take a slot in the daily digest.
+exploration_slots = 1
+
+# ---------------------------------------------------------------------------
+# Niche weights. 0 disables a niche; 1.0 is a primary interest.
+# Broaden or narrow these whenever your content direction changes. No code edit.
+# ---------------------------------------------------------------------------
+[niches]
+ai = 1.0
+engineering = 0.8
+startups = 0.8
+science = 0.6
+product = 0.6
+security = 0.6
+design = 0.4
+
+[niche_keywords]
+ai = ["ai", "llm", "agent", "agentic", "model", "inference", "gpu", "prompt", "rag", "transformer", "openai", "anthropic", "هوش مصنوعی"]
+engineering = ["rust", "python", "compiler", "database", "distributed", "kubernetes", "latency", "architecture", "api", "backend"]
+startups = ["startup", "funding", "seed", "series", "founder", "revenue", "churn", "growth", "pricing"]
+science = ["research", "paper", "study", "physics", "biology", "climate", "space"]
+product = ["product", "onboarding", "retention", "funnel", "ux", "feature", "churn", "roadmap"]
+security = ["breach", "vulnerability", "cve", "exploit", "ransomware", "phishing", "zero-day"]
+design = ["design", "typography", "figma", "interface", "branding", "motion"]
+
+# ---------------------------------------------------------------------------
+# Collectors. Everything below except the three session ones is free and
+# works from a datacenter IP.
+# ---------------------------------------------------------------------------
+[collectors.telegram]
+enabled = true
+# public channels, with or without @
+channels = ["durov", "theverge", "techcrunch", "github"]
+
+[collectors.youtube]
+enabled = true
+# channel id (UC...), handle (@name) or full URL
+channels = ["@Fireship", "@lexfridman", "@YCombinator", "@a16z"]
+
+[collectors.reddit]
+enabled = true
+subreddits = ["MachineLearning", "programming", "technology", "startups", "LocalLLaMA"]
+limit = 25
+sort = "top"
+window = "day"
+# Public mirror used when Reddit's logged-out JSON answers with a challenge.
+fallback_api = "https://arctic-shift.photon-reddit.com/api/posts/search"
+
+[collectors.hackernews]
+enabled = true
+limit = 30
+
+[collectors.github]
+enabled = true
+days = 14
+min_stars = 40
+limit = 25
+# GITHUB_TOKEN in the environment lifts the 60 req/h anonymous limit
+
+[collectors.google_trends]
+enabled = true
+geos = ["US", "IR"]
+
+[collectors.google_news]
+enabled = true
+queries = ["artificial intelligence", "developer tools", "startup funding"]
+locale = "en-US"
+
+[collectors.rss]
+enabled = true
+feeds = [
+  "https://techcrunch.com/feed/",
+  "https://arstechnica.com/feed/",
+  "https://www.producthunt.com/feed",
+  "https://www.technologyreview.com/feed/",
+  "https://export.arxiv.org/rss/cs.AI",
+]
+
+# --- session-gated: needs the home runner, disabled by default ---
+[collectors.x]
+enabled = false
+targets = ["sama", "karpathy"]
+
+[collectors.instagram]
+enabled = false
+targets = ["natgeo"]
+
+[collectors.linkedin]
+enabled = false
+targets = ["williamhgates"]
+
+# ---------------------------------------------------------------------------
+# Public pages: the same three platforms, read without a cookie.
+# Weaker than a session (no reach/impressions) but always available.
+[collectors.x_public]
+enabled = true
+accounts = ["sama", "karpathy", "simonw", "_akhaliq", "omarsar0", "ylecun", "demishassabis", "sundarpichai", "JeffDean", "paulg", "emollick"]
+limit_per_account = 15
+
+[collectors.linkedin_public]
+enabled = true
+people = ["satyanadella", "williamhgates", "reidhoffman"]
+limit_per_person = 10
+
+[collectors.instagram_public]
+enabled = true
+# Post links already present in the corpus are always enriched. `discover`
+# additionally asks a search engine for topical posts; turn it off if that
+# endpoint rate-limits your network.
+discover = false
+topics = ["artificial intelligence", "llm agents"]
+# Profiles read through a public RSSHub mirror: full caption, permalink, date.
+# This is the primary path and needs no key or account.
+accounts = ["openai", "deepmind", "nvidia", "google", "microsoft"]
+rsshub = ["https://rsshub.liumingye.cn"]
+# Last resort: a public viewer, reached through the reader bridge.
+viewer_hosts = ["www.pixnoy.com"]
+limit = 8
+
+# ---------------------------------------------------------------------------
+# LLM rewriting of hooks and post text. The default endpoint below is public
+# and keyless, so a fresh clone (and CI) gets real model output with no secret.
+# For better quality, point base_url at any OpenAI-compatible provider and set
+# OPENAI_API_KEY / OPENROUTER_API_KEY in the environment.
+# ---------------------------------------------------------------------------
+[llm]
+enabled = true
+base_url = "https://text.pollinations.ai/v1"
+model = "openai"
+allow_anonymous = true
+timeout = 120
+retry_after = 50
+
+[delivery.telegram]
+enabled = false
+bot_token = ""     # or TELEGRAM_BOT_TOKEN
+chat_id = ""       # or TELEGRAM_CHAT_ID
+
+[server]
+host = "127.0.0.1"
+port = 8080
+# bearer token for write endpoints; if empty, writes are open (local use only)
+token = ""
+writes_per_minute = 30
+verbose = false
+
+# ---------------------------------------------------------------------------
+# Outbound network. Set a proxy where t.me / youtube.com / reddit.com are
+# blocked at the network level; the app then routes every request through it.
+# Example: proxy = "http://127.0.0.1:10809"
+# ---------------------------------------------------------------------------
+[network]
+proxy = ""
+timeout = 20
+retries = 1
+# Free fallback for networks that block t.me / youtube.com / reddit.com:
+# fetch those pages through Google's translate.goog reader. No key, no account.
+bridge = true

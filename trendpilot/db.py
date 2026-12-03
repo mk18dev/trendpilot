@@ -1,0 +1,329 @@
+"""SQLite persistence. One file, WAL mode, no server to run."""
+
+from __future__ import annotations
+
+import json
+import sqlite3
+import time
+from collections.abc import Iterable
+from contextlib import contextmanager
+from pathlib import Path
+from typing import Any
+
+from .models import RawItem
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS sources (
+    key         TEXT PRIMARY KEY,
+    kind        TEXT NOT NULL,
+    label       TEXT NOT NULL,
+    enabled     INTEGER NOT NULL DEFAULT 1,
+    status      TEXT NOT NULL DEFAULT 'unknown',
+    last_ok     INTEGER,
+    last_error  TEXT,
+    failures    INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS items (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    platform    TEXT NOT NULL,
+    external_id TEXT NOT NULL,
+    source_key  TEXT NOT NULL,
+    author      TEXT,
+    text        TEXT NOT NULL,
+    url         TEXT,
+    created_at  INTEGER NOT NULL,
+    engagement  TEXT NOT NULL DEFAULT '{}',
+    meta        TEXT NOT NULL DEFAULT '{}',
+    fetched_at  INTEGER NOT NULL,
+    UNIQUE(platform, external_id)
+);
+CREATE INDEX IF NOT EXISTS idx_items_created ON items(created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_items_platform ON items(platform);
+
+CREATE TABLE IF NOT EXISTS topic_snapshots (
+    run_id      TEXT NOT NULL,
+    topic_key   TEXT NOT NULL,
+    payload     TEXT NOT NULL,
+    PRIMARY KEY (run_id, topic_key)
+);
+
+CREATE TABLE IF NOT EXISTS digests (
+    day         TEXT PRIMARY KEY,
+    payload     TEXT NOT NULL,
+    created_at  INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS ideas (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    run_id      TEXT NOT NULL,
+    topic_key   TEXT NOT NULL,
+    payload     TEXT NOT NULL,
+    status      TEXT NOT NULL DEFAULT 'new',
+    created_at  INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS feedback (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    idea_id     INTEGER,
+    platform    TEXT NOT NULL,
+    posted_at   INTEGER NOT NULL,
+    impressions INTEGER NOT NULL DEFAULT 0,
+    likes       INTEGER NOT NULL DEFAULT 0,
+    comments    INTEGER NOT NULL DEFAULT 0,
+    shares      INTEGER NOT NULL DEFAULT 0,
+    note        TEXT
+);
+
+CREATE TABLE IF NOT EXISTS translations (
+    url         TEXT PRIMARY KEY,
+    fa          TEXT NOT NULL,
+    model       TEXT NOT NULL DEFAULT '',
+    created_at  INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS jobs (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    platform    TEXT NOT NULL,
+    target      TEXT NOT NULL,
+    status      TEXT NOT NULL DEFAULT 'queued',
+    runner      TEXT,
+    payload     TEXT NOT NULL DEFAULT '{}',
+    result      TEXT,
+    created_at  INTEGER NOT NULL,
+    updated_at  INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_jobs_status ON jobs(status, platform);
+
+CREATE TABLE IF NOT EXISTS runs (
+    id          TEXT PRIMARY KEY,
+    started     INTEGER NOT NULL,
+    finished    INTEGER,
+    ok          INTEGER,
+    stats       TEXT NOT NULL DEFAULT '{}',
+    errors      TEXT NOT NULL DEFAULT '[]'
+);
+"""
+
+
+def connect(path: Path) -> sqlite3.Connection:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    # check_same_thread=False: the HTTP server answers each request on its own
+    # thread. Every call still uses its own cursor, and WAL + busy_timeout keep
+    # a concurrent scheduler run from corrupting anything.
+    conn = sqlite3.connect(str(path), timeout=30, isolation_level=None, check_same_thread=False)
+    conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA journal_mode=WAL")
+    conn.execute("PRAGMA busy_timeout=30000")
+    conn.execute("PRAGMA foreign_keys=ON")
+    return conn
+
+
+def init(path: Path) -> sqlite3.Connection:
+    conn = connect(path)
+    conn.executescript(SCHEMA)
+    return conn
+
+
+@contextmanager
+def transaction(conn: sqlite3.Connection):
+    conn.execute("BEGIN IMMEDIATE")
+    try:
+        yield conn
+        conn.execute("COMMIT")
+    except Exception:
+        conn.execute("ROLLBACK")
+        raise
+
+
+def register_source(
+    conn: sqlite3.Connection, key: str, kind: str, label: str, enabled: bool = True
+) -> None:
+    conn.execute(
+        """INSERT INTO sources(key, kind, label, enabled) VALUES(?,?,?,?)
+           ON CONFLICT(key) DO UPDATE SET kind=excluded.kind, label=excluded.label""",
+        (key, kind, label, 1 if enabled else 0),
+    )
+
+
+def mark_source(conn: sqlite3.Connection, key: str, status: str, detail: str = "") -> None:
+    """status: healthy | degraded | blocked | empty.
+
+    'healthy' with zero items used to hide a network block; each status is now
+    derived from what actually happened and is shown in the digest.
+    """
+    now = int(time.time())
+    if status == "healthy":
+        conn.execute(
+            """UPDATE sources SET status='healthy', last_ok=?, last_error=NULL,
+               failures=0 WHERE key=?""",
+            (now, key),
+        )
+    else:
+        conn.execute(
+            """UPDATE sources SET status=?, last_error=?,
+               failures=CASE WHEN ?='blocked' THEN failures+1 ELSE failures END
+               WHERE key=?""",
+            (status, detail[:400], status, key),
+        )
+
+
+def insert_items(conn: sqlite3.Connection, items: Iterable[RawItem]) -> int:
+    """Insert with dedupe on (platform, external_id). Returns rows inserted."""
+    now = int(time.time())
+    inserted = 0
+    with transaction(conn):
+        for item in items:
+            cur = conn.execute(
+                """INSERT OR IGNORE INTO items
+                   (platform, external_id, source_key, author, text, url,
+                    created_at, engagement, meta, fetched_at)
+                   VALUES(?,?,?,?,?,?,?,?,?,?)""",
+                (
+                    item.platform,
+                    item.external_id,
+                    item.source_key,
+                    item.author,
+                    item.text,
+                    item.url,
+                    item.created_at or now,
+                    json.dumps(item.engagement, ensure_ascii=False),
+                    json.dumps(item.meta, ensure_ascii=False),
+                    now,
+                ),
+            )
+            inserted += cur.rowcount
+            if cur.rowcount == 0:
+                # refresh a known item: engagement moves, and collectors improve
+                conn.execute(
+                    """UPDATE items SET engagement=?, fetched_at=?, text=?,
+                       url=CASE WHEN ?='' THEN url ELSE ? END
+                       WHERE platform=? AND external_id=?""",
+                    (
+                        json.dumps(item.engagement, ensure_ascii=False),
+                        now,
+                        item.text or "",
+                        item.url or "",
+                        item.url or "",
+                        item.platform,
+                        item.external_id,
+                    ),
+                )
+    return inserted
+
+
+def recent_items(conn: sqlite3.Connection, hours: int = 168) -> list[dict[str, Any]]:
+    since = int(time.time()) - hours * 3600
+    rows = conn.execute(
+        """SELECT id, platform, external_id, source_key, author, text, url,
+                  created_at, engagement, meta
+           FROM items WHERE created_at >= ? ORDER BY created_at DESC""",
+        (since,),
+    ).fetchall()
+    out = []
+    for row in rows:
+        record = dict(row)
+        record["engagement"] = json.loads(record["engagement"] or "{}")
+        record["meta"] = json.loads(record["meta"] or "{}")
+        out.append(record)
+    return out
+
+
+def insert_ideas(
+    conn: sqlite3.Connection, run_id: str, payloads: list[dict[str, Any]]
+) -> list[int]:
+    """Persist ideas so feedback rows can point at the exact idea id."""
+    now = int(time.time())
+    ids: list[int] = []
+    with transaction(conn):
+        for payload in payloads:
+            cur = conn.execute(
+                """INSERT INTO ideas(run_id, topic_key, payload, created_at)
+                   VALUES(?,?,?,?)""",
+                (
+                    run_id,
+                    payload.get("topic_key", ""),
+                    json.dumps(payload, ensure_ascii=False),
+                    now,
+                ),
+            )
+            ids.append(int(cur.lastrowid or 0))
+    return ids
+
+
+def save_digest(conn: sqlite3.Connection, day: str, payload: dict[str, Any]) -> None:
+    conn.execute(
+        """INSERT INTO digests(day, payload, created_at) VALUES(?,?,?)
+           ON CONFLICT(day) DO UPDATE SET payload=excluded.payload,
+           created_at=excluded.created_at""",
+        (day, json.dumps(payload, ensure_ascii=False), int(time.time())),
+    )
+
+
+def get_digest(conn: sqlite3.Connection, day: str) -> dict[str, Any] | None:
+    row = conn.execute("SELECT payload FROM digests WHERE day=?", (day,)).fetchone()
+    return json.loads(row["payload"]) if row else None
+
+
+def latest_digest(conn: sqlite3.Connection) -> dict[str, Any] | None:
+    row = conn.execute("SELECT payload FROM digests ORDER BY day DESC LIMIT 1").fetchone()
+    return json.loads(row["payload"]) if row else None
+
+
+def platform_counts(conn: sqlite3.Connection) -> dict[str, int]:
+    """Items per platform; the feeds screen shows one number per source."""
+    rows = conn.execute("SELECT platform, COUNT(*) AS n FROM items GROUP BY platform").fetchall()
+    return {str(row["platform"]): int(row["n"]) for row in rows}
+
+
+def recent_for_platform(
+    conn: sqlite3.Connection, platforms: list[str], limit: int = 40
+) -> list[dict[str, Any]]:
+    """Newest items for one feed. Deliberately bounded: the app never pages."""
+    if not platforms:
+        return []
+    marks = ",".join("?" for _ in platforms)
+    rows = conn.execute(
+        f"""SELECT platform, author, text, url, created_at, engagement, meta
+            FROM items WHERE platform IN ({marks}) OR source_key IN ({marks})
+            ORDER BY created_at DESC LIMIT ?""",
+        (*platforms, *platforms, limit),
+    ).fetchall()
+    out = []
+    for row in rows:
+        record = dict(row)
+        record["engagement"] = json.loads(record["engagement"] or "{}")
+        record["meta"] = json.loads(record["meta"] or "{}")
+        out.append(record)
+    return out
+
+
+def get_translations(conn: sqlite3.Connection, urls: list[str]) -> dict[str, str]:
+    """Cached Persian text for post URLs, one query for the whole screen."""
+    wanted = [url for url in urls if url]
+    if not wanted:
+        return {}
+    marks = ",".join("?" for _ in wanted)
+    rows = conn.execute(
+        f"SELECT url, fa FROM translations WHERE url IN ({marks})", wanted
+    ).fetchall()
+    return {str(row["url"]): str(row["fa"]) for row in rows}
+
+
+def save_translation(conn: sqlite3.Connection, url: str, fa: str, model: str = "") -> None:
+    if not url or not fa:
+        return
+    conn.execute(
+        """INSERT INTO translations(url, fa, model, created_at) VALUES(?,?,?,?)
+           ON CONFLICT(url) DO UPDATE SET fa=excluded.fa, model=excluded.model,
+           created_at=excluded.created_at""",
+        (url, fa, model, int(time.time())),
+    )
+
+
+def source_health(conn: sqlite3.Connection) -> list[dict[str, Any]]:
+    rows = conn.execute(
+        """SELECT key, kind, label, enabled, status, last_ok, last_error, failures
+           FROM sources ORDER BY kind, key"""
+    ).fetchall()
+    return [dict(r) for r in rows]

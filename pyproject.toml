@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trendpilot"
+version = "0.1.0"
+description = "Daily trend radar for content creators: collect, score, and turn into ideas"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["ruff==0.17.6", "mypy==1.19.1"]
+
+[project.scripts]
+trendpilot = "trendpilot.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["trendpilot*"]
+
+# The web app is data files, not modules: without this a wheel would install a
+# server with no shell to serve.
+[tool.setuptools.package-data]
+"trendpilot.api" = ["web/*", "web/icons/*", "web/fonts/*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+# design/ is the throwaway preview next to the app: it never ships, so it is
+# not held to the delivery's lint bar.
+extend-exclude = ["design"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "C4", "RET", "PTH"]
+# Line length is the formatter's job: it wraps code, not string literals, and
+# the few long strings here are Persian copy and HTML templates.
+ignore = ["E501", "RET504", "SIM108"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B017", "S101"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+check_untyped_defs = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+disallow_untyped_defs = false
+exclude = "(^data/|^deploy/|^design/)"

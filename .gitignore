@@ -1,0 +1,23 @@
+# local state
+config.toml
+data/
+_site/
+dist/
+build/
+*.egg-info/
+
+# tooling
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.log
+*.log.err
+
+# the design scratch folder is not part of the product
+design/
+deploy/tunnel/cloudflared.exe
+*.exe

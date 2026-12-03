@@ -1,0 +1,81 @@
+name: daily
+
+# Collect, rank, write the digest, freeze the app, publish it.
+# 04:00 UTC is 07:30 in Tehran (Asia/Tehran), before the morning scroll.
+on:
+  schedule:
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "trendpilot/**"
+      - "scripts/**"
+      - "tests/**"
+      - "pyproject.toml"
+      - "config.example.toml"
+      - ".github/workflows/daily.yml"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # The database is the only state that has to survive between runs: it
+      # feeds the 72h topic window. A fresh key each run keeps a new copy,
+      # restore-keys pulls the previous one.
+      - name: restore database
+        uses: actions/cache@v4
+        with:
+          path: data
+          key: tp-data-${{ github.run_id }}
+          restore-keys: |
+            tp-data-
+
+      - name: install
+        run: pip install -e .
+
+      - name: config
+        run: |
+          test -f config.toml || cp config.example.toml config.toml
+          # A datacenter IP is more likely to be rate-limited, so fail fast and
+          # fall back to the structural draft instead of sleeping 50s per idea.
+          sed -i 's/^retry_after = 50/retry_after = 10/' config.toml
+
+      - name: collect
+        run: python -m trendpilot collect
+        continue-on-error: true
+
+      - name: digest
+        run: python -m trendpilot digest
+
+      - name: freeze the site
+        run: python scripts/site_build.py _site
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
