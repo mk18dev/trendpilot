@@ -1,0 +1,19 @@
+[Unit]
+Description=TrendPilot daily digest scheduler
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=trendpilot
+WorkingDirectory=/opt/trendpilot
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=-/opt/trendpilot/.env
+ExecStart=/usr/bin/python3 -m trendpilot scheduler --at 08:00
+Restart=always
+RestartSec=10
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

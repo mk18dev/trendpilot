@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="day">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f4f1ea" />
+    <meta
+      name="description"
+      content="رادار ترند: موضوع‌های داغ امروز از ۱۱ منبع، با زاویه‌ی مشخص و متن آماده برای X، لینکدین، تلگرام و اینستاگرام."
+    />
+    <title>رادار ترند</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="./icons/icon-512.png" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="رادار ترند" />
+    <link rel="stylesheet" href="./style.css?v=3" />
+  </head>
+  <body>
+    <div class="mesh" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="top" id="top">
+      <a class="brand" href="#today">رادار<i></i></a>
+      <span class="stamp"><span class="live"></span><b id="stamp-date">امروز</b></span>
+      <button class="icobtn" id="theme" aria-label="تغییر تم">
+        <span class="contrast" aria-hidden="true"></span>
+      </button>
+    </header>
+
+    <div class="offline" id="offline" role="status">
+      آفلاین · آخرین نسخهٔ ذخیره‌شده
+    </div>
+
+    <main id="view" class="view" aria-live="polite"></main>
+
+    <nav class="dock" aria-label="منو">
+      <div class="dock-inner" id="dock"><i class="dock-pill" id="dock-pill" aria-hidden="true"></i></div>
+    </nav>
+
+    <dialog class="sheet" id="source-sheet">
+      <div class="sheet-wrap">
+        <div class="sheet-grip" aria-hidden="true"></div>
+        <header class="sheet-head">
+          <div>
+            <h2>انتخاب منبع</h2>
+            <p id="sheet-sub">موضوع‌های امروز</p>
+          </div>
+          <button class="icobtn" data-close aria-label="بستن" style="margin-inline-start: auto">
+            <span class="ico" style="--icon: url('./icons/close.svg')"></span>
+          </button>
+        </header>
+        <div class="sheet-body" id="sheet-body"></div>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script src="./app.js?v=5"></script>
+  </body>
+</html>

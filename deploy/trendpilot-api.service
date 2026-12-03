@@ -1,0 +1,19 @@
+[Unit]
+Description=TrendPilot API and dashboard
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=trendpilot
+WorkingDirectory=/opt/trendpilot
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=-/opt/trendpilot/.env
+ExecStart=/usr/bin/python3 -m trendpilot serve --host 127.0.0.1 --port 8080
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
