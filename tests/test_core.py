@@ -1359,6 +1359,33 @@ class DatabaseTests(unittest.TestCase):
             self.assertNotIn("url", columns)
             conn.close()
 
+    def test_cached_trend_rows_get_their_own_explore_url(self):
+        """The shared RSS URL must not survive in the cache and re-merge entries."""
+
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "t.db"
+            conn = database.init(path)
+            database.insert_items(
+                conn,
+                [
+                    RawItem(
+                        platform="google_trends",
+                        external_id="US:shelter in place minneapolis",
+                        source_key="google_trends",
+                        text="shelter in place minneapolis",
+                        url="https://trends.google.com/trending/rss?geo=US",
+                        created_at=int(time.time()),
+                        meta={"geo": "US"},
+                    )
+                ],
+            )
+            conn.close()
+            conn = database.init(path)
+            row = conn.execute("SELECT url FROM items WHERE platform='google_trends'").fetchone()
+            self.assertIn("/trends/explore?geo=US&q=", row["url"])
+            self.assertIn("shelter%20in%20place", row["url"])
+            conn.close()
+
 
 class ConfigTests(unittest.TestCase):
     def test_defaults_exist_without_file(self):

@@ -9,6 +9,7 @@ from collections.abc import Iterable
 from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote
 
 from .models import RawItem
 
@@ -123,7 +124,36 @@ def init(path: Path) -> sqlite3.Connection:
     conn = connect(path)
     conn.executescript(SCHEMA)
     _migrate_translations(conn)
+    _migrate_trend_urls(conn)
     return conn
+
+
+def _migrate_trend_urls(conn: sqlite3.Connection) -> None:
+    """Give cached Google Trends rows their own Explore link.
+
+    Older rows still carry the shared RSS URL, and a hand-written translation
+    for that URL was applied to every one of them — nine different headlines
+    showed the same Persian sentence. Repair the rows so the shared identity
+    cannot come back through the cache.
+    """
+    rows = conn.execute(
+        "SELECT id, text, meta FROM items "
+        "WHERE platform='google_trends' AND url LIKE '%trending/rss%'"
+    ).fetchall()
+    if not rows:
+        return
+    with transaction(conn):
+        for row in rows:
+            meta = json.loads(row["meta"] or "{}")
+            geo = str(meta.get("geo") or "US")
+            text = str(row["text"] or "").strip()
+            conn.execute(
+                "UPDATE items SET url=? WHERE id=?",
+                (
+                    f"https://trends.google.com/trends/explore?geo={geo}&q={quote(text)}",
+                    row["id"],
+                ),
+            )
 
 
 def _migrate_translations(conn: sqlite3.Connection) -> None:
