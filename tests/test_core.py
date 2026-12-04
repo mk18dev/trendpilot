@@ -1049,6 +1049,78 @@ class ComposeTests(unittest.TestCase):
         self.assertEqual(compose_mod.limits_for("linkedin", "long"), 3000)
 
 
+class RunnerContractTests(unittest.TestCase):
+    """The home runner against a stand-in server, no Playwright needed.
+
+    This is the only process that touches the user's logged-in browser, and it
+    was the one module no test loaded. The contract is small: pull a job, push
+    rows, report failures, and keep going when the server is down.
+    """
+
+    def test_runner_pulls_a_job_and_pushes_rows(self):
+        import threading
+        from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+        from trendpilot.runner import home_runner
+
+        seen: dict[str, str] = {}
+
+        class Handler(BaseHTTPRequestHandler):
+            def log_message(self, *args):  # noqa: ARG002 - silence the test log
+                return
+
+            def _reply(self, payload):
+                body = json.dumps(payload).encode("utf-8")
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+
+            def do_GET(self):
+                seen["get"] = self.path
+                self._reply({"job": {"id": "j1", "target": "acme"}})
+
+            def do_POST(self):
+                length = int(self.headers.get("Content-Length") or 0)
+                seen["post"] = self.path
+                seen["body"] = self.rfile.read(length).decode("utf-8")
+                self._reply({"ok": True, "inserted": 2})
+
+        server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        original = home_runner.scrape
+        home_runner.scrape = lambda platform, target, profile: [
+            {"text": "a post", "url": "https://e.com/1"},
+            {"text": "another post", "url": "https://e.com/2"},
+        ]
+        try:
+            with TemporaryDirectory() as tmp:
+                home_runner.run(
+                    f"http://127.0.0.1:{server.server_port}",
+                    "token",
+                    ["x"],
+                    Path(tmp),
+                    once=True,
+                )
+        finally:
+            home_runner.scrape = original
+            server.shutdown()
+            server.server_close()
+        self.assertIn("/api/jobs/next?platform=x", seen["get"])
+        self.assertEqual(seen["post"], "/api/jobs/j1/result")
+        self.assertIn("a post", seen["body"])
+        self.assertEqual(seen["body"].count("https://e.com/"), 2)
+
+    def test_runner_survives_an_unreachable_server(self):
+        from trendpilot.runner import home_runner
+
+        with TemporaryDirectory() as tmp:
+            # Port 1 on loopback refuses immediately; one pass must return, not raise.
+            home_runner.run("http://127.0.0.1:1", "token", ["x"], Path(tmp), once=True)
+
+
 class TranslationCacheTests(unittest.TestCase):
     def test_cached_translation_comes_back_per_text(self):
         from trendpilot.util import text_key
@@ -1210,6 +1282,29 @@ class DatabaseTests(unittest.TestCase):
             database.insert_items(conn, [item])
             row = conn.execute("SELECT engagement FROM items WHERE external_id='42'").fetchone()
             self.assertIn("10", row["engagement"])
+            conn.close()
+
+    def test_refresh_replaces_a_stale_created_at(self):
+        """A repo first stored with its creation date must pick up pushed_at."""
+
+        with TemporaryDirectory() as tmp:
+            conn = database.init(Path(tmp) / "t.db")
+            old = int(time.time()) - 100 * 24 * 3600
+            fresh = int(time.time()) - 3600
+            item = RawItem(
+                platform="github",
+                external_id="owner/repo",
+                source_key="github",
+                text="a repo",
+                created_at=old,
+            )
+            database.insert_items(conn, [item])
+            item.created_at = fresh
+            database.insert_items(conn, [item])
+            row = conn.execute(
+                "SELECT created_at FROM items WHERE external_id='owner/repo'"
+            ).fetchone()
+            self.assertEqual(int(row["created_at"]), fresh)
             conn.close()
 
     def test_source_health_reports_staleness_not_just_reachability(self):

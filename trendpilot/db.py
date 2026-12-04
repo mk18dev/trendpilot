@@ -215,10 +215,14 @@ def insert_items(conn: sqlite3.Connection, items: Iterable[RawItem]) -> int:
             )
             inserted += cur.rowcount
             if cur.rowcount == 0:
-                # refresh a known item: engagement moves, and collectors improve
+                # Refresh a known item: engagement moves, text improves, and a
+                # collector may now know a better timestamp. GitHub used to
+                # store a repo's creation date; re-seeing the same repo kept
+                # that old date forever and the feed looked months stale.
                 conn.execute(
                     """UPDATE items SET engagement=?, fetched_at=?, text=?,
-                       url=CASE WHEN ?='' THEN url ELSE ? END
+                       url=CASE WHEN ?='' THEN url ELSE ? END,
+                       created_at=CASE WHEN ?>0 THEN ? ELSE created_at END
                        WHERE platform=? AND external_id=?""",
                     (
                         json.dumps(item.engagement, ensure_ascii=False),
@@ -226,6 +230,8 @@ def insert_items(conn: sqlite3.Connection, items: Iterable[RawItem]) -> int:
                         item.text or "",
                         item.url or "",
                         item.url or "",
+                        item.created_at or 0,
+                        item.created_at or 0,
                         item.platform,
                         item.external_id,
                     ),
