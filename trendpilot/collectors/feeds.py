@@ -143,11 +143,16 @@ class GoogleTrends(_FeedBase):
     def item_from_entry(self, entry, target, source_key):
         item = super().item_from_entry(entry, target, source_key)
         if item:
-            item.text = entry["title"]
+            term = entry["title"].strip()
+            item.text = term
             item.author = f"google-trends:{target}"
+            # Every entry's <link> is the RSS request itself, so the app's
+            # "original source" button opened the feed, not the trend. Point it
+            # at the trend's own Explore page.
+            item.url = f"https://trends.google.com/trends/explore?geo={target}&q={http.quote(term)}"
             # Google Trends uses the feed URL as <guid> for every entry, so the
             # headline itself is the only stable identity.
-            item.external_id = f"{target}:{entry['title'].strip().lower()}"
+            item.external_id = f"{target}:{term.lower()}"
             item.meta["geo"] = target
         return item
 

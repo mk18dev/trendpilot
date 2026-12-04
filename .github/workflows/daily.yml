@@ -63,6 +63,9 @@ jobs:
       - name: digest
         run: python -m trendpilot digest
 
+      - name: verify the digest is today's
+        run: python scripts/check_digest.py
+
       - name: freeze the site
         run: python scripts/site_build.py _site
 

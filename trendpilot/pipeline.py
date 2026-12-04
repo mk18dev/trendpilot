@@ -25,6 +25,28 @@ def _noop(_: str) -> None:
     pass
 
 
+def persian_headline(hook: str, title: str = "", limit: int = 68) -> str:
+    """A short Persian label for a topic.
+
+    The model's explicit title wins. Otherwise the idea's first line is already
+    Persian and specific, so it is cut at a sentence end (or a word boundary)
+    instead of showing the raw English headline.
+    """
+    text = " ".join((title or "").split())
+    if text:
+        return text[:limit].rsplit(" ", 1)[0] if len(text) > limit else text
+    text = " ".join((hook or "").split())
+    if not text:
+        return ""
+    for mark in ("؟", "?", "!", "."):
+        at = text.find(mark)
+        if 8 <= at <= limit:
+            return text[: at + 1]
+    if len(text) > limit:
+        text = text[:limit].rsplit(" ", 1)[0]
+    return text.rstrip(" ،؛:—–-…")
+
+
 def register_sources(cfg: Config, conn) -> None:
     for key, collector in COLLECTORS.items():
         enabled = bool(cfg.get(f"collectors.{key}.enabled", False))
@@ -142,7 +164,17 @@ def analyze(cfg: Config, conn, day: str | None = None, log: Logger = _noop) -> d
     calibration = ranker_mod.calibrate(conn)
     ideas = ranker_mod.apply(ideas, calibration)
 
+    titles: dict[str, str] = {}
+    for idea in ideas:
+        if idea.topic_key in titles:
+            continue
+        label = persian_headline(idea.hook, getattr(idea, "title", ""))
+        if label:
+            titles[idea.topic_key] = label
+
     idea_payloads = [idea.as_dict() for idea in ideas]
+    for payload in idea_payloads:
+        payload["topic_fa"] = titles.get(payload["topic_key"], "")
     run_id = short_hash(f"{day}:{now}")
     for payload, idea_id in zip(
         idea_payloads, database.insert_ideas(conn, run_id, idea_payloads), strict=True
@@ -157,6 +189,7 @@ def analyze(cfg: Config, conn, day: str | None = None, log: Logger = _noop) -> d
     topic_payload = []
     for topic in topics:
         payload = topic.as_dict()
+        payload["fa"] = titles.get(topic.key, "")
         payload["ideas"] = by_topic.get(topic.key, [])
         topic_payload.append(payload)
 
