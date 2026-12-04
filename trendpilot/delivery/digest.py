@@ -52,8 +52,9 @@ def render(digest: dict[str, Any], cfg: Config) -> str:
         lines.append("## " + ("سه انتخاب امروز" if fa else "Today's three picks"))
         lines.append("")
         for index, idea in enumerate(picks, start=1):
+            name = (idea.get("topic_fa") or idea["topic"]) if fa else idea["topic"]
             lines.append(
-                f"**{index}. {idea['platform']} / {idea['format']}** - {idea['topic']}"
+                f"**{index}. {idea['platform']} / {idea['format']}** - {name}"
                 f" · #{idea.get('id', '-')}"
             )
             lines.append(f"> {idea['hook']}")
@@ -68,8 +69,11 @@ def render(digest: dict[str, Any], cfg: Config) -> str:
     for topic in digest.get("topics", []):
         lines.append("")
         ideas = topic.get("ideas") or []
-        title = topic["label"]
-        if fa and ideas:
+        # `fa` is the Persian label derived from the idea; `label` is the raw
+        # English headline from the source. A Persian digest must not fall back
+        # to English just because the model gave no title.
+        title = (topic.get("fa") if fa else "") or topic["label"]
+        if fa and title == topic["label"] and ideas:
             title = ideas[0].get("hook") or title
         lines.append(f"### {title}  ·  {topic['score']:.0f}/100")
         platforms = ", ".join(topic["platforms"])

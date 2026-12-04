@@ -6,7 +6,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT.parent / "trendpilot-0.1.0.zip"
+OUT = ROOT.parent / "trendpilot-0.2.0.zip"
 SKIP_DIRS = {
     "data",
     "build",

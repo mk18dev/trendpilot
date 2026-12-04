@@ -110,11 +110,13 @@ class Idea:
     score: float
     confidence: str
     language: str = "fa"
+    title: str = ""
 
     def as_dict(self) -> dict[str, Any]:
         return {
             "topic_key": self.topic_key,
             "topic": self.topic_label,
+            "title": self.title,
             "platform": self.platform,
             "format": self.format,
             "hook": self.hook,

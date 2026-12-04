@@ -76,9 +76,15 @@ function healthFor(key) {
   return rows[0] || { status: "unknown" };
 }
 function statusOf(key) {
-  const s = healthFor(key).status;
-  return STATUS[s] || [s, ""];
+  const row = healthFor(key);
+  // A feed can answer 200 while its newest post is months old. Say "stale"
+  // instead of "healthy" when freshness is known and bad.
+  if (row.status === "healthy" && row.fresh === false) return ["کهنه", "warn"];
+  return STATUS[row.status] || [row.status, ""];
 }
+// Translation cache key: URL alone collides for feeds that share one URL
+// (Google Trends), which showed one trend's translation on every entry.
+const itemKey = (i) => String(i.url || "") + "#" + String(i.text || "").slice(0, 48);
 function avatar(name) {
   const clean = String(name || "?").replace(/[^\p{L}\p{N} ]/gu, " ").trim();
   const parts = clean.split(/\s+/).filter(Boolean);
@@ -227,7 +233,7 @@ function heatBar(v) {
 function ticker() {
   const items = D.digest.topics
     .map((t) => {
-      const label = String(t.label || t.fa).slice(0, 46);
+      const label = String(t.fa || t.label).slice(0, 46);
       return `<span><b>${Math.round(t.score)}</b><em>${esc(label)}</em></span><i></i>`;
     })
     .join("");
@@ -347,8 +353,11 @@ function renderToday(view) {
     .map((p, i) => {
       const a = anglesFor(p.topic_key);
       const hook = a.length ? a[0].hook : p.hook;
+      // Name the topic: a hook alone looked detached from the story it answers.
+      const label = p.topic_fa || faTitle(topicByKey(p.topic_key));
       return `<button class="pickcard" data-topic="${esc(p.topic_key)}" style="--hue: var(--p-${esc(p.platform)})">
         <span class="row1"><span class="rank">${String(i + 2).padStart(2, "0")}</span> · ${esc(SOURCES[p.platform]?.fa || p.platform)} · ${esc(FORMAT[p.format] || p.format)}</span>
+        ${label ? `<span class="picked-topic">${esc(label)}</span>` : ""}
         <h3>${esc(hook)}</h3>
         <p class="why">${esc(a.length ? a[0].angle : p.angle)}</p>
         <div class="heat"><span>کشش</span><i style="--w:${Math.round(p.score)}%"></i><b>${fa(Math.round(p.score))}</b></div>
@@ -389,6 +398,7 @@ function renderToday(view) {
         <span>انتخاب امروز</span>
         <span class="plat">${icon(src.icon || "radar.svg")}${esc(src.fa)} · ${esc(FORMAT[hero.format] || hero.format)}</span>
       </div>
+      ${hero.topic_fa ? `<span class="picked-topic">${esc(hero.topic_fa)}</span>` : ""}
       <h2>${esc(heroHook)}</h2>
       <p class="angle">${esc(heroBody)}</p>
       <div class="hero-foot">
@@ -538,13 +548,16 @@ function renderFeed(view, key) {
   const meta = SOURCES[key];
   const [label, tone] = statusOf(key);
   const count = D.counts[key] || 0;
+  const age = healthFor(key).newest_age_hours;
 
   view.innerHTML = `
     <div class="feed-title" style="--hue: var(${meta.hue})">
       <span class="badge">${icon(meta.icon)}</span>
       <div>
         <h2>${esc(meta.fa)}</h2>
-        <p id="feed-meta"><span class="st ${tone}"></span>${esc(label)} · ${fa(count)} پست</p>
+        <p id="feed-meta"><span class="st ${tone}"></span>${esc(label)} · ${fa(count)} پست${
+          typeof age === "number" ? ` · تازه‌ترین ${fa(age < 1 ? "کمتر از ۱" : Math.round(age))} ساعت پیش` : ""
+        }</p>
       </div>
       <button class="icobtn" data-back aria-label="بازگشت" style="margin-inline-start:auto">
         <span class="ico" style="--icon:url('./icons/close.svg')"></span>
@@ -571,7 +584,7 @@ async function loadFeed(key) {
 }
 
 function translationOf(item) {
-  const cached = AI.translations[item.url];
+  const cached = AI.translations[itemKey(item)];
   if (cached) return typeof cached === "string" ? cached : cached.fa || "";
   return item.tr || "";
 }
@@ -669,7 +682,7 @@ async function translatePost(post, item, meta, button) {
     }
   }
   item.tr = out.fa;
-  AI.translations[item.url] = { fa: out.fa };
+  AI.translations[itemKey(item)] = { fa: out.fa };
   if (!post.isConnected) return;
   const block = el("div", "trad");
   block.innerHTML = `<span class="tl">ترجمه · FA</span><p>${esc(out.fa)}</p>`;
