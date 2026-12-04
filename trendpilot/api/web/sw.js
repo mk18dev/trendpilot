@@ -1,6 +1,6 @@
 /* App shell cache. The digest itself is cached by app.js in localStorage,
    so a stale service worker can never hide a newer digest. */
-const CACHE = "tp-shell-v4";
+const CACHE = "tp-shell-v5";
 const SHELL = [
   "./",
   "./style.css",

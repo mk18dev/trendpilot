@@ -1007,18 +1007,52 @@ function parseComposed(raw) {
 }
 
 /* Static hosting has no server to keep the provider key, but this endpoint is
-   public and keyless, and it allows any origin. */
+   public and keyless, and it allows any origin. It is also the flakiest part
+   of the app: it rate-limits, and a busy anonymous queue can answer 402/429.
+   So: one bounded attempt, two slow retries, then the structural draft. */
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
 async function askModel(messages) {
   const conf = HEALTH.llm_config || {};
   if (!conf.base_url) throw new Error("no model endpoint");
-  const res = await fetch(`${String(conf.base_url).replace(/\/$/, "")}/chat/completions`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ model: conf.model || "openai", messages, stream: false }),
+  const url = `${String(conf.base_url).replace(/\/$/, "")}/chat/completions`;
+  const payload = JSON.stringify({
+    model: conf.model || "openai",
+    messages,
+    stream: false,
+    // Tells the provider which app is calling: the anonymous queue is kinder
+    // to requests that identify themselves.
+    referrer: location.origin,
   });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const data = await res.json();
-  return data?.choices?.[0]?.message?.content || "";
+  let last = new Error("model unavailable");
+  for (let attempt = 0; attempt < 3; attempt++) {
+    if (attempt) await sleep(attempt === 1 ? 4000 : 9000);
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 50000);
+    try {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: payload,
+        signal: ctrl.signal,
+      });
+      if (!res.ok) {
+        last = new Error(`HTTP ${res.status}`);
+        if (![402, 429, 500, 502, 503, 504].includes(res.status)) throw last;
+        continue;
+      }
+      const data = await res.json();
+      return data?.choices?.[0]?.message?.content || "";
+    } catch (err) {
+      last = err instanceof Error ? err : new Error(String(err));
+      if (!/aborted|AbortError|Failed to fetch|NetworkError/i.test(String(last.message))) {
+        throw last;
+      }
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  throw last;
 }
 
 async function composeDirect(body) {
@@ -1097,7 +1131,7 @@ async function runCompose(view) {
   } catch {
     if (token !== composeToken) return;
     paintResult(view, { text: localDraft(body), source: "local" });
-    toast("مدل در دسترس نبود · پیش‌نویس ساختاری");
+    toast("مدل شلوغ بود · پیش‌نویس ساختاری؛ «تولید دوباره» را بزن");
   }
 }
 
