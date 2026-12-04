@@ -37,7 +37,7 @@ from .. import db as database
 from ..collectors import session as session_mod
 from ..config import Config
 from ..engine import compose as compose_mod
-from ..util import jalali_label
+from ..util import jalali_label, text_key
 
 # Per-client write timestamps; the dashboard is reachable from the internet when
 # a tunnel is used, so writes are capped instead of trusted.
@@ -177,14 +177,17 @@ def _feed_items(app: App, key: str, limit: int = 40) -> dict[str, Any]:
         return {"ok": False, "error": "unknown feed"}
     names = FEED_ALIASES.get(key, [key])
     rows = database.recent_for_platform(app.conn, names, limit)
-    urls = [str(row.get("url") or "") for row in rows]
-    cached = database.get_translations(app.conn, urls)
+    keys = [text_key(str(row.get("text") or "")) for row in rows]
+    cached = database.get_translations(app.conn, keys)
     curated = _curated_translations(app)
     now = int(time.time())
     items = []
-    for row in rows:
+    for row, key in zip(rows, keys, strict=True):
         url = str(row.get("url") or "")
-        tr = cached.get(url) or curated.get(url) or ""
+        # Text first: many Trends entries share one RSS URL, and a URL-keyed
+        # cache gave all of them the same translation. Curated JSON stays
+        # URL-keyed because a human wrote those entries.
+        tr = cached.get(key) or curated.get(url) or ""
         text = str(row.get("text") or "")
         items.append(
             {
@@ -430,13 +433,15 @@ def make_handler(app: App):
                 if path == "/api/translate":
                     body = self._body()
                     text = str(body.get("text") or "")
-                    url = str(body.get("url") or "")
                     if not text.strip():
                         return self._json(400, {"ok": False, "error": "empty text"})
                     result = compose_mod.translate(app.cfg, text, str(body.get("source") or ""))
-                    if result.get("ok") and url:
+                    if result.get("ok"):
                         database.save_translation(
-                            app.conn, url, str(result["fa"]), str(app.cfg.get("llm.model", ""))
+                            app.conn,
+                            text_key(text),
+                            str(result["fa"]),
+                            str(app.cfg.get("llm.model", "")),
                         )
                     return self._json(200, result)
                 if path.startswith("/api/jobs/") and path.endswith("/result"):

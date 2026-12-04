@@ -189,52 +189,49 @@ def _first_object(raw: str) -> Any:
 
 
 def llm_ideas(topics: list[Topic], cfg: Config, day: str, per_topic: int = 2) -> list[Idea]:
+    """One model request per topic.
+
+    Batching four topics into one answer saved calls but trusted the model's
+    own numbering: when it slipped, an idea appeared under the previous topic
+    and the digest recommended a post about the wrong story. One topic per
+    request makes the association structural — there is nothing to mis-map.
+    """
     if not available(cfg) or not topics:
         return []
-    size = max(1, int(cfg.get("llm.topics_per_call", 4)))
     ideas: list[Idea] = []
-    for start in range(0, len(topics), size):
-        chunk = topics[start : start + size]
-        ideas.extend(_ideas_for(chunk, cfg, per_topic, start))
-        if not ideas and LAST_ERROR:
+    for topic in topics:
+        ideas.extend(_ideas_for(topic, cfg, per_topic))
+        if LAST_ERROR and not ideas:
+            # Provider is down; the template layer fills every topic anyway.
             break
     if not ideas and not LAST_ERROR:
         _fail("model returned no idea")
     return ideas
 
 
-def _ideas_for(topics: list[Topic], cfg: Config, per_topic: int, offset: int) -> list[Idea]:
-    """One request per small batch.
-
-    Free providers cap the answer at 1500 tokens; sixteen ideas in Persian cut
-    off mid-string and the whole run silently fell back to templates. Four
-    topics per request keep the JSON complete, and the retry inside `_chat`
-    absorbs the provider's per-request cooldown.
-    """
+def _ideas_for(topic: Topic, cfg: Config, per_topic: int) -> list[Idea]:
+    """Ask for one topic and attach every usable row to that topic."""
     language = cfg.get("app.output_language", "fa")
-    material = [
-        {
-            "id": index,
-            "topic": topic.label,
-            "keywords": topic.keywords[:6],
-            "platforms": topic.platforms,
-            "score": round(topic.score, 1),
-            "posts": topic.post_count,
-            "sample": topic.evidence[0].title[:160] if topic.evidence else "",
-        }
-        for index, topic in enumerate(topics, start=1)
-    ]
+    material = {
+        "topic": topic.label,
+        "keywords": topic.keywords[:6],
+        "platforms": topic.platforms,
+        "score": round(topic.score, 1),
+        "posts": topic.post_count,
+        "sample": topic.evidence[0].title[:160] if topic.evidence else "",
+    }
     prompt = (
         f"You are a senior creator strategist. Output language: {language}.\n"
-        f"Below are {len(topics)} trending topics with real evidence. For EACH topic propose "
-        f"exactly {per_topic} post ideas that could earn high impressions, each for a DIFFERENT "
-        "platform. Be specific and concrete, never generic. Quote no number that is not in the "
+        f"Below is ONE trending topic with real evidence. Propose exactly {per_topic} "
+        "post ideas that could earn high impressions, each for a DIFFERENT platform. "
+        "Be specific and concrete, never generic. Quote no number that is not in the "
         "data. Keep every string under 25 words.\n"
         f"Allowed formats: {', '.join(FORMATS)}.\n"
         f"Allowed platforms: {', '.join(PLATFORMS)}.\n"
-        'Return one JSON object: {"ideas":[{"id":1,"platform":"x","format":"thread",'
-        '"hook":"first line of the post","angle":"one sentence","why":"one sentence"}]}\n'
-        f"Topics:\n{json.dumps(material, ensure_ascii=False)}"
+        'Return one JSON object: {"ideas":[{"title":"short Persian headline, max 8 words",'
+        '"platform":"x","format":"thread","hook":"first line of the post",'
+        '"angle":"one sentence","why":"one sentence"}]}\n'
+        f"Topic:\n{json.dumps(material, ensure_ascii=False)}"
     )
     try:
         raw = _chat(
@@ -260,20 +257,9 @@ def _ideas_for(topics: list[Topic], cfg: Config, per_topic: int, offset: int) ->
     if not isinstance(rows, list) or not rows:
         return _fail(f"bad json: {raw[:200]}")
 
-    by_label = {topic.label: topic for topic in topics}
-    by_index = dict(enumerate(topics, start=1))
     out: list[Idea] = []
     for row in rows:
         if not isinstance(row, dict) or not row.get("hook"):
-            continue
-        topic = None
-        try:
-            topic = by_index.get(int(row.get("id") or 0))
-        except (TypeError, ValueError):
-            topic = None
-        if topic is None:
-            topic = by_label.get(str(row.get("topic", "")).strip())
-        if topic is None:
             continue
         platform = str(row.get("platform") or "x").lower().strip()
         if platform not in PLATFORMS:
@@ -293,6 +279,7 @@ def _ideas_for(topics: list[Topic], cfg: Config, per_topic: int, offset: int) ->
                 score=topic.score,
                 confidence="medium",
                 language=language,
+                title=_clean(str(row.get("title") or ""))[:90],
             )
         )
     if not out:

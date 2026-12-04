@@ -21,3 +21,8 @@ venv/
 design/
 deploy/tunnel/cloudflared.exe
 *.exe
+
+# coverage artifacts
+.coverage
+htmlcov/
+

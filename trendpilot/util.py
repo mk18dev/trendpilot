@@ -96,5 +96,21 @@ def normalize_text(value: str) -> str:
 
 
 def truncate(value: str, limit: int = 160) -> str:
+    """Cut at a word boundary and mark the cut, never mid-word."""
     value = normalize_text(value)
-    return value if len(value) <= limit else value[: limit - 1].rstrip() + "…"
+    if len(value) <= limit:
+        return value
+    cut = value[: limit - 1]
+    if " " in cut:
+        cut = cut.rsplit(" ", 1)[0]
+    return cut.rstrip(" ,.;:،؛-–—") + "…"
+
+
+def text_key(value: str) -> str:
+    """Cache key for a translation: the text itself, not its URL.
+
+    Two Google Trends entries share one RSS URL; keying by URL gave every trend
+    the first trend's translation. Whitespace and Unicode forms are normalized
+    so the same sentence hits the same cache row.
+    """
+    return short_hash(normalize_text(value).lower(), 24)

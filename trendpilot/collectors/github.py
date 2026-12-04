@@ -54,7 +54,13 @@ class GitHubTrending(Collector):
                     text=f"{full_name}: {description} {topics}".strip(),
                     url=repo.get("html_url") or "",
                     author=(repo.get("owner") or {}).get("login") or "",
-                    created_at=parse_iso(repo.get("created_at")) or ctx.now,
+                    # pushed_at, not created_at: the story is "what developers
+                    # are pushing now". A repo created two years ago and pushed
+                    # today is today's signal; created_at made the feed look
+                    # 112 days stale while still reporting "healthy".
+                    created_at=parse_iso(repo.get("pushed_at") or repo.get("updated_at"))
+                    or parse_iso(repo.get("created_at"))
+                    or ctx.now,
                     engagement={
                         "votes": float(repo.get("stargazers_count") or 0),
                         "comments": float(repo.get("forks_count") or 0),

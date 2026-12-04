@@ -856,6 +856,56 @@ class FeedTests(unittest.TestCase):
         with self.assertRaises(Exception):
             parse_feed("not xml at all")
 
+    def test_google_trends_links_to_explore_not_the_feed(self):
+        from trendpilot.collectors.feeds import GoogleTrends
+
+        item = GoogleTrends().item_from_entry(
+            {
+                "title": "hawaii five o actor dies",
+                "summary": "",
+                "created_at": 0,
+                "link": "https://trends.google.com/trending/rss?geo=US",
+            },
+            "US",
+            "google_trends",
+        )
+        assert item is not None
+        self.assertIn("/trends/explore", item.url)
+        self.assertIn("hawaii", item.url)
+        self.assertNotEqual(item.url, "https://trends.google.com/trending/rss?geo=US")
+
+    def test_github_dates_a_repo_by_its_last_push(self):
+        from trendpilot.collectors import github as gh
+        from trendpilot.collectors.base import Context
+
+        payload = {
+            "items": [
+                {
+                    "id": 1,
+                    "full_name": "owner/repo",
+                    "description": "a fresh push",
+                    "topics": [],
+                    "html_url": "https://github.com/owner/repo",
+                    "owner": {"login": "owner"},
+                    "created_at": "2019-01-01T00:00:00Z",
+                    "pushed_at": "2026-12-03T20:00:00Z",
+                    "updated_at": "2026-12-03T20:00:00Z",
+                    "stargazers_count": 120,
+                    "forks_count": 4,
+                    "language": "Python",
+                }
+            ]
+        }
+        original = gh.http.json_get
+        gh.http.json_get = lambda *args, **kwargs: payload
+        try:
+            ctx = Context(load(Path("does-not-exist.toml")), int(time.time()))
+            items = gh.GitHubTrending().fetch(ctx)
+        finally:
+            gh.http.json_get = original
+        self.assertEqual(len(items), 1)
+        self.assertGreater(items[0].created_at, int(time.time()) - 86400 * 2)
+
 
 class WebAppTests(unittest.TestCase):
     def test_shell_manifest_and_icons_are_served(self):
@@ -1000,21 +1050,40 @@ class ComposeTests(unittest.TestCase):
 
 
 class TranslationCacheTests(unittest.TestCase):
-    def test_cached_translation_comes_back_per_url(self):
+    def test_cached_translation_comes_back_per_text(self):
+        from trendpilot.util import text_key
+
         with TemporaryDirectory() as tmp:
             conn = database.init(Path(tmp) / "t.db")
-            database.save_translation(conn, "https://e.com/a", "متن فارسی", "test")
-            database.save_translation(conn, "https://e.com/a", "متن تازه", "test")
-            got = database.get_translations(conn, ["https://e.com/a", "https://e.com/b"])
-            self.assertEqual(got, {"https://e.com/a": "متن تازه"})
+            a = text_key("first sentence")
+            b = text_key("second sentence")
+            database.save_translation(conn, a, "متن فارسی", "test")
+            database.save_translation(conn, a, "متن تازه", "test")
+            got = database.get_translations(conn, [a, b])
+            self.assertEqual(got, {a: "متن تازه"})
+            conn.close()
+
+    def test_two_trends_sharing_one_url_do_not_share_a_translation(self):
+        from trendpilot.util import text_key
+
+        with TemporaryDirectory() as tmp:
+            conn = database.init(Path(tmp) / "t.db")
+            first = text_key("hawaii five o actor dies")
+            second = text_key("islanders vs flyers")
+            database.save_translation(conn, first, "مرگ بازیگر", "test")
+            got = database.get_translations(conn, [first, second])
+            self.assertEqual(got.get(first), "مرگ بازیگر")
+            self.assertNotIn(second, got)
             conn.close()
 
     def test_feed_items_use_the_cached_translation(self):
         from trendpilot.api import server as api_server
+        from trendpilot.util import text_key
 
         with TemporaryDirectory() as tmp:
             cfg = Config({"app": {"data_dir": tmp}})
             app = api_server.App(cfg)
+            text = "A short English post about orbits"
             database.insert_items(
                 app.conn,
                 [
@@ -1023,14 +1092,14 @@ class TranslationCacheTests(unittest.TestCase):
                         external_id="1",
                         source_key="x_public",
                         author="Ann",
-                        text="A short English post about orbits",
+                        text=text,
                         url="https://x.com/a/1",
                         created_at=int(time.time()) - 7200,
                         engagement={"likes": 12},
                     )
                 ],
             )
-            database.save_translation(app.conn, "https://x.com/a/1", "پست کوتاه انگلیسی")
+            database.save_translation(app.conn, text_key(text), "پست کوتاه انگلیسی")
             out = api_server._feed_items(app, "x", 10)
             self.assertTrue(out["ok"])
             self.assertEqual(out["items"][0]["tr"], "پست کوتاه انگلیسی")
@@ -1094,11 +1163,34 @@ class PipelineTests(unittest.TestCase):
                     self.assertIn("evidence", topic)
                     self.assertIn("lift", topic)
                     self.assertLessEqual(topic["score"], 100.0)
+                    # The list under "hot topics" must never show a raw English
+                    # headline; a Persian label is derived from the idea hook.
+                    self.assertTrue(topic.get("fa"))
+                    self.assertNotEqual(topic.get("fa"), topic.get("label"))
                 top = digest["topics"][0]
                 self.assertIn("vector", top["label"] + " " + " ".join(top["keywords"]))
                 self.assertTrue(top["ideas"])
             finally:
                 conn.close()
+
+    def test_publish_gate_rejects_a_stale_or_thin_digest(self):
+        import importlib.util
+
+        path = Path(__file__).resolve().parent.parent / "scripts" / "check_digest.py"
+        spec = importlib.util.spec_from_file_location("check_digest", path)
+        assert spec and spec.loader
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+
+        self.assertTrue(module.problems(None, "2026-12-04"))
+        thin = {
+            "date": "2026-12-03",
+            "stats": {"topics": 2, "items_window": 10},
+            "topics": [],
+            "picks": [],
+        }
+        found = module.problems(thin, "2026-12-04")
+        self.assertTrue(any("not 2026-12-04" in item for item in found))
 
 
 class DatabaseTests(unittest.TestCase):
@@ -1118,6 +1210,58 @@ class DatabaseTests(unittest.TestCase):
             database.insert_items(conn, [item])
             row = conn.execute("SELECT engagement FROM items WHERE external_id='42'").fetchone()
             self.assertIn("10", row["engagement"])
+            conn.close()
+
+    def test_source_health_reports_staleness_not_just_reachability(self):
+        with TemporaryDirectory() as tmp:
+            conn = database.init(Path(tmp) / "t.db")
+            database.register_source(conn, "github", "code", "GitHub")
+            old = int(time.time()) - 40 * 24 * 3600
+            database.insert_items(
+                conn,
+                [
+                    RawItem(
+                        platform="github",
+                        external_id="old",
+                        source_key="github",
+                        text="an old push",
+                        created_at=old,
+                    )
+                ],
+            )
+            row = next(r for r in database.source_health(conn) if r["key"] == "github")
+            self.assertFalse(row["fresh"])
+            self.assertGreater(row["newest_age_hours"], 48)
+            database.insert_items(
+                conn,
+                [
+                    RawItem(
+                        platform="github",
+                        external_id="new",
+                        source_key="github",
+                        text="a fresh push",
+                        created_at=int(time.time()),
+                    )
+                ],
+            )
+            row = next(r for r in database.source_health(conn) if r["key"] == "github")
+            self.assertTrue(row["fresh"])
+            conn.close()
+
+    def test_old_url_keyed_translation_cache_is_rebuilt(self):
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "old.db"
+            conn = database.connect(path)
+            conn.execute(
+                """CREATE TABLE translations (
+                       url TEXT PRIMARY KEY, fa TEXT NOT NULL,
+                       model TEXT NOT NULL DEFAULT '', created_at INTEGER NOT NULL)"""
+            )
+            conn.close()
+            conn = database.init(path)
+            columns = {str(row[1]) for row in conn.execute("PRAGMA table_info(translations)")}
+            self.assertIn("key", columns)
+            self.assertNotIn("url", columns)
             conn.close()
 
 
@@ -1193,7 +1337,62 @@ class LlmTests(unittest.TestCase):
         )
         self.assertEqual(llm_mod._wait_from(error), 41.0)
 
-    def test_ideas_are_mapped_by_id_and_platform_is_clamped(self):
+    def test_ideas_are_attached_to_the_topic_that_was_asked_for(self):
+        """The model's id/label must not be able to move an idea to another topic."""
+
+        def topic(key, label):
+            return Topic(
+                key=key,
+                label=label,
+                keywords=[label],
+                platforms=["x"],
+                post_count=2,
+                sources=1,
+                velocity=1.0,
+                baseline=1.0,
+                score=42.0,
+                niche="ai",
+                evidence=[],
+                first_seen=0,
+                last_seen=0,
+            )
+
+        topics = [topic("a", "alpha model"), topic("b", "beta model")]
+        seen = []
+
+        def fake_chat(cfg, messages):
+            prompt = messages[-1]["content"]
+            seen.append(prompt)
+            name = "alpha" if "alpha model" in prompt else "beta"
+            return json.dumps(
+                {
+                    "ideas": [
+                        {
+                            "id": 2,  # deliberately wrong: must not matter
+                            "title": f"تیتر {name}",
+                            "platform": "x",
+                            "format": "thread",
+                            "hook": f"hook about {name}",
+                            "angle": "a",
+                            "why": "w",
+                        }
+                    ]
+                }
+            )
+
+        original = llm_mod._chat
+        llm_mod._chat = fake_chat
+        try:
+            ideas = llm_mod.llm_ideas(topics, self._cfg(allow_anonymous=True), "2026-01-01", 1)
+        finally:
+            llm_mod._chat = original
+        by_topic = {idea.topic_key: idea for idea in ideas}
+        self.assertEqual(set(by_topic), {"a", "b"})
+        self.assertIn("alpha", by_topic["a"].hook)
+        self.assertIn("beta", by_topic["b"].hook)
+        self.assertEqual(by_topic["a"].title, "تیتر alpha")
+
+    def test_ideas_are_clamped_to_allowed_platform_and_format(self):
         topic = Topic(
             key="k",
             label="nvidia gpus",

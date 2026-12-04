@@ -76,7 +76,7 @@ CREATE TABLE IF NOT EXISTS feedback (
 );
 
 CREATE TABLE IF NOT EXISTS translations (
-    url         TEXT PRIMARY KEY,
+    key         TEXT PRIMARY KEY,
     fa          TEXT NOT NULL,
     model       TEXT NOT NULL DEFAULT '',
     created_at  INTEGER NOT NULL
@@ -122,7 +122,28 @@ def connect(path: Path) -> sqlite3.Connection:
 def init(path: Path) -> sqlite3.Connection:
     conn = connect(path)
     conn.executescript(SCHEMA)
+    _migrate_translations(conn)
     return conn
+
+
+def _migrate_translations(conn: sqlite3.Connection) -> None:
+    """Move the translation cache from URL keys to text keys.
+
+    An older database has a `url` column; the cache is disposable, so dropping
+    it is cheaper and safer than rewriting rows keyed by the wrong identity.
+    """
+    columns = {str(row[1]) for row in conn.execute("PRAGMA table_info(translations)")}
+    if "key" in columns:
+        return
+    conn.execute("DROP TABLE IF EXISTS translations")
+    conn.execute(
+        """CREATE TABLE translations (
+               key        TEXT PRIMARY KEY,
+               fa         TEXT NOT NULL,
+               model      TEXT NOT NULL DEFAULT '',
+               created_at INTEGER NOT NULL
+           )"""
+    )
 
 
 @contextmanager
@@ -298,32 +319,56 @@ def recent_for_platform(
     return out
 
 
-def get_translations(conn: sqlite3.Connection, urls: list[str]) -> dict[str, str]:
-    """Cached Persian text for post URLs, one query for the whole screen."""
-    wanted = [url for url in urls if url]
+def get_translations(conn: sqlite3.Connection, keys: list[str]) -> dict[str, str]:
+    """Cached Persian text by content key, one query for the whole screen."""
+    wanted = [key for key in keys if key]
     if not wanted:
         return {}
     marks = ",".join("?" for _ in wanted)
     rows = conn.execute(
-        f"SELECT url, fa FROM translations WHERE url IN ({marks})", wanted
+        f"SELECT key, fa FROM translations WHERE key IN ({marks})", wanted
     ).fetchall()
-    return {str(row["url"]): str(row["fa"]) for row in rows}
+    return {str(row["key"]): str(row["fa"]) for row in rows}
 
 
-def save_translation(conn: sqlite3.Connection, url: str, fa: str, model: str = "") -> None:
-    if not url or not fa:
+def save_translation(conn: sqlite3.Connection, key: str, fa: str, model: str = "") -> None:
+    if not key or not fa:
         return
     conn.execute(
-        """INSERT INTO translations(url, fa, model, created_at) VALUES(?,?,?,?)
-           ON CONFLICT(url) DO UPDATE SET fa=excluded.fa, model=excluded.model,
+        """INSERT INTO translations(key, fa, model, created_at) VALUES(?,?,?,?)
+           ON CONFLICT(key) DO UPDATE SET fa=excluded.fa, model=excluded.model,
            created_at=excluded.created_at""",
-        (url, fa, model, int(time.time())),
+        (key, fa, model, int(time.time())),
     )
 
 
+STALE_AFTER_HOURS = 48.0
+
+
 def source_health(conn: sqlite3.Connection) -> list[dict[str, Any]]:
+    """Fetch status plus how old the newest item is.
+
+    "healthy" used to mean only that the request returned 200, so a feed whose
+    newest post was 112 days old still showed as healthy. Freshness is a separate
+    fact and the UI must be able to say "stale" without contradicting it.
+    """
     rows = conn.execute(
-        """SELECT key, kind, label, enabled, status, last_ok, last_error, failures
+        """SELECT key, kind, label, enabled, status, last_ok, last_error, failures,
+                  (SELECT MAX(created_at) FROM items WHERE items.source_key = sources.key)
+                      AS newest
            FROM sources ORDER BY kind, key"""
     ).fetchall()
-    return [dict(r) for r in rows]
+    now = int(time.time())
+    out: list[dict[str, Any]] = []
+    for row in rows:
+        record = dict(row)
+        newest = record.pop("newest", None)
+        if newest:
+            age = max(0.0, (now - int(newest)) / 3600.0)
+            record["newest_age_hours"] = round(age, 1)
+            record["fresh"] = age <= STALE_AFTER_HOURS
+        else:
+            record["newest_age_hours"] = None
+            record["fresh"] = False
+        out.append(record)
+    return out
