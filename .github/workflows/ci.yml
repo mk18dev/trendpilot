@@ -21,4 +21,4 @@ jobs:
       - name: Types
         run: python -m mypy trendpilot
       - name: Tests
-        run: python -m pytest -q --cov=trendpilot --cov-fail-under=60
+        run: python -m pytest -q --cov=trendpilot --cov-fail-under=68

@@ -224,6 +224,16 @@ def make_handler(app: App):
             self.send_header("Content-Length", str(len(body)))
             self.send_header("Cache-Control", cache)
             self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("X-Frame-Options", "DENY")
+            self.send_header("Referrer-Policy", "same-origin")
+            self.send_header("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
+            self.send_header(
+                "Content-Security-Policy",
+                "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
+                "img-src 'self' data:; font-src 'self'; connect-src 'self' https:; "
+                "manifest-src 'self'; base-uri 'none'; form-action 'none'; "
+                "frame-ancestors 'none'",
+            )
             self.end_headers()
             self.wfile.write(body)
 
@@ -330,6 +340,9 @@ def make_handler(app: App):
                         "feedback": app.conn.execute(
                             "SELECT COUNT(*) AS n FROM feedback"
                         ).fetchone()["n"],
+                        "ratings": app.conn.execute("SELECT COUNT(*) AS n FROM ratings").fetchone()[
+                            "n"
+                        ],
                         "jobs_queued": app.conn.execute(
                             "SELECT COUNT(*) AS n FROM jobs WHERE status='queued'"
                         ).fetchone()["n"],
@@ -372,6 +385,8 @@ def make_handler(app: App):
                 if path.startswith(("/api/feeds/", "/api/feed/")):
                     key = path.split("/")[3]
                     limit = int((query.get("limit") or ["40"])[0] or 40)
+                    if key not in FEEDS:
+                        return self._json(404, {"ok": False, "error": "unknown feed"})
                     return self._json(200, _feed_items(app, key, max(1, min(limit, 120))))
                 if path == "/api/content":
                     return self._json(200, app.content)
@@ -420,9 +435,10 @@ def make_handler(app: App):
             try:
                 if self._rate_limited():
                     return self._json(429, {"ok": False, "error": "too many writes"})
-                # compose/translate spend model quota but touch no data: the
-                # served page may use them without the operator token.
-                spend = path in ("/api/compose", "/api/translate")
+                # compose/translate spend model quota but touch no data. rate
+                # writes one thumb per tap. Both are safe for the served page
+                # without the operator token, but only from our own origin.
+                spend = path in ("/api/compose", "/api/translate", "/api/rate")
                 if not self._auth() and not (spend and self._same_origin()):
                     return self._json(401, {"ok": False, "error": "unauthorized"})
                 if path == "/api/compose":
@@ -477,6 +493,21 @@ def make_handler(app: App):
                         return self._json(409, {"ok": False, "error": "already running"})
                     threading.Thread(target=app.run_daily, daemon=True).start()
                     return self._json(202, {"ok": True, "started": True})
+                if path == "/api/rate":
+                    body = self._body()
+                    verdict = int(body.get("verdict") or 0)
+                    if verdict == 0:
+                        return self._json(400, {"ok": False, "error": "verdict must be 1 or -1"})
+                    idea_id = body.get("idea_id")
+                    database.add_rating(
+                        app.conn,
+                        idea_id=int(idea_id) if idea_id is not None else None,
+                        topic_key=str(body.get("topic_key") or "")[:80],
+                        platform=str(body.get("platform") or "")[:40],
+                        fmt=str(body.get("format") or "")[:40],
+                        verdict=verdict,
+                    )
+                    return self._json(200, {"ok": True, **database.rating_summary(app.conn)})
                 if path == "/api/feedback":
                     body = self._body()
                     app.conn.execute(

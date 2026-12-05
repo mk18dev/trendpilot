@@ -111,9 +111,10 @@ class Idea:
     confidence: str
     language: str = "fa"
     title: str = ""
+    predicted: dict[str, Any] | None = None
 
     def as_dict(self) -> dict[str, Any]:
-        return {
+        out = {
             "topic_key": self.topic_key,
             "topic": self.topic_label,
             "title": self.title,
@@ -126,3 +127,6 @@ class Idea:
             "confidence": self.confidence,
             "language": self.language,
         }
+        if self.predicted:
+            out["predicted"] = self.predicted
+        return out

@@ -284,4 +284,6 @@ def _ideas_for(topic: Topic, cfg: Config, per_topic: int) -> list[Idea]:
         )
     if not out:
         return _fail(f"no usable row: {raw[:200]}")
-    return out
+    # Models overshoot now and then; the digest budget is per_topic, so a fourth
+    # row would push every later topic's idea out of the pick list.
+    return out[:per_topic]

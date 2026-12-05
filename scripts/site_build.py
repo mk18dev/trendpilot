@@ -42,7 +42,13 @@ def _llm_config(cfg: config.Config) -> dict[str, Any]:
 def build(out: Path) -> dict[str, Any]:
     cfg = config.load()
     app = api_server.App(cfg)
+    try:
+        return _build(cfg, app, out)
+    finally:
+        app.conn.close()
 
+
+def _build(cfg: config.Config, app: Any, out: Path) -> dict[str, Any]:
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)
@@ -92,6 +98,7 @@ def build(out: Path) -> dict[str, Any]:
             "counts": {
                 "items": total,
                 "feedback": app.conn.execute("SELECT COUNT(*) AS n FROM feedback").fetchone()["n"],
+                "ratings": app.conn.execute("SELECT COUNT(*) AS n FROM ratings").fetchone()["n"],
                 "jobs_queued": 0,
             },
             "llm": bool(cfg.get("llm.enabled", False)),

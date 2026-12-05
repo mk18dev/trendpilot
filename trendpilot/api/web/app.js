@@ -97,11 +97,28 @@ function topicByKey(key) {
 function curatedFor(topic) {
   if (!topic) return null;
   const list = AI.topics || [];
-  return (
+  const exact =
     list.find((x) => x.key === topic.key) ||
-    list.find((x) => x.label && x.label === topic.label) ||
-    null
-  );
+    list.find((x) => x.label && x.label === topic.label);
+  if (exact) return exact;
+  // A re-keyed topic still describes the same story: match on the shared
+  // keywords so the hand-written angles survive a new run instead of being
+  // replaced by the generic engine fallback for every topic.
+  const words = new Set((topic.keywords || []).map((w) => String(w).toLowerCase()));
+  if (!words.size) return null;
+  let best = null;
+  let bestScore = 0;
+  for (const candidate of list) {
+    const other = new Set((candidate.keywords || []).map((w) => String(w).toLowerCase()));
+    if (!other.size) continue;
+    const shared = [...words].filter((w) => other.has(w)).length;
+    const score = shared / Math.max(1, Math.min(words.size, other.size));
+    if (shared >= 2 && score > bestScore) {
+      best = candidate;
+      bestScore = score;
+    }
+  }
+  return bestScore >= 0.5 ? best : null;
 }
 function faTitle(topic) {
   const curated = curatedFor(topic);
@@ -110,21 +127,50 @@ function faTitle(topic) {
 function anglesFor(topicKey) {
   const topic = topicByKey(topicKey);
   const curated = curatedFor(topic);
-  if (curated && curated.angles && curated.angles.length) return curated.angles;
-  // No hand-written angle for this topic: use what the engine produced, so a
-  // fresh run still opens the studio instead of an empty screen.
-  const rows = (D.digest.ideas || []).filter((i) => i.topic_key === topicKey);
-  const stances = ["analytical", "practical", "personal"];
-  const heat = topic ? Math.max(30, Math.round(topic.score)) : 50;
-  return rows.map((row, i) => ({
-    hook: row.hook,
-    angle: row.angle,
-    why_now: row.why,
-    platform: row.platform,
-    format: row.format,
-    stance: stances[i % stances.length],
-    heat,
-  }));
+  const digestIdeas = (D.digest.ideas || []).filter((i) => i.topic_key === topicKey);
+  let list;
+  if (curated && curated.angles && curated.angles.length) {
+    // A curated angle has no database id; pair it with the engine idea at the
+    // same position so a thumb can point at a real row.
+    list = curated.angles.map((a, i) => ({ ...a, id: digestIdeas[i]?.id ?? null }));
+  } else {
+    // No hand-written angle for this topic: use what the engine produced, so a
+    // fresh run still opens the studio instead of an empty screen.
+    const stances = ["analytical", "practical", "personal"];
+    const heat = topic ? Math.max(30, Math.round(topic.score)) : 50;
+    list = digestIdeas.map((row, i) => ({
+      id: row.id ?? null,
+      hook: row.hook,
+      angle: row.angle,
+      why_now: row.why,
+      platform: row.platform,
+      format: row.format,
+      stance: stances[i % stances.length],
+      heat,
+    }));
+  }
+  return padAngles(list, topic);
+}
+
+// The screen says "three angles"; a run that produced two must not show an empty
+// third tab or repeat the first. This frame is an instruction, not a claim.
+function padAngles(list, topic) {
+  const out = [...list];
+  const has = (stance) => out.some((a) => a.stance === stance);
+  if (!has("personal") && out.length < 3) {
+    out.push({
+      id: null,
+      hook: topic ? `تجربه‌ی من با «${faTitle(topic)}»: یک تصمیم و هزینه‌اش` : "تجربه‌ی من",
+      angle:
+        "از زاویهٔ شخصی بنویس: چه تصمیمی گرفتی، چه چیزی از دست دادی و اگر برگردی چه می‌کنی. یک عدد و یک پیامد کافی است.",
+      why_now: "روایت شخصی با هزینهٔ واقعی، در هر سه پلتفرم بهتر از تحلیل خشک دیده می‌شود.",
+      platform: out[0]?.platform || "x",
+      format: "story",
+      stance: "personal",
+      heat: out[0]?.heat || 40,
+    });
+  }
+  return out;
 }
 function prettyHook(topic, fallback) {
   const a = anglesFor(topic && topic.key);
@@ -201,7 +247,8 @@ function render() {
   $$("#dock button").forEach((b) => {
     const on = b.dataset.view === route.tab;
     b.classList.toggle("on", on);
-    b.setAttribute("aria-current", on ? "page" : "false");
+    if (on) b.setAttribute("aria-current", "page");
+    else b.removeAttribute("aria-current");
   });
   const view = $("#view");
   view.innerHTML = "";
@@ -309,6 +356,117 @@ function cacheRead() {
   }
 }
 
+/* feedback loop: thumbs now, post numbers when the user has them.
+   GitHub Pages has no writable backend, so both queues live in the browser
+   until the user exports one file and imports it with `trendpilot feedback
+   --file`. On the local server the thumb also goes straight to /api/rate. */
+const RATE_KEY = "radar-ratings";
+const PERF_KEY = "radar-performance";
+
+function readQueue(key) {
+  try {
+    const value = JSON.parse(localStorage.getItem(key) || "{}");
+    return value && typeof value === "object" ? value : {};
+  } catch {
+    return {};
+  }
+}
+function writeQueue(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {}
+}
+const ratingKey = (idea) =>
+  idea && idea.id ? `i${idea.id}` : `t:${idea?.topic_key || ""}:${idea?.format || ""}`;
+
+function ratingOf(idea) {
+  return readQueue(RATE_KEY)[ratingKey(idea)] || null;
+}
+
+async function rateIdea(idea, verdict, button) {
+  const rows = readQueue(RATE_KEY);
+  const key = ratingKey(idea);
+  const current = rows[key];
+  const removing = current && current.verdict === verdict;
+  if (removing) {
+    delete rows[key];
+  } else {
+    rows[key] = {
+      idea_id: idea.id ?? null,
+      topic_key: idea.topic_key || "",
+      platform: idea.platform || "",
+      format: idea.format || "",
+      verdict,
+      created_at: Math.floor(Date.now() / 1000),
+    };
+  }
+  writeQueue(RATE_KEY, rows);
+  if (button) {
+    const group = button.closest(".rate");
+    $$("button", group).forEach((b) => {
+      const on = !removing && Number(b.dataset.verdict) === verdict;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+  toast(removing ? "بازخورد برداشته شد" : verdict > 0 ? "ثبت شد · کاربردی" : "ثبت شد · ضعیف");
+  if (!isStatic()) {
+    try {
+      await api("/api/rate", { method: "POST", body: JSON.stringify(rows[key]) });
+    } catch {}
+  }
+}
+
+function isStatic() {
+  return Boolean(HEALTH && HEALTH.run && HEALTH.run.static);
+}
+
+function feedbackCounts() {
+  const ratings = Object.values(readQueue(RATE_KEY));
+  const performance = Object.values(readQueue(PERF_KEY));
+  return { ratings, performance };
+}
+
+function exportFeedback() {
+  const { ratings, performance } = feedbackCounts();
+  if (!ratings.length && !performance.length) {
+    toast("هنوز بازخوردی ثبت نشده");
+    return;
+  }
+  const payload = {
+    exported_at: new Date().toISOString(),
+    app: "radar-trendpilot",
+    version: HEALTH.version || "",
+    ratings,
+    performance,
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `radar-feedback-${new Date().toISOString().slice(0, 10)}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  toast("فایل بازخورد ساخته شد");
+}
+
+function addPerformance(platform, impressions, likes, comments, shares) {
+  const rows = readQueue(PERF_KEY);
+  const stamp = Math.floor(Date.now() / 1000);
+  rows[`p${stamp}`] = {
+    platform,
+    posted_at: stamp,
+    impressions,
+    likes,
+    comments,
+    shares,
+    note: "ثبت از اپ",
+  };
+  writeQueue(PERF_KEY, rows);
+  toast("عملکرد ثبت شد؛ با برون‌بری به سرور بفرست");
+}
+
 function buildModel(digest, counts, health) {
   D = {
     digest: {
@@ -319,6 +477,7 @@ function buildModel(digest, counts, health) {
       ideas: digest.ideas || [],
       topics: digest.topics || [],
       sources: digest.sources || [],
+      engine: digest.engine || {},
     },
     counts: counts || {},
     feeds: {},
@@ -482,6 +641,14 @@ function renderIdeas(view) {
           <div class="heat"><span>کشش</span><i style="--w:${a.heat}%"></i><b>${fa(a.heat)}</b></div>
           <button class="btn accent" data-use="${esc(t.key)}">ساخت متن</button>
         </div>
+        <div class="rate" role="group" aria-label="این ایده چیست؟">
+          <button class="thumb${ratingOf(a)?.verdict === 1 ? " on" : ""}" data-verdict="1" aria-pressed="${
+            ratingOf(a)?.verdict === 1
+          }">کاربردی</button>
+          <button class="thumb${ratingOf(a)?.verdict === -1 ? " on" : ""}" data-verdict="-1" aria-pressed="${
+            ratingOf(a)?.verdict === -1
+          }">ضعیف</button>
+        </div>
       </article>`;
     })
     .join("");
@@ -506,6 +673,16 @@ function renderIdeas(view) {
     );
     const use = card.querySelector("[data-use]");
     use.addEventListener("click", () => openStudioFor(t.key, state.ideaTab[t.key] || 0));
+    const angle = anglesFor(t.key)[state.ideaTab[t.key] || 0];
+    $$("[data-verdict]", card).forEach((b) =>
+      b.addEventListener("click", () =>
+        rateIdea(
+          { ...angle, topic_key: t.key },
+          Number(b.dataset.verdict),
+          b
+        )
+      )
+    );
   });
 }
 
@@ -1190,14 +1367,41 @@ function openSourceSheet() {
 function renderSettings(view) {
   const healthy = Object.keys(SOURCES).filter((k) => healthFor(k).status === "healthy").length;
   const total = num(Object.values(D.counts).reduce((a, b) => a + b, 0));
+  const engine = D.digest.engine || {};
+  const samples = Number((engine.calibration || {}).samples || engine.feedback_samples || 0);
+  const confidence = engine.confidence === "high" ? "بالا" : engine.confidence === "medium" ? "متوسط" : "کم";
+  const fb = feedbackCounts();
   view.innerHTML = `
-    ${masthead("SETTINGS · TANZIMAT", `تنظیمات`, "وضعیت منابع، نصب روی گوشی و تم.")}
+    ${masthead("SETTINGS · TANZIMAT", `تنظیمات`, "وضعیت منابع، بازخورد، نصب روی گوشی و تم.")}
     <div class="panel">
       <div class="kv"><span>منابع سالم</span><span>${fa(healthy)} از ${fa(Object.keys(SOURCES).length)}</span></div>
       <div class="kv"><span>پست ذخیره‌شده</span><span>${total}</span></div>
       <div class="kv"><span>آخرین اجرا</span><span>${fa(D.digest.day || "—")}</span></div>
       <div class="kv"><span>مدل متن</span><span>${HEALTH.llm ? "فعال" : "خاموش · ساختاری"}</span></div>
       <div class="kv" style="border:0"><span>نسخه</span><span>${esc(HEALTH.version || "—")}</span></div>
+    </div>
+    <div class="panel">
+      <label>FEEDBACK · بازخورد</label>
+      <p class="note">هر ضربه روی «کاربردی / ضعیف» و هر عددی که اینجا ثبت کنی، در همین مرورگر می‌ماند. «برون‌بری» یک فایل JSON می‌دهد؛ با <code>python -m trendpilot feedback --file فایل.json</code> واردش کن تا رتبه‌بندی فردا با عملکرد واقعی کالیبره شود.</p>
+      <div class="kv"><span>امتیاز ایده‌ها</span><span>${fa(fb.ratings.length)}</span></div>
+      <div class="kv"><span>عملکرد ثبت‌شده</span><span>${fa(fb.performance.length)}</span></div>
+      <div class="kv" style="border:0"><span>کالیبراسیون فعلی</span><span>${fa(samples)} پست · اطمینان ${confidence}</span></div>
+      <div class="fbbtns">
+        <button class="btn accent" id="fb-export">برون‌بری بازخورد</button>
+        <button class="btn" id="fb-perf">ثبت عملکرد پست</button>
+      </div>
+      <div id="fb-form" hidden>
+        <div class="fbgrid">
+          <label>پلتفرم<select id="fb-platform">${Object.entries(SOURCES)
+            .map(([k, m]) => `<option value="${k}">${esc(m.fa)}</option>`)
+            .join("")}</select></label>
+          <label>ایمپرشن<input id="fb-impressions" type="number" min="0" inputmode="numeric" value="0" /></label>
+          <label>لایک<input id="fb-likes" type="number" min="0" inputmode="numeric" value="0" /></label>
+          <label>کامنت<input id="fb-comments" type="number" min="0" inputmode="numeric" value="0" /></label>
+          <label>شیر<input id="fb-shares" type="number" min="0" inputmode="numeric" value="0" /></label>
+        </div>
+        <button class="btn accent" id="fb-save">ذخیره در صف</button>
+      </div>
     </div>
     <div class="panel">
       <label>THEME · تم</label>
@@ -1214,6 +1418,23 @@ function renderSettings(view) {
       render();
     })
   );
+  $("#fb-export").addEventListener("click", exportFeedback);
+  $("#fb-perf").addEventListener("click", () => {
+    const form = $("#fb-form");
+    form.hidden = !form.hidden;
+    if (!form.hidden) form.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  });
+  $("#fb-save").addEventListener("click", () => {
+    const value = (id) => Math.max(0, Number($(id).value) || 0);
+    addPerformance(
+      $("#fb-platform").value,
+      value("#fb-impressions"),
+      value("#fb-likes"),
+      value("#fb-comments"),
+      value("#fb-shares")
+    );
+    render();
+  });
 }
 
 /* ---------------- chrome ---------------- */

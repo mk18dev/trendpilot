@@ -7,6 +7,7 @@ import time
 from collections.abc import Callable
 from datetime import datetime
 from typing import Any
+from zoneinfo import ZoneInfo
 
 from . import db as database
 from .collectors import COLLECTORS, Context, enabled_collectors
@@ -133,7 +134,9 @@ def collect(cfg: Config, conn, log: Logger = _noop) -> dict[str, Any]:
 
 def analyze(cfg: Config, conn, day: str | None = None, log: Logger = _noop) -> dict[str, Any]:
     now = int(time.time())
-    day = day or datetime.now().strftime("%Y-%m-%d")
+    day = day or datetime.now(ZoneInfo(str(cfg.get("app.timezone", "Asia/Tehran")))).strftime(
+        "%Y-%m-%d"
+    )
     window = int(cfg.get("app.cluster_window_hours", 96))
     items = database.recent_items(conn, hours=max(168, window + 24))
     clusters = cluster_mod.build_clusters(items, now=now, window_hours=window)
@@ -155,14 +158,28 @@ def analyze(cfg: Config, conn, day: str | None = None, log: Logger = _noop) -> d
     topics = picked
 
     feedback_count = conn.execute("SELECT COUNT(*) AS n FROM feedback").fetchone()["n"]
-    generated = llm_mod.llm_ideas(topics, cfg, day, int(cfg.get("digest.ideas_per_topic", 2)))
-    covered = {idea.topic_key for idea in generated}
-    missing = [topic for topic in topics if topic.key not in covered]
-    templates = ideas_mod.all_template_ideas(missing, cfg, day)
+    per_topic = int(cfg.get("digest.ideas_per_topic", 3))
+    generated = llm_mod.llm_ideas(topics, cfg, day, per_topic)
+    # The studio promises three angles per topic and the model occasionally
+    # returns two. Fill only the shortfall with the structural layer: a topic
+    # with zero model ideas still gets its full set, a topic with two gets one.
+    have: dict[str, int] = {}
+    for idea in generated:
+        have[idea.topic_key] = have.get(idea.topic_key, 0) + 1
+    used = {(idea.topic_key, idea.platform, idea.format) for idea in generated}
+    templates: list[Any] = []
+    for topic in topics:
+        short = per_topic - have.get(topic.key, 0)
+        if short <= 0:
+            continue
+        pool = ideas_mod.template_ideas(topic, cfg, day, per_topic)
+        novel = [i for i in pool if (i.topic_key, i.platform, i.format) not in used]
+        templates.extend(novel[:short])
     ideas = ideas_mod.rank_ideas(generated + templates, feedback_count)
 
     calibration = ranker_mod.calibrate(conn)
-    ideas = ranker_mod.apply(ideas, calibration)
+    ratings = database.rating_summary(conn)
+    ideas = ranker_mod.apply(ideas, calibration, ratings)
 
     titles: dict[str, str] = {}
     for idea in ideas:
@@ -258,6 +275,7 @@ def analyze(cfg: Config, conn, day: str | None = None, log: Logger = _noop) -> d
             "feedback_samples": feedback_count,
             "confidence": ranker_mod.confidence_for(calibration.get("samples", 0)),
             "calibration": calibration,
+            "ratings": ratings,
         },
     }
     log(f"analyze: {len(topics)} topics, {len(ideas)} ideas")

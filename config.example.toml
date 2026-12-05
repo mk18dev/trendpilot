@@ -39,7 +39,9 @@ rss = 0.45
 
 [digest]
 topics = 8
-ideas_per_topic = 2
+# The app promises three angles per topic (analytical / practical / personal).
+# Two ideas left the third tab empty or repeated the first.
+ideas_per_topic = 3
 picks = 3
 # How many off-niche topics may take a slot in the daily digest.
 exploration_slots = 1
