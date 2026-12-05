@@ -2153,3 +2153,80 @@ h1.display {
   border-color: color-mix(in srgb, var(--accent) 32%, transparent);
   background: color-mix(in srgb, var(--accent) 7%, transparent);
 }
+
+/* ---------- feedback ---------- */
+.rate {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.thumb {
+  flex: 1;
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+  color: var(--ink-2);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.thumb.on {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+}
+.fbbtns {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.fbgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+.fbgrid label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 10px;
+  color: var(--muted);
+}
+.fbgrid input,
+.fbgrid select {
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+  color: var(--ink);
+  padding: 0 10px;
+  font-family: inherit;
+  font-size: 13px;
+}
+#fb-form .btn {
+  margin-top: 10px;
+  width: 100%;
+}
+.panel code {
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+  direction: ltr;
+  unicode-bidi: isolate;
+  color: var(--ink-2);
+  background: var(--bg-2);
+  padding: 2px 6px;
+  border-radius: 5px;
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  vertical-align: middle;
+}
+:where(button, a, select, input, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 2px;
+}

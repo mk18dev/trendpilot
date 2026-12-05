@@ -1,11 +1,16 @@
 {
- "generated_at": 1796287065,
+ "generated_at": 1796422391,
  "digest_date": "2026-12-02",
  "topics": [
   {
    "key": "9a3776505e95",
    "label": "warren · buffett · dies",
    "fa": "خبر مرگ وارن بافت چه چیزی را درباره سرمایه‌گذاری بلندمدت دوباره به بحث می‌گذارد؟",
+   "keywords": [
+    "warren",
+    "buffett",
+    "dies"
+   ],
    "angles": [
     {
      "hook": "وارن بافت مُرد؛ اما مهم‌ترین میراثش هنوز زنده است",
@@ -40,6 +45,9 @@
    "key": "cab8991df3a6",
    "label": "Code-driven AI illustrations are more useful than images from dedicated",
    "fa": "شاید بهترین تصویر هوش مصنوعی اصلاً تصویر نباشد؛ شاید کد بهتر جواب بدهد.",
+   "keywords": [
+    "Code-driven AI illustrations are more useful than images from dedicated"
+   ],
    "angles": [
     {
      "hook": "تصویر قشنگ کافی نیست؛ گاهی کد از مدل تصویرساز بهتر است",
@@ -74,6 +82,9 @@
    "key": "b5e17018a3fd",
    "label": "Amazon Ergo: A fast, cost-effective open-weights model",
    "fa": "Amazon Ergo را با سه پرسش بسنجید: سرعت، هزینه و دسترسی به وزن‌های باز.",
+   "keywords": [
+    "Amazon Ergo: A fast, cost-effective open-weights model"
+   ],
    "angles": [
     {
      "hook": "مدل بازِ آمازون مهم است؛ نه چون «باز» است، چون ارزان است",
@@ -108,6 +119,9 @@
    "key": "250cd6abc734",
    "label": "Carney confirms 'some data' compromised in AI-enabled cyberattack on",
    "fa": "در خبر حمله سایبری به شبکه‌های دولت کانادا، چه چیزی تأیید شده و چه چیزی نه؟",
+   "keywords": [
+    "Carney confirms 'some data' compromised in AI-enabled cyberattack on"
+   ],
    "angles": [
     {
      "hook": "«حمله سایبری مبتنی بر AI» یعنی چه؟ تا تعریفش را نفهمیم، دفاع ممکن نیست",
@@ -142,6 +156,9 @@
    "key": "7af604915add",
    "label": "Everyone I know in Spain is celebrating. Sánchez lost. He tried to",
    "fa": "اسپانیا: آیا شکست سانچز فقط یک چرخش سیاسی است؟",
+   "keywords": [
+    "Everyone I know in Spain is celebrating. Sánchez lost. He tried to"
+   ],
    "angles": [
     {
      "hook": "سانچس رفت؛ اما قطبی‌شدن اسپانیا با رفتن او تمام نمی‌شود",
@@ -176,6 +193,9 @@
    "key": "ff87bd67a9f3",
    "label": "Ling 3.2 Air - pretty damn good I decided to check out the Ling 3.2 Air",
    "fa": "Ling 3.2 Air را امتحان کردم؛ این‌ها را قبل از قضاوت بررسی کنید.",
+   "keywords": [
+    "Ling 3.2 Air - pretty damn good I decided to check out the Ling 3.2 Air"
+   ],
    "angles": [
     {
      "hook": "مدل کوچکِ محلی دیگر اسباب‌بازی نیست",
@@ -210,6 +230,9 @@
    "key": "403d160b43a3",
    "label": "Repository Is Maintained by the New Official Heretic Community",
    "fa": "یک مخزن Heretic حالا زیر نظر جامعه رسمی نگهداری می‌شود؛ چه چیزی تغییر می‌کند؟",
+   "keywords": [
+    "Repository Is Maintained by the New Official Heretic Community"
+   ],
    "angles": [
     {
      "hook": "وقتی جامعه‌ی رسمی یک مخزن را تحویل می‌گیرد، امنیت بهتر می‌شود یا مسئولیت گم می‌شود؟",
@@ -244,6 +267,9 @@
    "key": "e31b275e867b",
    "label": "[Release] Qwen3.6-35B-A3B-DioLLLE8-3bit (53.4 tok/s, 13.27 GiB RAM",
    "fa": "Qwen3.6-35B-A3B-DioLLLE8-3bit: انتشار تازه با ادعای اجرای محلی روی مک",
+   "keywords": [
+    "[Release] Qwen3.6-35B-A3B-DioLLLE8-3bit (53.4 tok/s, 13.27 GiB RAM"
+   ],
    "angles": [
     {
      "hook": "۵۳ توکن بر ثانیه روی مک ۳۲ گیگ؛ عددها چه چیزی را پنهان می‌کنند",
@@ -485,6 +511,13 @@
   },
   "https://www.instagram.com/p/DgIvx5PE1xr/": {
    "fa": "یک شهر آشنا، بازتصورشده برای NVIDIA GTC."
+  },
+  "https://trends.google.com/trending/rss?geo=US": {
+   "fa": "GTA 6 از نگاه گیمرهای مسن‌تر"
+  },
+  "https://trends.google.com/trending/rss?geo=IR": {
+   "fa": "Today's civil-servant pay raise bill in parliament.",
+   "en": "افزایش حقوق کارمندان امروز در مجلس"
   }
  }
 }

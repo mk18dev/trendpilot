@@ -1,10 +1,17 @@
 name: daily
 
 # Collect, rank, write the digest, freeze the app, publish it.
-# 04:00 UTC is 07:30 in Tehran (Asia/Tehran), before the morning scroll.
+#
+# GitHub's scheduler is best-effort: the 04:00 UTC run on 2026-12-04 started at
+# 13:51 UTC. Three attempts are cheaper than one late attempt, and
+# scripts/needs_run.py makes the later ones a no-op once the first has published.
+# 03:00 UTC is 06:30 in Tehran, 06:00 UTC is 09:30, so the digest is up before
+# the morning scroll either way.
 on:
   schedule:
-    - cron: "0 4 * * *"
+    - cron: "0 3 * * *"
+    - cron: "40 4 * * *"
+    - cron: "0 6 * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -20,6 +27,7 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  issues: write
 
 concurrency:
   group: pages
@@ -28,6 +36,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      skip: ${{ steps.gate.outputs.skip }}
     steps:
       - uses: actions/checkout@v4
 
@@ -56,25 +66,37 @@ jobs:
           # fall back to the structural draft instead of sleeping 50s per idea.
           sed -i 's/^retry_after = 50/retry_after = 10/' config.toml
 
+      # Only a scheduled run may skip: a push must rebuild and republish.
+      - name: is today's digest already published?
+        id: gate
+        if: github.event_name == 'schedule'
+        run: python scripts/needs_run.py >> "$GITHUB_OUTPUT"
+
       - name: collect
+        if: steps.gate.outputs.skip != 'true'
         run: python -m trendpilot collect
         continue-on-error: true
 
       - name: digest
+        if: steps.gate.outputs.skip != 'true'
         run: python -m trendpilot digest
 
-      - name: verify the digest is today's
+      - name: verify the digest is today's and fresh
+        if: steps.gate.outputs.skip != 'true'
         run: python scripts/check_digest.py
 
       - name: freeze the site
+        if: steps.gate.outputs.skip != 'true'
         run: python scripts/site_build.py _site
 
       - uses: actions/upload-pages-artifact@v3
+        if: steps.gate.outputs.skip != 'true'
         with:
           path: _site
 
   deploy:
     needs: build
+    if: needs.build.outputs.skip != 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -82,3 +104,23 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # A stale digest used to be silent: the step was red, the site kept yesterday's
+  # date, and nobody looked. One open issue per outage is enough.
+  alert:
+    needs: [build, deploy]
+    if: failure() && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: open one issue for this outage
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create digest-failure --color B60205 --description "the daily digest did not publish" --force
+          open=$(gh issue list --repo "$GITHUB_REPOSITORY" --label digest-failure --state open --json number --jq 'length')
+          if [ "$open" = "0" ]; then
+            gh issue create --repo "$GITHUB_REPOSITORY" \
+              --label digest-failure \
+              --title "daily run failed ($(date -u +%F))" \
+              --body "The scheduled digest did not publish. Check the failed run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. Close this issue after the next green run publishes a digest for today."
+          fi

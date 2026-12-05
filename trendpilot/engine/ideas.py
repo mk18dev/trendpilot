@@ -155,11 +155,20 @@ PLATFORM_PREFERENCE = {
 
 
 def _candidates(topic: Topic) -> list[str]:
+    safe = ["x", "linkedin", "telegram", "instagram"]
     for platform in topic.platforms:
         if platform in PLATFORM_PREFERENCE:
             real = [name for name in PLATFORM_PREFERENCE[platform] if name != "generic"]
+            # RSS maps to only two named platforms; the studio promises three
+            # angles per topic, so top up from a safe order instead of silently
+            # returning two ideas.
+            for name in safe:
+                if len(real) >= 3:
+                    break
+                if name not in real:
+                    real.append(name)
             if real:
-                return real
+                return real[:3]
     return ["x", "linkedin", "telegram"]
 
 
