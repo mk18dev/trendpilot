@@ -37,11 +37,18 @@ def main() -> int:
         meta = by_key.get(topic.get("key", ""))
         if not meta:
             continue
+        label = str(meta.get("label", ""))
+        # A digest label is "word · word · word"; it is the only keyword list
+        # this curated file has, so derive one for the app's fallback match.
+        keywords = meta.get("keywords") or [
+            part for part in label.split(" · ") if len(part.strip()) > 2
+        ]
         topics.append(
             {
                 "key": topic["key"],
-                "label": meta.get("label", ""),
+                "label": label,
                 "fa": meta.get("fa", ""),
+                "keywords": keywords,
                 "angles": topic.get("angles", []),
             }
         )

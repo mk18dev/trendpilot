@@ -76,15 +76,19 @@ def cmd_digest(args) -> int:
 def cmd_status(args) -> int:
     cfg = load()
     conn = database.init(cfg.db_path)
-    rows = database.source_health(conn)
-    counts = {
-        "items": conn.execute("SELECT COUNT(*) n FROM items").fetchone()["n"],
-        "ideas": conn.execute("SELECT COUNT(*) n FROM ideas").fetchone()["n"],
-        "feedback": conn.execute("SELECT COUNT(*) n FROM feedback").fetchone()["n"],
-        "jobs_queued": conn.execute("SELECT COUNT(*) n FROM jobs WHERE status='queued'").fetchone()[
-            "n"
-        ],
-    }
+    try:
+        rows = database.source_health(conn, enabled_only=False)
+        counts = {
+            "items": conn.execute("SELECT COUNT(*) n FROM items").fetchone()["n"],
+            "ideas": conn.execute("SELECT COUNT(*) n FROM ideas").fetchone()["n"],
+            "feedback": conn.execute("SELECT COUNT(*) n FROM feedback").fetchone()["n"],
+            "ratings": conn.execute("SELECT COUNT(*) n FROM ratings").fetchone()["n"],
+            "jobs_queued": conn.execute(
+                "SELECT COUNT(*) n FROM jobs WHERE status='queued'"
+            ).fetchone()["n"],
+        }
+    finally:
+        conn.close()
     _out(json.dumps({"counts": counts}, ensure_ascii=False))
     for row in rows:
         _out(
@@ -155,21 +159,101 @@ def cmd_runner(args) -> int:
 def cmd_feedback(args) -> int:
     cfg = load()
     conn = database.init(cfg.db_path)
-    conn.execute(
-        """INSERT INTO feedback(idea_id, platform, posted_at, impressions,
-           likes, comments, shares, note) VALUES(?,?,?,?,?,?,?,?)""",
-        (
-            args.idea_id,
-            args.platform,
-            int(args.posted_at or time.time()),
-            args.impressions,
-            args.likes,
-            args.comments,
-            args.shares,
-            args.note or "",
-        ),
+    try:
+        if getattr(args, "file", None):
+            return _import_feedback(conn, Path(args.file))
+        if not args.platform:
+            _out("--platform is required unless --file is given")
+            return 2
+        conn.execute(
+            """INSERT INTO feedback(idea_id, platform, posted_at, impressions,
+               likes, comments, shares, note) VALUES(?,?,?,?,?,?,?,?)""",
+            (
+                args.idea_id,
+                args.platform,
+                int(args.posted_at or time.time()),
+                args.impressions,
+                args.likes,
+                args.comments,
+                args.shares,
+                args.note or "",
+            ),
+        )
+        _out("feedback saved")
+        return 0
+    finally:
+        conn.close()
+
+
+def _import_feedback(conn, path: Path) -> int:
+    """Import the export from the app: ratings and post performance together.
+
+    The hosted app has no writable backend, so it queues both kinds of signal in
+    the browser and downloads one JSON file. This is the other half of that loop;
+    re-importing the same file is idempotent for performance rows and skips a
+    rating that is already there with the same idea and verdict.
+    """
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    performance: list[dict] = []
+    ratings: list[dict] = []
+    if isinstance(payload, list):
+        performance = payload
+    else:
+        performance = payload.get("performance") or []
+        ratings = payload.get("ratings") or []
+    added_p = 0
+    for row in performance:
+        platform = str(row.get("platform") or "unknown")[:40]
+        posted_at = int(row.get("posted_at") or time.time())
+        impressions = int(row.get("impressions") or 0)
+        existing = conn.execute(
+            """SELECT 1 FROM feedback WHERE platform=? AND posted_at=?
+               AND impressions=? LIMIT 1""",
+            (platform, posted_at, impressions),
+        ).fetchone()
+        if existing:
+            continue
+        conn.execute(
+            """INSERT INTO feedback(idea_id, platform, posted_at, impressions,
+               likes, comments, shares, note) VALUES(?,?,?,?,?,?,?,?)""",
+            (
+                row.get("idea_id"),
+                platform,
+                posted_at,
+                impressions,
+                int(row.get("likes") or 0),
+                int(row.get("comments") or 0),
+                int(row.get("shares") or 0),
+                str(row.get("note") or "")[:500],
+            ),
+        )
+        added_p += 1
+    added_r = 0
+    for row in ratings:
+        current = conn.execute(
+            """SELECT verdict FROM ratings WHERE idea_id IS ? AND topic_key=?
+               ORDER BY id DESC LIMIT 1""",
+            (row.get("idea_id"), str(row.get("topic_key") or "")[:80]),
+        ).fetchone()
+        verdict = -1 if int(row.get("verdict") or 0) < 0 else 1
+        if current and int(current["verdict"]) == verdict:
+            continue
+        database.add_rating(
+            conn,
+            idea_id=row.get("idea_id"),
+            topic_key=str(row.get("topic_key") or "")[:80],
+            platform=str(row.get("platform") or "")[:40],
+            fmt=str(row.get("format") or "")[:40],
+            verdict=verdict,
+            created_at=int(row.get("created_at") or time.time()),
+        )
+        added_r += 1
+    _out(
+        json.dumps(
+            {"ok": True, "performance": added_p, "ratings": added_r},
+            ensure_ascii=False,
+        )
     )
-    _out("feedback saved")
     return 0
 
 
@@ -213,10 +297,13 @@ def cmd_demo(args) -> int:
             )
     inserted = database.insert_items(conn, rows)
     _out(f"demo: seeded {inserted} sample items (marked meta.demo=true)")
-    digest = pipeline.analyze(cfg, conn, None, _out)
-    pipeline.persist(cfg, conn, digest)
-    markdown = digest_renderer.render(digest, cfg)
-    path = digest_renderer.write(markdown, cfg, digest["date"])
+    try:
+        digest = pipeline.analyze(cfg, conn, None, _out)
+        pipeline.persist(cfg, conn, digest)
+        markdown = digest_renderer.render(digest, cfg)
+        path = digest_renderer.write(markdown, cfg, digest["date"])
+    finally:
+        conn.close()
     _out(f"demo digest: {path}")
     return 0
 
@@ -262,7 +349,7 @@ def build_parser() -> argparse.ArgumentParser:
     runner.set_defaults(func=cmd_runner)
 
     feedback = sub.add_parser("feedback", help="record real performance for calibration")
-    feedback.add_argument("--platform", required=True)
+    feedback.add_argument("--platform", default="")
     feedback.add_argument("--impressions", type=int, default=0)
     feedback.add_argument("--likes", type=int, default=0)
     feedback.add_argument("--comments", type=int, default=0)
@@ -270,6 +357,9 @@ def build_parser() -> argparse.ArgumentParser:
     feedback.add_argument("--idea-id", type=int, default=None)
     feedback.add_argument("--posted-at", type=int, default=0)
     feedback.add_argument("--note", default="")
+    feedback.add_argument(
+        "--file", default="", help="import the JSON exported by the app (ratings + performance)"
+    )
     feedback.set_defaults(func=cmd_feedback)
 
     demo = sub.add_parser("demo", help="seed sample data and render a digest offline")

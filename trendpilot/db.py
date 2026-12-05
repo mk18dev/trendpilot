@@ -76,6 +76,17 @@ CREATE TABLE IF NOT EXISTS feedback (
     note        TEXT
 );
 
+CREATE TABLE IF NOT EXISTS ratings (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    idea_id     INTEGER,
+    topic_key   TEXT NOT NULL DEFAULT '',
+    platform    TEXT NOT NULL DEFAULT '',
+    format      TEXT NOT NULL DEFAULT '',
+    verdict     INTEGER NOT NULL,
+    created_at  INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_ratings_created ON ratings(created_at DESC);
+
 CREATE TABLE IF NOT EXISTS translations (
     key         TEXT PRIMARY KEY,
     fa          TEXT NOT NULL,
@@ -192,7 +203,8 @@ def register_source(
 ) -> None:
     conn.execute(
         """INSERT INTO sources(key, kind, label, enabled) VALUES(?,?,?,?)
-           ON CONFLICT(key) DO UPDATE SET kind=excluded.kind, label=excluded.label""",
+           ON CONFLICT(key) DO UPDATE SET kind=excluded.kind, label=excluded.label,
+           enabled=excluded.enabled""",
         (key, kind, label, 1 if enabled else 0),
     )
 
@@ -381,18 +393,79 @@ def save_translation(conn: sqlite3.Connection, key: str, fa: str, model: str = "
 STALE_AFTER_HOURS = 48.0
 
 
-def source_health(conn: sqlite3.Connection) -> list[dict[str, Any]]:
+def add_rating(
+    conn: sqlite3.Connection,
+    *,
+    idea_id: int | None = None,
+    topic_key: str = "",
+    platform: str = "",
+    fmt: str = "",
+    verdict: int = 1,
+    created_at: int | None = None,
+) -> int:
+    """One tap on an idea: verdict 1 = useful, -1 = weak.
+
+    Ratings are a cheap qualitative signal, not post performance. They are kept
+    in their own table so `feedback` stays the record of what a published post
+    actually did.
+    """
+    cur = conn.execute(
+        """INSERT INTO ratings(idea_id, topic_key, platform, format, verdict, created_at)
+           VALUES(?,?,?,?,?,?)""",
+        (
+            idea_id,
+            topic_key,
+            platform,
+            fmt,
+            -1 if int(verdict) < 0 else 1,
+            int(created_at or time.time()),
+        ),
+    )
+    return int(cur.lastrowid or 0)
+
+
+def rating_summary(conn: sqlite3.Connection) -> dict[str, Any]:
+    """Counts and a per-format preference in [-1, 1], shrunk toward zero.
+
+    One like on one format must not reorder the digest, so the preference is
+    divided by n + SHRINK and only applied by the ranker when n is large enough.
+    """
+    total = int(conn.execute("SELECT COUNT(*) AS n FROM ratings").fetchone()["n"])
+    liked = int(conn.execute("SELECT COUNT(*) AS n FROM ratings WHERE verdict > 0").fetchone()["n"])
+    by_format: dict[str, dict[str, Any]] = {}
+    rows = conn.execute(
+        """SELECT format, COUNT(*) AS n,
+                  SUM(CASE WHEN verdict > 0 THEN 1 ELSE 0 END) AS liked
+           FROM ratings WHERE format <> '' GROUP BY format"""
+    ).fetchall()
+    for row in rows:
+        n = int(row["n"])
+        yes = int(row["liked"] or 0)
+        by_format[str(row["format"])] = {
+            "n": n,
+            "liked": yes,
+            "preference": round((2.0 * yes - n) / (n + 5.0), 3),
+        }
+    return {"total": total, "liked": liked, "formats": by_format}
+
+
+def source_health(conn: sqlite3.Connection, enabled_only: bool = True) -> list[dict[str, Any]]:
     """Fetch status plus how old the newest item is.
 
     "healthy" used to mean only that the request returned 200, so a feed whose
     newest post was 112 days old still showed as healthy. Freshness is a separate
     fact and the UI must be able to say "stale" without contradicting it.
+
+    A collector that is off in the config is not a source of the digest: a
+    session-only X/Instagram/LinkedIn connector used to appear as `unknown` and
+    made the health block look half broken. `enabled_only` keeps them out.
     """
+    where = "WHERE enabled=1" if enabled_only else ""
     rows = conn.execute(
-        """SELECT key, kind, label, enabled, status, last_ok, last_error, failures,
-                  (SELECT MAX(created_at) FROM items WHERE items.source_key = sources.key)
-                      AS newest
-           FROM sources ORDER BY kind, key"""
+        f"""SELECT key, kind, label, enabled, status, last_ok, last_error, failures,
+                   (SELECT MAX(created_at) FROM items WHERE items.source_key = sources.key)
+                       AS newest
+            FROM sources {where} ORDER BY kind, key"""
     ).fetchall()
     now = int(time.time())
     out: list[dict[str, Any]] = []

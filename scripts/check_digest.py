@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import sys
+import time
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -29,6 +30,8 @@ def problems(
     *,
     min_topics: int = 5,
     min_items: int = 50,
+    min_fresh_sources: int = 3,
+    max_age_hours: float = 12.0,
 ) -> list[str]:
     if not payload:
         return ["no digest in the database"]
@@ -42,6 +45,25 @@ def problems(
         found.append(f"only {topics} topics (need {min_topics})")
     if items < min_items:
         found.append(f"only {items} items in the window (need {min_items})")
+    # `collect` may fail every source and still leave the previous window in the
+    # database: the item count alone cannot tell a fresh run from a stale one.
+    sources = payload.get("sources") or []
+    now = int(time.time())
+    fresh = [
+        s
+        for s in sources
+        if s.get("status") == "healthy"
+        and (
+            (s.get("last_ok") and now - int(s["last_ok"]) <= max_age_hours * 3600)
+            or (
+                not s.get("last_ok")
+                and isinstance(s.get("newest_age_hours"), (int, float))
+                and float(s["newest_age_hours"]) <= max_age_hours
+            )
+        )
+    ]
+    if len(fresh) < min_fresh_sources:
+        found.append(f"only {len(fresh)} sources fetched something in {max_age_hours}h")
     keys = {str(t.get("key")) for t in payload.get("topics") or []}
     picks = payload.get("picks") or []
     if len(picks) < 3:
