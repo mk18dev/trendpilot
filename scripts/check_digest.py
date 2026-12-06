@@ -9,6 +9,7 @@ operator instead of shipping stale content.
 from __future__ import annotations
 
 import json
+import re
 import sys
 import time
 from datetime import datetime
@@ -22,6 +23,29 @@ if str(ROOT) not in sys.path:
 
 from trendpilot import config  # noqa: E402
 from trendpilot import db as database  # noqa: E402
+
+PERSIAN = re.compile(r"[\u0600-\u06FF]")
+LETTER = re.compile(r"[A-Za-z\u0600-\u06FF]")
+MAX_LATIN_SHARE = 0.4
+
+
+def label_problems(label: str, key: str) -> list[str]:
+    """Reject a Persian label that is really an English headline in disguise.
+
+    "Non-empty" is all this gate used to ask, so a truncated source title
+    reached the page as `امروز «I will not promote | Have a…`. These checks
+    make that shape impossible to publish again.
+    """
+    found: list[str] = []
+    if len(PERSIAN.findall(label)) < 2:
+        return [f"topic {key} label is not Persian: {label[:40]!r}"]
+    if label.count("«") != label.count("»") or label.count("(") != label.count(")"):
+        found.append(f"topic {key} label has unbalanced quotes: {label[:40]!r}")
+    letters = LETTER.findall(label)
+    latin = sum(1 for ch in letters if "a" <= ch.lower() <= "z")
+    if letters and latin / len(letters) > MAX_LATIN_SHARE:
+        found.append(f"topic {key} label is mostly Latin: {label[:40]!r}")
+    return found
 
 
 def problems(
@@ -73,8 +97,20 @@ def problems(
             found.append(f"pick {pick.get('id')} points at a missing topic")
         if not str(pick.get("hook") or "").strip():
             found.append(f"pick {pick.get('id')} has no hook")
-    if any(not str(t.get("fa") or "").strip() for t in payload.get("topics") or []):
-        found.append("a topic has no Persian label")
+    platforms = {str(p.get("platform") or "") for p in picks}
+    if len(platforms) < min(3, len(picks)):
+        found.append(f"picks repeat a platform: {sorted(platforms)}")
+    for topic in payload.get("topics") or []:
+        key = str(topic.get("key"))
+        label = str(topic.get("fa") or "").strip()
+        if not label:
+            found.append("a topic has no Persian label")
+        else:
+            found.extend(label_problems(label, key))
+        # A topic that claims posts but shows no witness is a dead end for the
+        # reader: there is nothing to open and nothing to verify against.
+        if not topic.get("evidence"):
+            found.append(f"topic {key} has no evidence")
     return found
 
 
