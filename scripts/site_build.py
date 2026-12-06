@@ -185,6 +185,7 @@ def _build(cfg: config.Config, app: Any, out: Path) -> dict[str, Any]:
             "sw.js",
             "manifest.webmanifest",
             "_headers",
+            "report.html",
         }:
             shutil.copy2(path, out / path.name)
     shutil.copytree(WEB / "icons", out / "icons")
