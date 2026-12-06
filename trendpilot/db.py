@@ -87,6 +87,17 @@ CREATE TABLE IF NOT EXISTS ratings (
 );
 CREATE INDEX IF NOT EXISTS idx_ratings_created ON ratings(created_at DESC);
 
+CREATE TABLE IF NOT EXISTS published (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    idea_id     INTEGER,
+    platform    TEXT NOT NULL,
+    url         TEXT NOT NULL DEFAULT '',
+    note        TEXT NOT NULL DEFAULT '',
+    posted_at   INTEGER NOT NULL,
+    created_at  INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_published_posted ON published(posted_at DESC);
+
 CREATE TABLE IF NOT EXISTS translations (
     key         TEXT PRIMARY KEY,
     fa          TEXT NOT NULL,
@@ -131,11 +142,50 @@ def connect(path: Path) -> sqlite3.Connection:
     return conn
 
 
+def _migrate_youtube_ids(conn: sqlite3.Connection) -> None:
+    """Repair rows written before the feed id prefix was understood.
+
+    YouTube's Atom feed identifies a video as ``yt:video:<11 chars>``, and the
+    parser passed that whole string to ``watch?v=`` — every item from the primary
+    path had a 404 link. Rows already in the corpus kept the bad identity, so a
+    new run would have inserted the same video again under the short id. Rewrite
+    the old rows and drop a duplicate if the good row already exists.
+    """
+    rows = conn.execute(
+        "SELECT id, external_id FROM items WHERE platform='youtube' "
+        "AND external_id LIKE 'yt:video:%'"
+    ).fetchall()
+    for row in rows:
+        short = str(row["external_id"]).split("yt:video:", 1)[1][:11]
+        if not short:
+            continue
+        clash = conn.execute(
+            "SELECT 1 FROM items WHERE platform='youtube' AND external_id=? AND id<>?",
+            (short, row["id"]),
+        ).fetchone()
+        if clash:
+            conn.execute("DELETE FROM items WHERE id=?", (row["id"],))
+            continue
+        conn.execute(
+            "UPDATE items SET external_id=?, url=? WHERE id=?",
+            (
+                short,
+                f"https://www.youtube.com/watch?v={short}",
+                row["id"],
+            ),
+        )
+    conn.execute(
+        "UPDATE items SET url='https://www.youtube.com/watch?v=' || external_id "
+        "WHERE platform='youtube' AND url LIKE '%v=yt:video:%'"
+    )
+
+
 def init(path: Path) -> sqlite3.Connection:
     conn = connect(path)
     conn.executescript(SCHEMA)
     _migrate_translations(conn)
     _migrate_trend_urls(conn)
+    _migrate_youtube_ids(conn)
     return conn
 
 
@@ -209,11 +259,18 @@ def register_source(
     )
 
 
-def mark_source(conn: sqlite3.Connection, key: str, status: str, detail: str = "") -> None:
+def mark_source(
+    conn: sqlite3.Connection, key: str, status: str, detail: str = "", delivered: bool = False
+) -> None:
     """status: healthy | degraded | blocked | empty.
 
     'healthy' with zero items used to hide a network block; each status is now
     derived from what actually happened and is shown in the digest.
+
+    ``delivered`` says rows arrived even though one feed inside the source
+    failed (eight RSS feeds, one dead). The status stays ``degraded`` so the
+    failure is visible, but ``last_ok`` moves: otherwise the UI showed a 20-hour
+    old timestamp for data that was fetched two minutes ago.
     """
     now = int(time.time())
     if status == "healthy":
@@ -225,9 +282,10 @@ def mark_source(conn: sqlite3.Connection, key: str, status: str, detail: str = "
     else:
         conn.execute(
             """UPDATE sources SET status=?, last_error=?,
+               last_ok=CASE WHEN ? THEN ? ELSE last_ok END,
                failures=CASE WHEN ?='blocked' THEN failures+1 ELSE failures END
                WHERE key=?""",
-            (status, detail[:400], status, key),
+            (status, detail[:400], int(delivered), now, status, key),
         )
 
 
@@ -481,3 +539,94 @@ def source_health(conn: sqlite3.Connection, enabled_only: bool = True) -> list[d
             record["fresh"] = False
         out.append(record)
     return out
+
+
+def freshness_summary(conn: sqlite3.Connection) -> dict[str, Any]:
+    """One honest line about the corpus the digest was built from.
+
+    Counting "sources" was not enough: eleven sources can be all reachable and
+    all stale. This separates reachability from freshness and exposes the newest
+    and oldest post actually used, so the digest can state its own age.
+    """
+    rows = source_health(conn)
+    ages = [r["newest_age_hours"] for r in rows if r.get("newest_age_hours") is not None]
+    fresh = sum(1 for r in rows if r.get("fresh"))
+    # Two axes that used to be summed as if they were one: a source can be
+    # reachable but stale, and it can be fresh while one request in the run
+    # failed. The markdown line read "10/11 fresh · degraded: 2" — twelve
+    # sources out of eleven. `stale` is the other half of the freshness axis,
+    # so fresh + stale = sources, always.
+    return {
+        "sources": len(rows),
+        "fresh": fresh,
+        "stale": len(rows) - fresh,
+        "degraded": sum(1 for r in rows if r.get("status") == "degraded"),
+        "blocked": sum(1 for r in rows if r.get("status") == "blocked"),
+        "newest_age_hours": round(min(ages), 1) if ages else None,
+        "oldest_age_hours": round(max(ages), 1) if ages else None,
+    }
+
+
+def record_publish(
+    conn: sqlite3.Connection,
+    *,
+    platform: str,
+    url: str = "",
+    note: str = "",
+    idea_id: int | None = None,
+    posted_at: int | None = None,
+) -> int:
+    """Log that an idea actually went out.
+
+    Without this row, a performance export cannot be tied back to the idea (and
+    its format) that produced it, so calibration would learn nothing.
+    """
+    now = int(time.time())
+    cursor = conn.execute(
+        """INSERT INTO published(idea_id, platform, url, note, posted_at, created_at)
+           VALUES(?,?,?,?,?,?)""",
+        (idea_id, platform[:40], url[:400], note[:400], int(posted_at or now), now),
+    )
+    return int(cursor.lastrowid or 0)
+
+
+def list_published(conn: sqlite3.Connection, limit: int = 20) -> list[dict[str, Any]]:
+    rows = conn.execute(
+        """SELECT p.id, p.idea_id, p.platform, p.url, p.note, p.posted_at,
+                  i.topic_key AS topic_key
+           FROM published p LEFT JOIN ideas i ON i.id = p.idea_id
+           ORDER BY p.posted_at DESC LIMIT ?""",
+        (limit,),
+    ).fetchall()
+    return [dict(row) for row in rows]
+
+
+def feedback_stats(conn: sqlite3.Connection) -> dict[str, Any]:
+    """How much real signal exists, and whether calibration may act on it.
+
+    The ranker refuses to move a score on fewer than four samples; printing that
+    threshold next to the count stops "calibrated" from being a wish.
+    """
+    total = int(conn.execute("SELECT COUNT(*) AS n FROM feedback").fetchone()["n"])
+    with_metrics = int(
+        conn.execute(
+            "SELECT COUNT(*) AS n FROM feedback WHERE impressions > 0 OR likes > 0"
+        ).fetchone()["n"]
+    )
+    by_platform = {
+        str(row["platform"]): int(row["n"])
+        for row in conn.execute(
+            "SELECT platform, COUNT(*) AS n FROM feedback GROUP BY platform"
+        ).fetchall()
+    }
+    published = int(conn.execute("SELECT COUNT(*) AS n FROM published").fetchone()["n"])
+    ratings = int(conn.execute("SELECT COUNT(*) AS n FROM ratings").fetchone()["n"])
+    return {
+        "samples": total,
+        "with_metrics": with_metrics,
+        "published": published,
+        "ratings": ratings,
+        "by_platform": by_platform,
+        "calibration_min": 4,
+        "ready": total >= 4 and with_metrics >= 4,
+    }

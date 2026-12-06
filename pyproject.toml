@@ -37,7 +37,9 @@ select = ["E", "F", "W", "I", "UP", "B", "SIM", "C4", "RET", "PTH"]
 ignore = ["E501", "RET504", "SIM108"]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/*" = ["B017", "S101"]
+# Nested `with` blocks are how a test layers two or three patches; flattening
+# them with backslashes reads worse than the nesting it replaces.
+"tests/*" = ["B017", "S101", "SIM117"]
 
 [tool.mypy]
 python_version = "3.11"

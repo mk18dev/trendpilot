@@ -13,6 +13,11 @@ on:
     - cron: "40 4 * * *"
     - cron: "0 6 * * *"
   workflow_dispatch:
+    inputs:
+      reason:
+        description: why this run was started (watchdog, manual, ...)
+        required: false
+        default: manual
   push:
     branches: [main]
     paths:
@@ -36,6 +41,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     outputs:
       skip: ${{ steps.gate.outputs.skip }}
     steps:
@@ -98,6 +104,7 @@ jobs:
     needs: build
     if: needs.build.outputs.skip != 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -105,12 +112,30 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v4
 
+  # A green deploy only proves the artifact was uploaded. This job reads the
+  # live URL and fails if the page still serves yesterday's digest, so a stale
+  # CDN, a missing artifact or a wrong-date digest turns the run red.
+  smoke:
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: the published site must serve today
+        run: python scripts/smoke_live.py --url https://mk18dev.github.io/trendpilot/ --wait 240
+
   # A stale digest used to be silent: the step was red, the site kept yesterday's
   # date, and nobody looked. One open issue per outage is enough.
   alert:
-    needs: [build, deploy]
+    needs: [build, deploy, smoke]
     if: failure() && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: open one issue for this outage
         env:

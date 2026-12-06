@@ -32,6 +32,11 @@ def persian_headline(hook: str, title: str = "", limit: int = 68) -> str:
     The model's explicit title wins. Otherwise the idea's first line is already
     Persian and specific, so it is cut at a sentence end (or a word boundary)
     instead of showing the raw English headline.
+
+    A "." ends a sentence only when whitespace follows it. Without that rule a
+    hook naming ``Kvark-Sparkle-2.0`` or a domain was sliced at the dot and the
+    heading became "… درباره Kvark-Sparkle-2." — broken, and invisible until the
+    rendered digest was read.
     """
     text = " ".join((title or "").split())
     if text:
@@ -39,10 +44,13 @@ def persian_headline(hook: str, title: str = "", limit: int = 68) -> str:
     text = " ".join((hook or "").split())
     if not text:
         return ""
-    for mark in ("؟", "?", "!", "."):
+    for mark in ("؟", "?", "!", "…"):
         at = text.find(mark)
         if 8 <= at <= limit:
             return text[: at + 1]
+    dot = text.find(". ")
+    if 8 <= dot <= limit:
+        return text[:dot]
     if len(text) > limit:
         text = text[:limit].rsplit(" ", 1)[0]
     return text.rstrip(" ،؛:—–-…")
@@ -97,7 +105,7 @@ def collect(cfg: Config, conn, log: Logger = _noop) -> dict[str, Any]:
             else:
                 status = "healthy" if items else "empty"
                 detail = ""
-            database.mark_source(conn, collector.key, status, detail)
+            database.mark_source(conn, collector.key, status, detail, delivered=bool(items))
             stats["sources"][collector.key] = {
                 "ok": status in ("healthy", "degraded"),
                 "status": status,
@@ -182,12 +190,50 @@ def analyze(cfg: Config, conn, day: str | None = None, log: Logger = _noop) -> d
     ideas = ranker_mod.apply(ideas, calibration, ratings)
 
     titles: dict[str, str] = {}
+
+    def _label(idea: Any) -> str:
+        return persian_headline(idea.hook, getattr(idea, "title", ""))
+
+    def _persian(label: str) -> bool:
+        return len(ideas_mod.ARABIC_SCRIPT.findall(label)) >= 3
+
+    # A Persian heading first: the model occasionally answers one topic in
+    # English while the rest are Persian, and the digest then mixes scripts in
+    # its own table of contents.
     for idea in ideas:
         if idea.topic_key in titles:
             continue
-        label = persian_headline(idea.hook, getattr(idea, "title", ""))
+        label = _label(idea)
+        if label and _persian(label):
+            titles[idea.topic_key] = label
+
+    # Yesterday's heading, when today's model call failed. The key is derived
+    # from the topic's own terms, so the same story keeps the same Persian name
+    # across runs; without this cache one rate-limited run replaced every
+    # heading with a quoted English headline.
+    cache_key = {topic.key: f"topic-title:{topic.key}" for topic in topics}
+    cached = database.get_translations(conn, list(cache_key.values()))
+    for topic in topics:
+        if topic.key in titles:
+            continue
+        label = cached.get(cache_key.get(topic.key, ""), "")
+        if label and _persian(label):
+            titles[topic.key] = label
+
+    for idea in ideas:
+        if idea.topic_key in titles:
+            continue
+        label = _label(idea)
         if label:
             titles[idea.topic_key] = label
+    for topic in topics:
+        label = titles.get(topic.key, "")
+        key = cache_key.get(topic.key, "")
+        # Only a heading the model actually wrote in Persian is worth keeping:
+        # the quoted-English fallback must not be frozen into the cache, or one
+        # rate-limited run would own that topic's name for good.
+        if label and key and "«" not in label and _persian(label) and label != cached.get(key):
+            database.save_translation(conn, key, label, "ideas")
 
     idea_payloads = [idea.as_dict() for idea in ideas]
     for payload in idea_payloads:
@@ -222,14 +268,30 @@ def analyze(cfg: Config, conn, day: str | None = None, log: Logger = _noop) -> d
     # it should not take one of three slots from a topic the user actually works on.
     in_niche = [t for t in topic_payload if t.get("niche") != "general"]
     exploratory = [t for t in topic_payload if t.get("niche") == "general"]
+
+    def readable(idea: dict[str, Any]) -> bool:
+        """A hook the model wrote, not a Persian frame around an English quote.
+
+        When the model is rate-limited the fallback hook still names the story,
+        but it reads as a quoted headline. Those belong in the topic list, not
+        in the three picks that most readers see first — so within one topic the
+        readable angle wins the slot, while the topic order (score) is untouched.
+        """
+        return "«" not in str(idea.get("hook") or "")
+
+    def best_idea(row: dict[str, Any]) -> dict[str, Any] | None:
+        ideas = sorted(row.get("ideas", []), key=lambda idea: not readable(idea))
+        for idea in ideas:
+            if idea["platform"] not in used_platforms:
+                return idea
+        return None
+
     for row in in_niche:
         if len(picks) >= wanted_picks:
             break
-        for idea in row.get("ideas", []):
-            if idea["platform"] in used_platforms:
-                continue
-            add_pick(idea)
-            break
+        chosen = best_idea(row)
+        if chosen:
+            add_pick(chosen)
     # Still short? Repeat in-niche topics with a second platform before giving a
     # slot to an exploratory topic.
     for row in in_niche:
@@ -237,17 +299,15 @@ def analyze(cfg: Config, conn, day: str | None = None, log: Logger = _noop) -> d
             break
         if any(pick["topic_key"] == row["key"] for pick in picks):
             continue
-        for idea in row.get("ideas", []):
-            add_pick(idea)
-            break
+        chosen = best_idea(row)
+        if chosen:
+            add_pick(chosen)
     for row in exploratory + in_niche:
         if len(picks) >= wanted_picks:
             break
-        for idea in row.get("ideas", []):
-            if idea in picks:
-                continue
-            add_pick(idea)
-            break
+        chosen = best_idea(row)
+        if chosen:
+            add_pick(chosen)
     for payload in idea_payloads:
         if len(picks) >= wanted_picks:
             break
@@ -267,6 +327,7 @@ def analyze(cfg: Config, conn, day: str | None = None, log: Logger = _noop) -> d
             "ideas": len(ideas),
         },
         "sources": database.source_health(conn),
+        "freshness": database.freshness_summary(conn),
         "topics": topic_payload,
         "ideas": idea_payloads,
         "picks": picks,

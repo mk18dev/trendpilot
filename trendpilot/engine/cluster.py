@@ -42,9 +42,15 @@ def build_clusters(
     max_df_ratio: float = 0.04,
     max_term_items: int = 6,
     min_terms_shared: int | None = None,
+    min_pair_overlap: float = 0.18,
     max_cluster_size: int = 12,
 ) -> list[Cluster]:
-    """Group recent items that share at least two rare terms."""
+    """Group recent items that share at least two rare terms.
+
+    A pair also has to be *about* the same thing: two long forum posts can share
+    two leftover filler words and nothing else. ``min_pair_overlap`` rejects that
+    case by requiring the shared words to be a real fraction of the shorter post.
+    """
     cutoff = now - window_hours * 3600
     recent = [item for item in items if int(item.get("created_at") or 0) >= cutoff]
     if not recent:
@@ -62,9 +68,12 @@ def build_clusters(
         deduped.append(item)
     recent = deduped
     if min_terms_shared is None:
-        min_terms_shared = 2 if len(recent) >= 40 else 1
+        # Two shared words were already the rule on real feeds; the one-word
+        # exception for tiny corpora was the hole that merged unrelated posts.
+        min_terms_shared = 2
 
     token_sets = [set(tokenize(item.get("text", ""))) for item in recent]
+    sizes = [len(tokens) for tokens in token_sets]
 
     # Rewrites and syndicated copies: the same post under two ids, or one press
     # release reprinted by five outlets. Two items that are 80% the same words
@@ -132,6 +141,10 @@ def build_clusters(
 
     for (left, right), shared in sorted(pair_shared.items(), key=lambda kv: -kv[1]):
         if shared < min_terms_shared:
+            continue
+        # Two rare terms in two 300-word posts is noise, not a shared story.
+        total_shared = len(token_sets[left] & token_sets[right])
+        if total_shared / max(1, min(sizes[left], sizes[right])) < min_pair_overlap:
             continue
         left_owner = owner.get(left)
         right_owner = owner.get(right)

@@ -85,6 +85,25 @@ function statusOf(key) {
 // Translation cache key: URL alone collides for feeds that share one URL
 // (Google Trends), which showed one trend's translation on every entry.
 const itemKey = (i) => String(i.url || "") + "#" + String(i.text || "").slice(0, 48);
+
+/* Translations survive a reload. Without this, every visit re-bought the same
+   three model calls per feed from a keyless queue that answers 402 under load. */
+const TR_KEY = "radar-translations-v1";
+function readTranslationCache() {
+  try {
+    const value = JSON.parse(localStorage.getItem(TR_KEY) || "{}");
+    return value && typeof value === "object" ? value : {};
+  } catch {
+    return {};
+  }
+}
+function writeTranslationCache(key, value) {
+  const rows = readTranslationCache();
+  rows[key] = value;
+  try {
+    localStorage.setItem(TR_KEY, JSON.stringify(rows));
+  } catch {}
+}
 function avatar(name) {
   const clean = String(name || "?").replace(/[^\p{L}\p{N} ]/gu, " ").trim();
   const parts = clean.split(/\s+/).filter(Boolean);
@@ -239,6 +258,89 @@ function movePill() {
   pill.style.left = `${a.left - b.left}px`;
 }
 
+/* ---------------- motion ---------------- */
+
+const REDUCED_MOTION = Boolean(
+  window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+);
+let revealObserver = null;
+const REVEAL_SELECTOR = [
+  ".masthead",
+  ".ticker",
+  ".hero",
+  ".stats > *",
+  ".shead",
+  ".pickcard",
+  ".topics > .topic",
+  ".angle-card",
+  ".feedgrid > .tile",
+  ".panel",
+  ".outpanel",
+  ".srccard",
+  ".feed-title",
+  ".post",
+  ".sheet-row",
+].join(",");
+
+// Count from zero only for numbers a reader is meant to compare; the final
+// value is written before the first frame so a failed animation is harmless.
+function countUp(node) {
+  const target = Number(node.dataset.count);
+  if (!Number.isFinite(target)) return;
+  const sep = node.dataset.sep === "1";
+  const paint = (n) => (sep ? num(n) : fa(n));
+  if (REDUCED_MOTION) {
+    node.textContent = paint(target);
+    return;
+  }
+  const dur = 900;
+  const start = performance.now();
+  const tick = (now) => {
+    const p = Math.min(1, (now - start) / dur);
+    const eased = 1 - Math.pow(1 - p, 3);
+    node.textContent = paint(Math.round(target * eased));
+    if (p < 1) requestAnimationFrame(tick);
+    else node.textContent = paint(target);
+  };
+  node.textContent = paint(0);
+  requestAnimationFrame(tick);
+}
+
+function animateIn(root) {
+  if (REDUCED_MOTION) return;
+  const nodes = $$(REVEAL_SELECTOR, root);
+  nodes.forEach((node, i) => {
+    node.classList.add("reveal");
+    node.style.setProperty("--d", `${Math.min(i, 12) * 42}ms`);
+  });
+  if (!("IntersectionObserver" in window)) {
+    nodes.forEach((node) => node.classList.add("in"));
+  } else {
+    if (!revealObserver) {
+      revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("in");
+            revealObserver.unobserve(entry.target);
+          });
+        },
+        { rootMargin: "0px 0px -6% 0px", threshold: 0.08 }
+      );
+    }
+    nodes.forEach((node) => revealObserver.observe(node));
+    // Safety net: an observer that is delayed (long task, throttled tab) left
+    // the first screen blank. Reveal whatever is already in view after 1.2s.
+    setTimeout(() => {
+      nodes.forEach((node) => {
+        const box = node.getBoundingClientRect();
+        if (box.top < innerHeight && box.bottom > 0) node.classList.add("in");
+      });
+    }, 1200);
+  }
+  $$("[data-count]", root).forEach(countUp);
+}
+
 /* ---------------- render ---------------- */
 
 function render() {
@@ -258,8 +360,14 @@ function render() {
   else if (route.tab === "studio") renderStudio(view);
   else if (route.tab === "settings") renderSettings(view);
   else renderToday(view);
-  window.scrollTo({ top: 0 });
-  requestAnimationFrame(movePill);
+  window.scrollTo({ top: 0, behavior: REDUCED_MOTION ? "auto" : "smooth" });
+  requestAnimationFrame(() => {
+    view.classList.remove("enter");
+    void view.offsetWidth;
+    view.classList.add("enter");
+    animateIn(view);
+    movePill();
+  });
 }
 
 /* ---------------- shared bits ---------------- */
@@ -296,16 +404,68 @@ function srcStack(t) {
     .map((k) => `<span class="ic" style="--hue:var(${SOURCES[k].hue})">${icon(SOURCES[k].icon)}</span>`)
     .join("")}${rest > 0 ? `<span class="more">+${rest}</span>` : ""}</span>`;
 }
+function ageOf(key) {
+  const row = healthFor(key);
+  const hours = row.newest_age_hours;
+  if (hours === null || hours === undefined) return "";
+  if (hours < 1) return "الان";
+  if (hours < 24) return `${fa(Math.round(hours))} ساعت`;
+  return `${fa(Math.round(hours / 24))} روز`;
+}
 function sourceRail() {
   return Object.entries(SOURCES)
     .map(([key, meta]) => {
       const [label, tone] = statusOf(key);
-      return `<button class="srccard" data-feed="${key}" style="--hue: var(${meta.hue})" title="${esc(label)}">
+      const age = ageOf(key);
+      return `<button class="srccard" data-feed="${key}" style="--hue: var(${meta.hue})" title="${esc(label)}${age ? ` · تازه‌ترین ${age} پیش` : ""}">
         ${icon(meta.icon)}<b>${esc(meta.fa)}</b>
-        <small><i class="st ${tone}"></i>${fa(D.counts[key] || 0)}</small>
+        <small><i class="st ${tone}"></i>${fa(D.counts[key] || 0)}${age ? ` · ${age}` : ""}</small>
       </button>`;
     })
     .join("");
+}
+
+/* One sentence that says how old the corpus is. A digest whose whole promise is
+   "today" must be able to say when it was not built from today's posts. Older
+   digests carry no `freshness` block, so the same numbers are derived from the
+   per-source rows the client already has. */
+function freshStats() {
+  const block = D.digest.freshness;
+  if (block && block.sources !== undefined) return block;
+  const rows = D.digest.sources || [];
+  if (!rows.length) return null;
+  const ages = rows
+    .map((row) => row.newest_age_hours)
+    .filter((value) => value !== null && value !== undefined);
+  return {
+    sources: rows.length,
+    fresh: rows.filter((row) => row.fresh).length,
+    stale: rows.filter((row) => !row.fresh).length,
+    degraded: rows.filter((row) => row.status === "degraded").length,
+    blocked: rows.filter((row) => row.status === "blocked").length,
+    newest_age_hours: ages.length ? Math.min(...ages) : null,
+    oldest_age_hours: ages.length ? Math.max(...ages) : null,
+  };
+}
+function freshLine() {
+  const f = freshStats();
+  if (!f) return "";
+  const newest = f.newest_age_hours;
+  const oldest = f.oldest_age_hours;
+  const newestText =
+    newest === null || newest === undefined
+      ? ""
+      : newest < 1
+        ? "تازه‌ترین پست کمتر از یک ساعت پیش"
+        : `تازه‌ترین پست ${fa(Math.round(newest))} ساعت پیش`;
+  const oldestText =
+    oldest === null || oldest === undefined || oldest < 24
+      ? ""
+      : `قدیمی‌ترین ${fa(Math.round(oldest / 24))} روز`;
+  const count = `${fa(f.fresh || 0)} از ${fa(f.sources)} منبع تازه`;
+  const bits = [count, newestText, oldestText].filter(Boolean);
+  const stale = (f.fresh || 0) < (f.sources || 0) / 2;
+  return `<p class="freshline${stale ? " thin" : ""}">${bits.map((bit) => `<span>${bit}</span>`).join("<i>·</i>")}</p>`;
 }
 
 
@@ -506,6 +666,9 @@ function renderToday(view) {
   const heroWhy = heroAngles.length ? heroAngles[0].why_now : hero.why;
   const heroEv = heroTopic && heroTopic.evidence && heroTopic.evidence[0];
   const src = SOURCES[hero.platform] || { fa: hero.platform };
+  const heroConfidence = hero.confidence || D.digest.engine?.confidence || "";
+  const confidenceFa =
+    heroConfidence === "high" ? "بالا" : heroConfidence === "low" ? "کم" : "متوسط";
 
   const rail = picks
     .slice(1)
@@ -528,14 +691,18 @@ function renderToday(view) {
     .map((t, i) => {
       const lift = Math.round(t.lift || 0);
       const hot = lift >= 2 && lift <= 20;
+      const evCount = (t.evidence || []).length;
+      const oldest = (t.evidence || []).reduce((m, e) => Math.max(m, e.age_hours || 0), 0);
       return `<li class="topic" data-topic="${esc(t.key)}">
         <span class="n">${String(i + 1).padStart(2, "0")}</span>
         <div>
           <h3>${esc(faTitle(t))}</h3>
           <div class="meta">
             <span class="chip">${fa(t.post_count ?? t.posts ?? 0)} پست</span>
+            ${evCount ? `<span class="chip">${fa(evCount)} شاهد</span>` : ""}
             <span class="chip">${fa(t.platforms.length)} منبع</span>
             ${hot ? `<span class="chip hot">${fa(lift)}× جهش</span>` : ""}
+            ${oldest >= 48 ? `<span class="chip age">${fa(Math.round(oldest / 24))} روز</span>` : ""}
           </div>
         </div>
         <div class="sc" style="--s:${Math.round(t.score)}">${fa(Math.round(t.score))}<small>از ۱۰۰</small></div>
@@ -561,9 +728,9 @@ function renderToday(view) {
       <h2>${esc(heroHook)}</h2>
       <p class="angle">${esc(heroBody)}</p>
       <div class="hero-foot">
-        <div class="ring" style="--v:${Math.round(hero.score)}"><div><b>${fa(Math.round(hero.score))}</b><span>امتیاز</span></div></div>
+        <div class="ring" style="--v:${Math.round(hero.score)}"><div><b data-count="${Math.round(hero.score)}">۰</b><span>امتیاز</span></div></div>
         <div class="hero-meta">
-          <span class="strong">اطمینان ${hero.confidence === "high" ? "بالا" : hero.confidence === "low" ? "کم" : "متوسط"}</span>
+          <span class="strong">اطمینان ${confidenceFa}</span>
           <span>${esc(heroWhy || "")}</span>
         </div>
       </div>
@@ -577,10 +744,11 @@ function renderToday(view) {
     </section>
 
     <div class="stats">
-      <div class="stat"><b>${num(st.items_window)}</b><span>POSTS · پست</span></div>
-      <div class="stat"><b>${fa(st.topics)}</b><span>TOPICS · موضوع</span></div>
-      <div class="stat"><b>${fa(st.ideas)}</b><span>ANGLES · زاویه</span></div>
+      <div class="stat"><b data-count="${st.items_window || 0}" data-sep="1">۰</b><span>POSTS · پست</span></div>
+      <div class="stat"><b data-count="${st.topics || 0}">۰</b><span>TOPICS · موضوع</span></div>
+      <div class="stat"><b data-count="${st.ideas || 0}">۰</b><span>ANGLES · زاویه</span></div>
     </div>
+    ${freshLine()}
 
     ${section("دو انتخاب دیگر", "MORE PICKS", "همه با زاویه‌ی مشخص")}
     <div class="rail">${rail}</div>
@@ -812,7 +980,7 @@ function paintPosts(box, items, key, meta) {
       });
       // The first few posts of an English feed translate themselves, so the
       // screen is bilingual without a tap. A failure just leaves the button.
-      if (pending.length < 3 && item.url && HEALTH.llm) pending.push(job);
+      if (pending.length < 2 && item.url && HEALTH.llm) pending.push(job);
     }
 
     post.querySelector("[data-compose]").addEventListener("click", () => {
@@ -841,15 +1009,21 @@ async function translatePost(post, item, meta, button) {
   if (!post.isConnected) return;
   button.disabled = true;
   button.textContent = "…";
-  let out;
-  try {
-    out = await api("/api/translate", {
-      method: "POST",
-      body: JSON.stringify({ url: item.url, text: item.text, source: meta.en }),
-    });
-    if (!out.fa) throw new Error(out.note || "ترجمه برنگشت");
-  } catch {
-    // No server (static hosting): the same model call runs in the browser.
+  let out = null;
+  // Static hosting answers /api/translate with 405. Asking first wasted a round
+  // trip and logged a console error on every single translation.
+  if (!isStatic()) {
+    try {
+      out = await api("/api/translate", {
+        method: "POST",
+        body: JSON.stringify({ url: item.url, text: item.text, source: meta.en }),
+      });
+      if (!out.fa) out = null;
+    } catch {
+      out = null;
+    }
+  }
+  if (!out) {
     try {
       out = await translateDirect(item, meta);
     } catch (err) {
@@ -860,6 +1034,7 @@ async function translatePost(post, item, meta, button) {
   }
   item.tr = out.fa;
   AI.translations[itemKey(item)] = { fa: out.fa };
+  writeTranslationCache(itemKey(item), out.fa);
   if (!post.isConnected) return;
   const block = el("div", "trad");
   block.innerHTML = `<span class="tl">ترجمه · FA</span><p>${esc(out.fa)}</p>`;
@@ -1178,7 +1353,9 @@ function localDraft(body) {
   return slides.filter((s) => s && !s.endsWith("— ")).join("\n");
 }
 
-function parseComposed(raw) {
+const COMPOSED_KEYS = ["text", "post", "output", "content"];
+
+function parseComposed(raw, keys = COMPOSED_KEYS) {
   let text = String(raw || "").trim();
   if (text.startsWith("```")) {
     text = text.replace(/^```[a-zA-Z]*\s*/, "").replace(/\s*```$/, "");
@@ -1188,7 +1365,7 @@ function parseComposed(raw) {
   if (start >= 0 && end > start) {
     try {
       const obj = JSON.parse(text.slice(start, end + 1));
-      for (const key of ["text", "post", "output", "content"]) {
+      for (const key of keys) {
         if (typeof obj[key] === "string" && obj[key].trim()) return obj[key].trim();
       }
     } catch {}
@@ -1267,7 +1444,7 @@ async function translateDirect(item, meta) {
         'خروجی: {"fa":"ترجمه"}',
     },
   ]);
-  const text = parseComposed(raw);
+  const text = parseComposed(raw, ["fa", "translation", "text"]);
   if (!text) throw new Error("empty answer");
   return { ok: true, fa: text };
 }
@@ -1300,17 +1477,24 @@ async function runCompose(view) {
   // Never an empty panel: the structural draft shows while the model writes.
   paintResult(view, { text: localDraft(body), source: "local", pending: true });
 
-  try {
-    const result = await api("/api/compose", { method: "POST", body: JSON.stringify(body) });
-    if (token !== composeToken) return;
-    if (result.source === "llm") composeCache.set(key, result);
-    paintResult(view, result);
-    if (result.source === "local") {
-      toast(result.note ? "مدل جواب نداد؛ پیش‌نویس ساختاری" : "پیش‌نویس ساختاری");
+  // Static hosting answers /api/compose with 501; asking first only logs an
+  // error and delays the real provider call on every single draft.
+  if (!isStatic()) {
+    try {
+      const result = await api("/api/compose", {
+        method: "POST",
+        body: JSON.stringify(body),
+      });
+      if (token !== composeToken) return;
+      if (result.source === "llm") composeCache.set(key, result);
+      paintResult(view, result);
+      if (result.source === "local") {
+        toast(result.note ? "مدل جواب نداد؛ پیش‌نویس ساختاری" : "پیش‌نویس ساختاری");
+      }
+      return;
+    } catch {
+      // The server refused; the provider call below is the fallback.
     }
-    return;
-  } catch {
-    // No server (static hosting) or it refused: go to the provider directly.
   }
 
   try {
@@ -1445,7 +1629,40 @@ function setTheme(mode) {
     localStorage.setItem("radar-theme", mode);
   } catch {}
   const meta = $("meta[name=theme-color]");
-  if (meta) meta.setAttribute("content", mode === "night" ? "#0b0b0d" : "#f4f1ea");
+  if (meta) meta.setAttribute("content", mode === "night" ? "#080d0c" : "#eef2f1");
+}
+
+/* A scheduler that silently misses a day used to leave yesterday's digest on
+   screen with today's date. Say it out loud instead: the newest digest date is
+   the only honest freshness signal the static app has. */
+function digestAgeDays() {
+  const iso = D && D.digest && D.digest.date;
+  if (!iso) return 0;
+  const parts = String(iso).split("-").map(Number);
+  if (parts.length !== 3 || parts.some((n) => !Number.isFinite(n))) return 0;
+  // Compare calendar dates: the digest is published for the reader's day, and
+  // a UTC comparison kept yesterday's page looking fresh until 03:30 in Tehran.
+  const then = Date.UTC(parts[0], parts[1] - 1, parts[2]);
+  const today = new Date();
+  const now = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+  return Math.max(0, Math.floor((now - then) / 86400000));
+}
+
+function guardFreshness() {
+  const days = digestAgeDays();
+  document.documentElement.classList.toggle("digest-stale", days >= 1);
+  let bar = $("#stale");
+  if (days < 1) {
+    if (bar) bar.remove();
+    return;
+  }
+  if (!bar) {
+    bar = el("div", "stale");
+    bar.id = "stale";
+    bar.setAttribute("role", "status");
+    $("#top").after(bar);
+  }
+  bar.innerHTML = `<b>دیجست امروز منتشر نشده</b><span>آخرین نسخه ${fa(days)} روز قدمت دارد؛ زمان‌بند را بررسی کن.</span>`;
 }
 
 let toastTimer = 0;
@@ -1462,7 +1679,9 @@ function boot() {
     const saved = localStorage.getItem("radar-theme");
     if (saved) document.documentElement.dataset.theme = saved;
   } catch {}
+  if (!REDUCED_MOTION) document.documentElement.classList.add("js-anim");
   $("#stamp-date").textContent = fa((D.digest.day || "").replace(/[۰-۹]/g, (d) => String(FA.indexOf(d)))) || "امروز";
+  guardFreshness();
 
   buildDock();
   $("#theme").addEventListener("click", () => {
@@ -1483,6 +1702,15 @@ function boot() {
     () => $("#top").classList.toggle("scrolled", window.scrollY > 6),
     { passive: true }
   );
+  const progress = el("i", "scroll-progress");
+  document.body.appendChild(progress);
+  const paintProgress = () => {
+    const root = document.documentElement;
+    const max = root.scrollHeight - root.clientHeight;
+    progress.style.transform = `scaleX(${max > 0 ? Math.min(1, root.scrollTop / max) : 0})`;
+  };
+  window.addEventListener("scroll", paintProgress, { passive: true });
+  paintProgress();
   window.addEventListener("online", () => setOnline(true));
   window.addEventListener("offline", () => setOnline(false));
   render();
@@ -1508,7 +1736,7 @@ async function start() {
     ]);
     AI = {
       topics: content.topics || [],
-      translations: content.translations || {},
+      translations: { ...readTranslationCache(), ...(content.translations || {}) },
     };
     buildModel(digest, feeds.counts || {}, health);
     cacheWrite(digest);

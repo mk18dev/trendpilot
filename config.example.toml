@@ -157,7 +157,9 @@ topics = ["artificial intelligence", "llm agents"]
 # Profiles read through a public RSSHub mirror: full caption, permalink, date.
 # This is the primary path and needs no key or account.
 accounts = ["openai", "deepmind", "nvidia", "google", "microsoft"]
-rsshub = ["https://rsshub.liumingye.cn"]
+# Tried in order; the collector keeps the mirror whose newest post is freshest
+# and stops early once one is under a day old. Add more mirrors if both go down.
+rsshub = ["https://rsshub.liumingye.cn", "https://rsshub.rssforever.com"]
 # Last resort: a public viewer, reached through the reader bridge.
 viewer_hosts = ["www.pixnoy.com"]
 limit = 8

@@ -8,8 +8,10 @@ described in a throwaway curl config file that is deleted right after use.
 
 from __future__ import annotations
 
+import contextlib
 import json
 import os
+import shutil
 import subprocess
 import tempfile
 import time
@@ -73,9 +75,12 @@ def _via_curl(url: str, body: bytes, proxy: str, timeout: int = 30) -> dict:
         f'data-binary = "@{payload.as_posix()}"',
     ]
     conf.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    # The binary is `curl` everywhere except Windows, where it is `curl.exe`.
+    # Hard-coding the Windows name made the proxy path a Windows-only feature.
+    curl = shutil.which("curl.exe") or shutil.which("curl") or "curl"
     try:
         out = subprocess.run(
-            ["curl.exe", "--config", conf.as_posix()],
+            [curl, "--config", conf.as_posix()],
             capture_output=True,
             text=True,
             timeout=timeout + 15,
@@ -83,7 +88,8 @@ def _via_curl(url: str, body: bytes, proxy: str, timeout: int = 30) -> dict:
     finally:
         for path in (payload, conf):
             path.unlink(missing_ok=True)
-        tmp.rmdir()
+        with contextlib.suppress(OSError):
+            tmp.rmdir()
     if not out.stdout.strip():
         raise RuntimeError((out.stderr or "curl returned nothing").strip()[:200])
     return json.loads(out.stdout)
@@ -106,8 +112,9 @@ def send(cfg: Config, text: str, parse_mode: str | None = None) -> dict:
     if not configured(cfg):
         return {"ok": False, "reason": "not configured"}
     proxy = _proxy(cfg)
+    parts = chunks(text)
     sent: list[bool] = []
-    for index, part in enumerate(chunks(text)):
+    for index, part in enumerate(parts):
         payload = {"chat_id": _chat(cfg), "text": part, "disable_web_page_preview": True}
         if parse_mode:
             payload["parse_mode"] = parse_mode
@@ -124,6 +131,6 @@ def send(cfg: Config, text: str, parse_mode: str | None = None) -> dict:
                 return {"ok": False, "reason": str(data.get("description", ""))[:200], "sent": sent}
         except Exception as exc:  # noqa: BLE001 - reported verbatim to the caller
             return {"ok": False, "reason": str(exc)[:200], "sent": sent}
-        if index + 1 < len(chunks(text)):
+        if index + 1 < len(parts):
             time.sleep(1.2)
     return {"ok": all(sent), "parts": len(sent)}

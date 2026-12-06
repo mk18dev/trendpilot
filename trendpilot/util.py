@@ -114,3 +114,15 @@ def text_key(value: str) -> str:
     so the same sentence hits the same cache row.
     """
     return short_hash(normalize_text(value).lower(), 24)
+
+
+_FA_DIGITS = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
+
+
+def to_fa_digits(value: object) -> str:
+    """Persian numerals for text this project writes itself.
+
+    Stats, multipliers and counts are ours; product names and versions are not,
+    so callers must not run this over a headline ("Qwen4" must stay "Qwen4").
+    """
+    return str(value).translate(_FA_DIGITS)

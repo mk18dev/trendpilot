@@ -15,10 +15,6 @@ from .. import http
 from ..models import RawItem
 from .base import Collector, Context
 
-ATOM = "{http://www.w3.org/2005/Atom}"
-MEDIA = "{http://search.yahoo.com/mrss/}"
-HT = "{https://trends.google.com/trending/rss}"
-
 
 def _parse_date(value: str | None) -> int:
     """RFC-822 (RSS) or ISO-8601 (Atom) to epoch seconds."""
@@ -51,6 +47,19 @@ def _text(node: ET.Element | None) -> str:
     return "".join(node.itertext()).strip()
 
 
+def _child(node: ET.Element, *names: str) -> ET.Element | None:
+    """First child whose local name matches, ignoring namespaces.
+
+    Atom puts every element in ``{http://www.w3.org/2005/Atom}``; ``find("title")``
+    therefore returned nothing and every Atom entry was dropped for having no
+    title. RSS feeds worked, so the bug hid behind "the feed is empty".
+    """
+    for child in node:
+        if child.tag.split("}")[-1] in names:
+            return child
+    return None
+
+
 def parse_feed(xml_text: str) -> list[dict[str, Any]]:
     root = ET.fromstring(xml_text)
     entries: list[dict[str, Any]] = []
@@ -58,29 +67,31 @@ def parse_feed(xml_text: str) -> list[dict[str, Any]]:
         tag = node.tag.split("}")[-1]
         if tag not in ("item", "entry"):
             continue
+        title = _child(node, "title")
+        description = _child(node, "description", "summary", "content")
+        link = _child(node, "link")
         entry: dict[str, Any] = {
-            "title": _text(node.find("title")),
+            "title": _text(title),
             "link": "",
-            "summary": _text(node.find("description")) or _text(node.find("summary")),
+            "summary": _text(description),
             "published": "",
             "created_at": 0,
             "author": "",
-            "guid": _text(node.find("guid")) or _text(node.find("id")),
+            "guid": _text(_child(node, "guid", "id")),
             "traffic": 0.0,
         }
-        link = node.find("link")
         if link is not None:
             entry["link"] = link.get("href") or _text(link)
-        for candidate in ("pubDate", "published", "updated"):
-            value = _text(node.find(candidate))
+        for candidate in ("pubDate", "published", "updated", "date"):
+            value = _text(_child(node, candidate))
             if value:
                 entry["published"] = value
                 entry["created_at"] = _parse_date(value)
                 break
-        author = node.find("author")
+        author = _child(node, "author")
         if author is not None:
-            entry["author"] = _text(author.find("name")) or _text(author)
-        traffic = node.find(f"{HT}approx_traffic")
+            entry["author"] = _text(_child(author, "name")) or _text(author)
+        traffic = _child(node, "approx_traffic")
         if traffic is not None:
             entry["traffic"] = _numbers(traffic.text or "")
         entries.append(entry)
@@ -175,26 +186,33 @@ class GoogleNews(_FeedBase):
         )
 
     @staticmethod
-    def headline(title: str) -> str:
-        """Google News appends a publisher to every headline. Drop it.
+    def split_headline(title: str) -> tuple[str, str]:
+        """Google News appends a publisher to every headline. Split it off.
 
         Formats seen in the wild: ' - Publisher', ' – Publisher', ' — Publisher',
         ' | Publisher'. Only strip when the tail looks like a name, never when it
-        is part of the sentence itself.
+        is part of the sentence itself. Returning the publisher too keeps the
+        meta honest: reading it with a hard-coded " - " left the whole headline
+        in the publisher field whenever the separator was an em dash.
         """
         title = title.strip()
         for separator in (" — ", " – ", " | ", " - "):
             head, sep, tail = title.rpartition(separator)
             if sep and 0 < len(tail) <= 45 and ":" not in tail and len(head) > 15:
-                return head.strip()
-        return title
+                return head.strip(), tail.strip()
+        return title, ""
+
+    @staticmethod
+    def headline(title: str) -> str:
+        return GoogleNews.split_headline(title)[0]
 
     def item_from_entry(self, entry, target, source_key):
         item = super().item_from_entry(entry, target, source_key)
         if item:
-            item.text = self.headline(entry["title"])
+            headline, publisher = self.split_headline(entry["title"])
+            item.text = headline
             item.meta["query"] = target
-            item.meta["publisher"] = entry["title"].rpartition(" - ")[2]
+            item.meta["publisher"] = publisher
         return item
 
 

@@ -123,7 +123,9 @@ def _evidence(
                 duplicate = True
                 break
             overlap = len(shared) / max(1, min(len(signature), len(previous)))
-            if len(shared) >= 2 and overlap >= 0.4 and shared & rare_stems:
+            # 0.4 merged two different posts that only shared a rare name plus
+            # one filler word; a real rewrite overlaps half of the shorter text.
+            if len(shared) >= 2 and overlap >= 0.5 and shared & rare_stems:
                 duplicate = True
                 break
         if duplicate:
@@ -155,17 +157,23 @@ def _headline_label(evidence: list[Evidence]) -> str:
     """
     for entry in evidence:
         text = " ".join((entry.title or "").split())
-        if len(text) > 72:
+        # "owner/repo: a list of..." is a GitHub item, and the repo name is the
+        # topic; the description is not a headline and used to be cut mid-word.
+        repo = re.match(r"^([\w.-]+/[\w.-]+):\s+", text)
+        if repo:
+            text = repo.group(1).split("/")[-1]
+        elif len(text) > 72:
             text = text[:72].rsplit(" ", 1)[0]
-        # " - Publisher" / " — developers": the source appends its own name.
-        tail = re.sub(r"^.*\s+[-–—]\s+", "", text)
-        if text is not tail and len(tail) <= 24:
-            text = re.sub(r"\s+[-–—]\s+[^-–—]*$", "", text)
+            # " - Publisher" / " — developers": the source appends its own name.
+            tail = re.sub(r"^.*\s+[-–—]\s+", "", text)
+            if text is not tail and len(tail) <= 24:
+                text = re.sub(r"\s+[-–—]\s+[^-–—]*$", "", text)
+            text = re.sub(r"^(?:The|A|An)\s+", "", text)
         text = text.rstrip(" ,.;:،؛-–—")
         for left, right in (("“", "”"), ("‘", "’"), ("«", "»"), ('"', '"'), ("'", "'")):
             if text.startswith(left) and text.endswith(right) and len(text) > 2:
                 text = text[1:-1].strip()
-        if len(text) < 24:
+        if len(text) < 12:
             continue
         return text
     return ""

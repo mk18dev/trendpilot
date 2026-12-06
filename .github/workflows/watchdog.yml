@@ -1,0 +1,88 @@
+name: watchdog
+
+# The daily workflow cannot report its own absence: if GitHub's scheduler never
+# fires, no job runs and no issue is opened. The history shows exactly that:
+# between 2026-12-03 and 2026-12-06 only one scheduled run fired, and it started
+# nine hours after its cron while every other "daily" run was a push.
+#
+# So this workflow does three things, in this order:
+#   1. read the live digest and decide whether it is late (scripts/watchdog_state.py,
+#      which compares calendar dates in Tehran, not UTC hours);
+#   2. if it is late, dispatch daily.yml itself — GITHUB_TOKEN is allowed to
+#      trigger workflow_dispatch, so the site repairs without a human;
+#   3. keep one issue open while the state is bad and close it once a fresh
+#      digest is live, so the label always means "still broken".
+
+on:
+  schedule:
+    - cron: "20 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  actions: write
+
+concurrency:
+  group: watchdog
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: is the published digest late?
+        id: state
+        run: |
+          python scripts/watchdog_state.py > state.json
+          cat state.json
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          data = json.load(open("state.json", encoding="utf-8"))
+          for key in ("reachable", "stale", "date", "age_days", "reason"):
+              print(f"{key}={data.get(key)}")
+          PY
+
+      - name: repair by dispatching the daily workflow
+        if: steps.state.outputs.reachable == 'true' && steps.state.outputs.stale == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "::warning::looks stale (${{ steps.state.outputs.reason }}); dispatching daily.yml"
+          gh workflow run daily.yml --repo "$GITHUB_REPOSITORY" --ref main \
+            -f reason="watchdog: ${{ steps.state.outputs.reason }}"
+
+      - name: keep the issue open while it is broken
+        if: steps.state.outputs.reachable != 'true' || steps.state.outputs.stale == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create digest-stale --color B60205 --description "the published digest is out of date" --force
+          open=$(gh issue list --repo "$GITHUB_REPOSITORY" --label digest-stale --state open --json number --jq 'length')
+          if [ "$open" = "0" ]; then
+            gh issue create --repo "$GITHUB_REPOSITORY" \
+              --label digest-stale \
+              --title "published digest is late ($(date -u +%F))" \
+              --body "live date=${{ steps.state.outputs.date }} · age=${{ steps.state.outputs.age_days }}d · reason=${{ steps.state.outputs.reason }} · reachable=${{ steps.state.outputs.reachable }}. The watchdog has already dispatched daily.yml. This issue closes itself once a fresh digest is live."
+          fi
+          if [ "${{ steps.state.outputs.reachable }}" != "true" ]; then
+            echo "::error::the published site is unreachable"
+            exit 1
+          fi
+
+      - name: close the issue once the digest is fresh again
+        if: steps.state.outputs.reachable == 'true' && steps.state.outputs.stale != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for number in $(gh issue list --repo "$GITHUB_REPOSITORY" --label digest-stale --state open --json number --jq '.[].number'); do
+            gh issue close "$number" --repo "$GITHUB_REPOSITORY" \
+              --comment "A fresh digest is live (${{ steps.state.outputs.date }})."
+          done

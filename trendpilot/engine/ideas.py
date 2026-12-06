@@ -15,10 +15,18 @@ instead of inventing a multiplier.
 from __future__ import annotations
 
 import random
+import re
 from typing import Any
 
 from ..config import Config
 from ..models import Idea, Topic
+from ..util import to_fa_digits
+
+# A Persian sentence may quote a Latin product name ("Qwen4"), but it must not
+# become half English: the fallback composer used to paste the whole cluster
+# headline into every hook, and a live pick then read "باور رایج درباره The
+# Datasette advent calendar is now live on the در عمل شکست می‌خورد."
+ARABIC_SCRIPT = re.compile(r"[\u0600-\u06FF]")
 
 FORMATS: dict[str, list[tuple[str, str, str]]] = {
     # (format, persian angle, english angle)
@@ -192,12 +200,37 @@ def _pick_platform(topic: Topic, rng: random.Random) -> str:
     return _pick_platforms(topic, rng, 1)[0]
 
 
+def _safe_name(label: str, fa: bool, limit: int = 60) -> str:
+    """The topic name as it may appear inside a Persian sentence.
+
+    A cluster label is a real headline from the source, so in an English corpus
+    it is English. Dropping it would lose the story; pasting it unquoted makes
+    the sentence look machine-mangled. So: a Persian label is used as is, and a
+    Latin one is quoted as a headline and cut on a word boundary — never on a
+    dot, because ``Kvark-Sparkle-2.0`` and ``x.com`` both contain one.
+    """
+    text = " ".join((label or "").split())
+    if not text:
+        return "" if not fa else "این موضوع"
+    if not fa:
+        return text if len(text) <= limit else text[:limit].rsplit(" ", 1)[0]
+    if len(ARABIC_SCRIPT.findall(text)) >= 3:
+        return text if len(text) <= limit else text[:limit].rsplit(" ", 1)[0]
+    words = text.split()
+    short = " ".join(words[:7]).rstrip(" ,.;:،؛-–—").replace('"', "")
+    if len(short) > limit:
+        short = short[:limit].rsplit(" ", 1)[0].rstrip(" ,.;:،؛-–—")
+    return f"«{short}{'…' if len(words) > 7 else ''}»"
+
+
 def _signal(topic: Topic, language: str) -> str:
     if topic.lift >= 1.2:
-        return f"{topic.lift:.1f}x" if language != "fa" else f"{topic.lift:.1f} برابر نرخ معمول"
+        if language != "fa":
+            return f"{topic.lift:.1f}x"
+        return f"{to_fa_digits(f'{topic.lift:.1f}')} برابر نرخ معمول"
     sources = len(topic.platforms)
     if language == "fa":
-        return f"{topic.post_count} پست از {sources} منبع"
+        return f"{to_fa_digits(topic.post_count)} پست از {to_fa_digits(sources)} منبع"
     return f"{topic.post_count} posts from {sources} sources"
 
 
@@ -210,7 +243,7 @@ def template_ideas(topic: Topic, cfg: Config, day: str, count: int = 2) -> list[
     platforms = _pick_platforms(topic, random.Random(f"{topic.key}:{day}:platform"), count)
     signal = _signal(topic, language)
     # "slot · pcie · x16" is a fine label for a table, not for a sentence.
-    name = topic.label.replace(" · ", "، " if fa else ", ")
+    name = _safe_name(topic.label.replace(" · ", "، " if fa else ", "), fa)
     ideas: list[Idea] = []
     for index in range(min(count, len(platforms))):
         platform = platforms[index]
@@ -222,8 +255,9 @@ def template_ideas(topic: Topic, cfg: Config, day: str, count: int = 2) -> list[
             question=rng.choice(questions),
         )
         why = (
-            f"{topic.post_count} پست · {len(topic.platforms)} پلتفرم · "
-            f"lift {topic.lift:.1f} · امتیاز {topic.score:.0f}"
+            f"{to_fa_digits(topic.post_count)} پست · {to_fa_digits(len(topic.platforms))} پلتفرم · "
+            f"{to_fa_digits(f'{topic.lift:.1f}')} برابر نرخ معمول · "
+            f"امتیاز {to_fa_digits(round(topic.score))}"
             if fa
             else f"{topic.post_count} posts · {len(topic.platforms)} platforms · "
             f"lift {topic.lift:.1f} · score {topic.score:.0f}"

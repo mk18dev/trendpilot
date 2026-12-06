@@ -434,11 +434,19 @@ class InstagramPublic(Collector):
         return []
 
     def _from_rsshub(self, ctx: Context, limit: int) -> list[RawItem]:
-        """Captions from a public RSSHub mirror: the only door with full text."""
-        bases = ctx.cfg.get("collectors.instagram_public.rsshub", []) or [RSSHUB]
+        """Captions from a public RSSHub mirror, preferring the freshest one.
+
+        A mirror that answers with a 6-day-old cache used to win the loop simply
+        by answering first, so Instagram looked permanently stale. Every mirror
+        is now scored by the age of its newest post and the best one is kept;
+        the loop stops early once a mirror is fresh enough.
+        """
+        bases = list(ctx.cfg.get("collectors.instagram_public.rsshub", []) or [RSSHUB])
         items: list[RawItem] = []
         for account in self.targets(ctx):
-            got = 0
+            best: list[RawItem] = []
+            best_age: float | None = None
+            chosen = ""
             for base in bases:
                 url = f"{str(base).rstrip('/')}/instagram/user/{quote(account)}"
                 xml_text = ""
@@ -449,17 +457,28 @@ class InstagramPublic(Collector):
                     except Exception as exc:
                         # The mirror answers 503 while it warms its own cache.
                         if attempt:
-                            ctx.log(f"  instagram rsshub {account}: {exc}")
+                            ctx.log(f"  instagram rsshub {base} {account}: {exc}")
                         else:
                             time.sleep(3)
                 if not xml_text:
                     continue
                 found = parse_instagram_feed(xml_text, account, ctx.now, limit)
-                items.extend(found)
-                got += len(found)
-                if got:
+                if not found:
+                    continue
+                newest = max(int(item.created_at or 0) for item in found)
+                age = max(0.0, (ctx.now - newest) / 3600.0)
+                if best_age is None or age < best_age:
+                    best, best_age, chosen = found, age, str(base)
+                if age <= 24:
                     break
-            ctx.log(f"  instagram {account}: {got} captions from rsshub")
+            if best:
+                items.extend(best)
+                ctx.log(
+                    f"  instagram {account}: {len(best)} captions from {chosen} "
+                    f"(newest {best_age:.0f}h)"
+                )
+            else:
+                ctx.log(f"  instagram {account}: no mirror answered")
         return items
 
     def _enrich(self, codes: list[str], now: int) -> list[RawItem]:
