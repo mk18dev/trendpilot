@@ -34,17 +34,46 @@ def render(digest: dict[str, Any], cfg: Config) -> str:
     lines.append("")
 
     health = digest.get("sources", [])
+    freshness = digest.get("freshness") or {}
+    if freshness:
+        newest = freshness.get("newest_age_hours")
+        oldest = freshness.get("oldest_age_hours")
+        fresh_line = (
+            f"{freshness.get('fresh', 0)}/{freshness.get('sources', 0)} "
+            f"{'منبع تازه' if fa else 'fresh sources'}"
+            f" · {'تازه‌ترین پست' if fa else 'newest post'}: "
+            f"{f'{newest}h' if newest is not None else '-'}"
+            f" · {'قدیمی‌ترین' if fa else 'oldest'}: "
+            f"{f'{oldest}h' if oldest is not None else '-'}"
+            f" · {'کهنه' if fa else 'stale'}: {freshness.get('stale', 0)}"
+            f" · {'مسدود' if fa else 'blocked'}: {freshness.get('blocked', 0)}"
+        )
+        lines.append(fresh_line)
+        lines.append("")
     if health:
+        fresh_names = [
+            s["key"] for s in health if s.get("status") == "healthy" and s.get("fresh") is not False
+        ]
+        stale_names = [
+            s["key"] for s in health if s.get("status") == "healthy" and s.get("fresh") is False
+        ]
+        degraded_names = [s["key"] for s in health if s.get("status") == "degraded"]
+        blocked_names = [s["key"] for s in health if s.get("status") == "blocked"]
+        empty_names = [s["key"] for s in health if s.get("status") == "empty"]
 
-        def names(status: str) -> str:
-            return ", ".join(s["key"] for s in health if s.get("status") == status) or "-"
+        def joined(keys: list[str]) -> str:
+            return ", ".join(keys) or "-"
 
         lines.append("## " + ("وضعیت منابع" if fa else "Source health"))
         lines.append("")
-        lines.append(f"- {'سالم' if fa else 'healthy'}: {names('healthy')}")
-        lines.append(f"- {'ناقص' if fa else 'degraded'}: {names('degraded')}")
-        lines.append(f"- {'مسدود' if fa else 'blocked'}: {names('blocked')}")
-        lines.append(f"- {'خالی' if fa else 'empty'}: {names('empty')}")
+        lines.append(f"- {'سالم' if fa else 'healthy'}: {joined(fresh_names)}")
+        # "Healthy" alone is a lie for a feed that answered a week ago; that is
+        # exactly how Instagram was listed as سالم while its newest post was 7
+        # days old. Freshness is its own axis, so it gets its own line.
+        lines.append(f"- {'سالم ولی کهنه' if fa else 'healthy but stale'}: {joined(stale_names)}")
+        lines.append(f"- {'ناقص' if fa else 'degraded'}: {joined(degraded_names)}")
+        lines.append(f"- {'مسدود' if fa else 'blocked'}: {joined(blocked_names)}")
+        lines.append(f"- {'خالی' if fa else 'empty'}: {joined(empty_names)}")
         lines.append("")
 
     picks = digest.get("picks") or []
@@ -61,8 +90,8 @@ def render(digest: dict[str, Any], cfg: Config) -> str:
             lines.append(f"- {('چرا' if fa else 'why')}: {idea['why']} ({idea['confidence']})")
             sources = idea.get("sources") or []
             if sources:
-                joined = " · ".join(sources[:4])
-                lines.append(f"- {('منبع ترند' if fa else 'trend source')}: {joined}")
+                source_line = " · ".join(sources[:4])
+                lines.append(f"- {('منبع ترند' if fa else 'trend source')}: {source_line}")
             lines.append("")
 
     lines.append("## " + ("موضوع‌های داغ" if fa else "Hot topics"))

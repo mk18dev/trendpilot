@@ -5,11 +5,13 @@ from __future__ import annotations
 import io
 import json
 import os
+import re
 import time
 import unittest
 import urllib.error
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 
 from trendpilot import db as database
 from trendpilot.config import Config, load
@@ -144,6 +146,44 @@ class ClusterTests(unittest.TestCase):
         self.assertNotIn("ago", label)
         self.assertNotIn("please", label)
 
+    def test_conversational_filler_does_not_merge_unrelated_posts(self):
+        """A Llama thread and an arXiv robotics paper shared only forum filler."""
+        now = int(time.time())
+        items = [
+            make_item(
+                external_id="llama",
+                platform="reddit",
+                text=(
+                    "i told you the thing i missed most was collecting my own "
+                    "fine tuning data and i heard him say llama mistral personal models"
+                ),
+                created_at=now - 600,
+            ),
+            make_item(
+                external_id="resoar",
+                platform="arxiv",
+                text=(
+                    "we told the reviewers we were collecting trajectories and i heard "
+                    "him explain resoar self correction for robotic manipulation"
+                ),
+                created_at=now - 700,
+            ),
+        ]
+        clusters = cluster_mod.build_clusters(items, now=now, window_hours=24)
+        self.assertEqual(clusters, [])
+
+    def test_two_rare_terms_in_long_posts_are_not_enough(self):
+        """Shared words must cover a real fraction of the shorter post."""
+        now = int(time.time())
+        long_a = " ".join(f"alpha{i}" for i in range(60)) + " quantum latency"
+        long_b = " ".join(f"beta{i}" for i in range(60)) + " quantum latency"
+        items = [
+            make_item(external_id="a", text=long_a, created_at=now - 300),
+            make_item(external_id="b", text=long_b, created_at=now - 300),
+        ]
+        clusters = cluster_mod.build_clusters(items, now=now, window_hours=24)
+        self.assertEqual(clusters, [])
+
 
 class TrendTests(unittest.TestCase):
     def test_hot_cluster_beats_cold_cluster(self):
@@ -271,6 +311,43 @@ class IdeaTests(unittest.TestCase):
         first = [i.hook for i in ideas_mod.all_template_ideas(topics, cfg, "2026-02-02")]
         second = [i.hook for i in ideas_mod.all_template_ideas(topics, cfg, "2026-02-02")]
         self.assertEqual(first, second)
+
+    def test_a_persian_hook_does_not_swallow_an_english_headline(self):
+        """The fallback composer must stay Persian even when the model is down.
+
+        A live pick read "باور رایج درباره The Datasette advent calendar is now
+        live on the در عمل شکست می‌خورد" because the template pasted the raw
+        cluster label into a Persian sentence.
+        """
+        topic = SimpleNamespace(
+            key="k",
+            label="The Datasette advent calendar is now live on the official blog today",
+            keywords=["datasette", "advent"],
+            platforms=["x"],
+            post_count=3,
+            lift=4.5,
+            score=46.0,
+        )
+        cfg = SimpleNamespace(get=lambda key, default=None: "fa")
+        ideas = ideas_mod.template_ideas(topic, cfg, "2026-03-03", count=1)
+        hook = ideas[0].hook
+        persian = len(ideas_mod.ARABIC_SCRIPT.findall(hook))
+        latin = len(re.findall(r"[A-Za-z]", hook))
+        self.assertGreater(persian, latin / 2)
+        # Quoted, and cut on a word boundary.
+        self.assertIn("«The Datasette advent", hook)
+        self.assertNotIn("live on the در", hook)
+
+    def test_a_dot_inside_a_version_number_does_not_end_the_heading(self):
+        from trendpilot.pipeline import persian_headline
+
+        headline = persian_headline(
+            "دو سال پیش درباره Kvark-Sparkle-2.0-35B-A3B تصمیم اشتباهی گرفتم. هزینه‌اش این بود",
+            "",
+        )
+        self.assertTrue(headline.endswith("گرفتم"), headline)
+        # The full version token survives; the heading did not stop at "2.".
+        self.assertIn("Kvark-Sparkle-2.0-35B-A3B", headline)
 
 
 class EvidenceTests(unittest.TestCase):
@@ -669,6 +746,36 @@ class DeliveryTests(unittest.TestCase):
         self.assertIn("rust", text)
         self.assertIn("https://e.com", text)
 
+    def test_a_stale_source_is_not_listed_as_healthy(self):
+        """Instagram answered, but its newest post was a week old.
+
+        The status list called it سالم because the request succeeded; the
+        freshness line above it said 10/11. Two lines, two stories.
+        """
+        cfg = load()
+        digest = {
+            "date": "2026-01-01",
+            "generated_at": int(time.time()),
+            "language": "fa",
+            "stats": {"items_window": 1, "clusters": 1, "topics": 0, "ideas": 0},
+            "freshness": {"sources": 2, "fresh": 1, "stale": 1, "blocked": 0},
+            "sources": [
+                {"key": "x_public", "status": "healthy", "fresh": True},
+                {"key": "instagram_public", "status": "healthy", "fresh": False},
+            ],
+            "topics": [],
+            "picks": [],
+            "engine": {"confidence": "low"},
+        }
+        text = renderer.render(digest, cfg)
+        healthy_line = next(line for line in text.splitlines() if line.startswith("- سالم:"))
+        stale_line = next(
+            line for line in text.splitlines() if "کهنه" in line and line.startswith("- ")
+        )
+        self.assertIn("x_public", healthy_line)
+        self.assertNotIn("instagram_public", healthy_line)
+        self.assertIn("instagram_public", stale_line)
+
     def test_chunks_respect_limit(self):
         text = "\n".join(f"line {i} " + "x" * 200 for i in range(40))
         parts = chunks(text, 500)
@@ -888,8 +995,14 @@ class FeedTests(unittest.TestCase):
                     "html_url": "https://github.com/owner/repo",
                     "owner": {"login": "owner"},
                     "created_at": "2019-01-01T00:00:00Z",
-                    "pushed_at": "2026-12-03T20:00:00Z",
-                    "updated_at": "2026-12-03T20:00:00Z",
+                    # Relative to now: a hardcoded date turns this test red once
+                    # the calendar moves past its two-day window.
+                    "pushed_at": time.strftime(
+                        "%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() - 3 * 3600)
+                    ),
+                    "updated_at": time.strftime(
+                        "%Y-%m-%dT%H:%M:%SZ", time.gmtime(time.time() - 3 * 3600)
+                    ),
                     "stargazers_count": 120,
                     "forks_count": 4,
                     "language": "Python",
@@ -1230,6 +1343,10 @@ class PipelineTests(unittest.TestCase):
                 self.assertTrue(digest["topics"])
                 self.assertTrue(digest["ideas"])
                 self.assertLessEqual(len(digest["picks"]), 3)
+                # Three picks are three channels: the same platform twice wastes
+                # a slot and the digest promises "one per platform".
+                platforms = [pick["platform"] for pick in digest["picks"]]
+                self.assertEqual(len(platforms), len(set(platforms)))
                 self.assertEqual(digest["engine"]["confidence"], "low")
                 for topic in digest["topics"]:
                     self.assertIn("evidence", topic)

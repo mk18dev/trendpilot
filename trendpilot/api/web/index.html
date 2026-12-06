@@ -3,10 +3,12 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#f4f1ea" />
+    <meta name="theme-color" content="#eef2f1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https:; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
     />
     <meta
       name="description"
@@ -21,7 +23,7 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="رادار ترند" />
-    <link rel="stylesheet" href="./style.css?v=4" />
+    <link rel="stylesheet" href="./style.css?v=5" />
   </head>
   <body>
     <div class="mesh" aria-hidden="true"></div>
@@ -40,6 +42,16 @@
     </div>
 
     <main id="view" class="view" aria-live="polite"></main>
+
+    <noscript>
+      <div class="nojs">
+        <h1>رادار ترند</h1>
+        <p>
+          جاوااسکریپت خاموش است. همین دیجست را بدون اسکریپت اینجا بخوان:
+          <a href="./text.html">نسخهٔ متنی امروز</a>.
+        </p>
+      </div>
+    </noscript>
 
     <nav class="dock" aria-label="منو">
       <div class="dock-inner" id="dock"><i class="dock-pill" id="dock-pill" aria-hidden="true"></i></div>
@@ -63,6 +75,8 @@
 
     <div class="toast" id="toast" role="status"></div>
 
-    <script src="./app.js?v=7"></script>
+    <script src="./app.js?v=9"></script>
   </body>
 </html>
+
+
