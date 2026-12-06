@@ -18,7 +18,7 @@ from .engine import ideas as ideas_mod
 from .engine import llm as llm_mod
 from .engine import ranker as ranker_mod
 from .engine import trend as trend_mod
-from .util import short_hash
+from .util import short_hash, to_fa_digits
 
 Logger = Callable[[str], None]
 
@@ -51,9 +51,29 @@ def _clip(text: str, limit: int) -> str:
     return re.sub(r"[ ،؛:—–\-…«(]+$", "", text)
 
 
+QUOTED = re.compile(r"«[^»]{0,160}»|\([^)]{0,160}\)")
+
+
+def _drop_quoted_english(text: str) -> str:
+    """Remove a quoted Latin headline before the label is measured.
+
+    The structural template hooks read ``اگر می‌خواهی از موج «AI boom is
+    pricing us out of…» ...``: the Persian scaffolding is short and the quote
+    is long, so a raw Latin-share test rejected a label that is legitimately
+    Persian. The quoted English is a citation, not the heading.
+    """
+
+    def replace(match: re.Match[str]) -> str:
+        span = match.group(0)
+        return "" if _latin_share(span) > 0.5 else span
+
+    cleaned = QUOTED.sub(replace, text)
+    return " ".join(cleaned.split())
+
+
 def _clean_label(text: str) -> str:
     """A label worth showing, or "" when the text is not really Persian."""
-    text = " ".join((text or "").split())
+    text = _drop_quoted_english(" ".join((text or "").split())).strip(" ،؛:—–-…")
     if len(text) < 6:
         return ""
     if len(ideas_mod.ARABIC_SCRIPT.findall(text)) < 3:
@@ -84,6 +104,12 @@ def persian_headline(hook: str, title: str = "", limit: int = 68) -> str:
     text = " ".join((hook or "").split())
     if not text:
         return ""
+    # A structural template hook embeds the English headline as a citation
+    # (``اگر می‌خواهی از موج «AI boom is...»``). Its Persian part is scaffolding,
+    # not a heading, so the caller must use its own placeholder instead.
+    for match in QUOTED.finditer(text):
+        if _latin_share(match.group(0)) > 0.5:
+            return ""
     for mark in ("؟", "?", "!", "…"):
         at = text.find(mark)
         if 8 <= at <= limit:
@@ -272,7 +298,7 @@ def analyze(cfg: Config, conn, day: str | None = None, log: Logger = _noop) -> d
     # placeholder, and this label must never be frozen into the cache.
     placeholder_keys: set[str] = set()
     for n, topic in enumerate((t for t in topics if not titles.get(t.key)), 1):
-        titles[topic.key] = f"موضوع داغ امروز · {n}"
+        titles[topic.key] = f"موضوع داغ امروز · {to_fa_digits(n)}"
         placeholder_keys.add(topic.key)
     for topic in topics:
         label = titles.get(topic.key, "")
