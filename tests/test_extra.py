@@ -259,9 +259,19 @@ class FeedbackImportTests(unittest.TestCase):
 class PublishGuardTests(unittest.TestCase):
     def _payload(self, day: str, now: int, for_ratio: float = 1.0) -> dict:
         topics = [
-            {"key": f"k{i}", "fa": "برچسب", "post_count": 2, "platforms": ["x"]} for i in range(8)
+            {
+                "key": f"k{i}",
+                "fa": "برچسب",
+                "post_count": 2,
+                "platforms": ["x"],
+                "evidence": [{"platform": "x", "url": f"https://example.com/{i}", "title": "شاهد"}],
+            }
+            for i in range(8)
         ]
-        picks = [{"id": i, "topic_key": f"k{i}", "hook": "قلاب", "platform": "x"} for i in range(3)]
+        picks = [
+            {"id": i, "topic_key": f"k{i}", "hook": "قلاب", "platform": p}
+            for i, p in enumerate(["x", "linkedin", "instagram"])
+        ]
         return {
             "date": day,
             "generated_at": now,
@@ -293,6 +303,41 @@ class PublishGuardTests(unittest.TestCase):
         now = int(time.time())
         found = module.problems(self._payload("2026-12-04", now), "2026-12-05")
         self.assertTrue(any("is not 2026-12-05" in item for item in found))
+
+    def test_a_truncated_english_label_blocks_the_publish(self):
+        module = _load_script("check_digest")
+        now = int(time.time())
+        payload = self._payload("2026-12-05", now)
+        # The exact shape that reached the live page once: a Persian prefix and
+        # a chopped English headline with an unclosed guillemet.
+        payload["topics"][0]["fa"] = "امروز «I will not promote | Have a…"
+        found = module.problems(payload, "2026-12-05")
+        self.assertTrue(any("unbalanced quotes" in item for item in found), found)
+
+    def test_a_mostly_latin_label_blocks_the_publish(self):
+        module = _load_script("check_digest")
+        now = int(time.time())
+        payload = self._payload("2026-12-05", now)
+        payload["topics"][1]["fa"] = "هوش مصنوعی and the future of agents"
+        found = module.problems(payload, "2026-12-05")
+        self.assertTrue(any("mostly Latin" in item for item in found), found)
+
+    def test_a_topic_without_a_witness_blocks_the_publish(self):
+        module = _load_script("check_digest")
+        now = int(time.time())
+        payload = self._payload("2026-12-05", now)
+        payload["topics"][2]["evidence"] = []
+        found = module.problems(payload, "2026-12-05")
+        self.assertTrue(any("no evidence" in item for item in found), found)
+
+    def test_three_picks_from_one_platform_block_the_publish(self):
+        module = _load_script("check_digest")
+        now = int(time.time())
+        payload = self._payload("2026-12-05", now)
+        for pick in payload["picks"]:
+            pick["platform"] = "x"
+        found = module.problems(payload, "2026-12-05")
+        self.assertTrue(any("repeat a platform" in item for item in found), found)
 
 
 class NeedsRunTests(unittest.TestCase):

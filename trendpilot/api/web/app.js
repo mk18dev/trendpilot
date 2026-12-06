@@ -1549,7 +1549,12 @@ function openSourceSheet() {
 /* ---------------- settings ---------------- */
 
 function renderSettings(view) {
-  const healthy = Object.keys(SOURCES).filter((k) => healthFor(k).status === "healthy").length;
+  // A source that answers 200 but whose newest post is days old is not healthy
+  // to the reader: the sources tab already says "کهنه" for it, so this panel
+  // must not round the same rows up to "۱۱ از ۱۱ سالم".
+  const rows = Object.keys(SOURCES).map((k) => healthFor(k));
+  const healthy = rows.filter((r) => r.status === "healthy" && r.fresh !== false).length;
+  const stale = rows.filter((r) => r.status === "healthy" && r.fresh === false).length;
   const total = num(Object.values(D.counts).reduce((a, b) => a + b, 0));
   const engine = D.digest.engine || {};
   const samples = Number((engine.calibration || {}).samples || engine.feedback_samples || 0);
@@ -1558,7 +1563,7 @@ function renderSettings(view) {
   view.innerHTML = `
     ${masthead("SETTINGS · TANZIMAT", `تنظیمات`, "وضعیت منابع، بازخورد، نصب روی گوشی و تم.")}
     <div class="panel">
-      <div class="kv"><span>منابع سالم</span><span>${fa(healthy)} از ${fa(Object.keys(SOURCES).length)}</span></div>
+      <div class="kv"><span>منابع سالم</span><span>${fa(healthy)} از ${fa(Object.keys(SOURCES).length)}${stale ? ` · ${fa(stale)} کهنه` : ""}</span></div>
       <div class="kv"><span>پست ذخیره‌شده</span><span>${total}</span></div>
       <div class="kv"><span>آخرین اجرا</span><span>${fa(D.digest.day || "—")}</span></div>
       <div class="kv"><span>مدل متن</span><span>${HEALTH.llm ? "فعال" : "خاموش · ساختاری"}</span></div>

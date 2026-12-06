@@ -1,10 +1,12 @@
 /* App shell cache. The digest itself is cached by app.js in localStorage,
    so a stale service worker can never hide a newer digest. */
-const CACHE = "tp-shell-v8";
+const CACHE = "tp-shell-v9";
 const SHELL = [
   "./",
-  "./style.css",
-  "./app.js",
+  // Versioned exactly as index.html asks for them: precaching the bare names
+  // downloaded a second, unused copy of both files on every install.
+  "./style.css?v=5",
+  "./app.js?v=10",
   "./manifest.webmanifest",
   "./fonts/Vazirmatn-Regular.woff2",
   "./fonts/Vazirmatn-Medium.woff2",

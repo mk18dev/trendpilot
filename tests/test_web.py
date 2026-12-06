@@ -88,8 +88,27 @@ class ShellTests(unittest.TestCase):
 
     def test_service_worker_cache_was_bumped(self):
         sw = (WEB / "sw.js").read_text(encoding="utf-8")
-        self.assertIn('CACHE = "tp-shell-v8"', sw)
+        self.assertIn('CACHE = "tp-shell-v9"', sw)
         self.assertNotIn('"./content.json"', sw)
+
+    def test_the_precache_uses_the_versions_the_page_asks_for(self):
+        html = (WEB / "index.html").read_text(encoding="utf-8")
+        sw = (WEB / "sw.js").read_text(encoding="utf-8")
+        asked = re.findall(r'(?:src|href)="(\./[^"]+\?v=\d+)"', html)
+        self.assertGreaterEqual(len(asked), 2)
+        for asset in asked:
+            self.assertIn(f'"{asset}"', sw)
+
+    def test_a_shared_link_has_a_preview(self):
+        html = (WEB / "index.html").read_text(encoding="utf-8")
+        for tag in ["og:title", "og:description", "og:image", "twitter:card", "canonical"]:
+            self.assertIn(tag, html)
+
+    def test_settings_counts_stale_sources_as_not_healthy(self):
+        source = (WEB / "app.js").read_text(encoding="utf-8")
+        start = source.index("function renderSettings")
+        block = source[start : start + 700]
+        self.assertIn("r.fresh !== false", block)
 
 
 class ScorecardTests(unittest.TestCase):
