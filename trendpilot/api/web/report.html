@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#eef2f1" />
+    <title>رادار ترند — گزارش واحد ممیزی ۸۲.۰۲</title>
+    <meta
+      name="description"
+      content="گزارش واحد ممیزی پروژهٔ رادار ترند: نمرهٔ واقعی ۸۲.۰۲ از ۱۰۰، جدول چهارده محور با شاهد اجراشده، باگ‌های بسته‌شده و باقی‌مانده‌ها."
+    />
+    <style>
+      :root {
+        --bg: #eef2f1;
+        --panel: #ffffff;
+        --ink: #14201c;
+        --muted: #5b6b66;
+        --line: #d7e2de;
+        --accent: #0e7c6b;
+        --accent-soft: #d9ece7;
+        --warn: #8a5a00;
+        --warn-soft: #fbefd6;
+        --bad: #9b2c2c;
+        --bad-soft: #f7dcdc;
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b1512;
+          --panel: #101c18;
+          --ink: #e8f1ed;
+          --muted: #9db1aa;
+          --line: #22332d;
+          --accent: #57d3bd;
+          --accent-soft: #133029;
+          --warn: #f0c169;
+          --warn-soft: #2c2416;
+          --bad: #f08a8a;
+          --bad-soft: #2e1919;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 32px 18px 72px;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: Vazirmatn, "Segoe UI", Tahoma, system-ui, sans-serif;
+        line-height: 1.85;
+        font-size: 16px;
+      }
+      main {
+        max-width: 940px;
+        margin: 0 auto;
+        display: grid;
+        gap: 22px;
+      }
+      header {
+        display: grid;
+        gap: 10px;
+        padding: 26px 24px;
+        background: linear-gradient(160deg, var(--accent-soft), var(--panel) 70%);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(1.5rem, 4vw, 2.1rem);
+        line-height: 1.4;
+      }
+      h2 {
+        margin: 0 0 4px;
+        font-size: 1.15rem;
+      }
+      p {
+        margin: 0;
+      }
+      .meta {
+        color: var(--muted);
+        font-size: 0.86rem;
+      }
+      section {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 20px 22px;
+      }
+      .scores {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        gap: 12px;
+      }
+      .big {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 16px;
+        background: var(--panel);
+      }
+      .big b {
+        display: block;
+        font-size: 2rem;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+      }
+      .big span {
+        color: var(--muted);
+        font-size: 0.84rem;
+      }
+      .big.lead b {
+        color: var(--accent);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.92rem;
+      }
+      th,
+      td {
+        text-align: right;
+        padding: 9px 6px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+      }
+      th {
+        color: var(--muted);
+        font-weight: 600;
+        font-size: 0.8rem;
+      }
+      td.n {
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+        width: 4.6rem;
+      }
+      .bar {
+        display: block;
+        height: 6px;
+        border-radius: 999px;
+        background: var(--line);
+        margin-top: 6px;
+        overflow: hidden;
+      }
+      .bar i {
+        display: block;
+        height: 100%;
+        border-radius: 999px;
+        background: var(--accent);
+      }
+      .why {
+        color: var(--muted);
+        font-size: 0.84rem;
+      }
+      ul {
+        margin: 8px 0 0;
+        padding-inline-start: 20px;
+      }
+      li {
+        margin: 6px 0;
+      }
+      .tag {
+        display: inline-block;
+        padding: 1px 8px;
+        border-radius: 999px;
+        font-size: 0.74rem;
+        border: 1px solid currentColor;
+        margin-inline-end: 4px;
+      }
+      .ok {
+        color: var(--accent);
+      }
+      .warn {
+        color: var(--warn);
+      }
+      .bad {
+        color: var(--bad);
+      }
+      .note {
+        background: var(--warn-soft);
+        border: 1px solid color-mix(in srgb, var(--warn) 30%, transparent);
+        border-radius: 12px;
+        padding: 14px 16px;
+        margin-top: 12px;
+      }
+      .links {
+        display: grid;
+        gap: 8px;
+      }
+      a {
+        color: var(--accent);
+        text-decoration: none;
+        border-bottom: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+        overflow-wrap: anywhere;
+      }
+      a:hover,
+      a:focus-visible {
+        color: var(--ink);
+        border-bottom-color: var(--ink);
+      }
+      a:focus-visible {
+        outline: 2.4px solid var(--accent);
+        outline-offset: 3px;
+        border-radius: 3px;
+      }
+      code {
+        font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+        font-size: 0.86em;
+        direction: ltr;
+        unicode-bidi: embed;
+        background: color-mix(in srgb, var(--ink) 7%, transparent);
+        padding: 1px 5px;
+        border-radius: 5px;
+      }
+      .grid2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 14px;
+      }
+      footer {
+        color: var(--muted);
+        font-size: 0.8rem;
+        text-align: center;
+      }
+      @media (max-width: 480px) {
+        th.opt,
+        td.opt {
+          display: none;
+        }
+        body {
+          padding-inline: 12px;
+        }
+        section {
+          padding: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <span class="meta">ممیزی پنجم · ۱۵ آذر ۱۴۰۵ · نسخهٔ زندهٔ <code>24da21a</code></span>
+        <h1>رادار ترند — یک گزارش، همهٔ چیزها</h1>
+        <p>
+          این تنها خروجی ممیزی است: نمره، جدول چهارده محور با شاهد اجراشده، باگ‌هایی که همین پاس بسته شد،
+          چیزهایی که هنوز نشده، و همهٔ لینک‌ها در یک صفحه.
+        </p>
+        <p class="meta">
+          هر عدد این صفحه در همین پاس اندازه‌گیری شد: تست‌ها، lint، type-check، کنتراست، API زنده و مرورگر.
+          هیچ ردیف بدون شاهد نمره نگرفت.
+        </p>
+      </header>
+
+      <section>
+        <div class="scores">
+          <div class="big lead">
+            <b>۸۲.۰۲</b>
+            <span>نمرهٔ واقعی از ۱۰۰ · جمع وزن‌دار ۸۲۰.۲</span>
+          </div>
+          <div class="big">
+            <b>۸۸.۳۱</b>
+            <span>سقف ممکن با کامل‌شدن چهار ردیف عملیاتی</span>
+          </div>
+          <div class="big">
+            <b>۱۲۹.۸</b>
+            <span>فاصلهٔ وزن‌دار تا هدف ۹۵</span>
+          </div>
+          <div class="big">
+            <b>۲۲۸</b>
+            <span>تست سبز · پوشش ۸۳٪ (۳۶۲۷/۶۳۳)</span>
+          </div>
+        </div>
+        <div class="note">
+          <strong>عدد قبلی ۹۱.۴۱ غلط بود.</strong> همان شواهد با وزن یکدست ۸۲.۰۲ می‌دهد. ۹۵ با این معماری
+          شاهدپذیر نیست: برای رسیدن به آن، ده ردیف دیگر هم باید تقریباً کامل شوند.
+        </div>
+      </section>
+
+      <section>
+        <h2>جدول چهارده محور (وزن‌ها = ۱۰۰)</h2>
+        <p class="why">جمع وزن‌دار: ۸۲۰.۲ ÷ ۱۰۰ × ۱۰ = ۸۲.۰۲ — بدون گرد کردن.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>محور</th>
+              <th class="opt">وزن</th>
+              <th>نمره</th>
+              <th class="opt">شاهد همین پاس</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>معماری و تفکیک لایه‌ها</td>
+              <td class="n opt">۷</td>
+              <td class="n">۸.۵<span class="bar"><i style="width: 85%"></i></span></td>
+              <td class="why opt">
+                <code>collectors/ engine/ delivery/ api/</code> جدا، صفر وابستگی زمان اجرا؛ ولی
+                <code>app.js</code> تک‌فایل ۱۷۶۱ خطی و سرور ۵۷۱ خطی
+              </td>
+            </tr>
+            <tr>
+              <td>کیفیت کد و تست</td>
+              <td class="n opt">۱۰</td>
+              <td class="n">۸.۲<span class="bar"><i style="width: 82%"></i></span></td>
+              <td class="why opt">
+                ۲۲۸ تست سبز، پوشش ۸۳٪، <code>ruff</code> روی ۵۸ فایل و <code>mypy</code> روی ۳۵ فایل پاک؛
+                هنوز صفر تست برای JavaScript، <code>runner</code> ۵۵٪، <code>server</code> ۷۶٪
+              </td>
+            </tr>
+            <tr>
+              <td>سلامت منابع</td>
+              <td class="n opt">۹</td>
+              <td class="n">۸.۶<span class="bar"><i style="width: 86%"></i></span></td>
+              <td class="why opt">
+                ۱۱ منبع، ۹ تازه، ۲ کهنه، ۰ مسدود؛ وضعیت بین ران‌های همان روز نوسان دارد
+              </td>
+            </tr>
+            <tr>
+              <td>Telegram / YouTube / Reddit</td>
+              <td class="n opt">۵</td>
+              <td class="n">۹.۰<span class="bar"><i style="width: 90%"></i></span></td>
+              <td class="why opt">هر سه سالم؛ ردیت ۰.۲h، تلگرام ۲.۸h، یوتیوب ۳۵.۵h</td>
+            </tr>
+            <tr>
+              <td>X / Instagram / LinkedIn</td>
+              <td class="n opt">۷</td>
+              <td class="n">۷.۲<span class="bar"><i style="width: 72%"></i></span></td>
+              <td class="why opt">
+                X تازه؛ لینکدین ۵۰.۶h و اینستاگرام ۱۸۶.۳h کهنه — دو سوم مسیر اجتماعی مرده
+              </td>
+            </tr>
+            <tr>
+              <td>خوشه‌بندی موضوع</td>
+              <td class="n opt">۸</td>
+              <td class="n">۸.۲<span class="bar"><i style="width: 82%"></i></span></td>
+              <td class="why opt">۸ موضوع از ۲٬۵۶۴ آیتم، نمونه‌ها منسجم؛ هیچ متریک purity محاسبه نشده</td>
+            </tr>
+            <tr>
+              <td>امتیاز ترند و شاهد</td>
+              <td class="n opt">۶</td>
+              <td class="n">۷.۴<span class="bar"><i style="width: 74%"></i></span></td>
+              <td class="why opt">
+                ۴ موضوع از ۸ فقط یک شاهد دارند برای «۲ پست»؛ نسبت شاهد/پست ۵۹٪؛ مارک‌داون خام در شاهد
+              </td>
+            </tr>
+            <tr>
+              <td>ایده‌پردازی</td>
+              <td class="n opt">۹</td>
+              <td class="n">۸.۷<span class="bar"><i style="width: 87%"></i></span></td>
+              <td class="why opt">۲۴ ایده = ۸×۳، فارسی پاک، صفر عنوان تکراری، سه زاویهٔ واقعاً متفاوت</td>
+            </tr>
+            <tr>
+              <td>تطبیق با پلتفرم</td>
+              <td class="n opt">۵</td>
+              <td class="n">۸.۰<span class="bar"><i style="width: 80%"></i></span></td>
+              <td class="why opt">محدودیت‌ها تست‌شده؛ تلگرام صفر ایده دارد در حالی که استودیو پیشنهادش می‌دهد</td>
+            </tr>
+            <tr>
+              <td>دیجست و داشبورد</td>
+              <td class="n opt">۷</td>
+              <td class="n">۸.۶<span class="bar"><i style="width: 86%"></i></span></td>
+              <td class="why opt">
+                روی زنده: ۸ موضوع، ۳ انتخاب، ۲٬۵۶۴ آیتم، همهٔ ۸ برچسب فارسی، صفر placeholder؛ تنظیمات
+                «۹ از ۱۱ · ۲ کهنه»؛ اطمینان «متوسط» روی انتخاب‌ها هنوز با <code>confidence: low</code> ناسازگار است
+              </td>
+            </tr>
+            <tr>
+              <td>اپ موبایل (PWA)</td>
+              <td class="n opt">۱۱</td>
+              <td class="n">۹.۱<span class="bar"><i style="width: 91%"></i></span></td>
+              <td class="why opt">
+                ۳۲۰/۳۷۵/۷۶۸/۱۴۴۰ بدون سرریز، فونت ≥۱۲px، ۱۶/۱۶ جفت رنگ ≥ AA، RTL، تم روز/شب،
+                OG/canonical روی زنده؛ سه هدف لمسی زیر ۴۴px باقی است
+              </td>
+            </tr>
+            <tr>
+              <td>استقرار و زمان‌بندی</td>
+              <td class="n opt">۷</td>
+              <td class="n">۷.۹<span class="bar"><i style="width: 79%"></i></span></td>
+              <td class="why opt">
+                ران <code>push</code> روی <code>24da21a</code> با deploy و smoke سبز؛ کران‌ها ۸ تا ۱۰ ساعت دیر می‌رسند
+              </td>
+            </tr>
+            <tr>
+              <td>امنیت و حریم خصوصی</td>
+              <td class="n opt">۵</td>
+              <td class="n">۷.۶<span class="bar"><i style="width: 76%"></i></span></td>
+              <td class="why opt">
+                CSP متا، Origin-check، توکن، سقف ۳۰ نوشتن/دقیقه؛ هدرهای زنده غایب و <code>_headers</code> روی
+                Pages بی‌اثر
+              </td>
+            </tr>
+            <tr>
+              <td>حلقهٔ بازخورد</td>
+              <td class="n opt">۴</td>
+              <td class="n">۶.۰<span class="bar"><i style="width: 60%"></i></span></td>
+              <td class="why opt">زنجیره تست‌شده؛ <code>samples=0</code>، <code>ratings=0</code>، کالیبراسیون خاموش</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>در همین پاس چه بسته شد</h2>
+        <ul>
+          <li>
+            <span class="tag ok">رفع شد</span><strong>تناقض سلامت:</strong> تنظیمات «۱۱ از ۱۱ سالم» می‌گفت و تب
+            منابع همان دو منبع را «کهنه». ریشه: <code>renderSettings</code> فقط <code>status === "healthy"</code> را
+            می‌شمرد. حالا <code>fresh</code> هم شرط است و روی زنده «۹ از ۱۱ · ۲ کهنه» دیده می‌شود.
+          </li>
+          <li>
+            <span class="tag ok">رفع شد</span><strong>دروازهٔ برچسب:</strong> گیت انتشار فقط «خالی نبودن» را
+            می‌سنجید. حالا حداقل فارسی، بالانس گیومه و سهم لاتین را چک می‌کند — و اولین ران را قرمز کرد
+            (<code>47658472057</code>) چون دو برچسب واقعاً خراب بودند.
+          </li>
+          <li>
+            <span class="tag ok">رفع شد</span><strong>برچسب خراب در مبدأ:</strong> عنوان مدل، نقل‌قول لاتین و
+            اسکافولد قالب (<code>اگر می‌خواهی از موج «X»…</code>) دیگر به‌عنوان تیتر منتشر نمی‌شود؛ اگر هیچ
+            برچسب فارسی نماند، placeholder صادق می‌نشیند که هرگز در کش ذخیره نمی‌شود.
+          </li>
+          <li>
+            <span class="tag ok">رفع شد</span><strong>جاب هشدار خودش خراب بود:</strong> <code>gh label create</code>
+            بدون <code>--repo</code> اجرا می‌شد و جاب checkout ندارد؛ پس outage هیچ‌وقت issue باز نمی‌کرد. اصلاح شد.
+          </li>
+          <li>
+            <span class="tag ok">رفع شد</span><strong>سرویس‌ورکر:</strong> نسخهٔ بدون کوئری را precache می‌کرد
+            ولی صفحه <code>?v=</code> می‌خواست. حالا <code>tp-shell-v9</code> با
+            <code>app.js?v=10</code> و <code>style.css?v=5</code> هم‌خوان است.
+          </li>
+          <li>
+            <span class="tag ok">رفع شد</span><strong>پیش‌نمایش لینک:</strong> <code>og:title</code>،
+            <code>og:image</code>، <code>twitter:card</code> و <code>canonical</code> اضافه و روی زنده تأیید شد.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>یک ادعای خودم را پس گرفتم</h2>
+        <p>
+          قبلاً نوشتم «کران گیت‌هاب در دو روز صفر شلیک کرد». غلط بود. شاهد:
+          ران‌های <code>schedule</code> با شناسهٔ <code>47657802545</code> (۱۳:۵۵Z) و
+          <code>47663998042</code> (۱۴:۵۸Z) برای کران‌های ۰۳:۰۰/۰۴:۴۰/۰۶:۰۰ UTC اجرا شدند؛ یعنی
+          <strong>۸ تا ۱۰ ساعت دیر</strong>. هر دو هم درست no-op شدند چون <code>push</code> زودتر منتشر کرده بود.
+        </p>
+        <p class="why">
+          نتیجه: مشکل «کران مرده» نیست، «کران دیر» است — دیجست صبح سر وقت روی سایت نیست.
+        </p>
+      </section>
+
+      <section>
+        <h2>تأیید زنده (نسخهٔ 24da21a)</h2>
+        <div class="grid2">
+          <ul>
+            <li><span class="tag ok">۲۰۰</span>سایت، <code>api/digest</code>، <code>api/build</code> هر سه پاسخ دادند</li>
+            <li><span class="tag ok">۸/۸</span>برچسب موضوع فارسی، صفر placeholder</li>
+            <li><span class="tag ok">۳</span>انتخاب از سه پلتفرم، ۲٬۵۶۴ آیتم در پنجره</li>
+            <li><span class="tag ok">۹/۱۱</span>منبع سالم، ۲ کهنه — و همین در تنظیمات دیده می‌شود</li>
+          </ul>
+          <ul>
+            <li><span class="tag ok">SPA</span>OG و canonical و مانیفست سالم</li>
+            <li><span class="tag ok">v9</span>پیش‌کش نسخه‌دار سرویس‌ورکر</li>
+            <li><span class="tag ok">سبز</span>ران <code>47665808386</code>: build + deploy + smoke</li>
+            <li><span class="tag ok">AA</span>۱۶/۱۶ جفت رنگ در دو تم، RTL و <code>lang=fa</code></li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>باقی‌مانده‌های واقعی</h2>
+        <ul>
+          <li><span class="tag bad">باز</span>صفر تست خودکار برای ۱٬۷۶۱ خط JavaScript (بدون <code>package.json</code>)</li>
+          <li><span class="tag bad">باز</span>۴ موضوع از ۸ فقط یک شاهد برای «۲ پست» نشان می‌دهند</li>
+          <li><span class="tag bad">باز</span>سه هدف لمسی زیر ۴۴px: «منبع» ۴۸×۳۲، «ساخت متن» ۸۸×۴۰، برند ۴۳×۲۱</li>
+          <li><span class="tag warn">داده</span>بازخورد صفر: <code>samples=0</code>، <code>ratings=0</code>، کالیبراسیون خاموش</li>
+          <li><span class="tag warn">منبع</span>اینستاگرام ۱۸۶ ساعت و لینکدین ۵۰ ساعت کهنه</li>
+          <li><span class="tag warn">میزبان</span>روی Pages هدر CSP/XFO/nosniff واقعی وجود ندارد؛ <code>_headers</code> بی‌اثر است</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>ترتیب فیکس تا بالاترین نمرهٔ ممکن</h2>
+        <ul>
+          <li><strong>۱.</strong> انتشار سر وقت: trigger مستقل که ساعت ۰۶:۳۰ تهران <code>dispatch_stale.py</code> را بزند.</li>
+          <li><strong>۲.</strong> تست JavaScript برای <code>translatePost</code>، <code>parseComposed</code>، <code>runCompose</code> و رندر تب‌ها.</li>
+          <li><strong>۳.</strong> شاهد: نمایش همهٔ پست‌های موضوع یا برچسب صادق‌تر «۱ شاهد از ۲ پست».</li>
+          <li><strong>۴.</strong> بازخورد واقعی: چند ردیف متریک → <code>feedback --file</code> → <code>calibrate</code>.</li>
+          <li><strong>۵.</strong> منابع: آینهٔ تازه برای اینستاگرام و لینکدین.</li>
+          <li><strong>۶.</strong> UI: سه هدف لمسی زیر ۴۴px و اطمینان انتخاب‌ها تا کالیبراسیون واقعی.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>همهٔ لینک‌ها</h2>
+        <div class="links">
+          <a href="https://mk18dev.github.io/trendpilot/">سایت زنده — رادار ترند</a>
+          <a href="https://mk18dev.github.io/trendpilot/#settings">تب تنظیمات (شمارش «۹ از ۱۱ · ۲ کهنه»)</a>
+          <a href="https://mk18dev.github.io/trendpilot/api/build">نسخهٔ منتشرشده — api/build</a>
+          <a href="https://github.com/mk18dev/trendpilot/blob/main/SCORECARD.md">کارنامه — SCORECARD.md</a>
+          <a href="https://github.com/mk18dev/trendpilot/commit/449802c">commit 449802c — کارنامهٔ صادق، دروازه، سلامت، متا، سرویس‌ورکر</a>
+          <a href="https://github.com/mk18dev/trendpilot/commit/429216a">commit 429216a — پاک‌سازی برچسب در مبدأ و تعمیر جاب هشدار</a>
+          <a href="https://github.com/mk18dev/trendpilot/commit/24da21a">commit 24da21a — اسکافولد قالب دیگر تیتر نمی‌شود</a>
+          <a href="https://github.com/mk18dev/trendpilot/commit/93bf67c">commit 93bf67c — کارنامهٔ ۸۲.۰۲</a>
+          <a href="https://github.com/mk18dev/trendpilot/actions/runs/47665808386">ران سبز انتشار — build + deploy + smoke</a>
+          <a href="https://github.com/mk18dev/trendpilot/actions/runs/47658472057">رانی که دروازهٔ تازه قرمزش کرد</a>
+        </div>
+      </section>
+
+      <section>
+        <h2>تأیید نشده</h2>
+        <ul>
+          <li>آفلاین واقعی (شبکه را قطع نکردم) و نصب PWA روی گوشی واقعی.</li>
+          <li>Safari و Firefox واقعی؛ تست مرورگر فقط Chromium.</li>
+          <li>Lighthouse رسمی؛ فقط TTFB ۹۱۱ms و DCL ۲.۱s در مرورگر.</li>
+          <li>کیفیت مدل در حجم بالا — هیچ مجموعهٔ ارزیابی یا نمونهٔ داوری‌شده وجود ندارد.</li>
+          <li>تنظیمات Pages و branch protection، بدون دسترسی احراز‌شده.</li>
+        </ul>
+      </section>
+
+      <footer>
+        رادار ترند · گزارش واحد ممیزی · ۱۵ آذر ۱۴۰۵ · نسخهٔ <code>24da21a</code>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -255,6 +255,7 @@ class StaticSiteBuildTests(unittest.TestCase):
                     "style.css",
                     "sw.js",
                     "manifest.webmanifest",
+                    "report.html",
                     "api/digest",
                     "api/feeds",
                     "api/feed/x",
