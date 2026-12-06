@@ -378,6 +378,18 @@ class IdeaTests(unittest.TestCase):
         self.assertEqual(headline.count("«"), headline.count("»"), headline)
         self.assertLessEqual(len(headline), 68)
 
+    def test_a_template_scaffold_is_not_a_heading(self):
+        """`اگر می‌خواهی از موج «X» استفاده کنی…` is scaffolding, not a title."""
+        from trendpilot.pipeline import persian_headline
+
+        self.assertEqual(
+            persian_headline(
+                "اگر می‌خواهی از موج «AI boom is pricing us out of local AI» استفاده کنی، "
+                "این ۵ کار را به همین ترتیب انجام بده:"
+            ),
+            "",
+        )
+
 
 class EvidenceTests(unittest.TestCase):
     def test_same_story_from_many_outlets_is_one_evidence_row(self):
