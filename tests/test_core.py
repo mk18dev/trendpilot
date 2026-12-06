@@ -349,6 +349,35 @@ class IdeaTests(unittest.TestCase):
         # The full version token survives; the heading did not stop at "2.".
         self.assertIn("Kvark-Sparkle-2.0-35B-A3B", headline)
 
+    def test_a_half_english_model_title_is_dropped_not_truncated(self):
+        """The exact label that turned the 2026-12-06 publish red."""
+        from trendpilot.pipeline import persian_headline
+
+        headline = persian_headline(
+            "دربارهٔ آیندهٔ مدل‌ها چه می‌دانیم",
+            "? ???? ?? ?????? «Google rushed to replace the P-256 key",
+        )
+        self.assertTrue(headline)
+        self.assertNotIn("Google", headline)
+        self.assertEqual(headline.count("«"), headline.count("»"), headline)
+
+    def test_a_persian_title_is_kept_whole(self):
+        from trendpilot.pipeline import persian_headline
+
+        title = "رزومهٔ درخشان، تجربهٔ صنعتی صفر"
+        self.assertEqual(persian_headline("قلاب", title), title)
+
+    def test_a_hook_that_opens_a_quote_is_closed_at_a_word_boundary(self):
+        from trendpilot.pipeline import persian_headline
+
+        headline = persian_headline(
+            "چرا کروم کلیدش را عوض کرد؟ «Google rushed to replace the P-256 key in Chrome",
+            "",
+        )
+        self.assertTrue(headline)
+        self.assertEqual(headline.count("«"), headline.count("»"), headline)
+        self.assertLessEqual(len(headline), 68)
+
 
 class EvidenceTests(unittest.TestCase):
     def test_same_story_from_many_outlets_is_one_evidence_row(self):

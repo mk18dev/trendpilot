@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import time
 from collections.abc import Callable
 from datetime import datetime
@@ -26,34 +27,71 @@ def _noop(_: str) -> None:
     pass
 
 
+def _latin_share(text: str) -> float:
+    letters = [ch for ch in text if ch.isalpha()]
+    if not letters:
+        return 0.0
+    return sum(1 for ch in letters if "a" <= ch.lower() <= "z") / len(letters)
+
+
+def _clip(text: str, limit: int) -> str:
+    """Cut at a word boundary without leaving an unbalanced quote behind.
+
+    A model title like ``چرا کروم کلیدش را عوض کرد؟ «Google rushed to replace
+    the P-256 key`` fits 68 chars only after the guillemet, so the naive
+    truncation published a heading that opened a quote and never closed it.
+    """
+    text = " ".join(text.split())
+    for opener, closer in (("«", "»"), ("(", ")")):
+        if text.count(opener) > text.count(closer):
+            text = text[: text.rfind(opener)]
+    text = " ".join(text.split())
+    if len(text) > limit:
+        text = text[:limit].rsplit(" ", 1)[0]
+    return re.sub(r"[ ،؛:—–\-…«(]+$", "", text)
+
+
+def _clean_label(text: str) -> str:
+    """A label worth showing, or "" when the text is not really Persian."""
+    text = " ".join((text or "").split())
+    if len(text) < 6:
+        return ""
+    if len(ideas_mod.ARABIC_SCRIPT.findall(text)) < 3:
+        return ""
+    if _latin_share(text) > 0.4:
+        return ""
+    if text.count("«") > text.count("»") or text.count("(") > text.count(")"):
+        text = _clip(text, 10_000)
+    return text
+
+
 def persian_headline(hook: str, title: str = "", limit: int = 68) -> str:
     """A short Persian label for a topic.
 
-    The model's explicit title wins. Otherwise the idea's first line is already
-    Persian and specific, so it is cut at a sentence end (or a word boundary)
-    instead of showing the raw English headline.
+    The model's explicit title wins — but only when it is actually Persian.
+    A mixed title is dropped instead of clipped, because the clipped tail is
+    an English headline: that is how ``امروز «I will not promote | Have a…``
+    reached the page. The idea's hook is the Persian fallback.
 
     A "." ends a sentence only when whitespace follows it. Without that rule a
     hook naming ``Kvark-Sparkle-2.0`` or a domain was sliced at the dot and the
     heading became "… درباره Kvark-Sparkle-2." — broken, and invisible until the
     rendered digest was read.
     """
-    text = " ".join((title or "").split())
-    if text:
-        return text[:limit].rsplit(" ", 1)[0] if len(text) > limit else text
+    label = _clean_label(title or "")
+    if label:
+        return _clip(label, limit)
     text = " ".join((hook or "").split())
     if not text:
         return ""
     for mark in ("؟", "?", "!", "…"):
         at = text.find(mark)
         if 8 <= at <= limit:
-            return text[: at + 1]
+            return _clean_label(text[: at + 1])[:limit]
     dot = text.find(". ")
     if 8 <= dot <= limit:
-        return text[:dot]
-    if len(text) > limit:
-        text = text[:limit].rsplit(" ", 1)[0]
-    return text.rstrip(" ،؛:—–-…")
+        return _clean_label(text[:dot])[:limit]
+    return _clean_label(_clip(text, limit))
 
 
 def register_sources(cfg: Config, conn) -> None:
@@ -216,7 +254,9 @@ def analyze(cfg: Config, conn, day: str | None = None, log: Logger = _noop) -> d
     for topic in topics:
         if topic.key in titles:
             continue
-        label = cached.get(cache_key.get(topic.key, ""), "")
+        # The cache is written by older code too, so a label that would fail
+        # the publish gate must not be resurrected from it.
+        label = _clean_label(cached.get(cache_key.get(topic.key, ""), ""))
         if label and _persian(label):
             titles[topic.key] = label
 
@@ -226,13 +266,28 @@ def analyze(cfg: Config, conn, day: str | None = None, log: Logger = _noop) -> d
         label = _label(idea)
         if label:
             titles[idea.topic_key] = label
+    # Last resort: when nothing on a topic produced a Persian line (offline
+    # demo, or a model that answered in English only) the topic still needs a
+    # heading a Persian reader can scan. An empty <h2> is worse than an honest
+    # placeholder, and this label must never be frozen into the cache.
+    placeholder_keys: set[str] = set()
+    for n, topic in enumerate((t for t in topics if not titles.get(t.key)), 1):
+        titles[topic.key] = f"موضوع داغ امروز · {n}"
+        placeholder_keys.add(topic.key)
     for topic in topics:
         label = titles.get(topic.key, "")
         key = cache_key.get(topic.key, "")
         # Only a heading the model actually wrote in Persian is worth keeping:
         # the quoted-English fallback must not be frozen into the cache, or one
         # rate-limited run would own that topic's name for good.
-        if label and key and "«" not in label and _persian(label) and label != cached.get(key):
+        if (
+            label
+            and key
+            and topic.key not in placeholder_keys
+            and "«" not in label
+            and _persian(label)
+            and label != cached.get(key)
+        ):
             database.save_translation(conn, key, label, "ideas")
 
     idea_payloads = [idea.as_dict() for idea in ideas]

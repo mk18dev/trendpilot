@@ -141,7 +141,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh label create digest-failure --color B60205 --description "the daily digest did not publish" --force
+          # Every gh call needs the repo: the alert job has no checkout, so
+          # without --repo gh exits 1 and the outage notification never opens.
+          gh label create digest-failure --repo "$GITHUB_REPOSITORY" --color B60205 --description "the daily digest did not publish" --force
           open=$(gh issue list --repo "$GITHUB_REPOSITORY" --label digest-failure --state open --json number --jq 'length')
           if [ "$open" = "0" ]; then
             gh issue create --repo "$GITHUB_REPOSITORY" \
