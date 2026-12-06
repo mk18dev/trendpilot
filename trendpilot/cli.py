@@ -160,10 +160,15 @@ def cmd_feedback(args) -> int:
     cfg = load()
     conn = database.init(cfg.db_path)
     try:
+        if getattr(args, "stats", False):
+            _out(json.dumps(database.feedback_stats(conn), ensure_ascii=False))
+            return 0
+        if getattr(args, "csv", None):
+            return _import_csv(conn, Path(args.csv))
         if getattr(args, "file", None):
             return _import_feedback(conn, Path(args.file))
         if not args.platform:
-            _out("--platform is required unless --file is given")
+            _out("--platform is required unless --file/--csv/--stats is given")
             return 2
         conn.execute(
             """INSERT INTO feedback(idea_id, platform, posted_at, impressions,
@@ -213,18 +218,30 @@ def _import_feedback(conn, path: Path) -> int:
         ).fetchone()
         if existing:
             continue
+        # Attribution is what makes a metric teach the ranker. A row that names
+        # its idea is trusted; otherwise the permalink is matched against the
+        # publish log, because that is where the idea id actually lives.
+        idea_id = row.get("idea_id")
+        if not idea_id:
+            url = str(row.get("url") or row.get("note") or "").strip()
+            if url:
+                found = conn.execute(
+                    "SELECT idea_id FROM published WHERE url=? AND idea_id IS NOT NULL LIMIT 1",
+                    (url,),
+                ).fetchone()
+                idea_id = int(found["idea_id"]) if found else None
         conn.execute(
             """INSERT INTO feedback(idea_id, platform, posted_at, impressions,
                likes, comments, shares, note) VALUES(?,?,?,?,?,?,?,?)""",
             (
-                row.get("idea_id"),
+                idea_id,
                 platform,
                 posted_at,
                 impressions,
                 int(row.get("likes") or 0),
                 int(row.get("comments") or 0),
                 int(row.get("shares") or 0),
-                str(row.get("note") or "")[:500],
+                str(row.get("url") or row.get("note") or "")[:500],
             ),
         )
         added_p += 1
@@ -255,6 +272,143 @@ def _import_feedback(conn, path: Path) -> int:
         )
     )
     return 0
+
+
+def _epoch(value) -> int:
+    """A CSV from an analytics export says 2026-12-05 or 05/12/2026."""
+    if value in (None, ""):
+        return int(time.time())
+    text = str(value).strip()
+    if text.isdigit():
+        number = int(text)
+        # Milliseconds from a JS export vs seconds from a shell export.
+        return number // 1000 if number > 10_000_000_000 else number
+    for fmt in ("%Y-%m-%d", "%Y-%m-%d %H:%M", "%Y-%m-%dT%H:%M:%S", "%d/%m/%Y", "%m/%d/%Y"):
+        try:
+            return int(datetime.strptime(text[: len(fmt) + 2], fmt).timestamp())
+        except ValueError:
+            continue
+    return int(time.time())
+
+
+def _import_csv(conn, path: Path) -> int:
+    """Import the metrics table X, Instagram and LinkedIn let you export as CSV.
+
+    This is the door the product was missing: the app only saw performance the
+    user typed by hand. Column names are matched loosely because every network
+    names them differently (impressions/views/plays, likes/reactions).
+    """
+    import csv
+
+    aliases = {
+        "platform": ("platform", "network", "channel"),
+        "posted_at": ("posted_at", "date", "published", "created_at", "time"),
+        "impressions": ("impressions", "views", "plays", "reach", "impressions_total"),
+        "likes": ("likes", "reactions", "favorites", "saves"),
+        "comments": ("comments", "replies"),
+        "shares": ("shares", "reposts", "retweets", "shares_total"),
+        "url": ("url", "link", "permalink", "post_url"),
+        "note": ("note", "caption", "title", "text"),
+    }
+
+    def pick(row: dict[str, str], field: str) -> str:
+        lowered = {str(k or "").strip().lower(): v for k, v in row.items()}
+        for name in aliases[field]:
+            if name in lowered and str(lowered[name]).strip():
+                return str(lowered[name]).strip()
+        return ""
+
+    added = 0
+    with path.open(encoding="utf-8-sig", newline="") as handle:
+        for row in csv.DictReader(handle):
+            if not row:
+                continue
+            platform = (pick(row, "platform") or "unknown")[:40]
+            posted_at = _epoch(pick(row, "posted_at"))
+            impressions = int(float(pick(row, "impressions") or 0))
+            likes = int(float(pick(row, "likes") or 0))
+            existing = conn.execute(
+                """SELECT 1 FROM feedback WHERE platform=? AND posted_at=?
+                   AND impressions=? LIMIT 1""",
+                (platform, posted_at, impressions),
+            ).fetchone()
+            if existing:
+                continue
+            conn.execute(
+                """INSERT INTO feedback(idea_id, platform, posted_at, impressions,
+                   likes, comments, shares, note) VALUES(?,?,?,?,?,?,?,?)""",
+                (
+                    None,
+                    platform,
+                    posted_at,
+                    impressions,
+                    likes,
+                    int(float(pick(row, "comments") or 0)),
+                    int(float(pick(row, "shares") or 0)),
+                    (pick(row, "url") or pick(row, "note"))[:500],
+                ),
+            )
+            added += 1
+    _out(json.dumps({"ok": True, "csv_rows": added, **database.feedback_stats(conn)}))
+    return 0
+
+
+def cmd_calibrate(args) -> int:
+    """Show what the ranker learned, and what it would tell each format.
+
+    `feedback --stats` answered "is there data?". This answers "does the data
+    change anything?": the lift per platform and format, the confidence it buys,
+    and the minimum it needs. Without this the operator cannot tell a calibrated
+    ranker from a heuristic one that happens to have rows.
+    """
+    from .engine import ranker as ranker_mod
+
+    cfg = load()
+    conn = database.init(cfg.db_path)
+    try:
+        calibration = ranker_mod.calibrate(conn)
+        stats = database.feedback_stats(conn)
+        samples = int(calibration.get("samples") or 0)
+        payload = {
+            "samples": samples,
+            "metric": calibration.get("metric"),
+            "median": calibration.get("median"),
+            "confidence": ranker_mod.confidence_for(samples),
+            "needs_more_for_medium": max(0, 5 - samples),
+            "needs_more_for_high": max(0, 20 - samples),
+            "platforms": calibration.get("platforms") or {},
+            "formats": calibration.get("formats") or {},
+            "realtime": stats,
+        }
+        _out(json.dumps(payload, ensure_ascii=False, indent=2 if args.pretty else None))
+        return 0
+    finally:
+        conn.close()
+
+
+def cmd_publish(args) -> int:
+    """One line that turns a published post into attributable data."""
+    cfg = load()
+    conn = database.init(cfg.db_path)
+    try:
+        if args.list:
+            _out(json.dumps(database.list_published(conn, args.limit), ensure_ascii=False))
+            return 0
+        if not args.platform:
+            _out("--platform is required (or --list)")
+            return 2
+        publish_id = database.record_publish(
+            conn,
+            platform=args.platform,
+            url=args.url,
+            note=args.note,
+            idea_id=args.idea_id,
+            posted_at=args.posted_at or None,
+        )
+        _out(json.dumps({"ok": True, "id": publish_id, **database.feedback_stats(conn)}))
+        return 0
+    finally:
+        conn.close()
 
 
 def cmd_demo(args) -> int:
@@ -360,7 +514,27 @@ def build_parser() -> argparse.ArgumentParser:
     feedback.add_argument(
         "--file", default="", help="import the JSON exported by the app (ratings + performance)"
     )
+    feedback.add_argument(
+        "--csv", default="", help="import a metrics export (platform,date,impressions,likes,...)"
+    )
+    feedback.add_argument(
+        "--stats", action="store_true", help="how much real signal exists and whether it calibrates"
+    )
     feedback.set_defaults(func=cmd_feedback)
+
+    publish = sub.add_parser("publish", help="log a published idea so metrics can be attributed")
+    publish.add_argument("--idea-id", type=int, default=None)
+    publish.add_argument("--platform", default="")
+    publish.add_argument("--url", default="")
+    publish.add_argument("--note", default="")
+    publish.add_argument("--posted-at", type=int, default=0)
+    publish.add_argument("--list", action="store_true")
+    publish.add_argument("--limit", type=int, default=20)
+    publish.set_defaults(func=cmd_publish)
+
+    calibrate = sub.add_parser("calibrate", help="what the ranker learned from real posts")
+    calibrate.add_argument("--pretty", action="store_true")
+    calibrate.set_defaults(func=cmd_calibrate)
 
     demo = sub.add_parser("demo", help="seed sample data and render a digest offline")
     demo.set_defaults(func=cmd_demo)

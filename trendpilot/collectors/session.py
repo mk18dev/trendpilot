@@ -17,6 +17,7 @@ import time
 from typing import Any
 
 from ..models import RawItem
+from ..util import short_hash
 from .base import Collector, Context
 
 
@@ -98,7 +99,10 @@ def rows_to_items(platform: str, source_key: str, rows: list[dict[str, Any]]) ->
         out.append(
             RawItem(
                 platform=platform,
-                external_id=str(row.get("id") or row.get("url") or ""),
+                # Two different posts with neither id nor url both got "", and
+                # the dedupe key then merged them into one. A content hash is a
+                # stable identity for the same post across runs.
+                external_id=str(row.get("id") or row.get("url") or short_hash(text)),
                 source_key=source_key,
                 text=text[:4000],
                 url=row.get("url") or "",

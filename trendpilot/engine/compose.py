@@ -67,6 +67,19 @@ def _clean(text: str) -> str:
     return " ".join(str(text or "").replace("\r", " ").split())
 
 
+_FA_DIGITS = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
+
+
+def _fa_num(value: object) -> str:
+    """Persian digits for anything the model reads as a style example.
+
+    The prompt is the only style guide the model gets: a limit written "280"
+    next to a rule written "۲۸۰" invites the model to answer in Latin digits,
+    and the digest then mixes two numeral systems on one screen.
+    """
+    return str(value).translate(_FA_DIGITS)
+
+
 def llm_ready(cfg: Config) -> bool:
     """Whether compose/translate will try the model at all."""
     return llm.available(cfg)
@@ -98,7 +111,7 @@ def _prompt(payload: dict[str, Any]) -> str:
     return (
         f"یک پست برای {PLATFORM_LABEL.get(platform, platform)} بنویس.\n"
         f"لحن: {TONE_LABEL.get(tone, tone)}. طول: {LENGTH_LABEL.get(length, length)} "
-        f"(سقف {limit} نویسه).\n"
+        f"(سقف {_fa_num(limit)} نویسه).\n"
         f"قاعده‌ی این پلتفرم: {PLATFORM_RULES.get(platform, PLATFORM_RULES['x'])}\n\n"
         "منبع واقعی (تنها چیزی که مجاز به استناد به آن هستی):\n"
         f"- عنوان/متن: {quote}\n"

@@ -21,4 +21,8 @@ jobs:
       - name: Types
         run: python -m mypy trendpilot
       - name: Tests
-        run: python -m pytest -q --cov=trendpilot --cov-fail-under=68
+        run: python -m pytest -q --cov=trendpilot --cov-fail-under=78
+      # The palette lives in CSS, so no test can import it: this reads the
+      # shipped file and fails on a pair below WCAG AA in either theme.
+      - name: Contrast audit
+        run: python scripts/a11y_audit.py

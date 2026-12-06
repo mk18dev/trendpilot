@@ -18,65 +18,65 @@
 }
 
 :root {
-  --bg: #f4f1ea;
-  --bg-2: #ece7dd;
-  --ink: #14120f;
-  --ink-2: #4c463c;
-  --muted: #7b7468;
-  --faint: #a49c8e;
-  --line: #e2dbcc;
-  --line-soft: #ece6da;
-  --card: #fffdf8;
-  --accent: #e23e1f;
-  --accent-ink: #fff8f4;
-  --accent-2: #1b47ff;
-  --ok: #2e7d57;
-  --warn: #a8700c;
-  --glass: rgba(255, 253, 248, 0.74);
-  --shadow-lg: 0 30px 70px -34px rgba(35, 30, 20, 0.4);
-  --shadow-sm: 0 2px 10px -4px rgba(35, 30, 20, 0.18);
-  --p-x: #14120f;
+  --bg: #eef2f1;
+  --bg-2: #e3e9e7;
+  --ink: #0c1614;
+  --ink-2: #33443f;
+  --muted: #56665f;
+  --faint: #5f6f68;
+  --line: #d3ddd9;
+  --line-soft: #e0e8e5;
+  --card: #fbfdfc;
+  --accent: #0e7c6b;
+  --accent-ink: #f0fffb;
+  --accent-2: #3a4bd0;
+  --ok: #1f7a52;
+  --warn: #8a5a00;
+  --glass: rgba(251, 253, 252, 0.74);
+  --shadow-lg: 0 30px 70px -34px rgba(8, 28, 24, 0.38);
+  --shadow-sm: 0 2px 10px -4px rgba(8, 28, 24, 0.18);
+  --p-x: #0c1614;
   --p-linkedin: #0a5c8a;
   --p-instagram: #a12d63;
   --p-telegram: #1e6fa8;
   --p-youtube: #ad2b21;
-  --p-reddit: #b4551c;
-  --p-hackernews: #a05517;
-  --p-github: #44384a;
-  --p-google_news: #4a4f57;
+  --p-reddit: #6d4bd8;
+  --p-hackernews: #8a4bd0;
+  --p-github: #3f4a63;
+  --p-google_news: #43566b;
   --p-google_trends: #0f5c4d;
-  --p-rss: #8a5a12;
+  --p-rss: #b23a6a;
 }
 
 [data-theme="night"] {
-  --bg: #0b0b0d;
-  --bg-2: #121215;
-  --ink: #f3eee4;
-  --ink-2: #cfc7b9;
-  --muted: #918a7d;
-  --faint: #6e675c;
-  --line: rgba(255, 255, 255, 0.1);
+  --bg: #080d0c;
+  --bg-2: #0f1614;
+  --ink: #e9f2ef;
+  --ink-2: #b9c9c4;
+  --muted: #9fb2ac;
+  --faint: #8a9d97;
+  --line: rgba(255, 255, 255, 0.11);
   --line-soft: rgba(255, 255, 255, 0.06);
-  --card: rgba(255, 255, 255, 0.045);
-  --accent: #ff6a45;
-  --accent-ink: #1a0c07;
-  --accent-2: #8090ff;
-  --ok: #6ec08e;
-  --warn: #d8a44d;
-  --glass: rgba(18, 18, 21, 0.72);
-  --shadow-lg: 0 30px 80px -30px rgba(0, 0, 0, 0.7);
-  --shadow-sm: 0 2px 12px -4px rgba(0, 0, 0, 0.5);
-  --p-x: #f3eee4;
+  --card: rgba(255, 255, 255, 0.05);
+  --accent: #2fd4b8;
+  --accent-ink: #05221d;
+  --accent-2: #8ea2ff;
+  --ok: #6ed3a4;
+  --warn: #e6b45f;
+  --glass: rgba(10, 16, 14, 0.72);
+  --shadow-lg: 0 30px 80px -30px rgba(0, 0, 0, 0.72);
+  --shadow-sm: 0 2px 12px -4px rgba(0, 0, 0, 0.55);
+  --p-x: #e9f2ef;
   --p-linkedin: #6fb2da;
   --p-instagram: #de7ba7;
   --p-telegram: #7bb6e0;
   --p-youtube: #e58274;
-  --p-reddit: #e39a63;
-  --p-hackernews: #e0a35e;
+  --p-reddit: #b9a2ff;
+  --p-hackernews: #c9a8ff;
   --p-github: #c2a9c9;
-  --p-google_news: #b7bcc4;
+  --p-google_news: #b7c4d0;
   --p-google_trends: #7cc4b3;
-  --p-rss: #d5ac62;
+  --p-rss: #f08bb2;
 }
 
 * {
@@ -221,7 +221,7 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.12em;
   color: var(--faint);
   text-transform: uppercase;
@@ -291,7 +291,7 @@ a {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.16em;
   color: var(--faint);
   text-transform: uppercase;
@@ -351,11 +351,11 @@ h1.display {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 10.5px;
+  font-size: 12px;
   color: var(--muted);
 }
 .hero-top .num {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--accent);
   letter-spacing: 0.1em;
@@ -369,7 +369,7 @@ h1.display {
   border: 1px solid var(--line);
   border-radius: 999px;
   padding: 3px 9px;
-  font-size: 10px;
+  font-size: 12px;
   color: var(--ink-2);
   background: color-mix(in srgb, var(--card) 70%, transparent);
 }
@@ -421,7 +421,7 @@ h1.display {
 }
 .ring span {
   position: relative;
-  font-size: 8.5px;
+  font-size: 12px;
   color: var(--faint);
   display: block;
   text-align: center;
@@ -432,7 +432,7 @@ h1.display {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  font-size: 10.5px;
+  font-size: 12px;
   color: var(--muted);
 }
 .hero-meta .strong {
@@ -478,7 +478,7 @@ h1.display {
 .btn.sm {
   height: 32px;
   padding: 0 12px;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 /* ---------- stats / bento ---------- */
@@ -507,7 +507,7 @@ h1.display {
 .stat span {
   display: block;
   margin-top: 2px;
-  font-size: 9.5px;
+  font-size: 12px;
   letter-spacing: 0.1em;
   color: var(--faint);
   text-transform: uppercase;
@@ -535,7 +535,7 @@ h1.display {
 }
 .shead h2 i {
   font-style: normal;
-  font-size: 9.5px;
+  font-size: 12px;
   letter-spacing: 0.18em;
   color: var(--faint);
   font-weight: 500;
@@ -543,7 +543,7 @@ h1.display {
   direction: ltr;
 }
 .shead .side {
-  font-size: 10.5px;
+  font-size: 12px;
   color: var(--faint);
 }
 
@@ -587,7 +587,7 @@ h1.display {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 10px;
+  font-size: 12px;
   color: var(--faint);
 }
 .pickcard .rank {
@@ -599,14 +599,14 @@ h1.display {
 .picked-topic {
   display: inline-block;
   margin: 6px 0 0;
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 700;
   color: color-mix(in srgb, var(--hue) 70%, white 30%);
   letter-spacing: 0;
 }
 .hero .picked-topic {
   margin: 10px 0 -2px;
-  font-size: 11px;
+  font-size: 12px;
 }
 .pickcard h3 {
   margin: 8px 0 6px;
@@ -617,7 +617,7 @@ h1.display {
 }
 .pickcard .why {
   margin: 0;
-  font-size: 10.8px;
+  font-size: 12px;
   color: var(--muted);
   line-height: 1.75;
   display: -webkit-box;
@@ -630,7 +630,7 @@ h1.display {
   align-items: center;
   gap: 6px;
   margin-top: 12px;
-  font-size: 9.5px;
+  font-size: 12px;
   color: var(--faint);
   font-variant-numeric: tabular-nums;
 }
@@ -674,7 +674,7 @@ h1.display {
   border-bottom: 0;
 }
 .topic .n {
-  font-size: 10.5px;
+  font-size: 12px;
   color: var(--faint);
   font-variant-numeric: tabular-nums;
   padding-top: 4px;
@@ -694,7 +694,7 @@ h1.display {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 10px;
+  font-size: 12px;
   color: var(--faint);
   flex-wrap: wrap;
 }
@@ -706,7 +706,7 @@ h1.display {
   padding: 0 7px;
   border-radius: 6px;
   border: 1px solid var(--line);
-  font-size: 9.5px;
+  font-size: 12px;
   color: var(--muted);
   background: color-mix(in srgb, var(--card) 60%, transparent);
 }
@@ -725,7 +725,7 @@ h1.display {
 }
 .topic .sc small {
   display: block;
-  font-size: 8.5px;
+  font-size: 12px;
   font-weight: 400;
   color: var(--faint);
   letter-spacing: 0.04em;
@@ -752,7 +752,7 @@ h1.display {
   border: 1px solid var(--line);
   background: var(--card);
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 .filters button.on {
   background: var(--ink);
@@ -776,7 +776,7 @@ h1.display {
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 10px;
+  font-size: 12px;
   color: var(--faint);
 }
 .angle-head .id {
@@ -801,7 +801,7 @@ h1.display {
   flex: 1;
   height: 30px;
   border-radius: 9px;
-  font-size: 10.5px;
+  font-size: 12px;
   color: var(--muted);
   transition: 0.18s;
 }
@@ -820,7 +820,7 @@ h1.display {
 }
 .angle-body {
   margin: 0;
-  font-size: 11.8px;
+  font-size: 12px;
   color: var(--ink-2);
   line-height: 1.9;
 }
@@ -830,7 +830,7 @@ h1.display {
   border-radius: 12px;
   background: color-mix(in srgb, var(--accent) 6%, transparent);
   border: 1px solid color-mix(in srgb, var(--accent) 16%, transparent);
-  font-size: 10.8px;
+  font-size: 12px;
   color: var(--ink-2);
   line-height: 1.8;
 }
@@ -851,7 +851,7 @@ h1.display {
 .angle-foot .btn {
   height: 34px;
   padding: 0 13px;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 /* ---------- feeds grid ---------- */
@@ -901,7 +901,7 @@ h1.display {
   align-items: center;
   gap: 5px;
   margin-top: 2px;
-  font-size: 10px;
+  font-size: 12px;
   color: var(--faint);
 }
 .tile .st {
@@ -948,7 +948,7 @@ h1.display {
 }
 .feed-title p {
   margin: 2px 0 0;
-  font-size: 10.5px;
+  font-size: 12px;
   color: var(--faint);
   display: flex;
   align-items: center;
@@ -986,7 +986,7 @@ h1.display {
   border-radius: 11px;
   display: grid;
   place-items: center;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--bg);
   background: linear-gradient(135deg, var(--hue, var(--accent)), color-mix(in srgb, var(--hue, var(--accent)) 45%, var(--accent-2)));
@@ -1006,12 +1006,12 @@ h1.display {
   max-width: 150px;
 }
 .post-head .who span {
-  font-size: 9.5px;
+  font-size: 12px;
   color: var(--faint);
 }
 .post-head .lang {
   margin-inline-start: auto;
-  font-size: 8.5px;
+  font-size: 12px;
   letter-spacing: 0.12em;
   padding: 2px 6px;
   border-radius: 5px;
@@ -1046,7 +1046,7 @@ h1.display {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.1em;
   color: var(--faint);
   text-transform: uppercase;
@@ -1070,7 +1070,7 @@ h1.display {
   margin-top: 11px;
 }
 .linkbtn {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   color: var(--accent);
   display: inline-flex;
@@ -1078,12 +1078,12 @@ h1.display {
   gap: 3px;
 }
 .post-foot .src {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--faint);
 }
 .post-foot .metric {
   margin-inline-start: auto;
-  font-size: 9.5px;
+  font-size: 12px;
   color: var(--faint);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
@@ -1105,7 +1105,7 @@ h1.display {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 9.5px;
+  font-size: 12px;
   letter-spacing: 0.14em;
   color: var(--faint);
   text-transform: uppercase;
@@ -1132,7 +1132,7 @@ h1.display {
 .sourcecard .quote span {
   display: block;
   margin-top: 4px;
-  font-size: 10.5px;
+  font-size: 12px;
   color: var(--faint);
 }
 
@@ -1147,7 +1147,7 @@ h1.display {
   border-radius: 10px;
   border: 1px solid var(--line);
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   background: transparent;
   transition: 0.15s;
 }
@@ -1171,19 +1171,19 @@ h1.display {
   gap: 8px;
   padding: 11px 14px;
   border-bottom: 1px solid var(--line-soft);
-  font-size: 10px;
+  font-size: 12px;
   color: var(--faint);
 }
 .outhead b {
   color: var(--ink);
   font-weight: 500;
-  font-size: 11px;
+  font-size: 12px;
 }
 .outhead .cnt {
   margin-inline-start: auto;
   font-variant-numeric: tabular-nums;
   direction: ltr;
-  font-size: 9.5px;
+  font-size: 12px;
 }
 .outhead .cnt.over {
   color: var(--accent);
@@ -1228,7 +1228,7 @@ h1.display {
   font-variant-numeric: tabular-nums;
 }
 .note {
-  font-size: 10.8px;
+  font-size: 12px;
   color: var(--faint);
   line-height: 1.9;
   margin: 10px 0 0;
@@ -1283,7 +1283,7 @@ h1.display {
   height: 19px;
 }
 .dock-inner button span {
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.02em;
 }
 .dock-inner button.on {
@@ -1341,7 +1341,7 @@ dialog.sheet::backdrop {
 }
 .sheet-head p {
   margin: 2px 0 0;
-  font-size: 10.5px;
+  font-size: 12px;
   color: var(--faint);
 }
 .sheet-body {
@@ -1394,7 +1394,7 @@ dialog.sheet::backdrop {
   overflow: hidden;
 }
 .sheet-row .txt small {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--faint);
 }
 .sheet-row .tick {
@@ -1411,7 +1411,7 @@ dialog.sheet::backdrop {
   transform: translate(50%, 10px);
   background: var(--ink);
   color: var(--bg);
-  font-size: 11px;
+  font-size: 12px;
   padding: 8px 14px;
   border-radius: 999px;
   opacity: 0;
@@ -1442,7 +1442,7 @@ dialog.sheet::backdrop {
     font-size: 17px;
   }
   .dock-inner button span {
-    font-size: 8px;
+    font-size: 12px;
   }
   .pickcard {
     flex-basis: 84%;
@@ -1510,24 +1510,24 @@ dialog.sheet::backdrop {
 }
 
 .kicker {
-  font-size: 9.5px;
+  font-size: 12px;
   letter-spacing: 0.2em;
 }
 .hero-top .num {
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.16em;
 }
 .heat {
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.08em;
 }
 .topic .n {
-  font-size: 9.5px;
+  font-size: 12px;
   letter-spacing: 0.1em;
   color: var(--faint);
 }
 .angle-head {
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.08em;
 }
 
@@ -1560,7 +1560,7 @@ h1.display {
   color: var(--ink-2);
 }
 .whyline {
-  font-size: 11.5px;
+  font-size: 12px;
   line-height: 1.85;
 }
 .post-text {
@@ -1674,7 +1674,7 @@ h1.display {
   letter-spacing: -0.03em;
 }
 .stat span {
-  font-size: 8.5px;
+  font-size: 12px;
   letter-spacing: 0.16em;
 }
 
@@ -1730,12 +1730,12 @@ h1.display {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  font-size: 10.5px;
+  font-size: 12px;
   color: var(--muted);
 }
 .tk-set b {
   font-family: var(--mono-stack);
-  font-size: 9.5px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--accent);
 }
@@ -1789,7 +1789,7 @@ h1.display {
 }
 .chip {
   font-family: var(--mono-stack);
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.02em;
 }
 
@@ -1922,7 +1922,7 @@ h1.display {
   grid-row: span 2;
 }
 .srccard b {
-  font-size: 10.5px;
+  font-size: 12px;
   font-weight: 500;
   white-space: nowrap;
 }
@@ -1931,7 +1931,7 @@ h1.display {
   align-items: center;
   gap: 4px;
   font-family: var(--mono-stack);
-  font-size: 8.5px;
+  font-size: 12px;
   color: var(--faint);
 }
 .srccard .st {
@@ -1996,7 +1996,7 @@ h1.display {
 }
 .stack .more {
   font-family: var(--mono-stack);
-  font-size: 8px;
+  font-size: 12px;
   color: var(--faint);
   margin-inline-start: 3px;
 }
@@ -2005,7 +2005,7 @@ h1.display {
   display: none;
 }
 .topic .sc small {
-  font-size: 8px;
+  font-size: 12px;
   color: var(--faint);
 }
 
@@ -2013,7 +2013,7 @@ h1.display {
   display: none;
 }
 .topic .sc small {
-  font-size: 8px;
+  font-size: 12px;
   color: var(--faint);
 }
 
@@ -2094,7 +2094,7 @@ h1.display {
   background: color-mix(in srgb, var(--warn, #b4791f) 14%, var(--card));
   border: 1px solid color-mix(in srgb, var(--warn, #b4791f) 34%, transparent);
   color: color-mix(in srgb, var(--warn, #b4791f) 80%, var(--ink));
-  font-size: 11px;
+  font-size: 12px;
   text-align: center;
   opacity: 0;
   transform: translateY(-8px);
@@ -2141,7 +2141,7 @@ h1.display {
 
 .outhead .tag {
   font-family: var(--mono-stack, monospace);
-  font-size: 8.5px;
+  font-size: 12px;
   letter-spacing: .12em;
   padding: 3px 7px;
   border-radius: 999px;
@@ -2194,7 +2194,7 @@ h1.display {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  font-size: 10px;
+  font-size: 12px;
   color: var(--muted);
 }
 .fbgrid input,
@@ -2214,7 +2214,7 @@ h1.display {
 }
 .panel code {
   font-family: ui-monospace, monospace;
-  font-size: 11px;
+  font-size: 12px;
   direction: ltr;
   unicode-bidi: isolate;
   color: var(--ink-2);
@@ -2229,4 +2229,334 @@ h1.display {
 :where(button, a, select, input, [tabindex]):focus-visible {
   outline: 2px solid var(--accent-2);
   outline-offset: 2px;
+}
+
+/* ============================================================
+   Motion + polish layer
+   A small, native motion system: no framework runtime, so the
+   static build stays one request smaller than a React bundle.
+   Every effect is transform/opacity only and is disabled under
+   prefers-reduced-motion.
+   ============================================================ */
+
+:root { color-scheme: light; }
+[data-theme="night"] { color-scheme: dark; }
+
+/* 44px touch targets: the WCAG minimum, not a 34px guess. */
+.icobtn { width: 44px; height: 44px; border-radius: 14px; }
+.top { height: 64px; }
+.offline { inset: 64px 12px auto; }
+.stale { top: 64px; }
+
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 2px;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  z-index: 60;
+  pointer-events: none;
+  transition: transform 0.08s linear;
+  will-change: transform;
+}
+
+/* Freshness, said out loud instead of hidden behind yesterday's date. */
+.stale {
+  position: sticky;
+  z-index: 29;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 14px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--warn) 18%, var(--card));
+  border-bottom: 1px solid color-mix(in srgb, var(--warn) 42%, transparent);
+}
+.stale b { font-weight: 700; color: color-mix(in srgb, var(--warn) 72%, var(--ink)); }
+.stale span { color: var(--ink-2); }
+.digest-stale .stamp .live { background: var(--warn); animation: none; }
+
+.chip.age {
+  color: color-mix(in srgb, var(--warn) 70%, var(--ink));
+  border-color: color-mix(in srgb, var(--warn) 34%, transparent);
+  background: color-mix(in srgb, var(--warn) 10%, transparent);
+}
+
+/* ---------- entrance ---------- */
+.js-anim .reveal {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms);
+  will-change: opacity, transform;
+}
+.js-anim .reveal.in {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+.view.enter { animation: tp-fade 0.32s ease both; }
+
+@keyframes tp-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes tp-rise {
+  from { opacity: 0; transform: translate3d(0, 14px, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes tp-pop {
+  0% { transform: scale(0.82); opacity: 0; }
+  62% { transform: scale(1.08); }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes tp-aurora {
+  0% { transform: translate3d(-3%, 0, 0) scale(1); }
+  50% { transform: translate3d(3%, -2%, 0) scale(1.07); }
+  100% { transform: translate3d(-1%, 2%, 0) scale(1.02); }
+}
+@keyframes tp-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+@keyframes tp-shine {
+  from { background-position: 220% 0; }
+  to { background-position: -120% 0; }
+}
+
+/* Hero aurora: the one loud gradient on the page, now in jade/indigo. */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: -38% -12% auto;
+  height: 118%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(38% 58% at 16% 26%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 72%),
+    radial-gradient(42% 60% at 84% 8%, color-mix(in srgb, var(--accent-2) 24%, transparent), transparent 74%);
+  filter: blur(26px);
+  opacity: 0.6;
+  animation: tp-aurora 19s ease-in-out infinite alternate;
+}
+
+/* The score ring breathes instead of sitting frozen. */
+.ring { animation: tp-pop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s both; }
+.ring::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--accent) 26%, transparent);
+  animation: pulse 3.6s infinite;
+}
+
+/* ---------- interaction ---------- */
+.btn,
+.thumb,
+.seg button,
+.dock button,
+.linkbtn,
+.icobtn,
+.src,
+.tile,
+.pickcard,
+.srccard,
+.angle-card,
+.sheet-row {
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.25s ease;
+}
+.btn:active,
+.thumb:active,
+.seg button:active,
+.dock button:active,
+.linkbtn:active,
+.icobtn:active,
+.sheet-row:active {
+  transform: scale(0.965);
+}
+.btn.accent {
+  background-image: linear-gradient(120deg, var(--accent), color-mix(in srgb, var(--accent) 62%, var(--accent-2)));
+  background-size: 160% 100%;
+}
+@media (hover: hover) {
+  .btn.accent:hover { background-position: 100% 0; }
+  .btn:hover { transform: translateY(-1px); }
+  .pickcard:hover,
+  .tile:hover,
+  .srccard:hover,
+  .angle-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 44px -30px color-mix(in srgb, var(--accent) 55%, rgba(0, 0, 0, 0.45));
+    border-color: color-mix(in srgb, var(--accent) 32%, var(--line));
+  }
+  .topic:hover {
+    transform: translateX(-3px);
+    border-color: color-mix(in srgb, var(--accent) 30%, var(--line));
+  }
+}
+
+/* Dock: the active tab gets a spring, the rest get a lift. */
+.dock button.on .ico { animation: tp-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.dock button.on span { letter-spacing: 0.01em; }
+@media (hover: hover) {
+  .dock button:hover { transform: translateY(-2px); }
+}
+
+.brand i { animation: tp-float 3.2s ease-in-out infinite; }
+
+/* Skeleton and toast keep their own timing; just make them smoother. */
+.skel { border-radius: 24px; }
+.toast { transition: opacity 0.22s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* A readable, quiet scrollbar on desktop. */
+@media (pointer: fine) {
+  html { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--muted) 45%, transparent) transparent; }
+  html::-webkit-scrollbar { width: 10px; }
+  html::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--muted) 40%, transparent);
+    border-radius: 999px;
+    border: 3px solid var(--bg);
+  }
+}
+
+/* Stronger focus for keyboard users over the new backgrounds. */
+:where(button, a, select, input, [tabindex]):focus-visible {
+  outline: 3px solid var(--accent-2);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .js-anim .reveal { opacity: 1; transform: none; }
+}
+
+/* Long Latin product names used to be cut mid-word in RTL headings. */
+.topic h3,
+.pickcard h3,
+.angle-hook,
+.hero h2,
+.feed-title h2,
+.sheet-row b {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+.topic h3,
+.pickcard h3,
+.angle-hook,
+.hero h2 {
+  text-wrap: balance;
+}
+
+/* The score number is the one place a tiny monospace flourish helps. */
+.sc,
+.heat b,
+.ring b {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- freshness + no-js ---------- */
+
+.freshline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 9px;
+  margin: 10px 2px 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.freshline i {
+  font-style: normal;
+  color: var(--faint);
+}
+.freshline.thin {
+  color: color-mix(in srgb, var(--warn) 72%, var(--ink));
+}
+.srccard small {
+  white-space: nowrap;
+}
+
+.nojs {
+  max-width: 34rem;
+  margin: 18vh auto 0;
+  padding: 0 20px;
+  line-height: 1.9;
+}
+.nojs h1 {
+  font-size: clamp(29px, 8.6vw, 38px);
+  margin: 0 0 8px;
+}
+.nojs a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+/* ---------- print: the digest as paper ---------- */
+
+@media print {
+  .mesh,
+  .grain,
+  .top,
+  .dock,
+  .ticker,
+  .scroll-progress,
+  .stale,
+  .offline,
+  .toast,
+  .nojs {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .view {
+    padding: 0 !important;
+  }
+  .hero,
+  .pickcard,
+  .topic,
+  .angle-card,
+  .tile,
+  .panel,
+  .srccard {
+    break-inside: avoid;
+    box-shadow: none !important;
+    border-color: #bbb !important;
+    background: #fff !important;
+  }
+  .hero::before,
+  .hero::after,
+  .ring::after {
+    display: none !important;
+  }
+  a {
+    color: #000 !important;
+    text-decoration: underline;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }

@@ -12,11 +12,11 @@ from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "trendpilot" / "api" / "web" / "icons"
 
-BG = (244, 241, 234)  # bone
-GREEN = (226, 62, 31)  # vermilion: the radar ink
-ORANGE = (183, 121, 44)
+BG = (238, 242, 241)  # --bg, day theme
+GREEN = (14, 124, 107)  # --accent, jade: the radar ink
+ORANGE = (58, 75, 208)  # --accent-2, indigo blip (was the old vermilion accent)
 BLUE = (58, 92, 110)
-INK = (20, 18, 15)
+INK = (12, 22, 20)  # --ink
 
 
 def _rgba(color: tuple[int, int, int], alpha: float) -> tuple[float, float, float, float]:
@@ -59,14 +59,14 @@ def _sample(x: float, y: float, bleed: bool) -> tuple[float, float, float, float
 
     # Radar rings, brightest at the centre.
     distance = (px * px + py * py) ** 0.5
-    for radius, alpha in ((0.32, 0.42), (0.56, 0.26), (0.80, 0.14)):
+    for radius, alpha in ((0.32, 0.62), (0.56, 0.40), (0.80, 0.22)):
         width = 0.045 if radius < 0.5 else 0.032
         if abs(distance - radius) <= width / 2:
             out = _mix(out, _rgba(GREEN, alpha))
 
     # Crosshair hairlines.
     if (abs(px) <= 0.006 or abs(py) <= 0.006) and distance <= 0.82:
-        out = _mix(out, _rgba(GREEN, 0.16))
+        out = _mix(out, _rgba(GREEN, 0.26))
 
     # Sweep wedge from -155deg to -95deg, fading with distance.
     import math
@@ -74,7 +74,7 @@ def _sample(x: float, y: float, bleed: bool) -> tuple[float, float, float, float
     angle = math.degrees(math.atan2(-py, px))  # 0 = east, 90 = north
     if -155.0 <= angle <= -95.0 and 0.06 <= distance <= 0.82:
         edge = abs(angle + 95.0) / 60.0  # 0 at the leading edge
-        strength = (1.0 - distance / 0.82) * (0.34 - 0.22 * edge)
+        strength = (1.0 - distance / 0.82) * (0.52 - 0.30 * edge)
         out = _mix(out, _rgba(GREEN, strength))
 
     # Blips.
