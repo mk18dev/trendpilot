@@ -139,6 +139,11 @@ jobs:
     timeout-minutes: 35
     permissions:
       contents: write
+    # web.yml publishes the same project on web/** pushes; the shared group
+    # stops the two from racing for the production alias.
+    concurrency:
+      group: vercel-production
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
 
