@@ -54,6 +54,7 @@ to your GitHub account first.» این یک ورود مرورگری است. به
 | باندل | JS ۲۱۵KB (۷۲.۷KB gzip) · CSS ۴۷.۶KB (۱۰.۵KB gzip) |
 | سرویس زنده | `/`، `/data/digest.json`، `/report`، `/robots.txt`، `/sitemap.xml`، `/sw.js`: همه ۲۰۰ |
 | گیت زنده | `digest_date 2026-12-08` · `age_days 0` · ۱۱۰ ایده |
+| نوسان شمارش | خط لوله در هر اجرا یک تا دو ایده اضافه می‌کند؛ عددهای این صفحه اندازه‌گیری ۱۷ آذر است |
 | هدر دارایی | `Cache-Control: public, max-age=31536000, immutable` + `Content-Encoding: br` |
 | آسیب‌پذیری تولیدی | ۰ |
 | آسیب‌پذیری ابزار توسعه | ۶ (۳ متوسط، ۱ بالا، ۲ بحرانی) |
