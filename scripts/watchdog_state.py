@@ -17,7 +17,7 @@ import urllib.request
 from datetime import UTC, datetime
 from zoneinfo import ZoneInfo
 
-DEFAULT_URL = "https://mk18dev.github.io/trendpilot/api/digest"
+DEFAULT_URL = "https://trendpilot-eight.vercel.app/data/digest.json"
 
 
 def _get(url: str, timeout: float = 20.0) -> dict:

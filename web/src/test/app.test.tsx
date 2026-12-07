@@ -5,7 +5,9 @@ import digest from "../../public/data/digest.json";
 import feeds from "../../public/data/feeds.json";
 import health from "../../public/data/health.json";
 import content from "../../public/data/content.json";
-import { num } from "../lib/format";
+import { num, fa } from "../lib/format";
+import { healthFor } from "../lib/data";
+import { SOURCES } from "../lib/sources";
 
 const feedFiles = import.meta.glob("../../public/data/feed/*.json", { eager: true }) as Record<
   string,
@@ -71,7 +73,13 @@ describe("app shell", () => {
   it("counts stale sources honestly in settings", async () => {
     window.location.hash = "#settings";
     render(<App />);
-    expect(await screen.findByText("۹ از ۱۱ · ۲ کهنه")).toBeInTheDocument();
+    const rows = Object.keys(SOURCES).map((key) => healthFor(digest, key));
+    const healthy = rows.filter((row) => row.status === "healthy" && row.fresh !== false).length;
+    const stale = rows.filter((row) => row.status === "healthy" && row.fresh === false).length;
+    const expected = `${fa(healthy)} از ${fa(Object.keys(SOURCES).length)}${stale ? ` · ${fa(stale)} کهنه` : ""}`;
+    const label = await screen.findByText("منابع سالم");
+    const shown = (label.nextElementSibling?.textContent ?? "").replace(/\s+/g, " ").trim();
+    expect(shown).toBe(expected.replace(/\s+/g, " ").trim());
   });
 
   it("opens a source and lists its posts", async () => {

@@ -1,7 +1,9 @@
 name: web
 
-# The React app ships from web/ and has its own toolchain: this gate runs the
-# same lint, type, test and build steps a release needs.
+# The React app ships from web/. This gate runs the same lint, type, test and
+# build a release needs, then publishes dist to Vercel with the deploy token.
+# The daily data job commits into web/public/data and deploys itself; a push
+# made with GITHUB_TOKEN does not retrigger workflows, so there is one deploy.
 on:
   push:
     paths:
@@ -11,6 +13,10 @@ on:
     paths:
       - "web/**"
   workflow_dispatch:
+
+concurrency:
+  group: web-release
+  cancel-in-progress: false
 
 jobs:
   quality:
@@ -35,3 +41,35 @@ jobs:
         run: npm run test:coverage
       - name: Build
         run: npm run build
+
+  deploy:
+    needs: quality
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install
+        run: npm ci
+      - name: Build
+        run: npm run build
+      - name: Publish to Vercel
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: node scripts/deploy-vercel.mjs
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify the live app
+        working-directory: .
+        run: python scripts/smoke_web.py --allow-days 1 --wait 180

@@ -20,7 +20,7 @@ async function save(url, target) {
   const body = await response.text();
   await mkdir(dirname(target), { recursive: true });
   await writeFile(target, body, "utf8");
-  return body.length;
+  return body;
 }
 
 const digest = await fetch(`${base}/digest`);
@@ -39,8 +39,7 @@ for (const name of ["feeds", "content", "health", "topics", "build"]) {
 }
 
 const feeds = JSON.parse(await save(`${base}/feeds`, join(out, "feeds.json")));
-for (const row of feeds.feeds ?? []) {
-  await save(`${base}/feed/${row.key}`, join(out, "feed", `${row.key}.json`));
+for (const row of feeds.feeds ?? []) {  await save(`${base}/feed/${row.key}`, join(out, "feed", `${row.key}.json`));
 }
 
 console.log(

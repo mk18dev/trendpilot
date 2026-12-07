@@ -1,0 +1,1 @@
+{"ok":true,"version":"0.2.0","counts":{"items":3357,"feedback":0,"ratings":0,"jobs_queued":0},"llm":true,"llm_config":{"base_url":"https://text.pollinations.ai/v1","model":"openai","allow_anonymous":true},"run":{"ok":true,"digest":"2026-12-07","static":true}}

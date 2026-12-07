@@ -193,6 +193,14 @@ export function digestAgeDays(digest: Digest | null): number {
   return Math.max(0, Math.floor((now - then) / 86400000));
 }
 
+/**
+ * One day behind is normal until the morning run has had time to publish;
+ * calling that "late" at 00:05 alarms the reader every midnight.
+ */
+export function lateDigest(ageDays: number, hour = new Date().getHours()): boolean {
+  return ageDays >= 2 || (ageDays === 1 && hour >= 9);
+}
+
 export function sourceLabel(key: string): string {
   return SOURCES[key]?.fa ?? key;
 }
