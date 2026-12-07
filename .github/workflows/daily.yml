@@ -129,10 +129,70 @@ jobs:
       - name: the published site must serve today
         run: python scripts/smoke_live.py --url https://mk18dev.github.io/trendpilot/ --wait 240
 
+  # The app is what readers open, and it lives on Vercel. The pipeline used to
+  # stop at Pages, so the React build could stay a day behind forever. This job
+  # pulls the just-published JSON into web/public/data, expands the angle set,
+  # builds, commits the data and publishes the same artifact the browser sees.
+  web:
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: install the app
+        working-directory: web
+        run: npm ci
+
+      - name: pull the published digest into the app
+        working-directory: web
+        run: node scripts/sync-data.mjs
+
+      - name: expand every topic to a full angle set
+        working-directory: web
+        run: node scripts/expand-ideas.mjs
+
+      - name: build the app
+        working-directory: web
+        run: npm run build
+
+      - name: keep the snapshot in git
+        run: |
+          git config user.name "trendpilot-bot"
+          git config user.email "trendpilot-bot@users.noreply.github.com"
+          git add web/public/data
+          if git diff --cached --quiet; then
+            echo "no data change"
+          else
+            git commit -m "data: publish $(date -u +%F) digest"
+            git push
+          fi
+
+      - name: publish to vercel
+        working-directory: web
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: node scripts/deploy-vercel.mjs
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: the app must serve today too
+        run: python scripts/smoke_web.py --allow-days 1 --wait 240
+
   # A stale digest used to be silent: the step was red, the site kept yesterday's
   # date, and nobody looked. One open issue per outage is enough.
   alert:
-    needs: [build, deploy, smoke]
+    needs: [build, deploy, smoke, web]
     if: failure() && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 10

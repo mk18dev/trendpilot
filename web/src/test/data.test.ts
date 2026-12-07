@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { anglesFor, faTitle, freshLine, freshStats, healthFor, padAngles, statusOf } from "../lib/data";
+import { anglesFor, faTitle, freshLine, freshStats, healthFor, lateDigest, padAngles, statusOf } from "../lib/data";
 import type { Digest, Topic } from "../lib/types";
 
 const topic: Topic = {
@@ -105,5 +105,12 @@ describe("freshness line", () => {
 
   it("is not stale while half the sources are fresh", () => {
     expect(freshLine(freshStats(digest)).stale).toBe(false);
+  });
+
+  it("calls a one-day-old digest late only after the morning run", () => {
+    expect(lateDigest(0, 0)).toBe(false);
+    expect(lateDigest(1, 3)).toBe(false);
+    expect(lateDigest(1, 9)).toBe(true);
+    expect(lateDigest(2, 1)).toBe(true);
   });
 });

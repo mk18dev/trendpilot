@@ -1,9 +1,8 @@
 node_modules
 dist
 coverage
-public/data
 .vercel
 *.local
-
-.vercel
 .backup/
+# public/data holds the published snapshot: it is committed so that a clean
+# clone, CI and a local build all test the same bytes the site serves.

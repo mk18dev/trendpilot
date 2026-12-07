@@ -1,10 +1,17 @@
 # local state
 config.toml
-data/
+# the Python pipeline database; web/public/data is the published snapshot and
+# is tracked so a clean clone can build and test the app
+/data/
 _site/
 dist/
 build/
 *.egg-info/
+
+# vercel writes the chosen project here; CI passes it explicitly instead, so a
+# stale link cannot silently publish to the wrong project
+.vercel/
+coverage/
 
 # tooling
 __pycache__/

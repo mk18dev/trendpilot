@@ -1,0 +1,4694 @@
+{
+ "date": "2026-12-07",
+ "generated_at": 1796643852,
+ "run_id": "47cbdd36ab83",
+ "language": "fa",
+ "stats": {
+  "items_window": 2938,
+  "clusters": 135,
+  "topics": 8,
+  "ideas": 108
+ },
+ "sources": [
+  {
+   "key": "github",
+   "kind": "code",
+   "label": "GitHub trending repositories",
+   "enabled": 1,
+   "status": "healthy",
+   "last_ok": 1796643576,
+   "last_error": null,
+   "failures": 0,
+   "newest_age_hours": 0.2,
+   "fresh": true
+  },
+  {
+   "key": "rss",
+   "kind": "feed",
+   "label": "Generic RSS feeds",
+   "enabled": 1,
+   "status": "degraded",
+   "last_ok": 1796643582,
+   "last_error": "rss: https://export.arxiv.org/rss/cs.AI: https://export.arxiv.org/rss/cs.AI -> error: bridge: HTTP Error 400: Bad Request",
+   "failures": 0,
+   "newest_age_hours": 3.9,
+   "fresh": true
+  },
+  {
+   "key": "google_news",
+   "kind": "news",
+   "label": "Google News search (RSS)",
+   "enabled": 1,
+   "status": "healthy",
+   "last_ok": 1796643578,
+   "last_error": null,
+   "failures": 0,
+   "newest_age_hours": 0.3,
+   "fresh": true
+  },
+  {
+   "key": "hackernews",
+   "kind": "social",
+   "label": "Hacker News front page (API, RSS fallback)",
+   "enabled": 1,
+   "status": "healthy",
+   "last_ok": 1796643575,
+   "last_error": null,
+   "failures": 0,
+   "newest_age_hours": 1.1,
+   "fresh": true
+  },
+  {
+   "key": "instagram_public",
+   "kind": "social",
+   "label": "Instagram (public captions)",
+   "enabled": 1,
+   "status": "empty",
+   "last_ok": 1796575463,
+   "last_error": "",
+   "failures": 0,
+   "newest_age_hours": 210.8,
+   "fresh": false
+  },
+  {
+   "key": "linkedin_public",
+   "kind": "social",
+   "label": "LinkedIn (public profile)",
+   "enabled": 1,
+   "status": "healthy",
+   "last_ok": 1796643631,
+   "last_error": null,
+   "failures": 0,
+   "newest_age_hours": 75,
+   "fresh": false
+  },
+  {
+   "key": "reddit",
+   "kind": "social",
+   "label": "Reddit subreddit listings (JSON + Arctic Shift fallback)",
+   "enabled": 1,
+   "status": "healthy",
+   "last_ok": 1796643571,
+   "last_error": null,
+   "failures": 0,
+   "newest_age_hours": 0.2,
+   "fresh": true
+  },
+  {
+   "key": "telegram",
+   "kind": "social",
+   "label": "Telegram public channels (t.me/s preview)",
+   "enabled": 1,
+   "status": "healthy",
+   "last_ok": 1796643561,
+   "last_error": null,
+   "failures": 0,
+   "newest_age_hours": 16.3,
+   "fresh": true
+  },
+  {
+   "key": "x_public",
+   "kind": "social",
+   "label": "X / Twitter (public profile)",
+   "enabled": 1,
+   "status": "healthy",
+   "last_ok": 1796643616,
+   "last_error": null,
+   "failures": 0,
+   "newest_age_hours": 3.8,
+   "fresh": true
+  },
+  {
+   "key": "google_trends",
+   "kind": "trend",
+   "label": "Google Trends (daily RSS)",
+   "enabled": 1,
+   "status": "healthy",
+   "last_ok": 1796643577,
+   "last_error": null,
+   "failures": 0,
+   "newest_age_hours": 0.5,
+   "fresh": true
+  },
+  {
+   "key": "youtube",
+   "kind": "video",
+   "label": "YouTube channel uploads (RSS, HTML fallback)",
+   "enabled": 1,
+   "status": "healthy",
+   "last_ok": 1796643561,
+   "last_error": null,
+   "failures": 0,
+   "newest_age_hours": 19.6,
+   "fresh": true
+  }
+ ],
+ "freshness": {
+  "sources": 11,
+  "fresh": 9,
+  "stale": 2,
+  "degraded": 1,
+  "blocked": 0,
+  "newest_age_hours": 0.2,
+  "oldest_age_hours": 210.8
+ },
+ "topics": [
+  {
+   "key": "c7bdbff4638f",
+   "label": "Sam Altman on Why The Future is Getting Harder to Predict",
+   "keywords": [
+    "altman",
+    "sam"
+   ],
+   "platforms": [
+    "google_news",
+    "youtube"
+   ],
+   "post_count": 3,
+   "sources": 2,
+   "velocity": 4724.15,
+   "baseline": 196.82,
+   "lift": 25,
+   "score": 63.4,
+   "niche": "ai",
+   "evidence": [
+    {
+     "platform": "youtube",
+     "author": "a16z",
+     "url": "https://www.youtube.com/watch?v=oXqDllZfe5g",
+     "title": "Sam Altman on Why The Future is Getting Harder to Predict",
+     "engagement": 14172.5,
+     "age_hours": 19.5
+    },
+    {
+     "platform": "google_news",
+     "author": "artificial intelligence",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOcF9wWEFOVzY4ZkI2cVBTSUU2LXpKTU43RlptUV9qaEc2eHJBN0tZNEZQN09ob3hmSzZlRjlIaEk0cS1OWFB1dXpRb1VUVzU1b09tNUFSNGlBRnRiYTNHRVFjT1pDWlZRVnBpZ2toZE0xQjhaTmRlWTBRRnNlSXEtenJSOUNhMGxEQ3NqaUNQQmQ2UGNSaldFczNJallna0NsOG83LVphNE95UEE2cjZVQlZUbk5JMFJxd0HSAcIBQVVfeXFMTjdIcTFtNnpIV1JaeHdkZ0JmSDV0bnV6akJnR2FhdV8tZkhCTWVPOWFxOEtoMnFTanpnSHhtODQ3SlU3eUtBZ3QwdEkzM3RhUXhlanJCRkI0OTBhREQwTWlpZEsxVXRpNXNfVllhVkRvSnZVTzd0ZmJTZnltVmpPenVvMlFXX3pvdkQ2eWxwMlRrSW9ETmJJN25NOGJqdThGTHJfdnVrZi1BTmZOMEdYdElKVnV1RVl2T0xnZl9ZaTItZ1E?oc=5",
+     "title": "AI Smarter Than Humans Is Almost Here, Says OpenAI CEO Sam Altman",
+     "engagement": 0,
+     "age_hours": 3.8
+    },
+    {
+     "platform": "google_news",
+     "author": "artificial intelligence",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPaW9tTHc0aWRjWXVNOU1nZ2NBMW5WSWF2bVRmOXpjcmlwcUVXaFROLWE2azgwX3NGRGx2UDFZSEphcTZHc2pCVmRiUE42ZVp6RXJMSW9uLTN1N2otbUI3QWpReEJFWTVMSG1FM3dCcnFnSmY0bkU3eUtUSThfUkpFYjYtbWd6cXd2OURyOXdzajdDV21waFY1WjlXMlRhM0pXc20xOWZRYlhZZUloRU4tRTI5cw?oc=5",
+     "title": "Damon Albarn discusses AI through his Artificial movie score for a film about Sam Altman",
+     "engagement": 0,
+     "age_hours": 64.7
+    }
+   ],
+   "first_seen": 1796410800,
+   "last_seen": 1796630164,
+   "fa": "آینده چرا مبهم‌تر شده؟",
+   "ideas": [
+    {
+     "topic_key": "c7bdbff4638f",
+     "topic": "Sam Altman on Why The Future is Getting Harder to Predict",
+     "title": "آینده چرا مبهم‌تر شده؟",
+     "platform": "x",
+     "format": "thread",
+     "hook": "سم آلتمن می‌گوید پیش‌بینی آینده سخت‌تر شده؛ شاید مسئله، سرعت تغییر باشد.",
+     "angle": "رشته‌ای بساز که تفاوت میان پیش‌بینی روندها و پیش‌بینی زمان‌بندی‌شان را با نمونه‌های ملموس توضیح دهد.",
+     "why": "موضوع مستقیم به گفت‌وگویی واقعی وصل است و قالب رشته فرصت می‌دهد ایده را مرحله‌به‌مرحله باز کنی.",
+     "score": 63.4,
+     "confidence": "medium",
+     "language": "fa",
+     "topic_fa": "آینده چرا مبهم‌تر شده؟",
+     "id": 257,
+     "sources": [
+      "google_news",
+      "youtube"
+     ]
+    },
+    {
+     "topic_key": "c7bdbff4638f",
+     "topic": "Sam Altman on Why The Future is Getting Harder to Predict",
+     "title": "برنامه‌ریزی در مهِ آینده",
+     "platform": "linkedin",
+     "format": "analysis",
+     "hook": "وقتی آینده قابل‌پیش‌بینی نیست، برنامه‌ریزی بلندمدت چه معنایی دارد؟",
+     "angle": "دیدگاه آلتمن را به چالشی برای برنامه‌ریزی شغلی و سازمانی تبدیل کن و بر انعطاف‌پذیری به‌جای پیش‌گویی تأکید کن.",
+     "why": "این قاب، بحث فناوری را به تصمیم‌های کاری مرتبط می‌کند و برای مخاطب حرفه‌ای کاربرد دارد.",
+     "score": 63.4,
+     "confidence": "medium",
+     "language": "fa",
+     "topic_fa": "آینده چرا مبهم‌تر شده؟",
+     "id": 258,
+     "sources": [
+      "google_news",
+      "youtube"
+     ]
+    },
+    {
+     "topic_key": "c7bdbff4638f",
+     "topic": "Sam Altman on Why The Future is Getting Harder to Predict",
+     "title": "سه پرسش برای آینده نامعلوم",
+     "platform": "instagram",
+     "format": "carousel",
+     "hook": "آینده سخت‌تر پیش‌بینی می‌شود؛ این سه پرسش کمک می‌کنند آماده‌تر بمانیم.",
+     "angle": "کاروسلی بساز با پرسش‌هایی درباره فرض‌های فعلی، نشانه‌های تغییر و گزینه‌های جایگزین، با الهام از حرف آلتمن.",
+     "why": "ساختار پرسش‌محور، ایده‌ای انتزاعی را به محتوای تصویری و قابل‌ذخیره تبدیل می‌کند.",
+     "score": 63.4,
+     "confidence": "medium",
+     "language": "fa",
+     "topic_fa": "آینده چرا مبهم‌تر شده؟",
+     "id": 259,
+     "sources": [
+      "google_news",
+      "youtube"
+     ]
+    },
+    {
+     "topic_key": "c7bdbff4638f",
+     "topic_fa": "آینده چرا مبهم‌تر شده؟",
+     "topic": "Sam Altman on Why The Future is Getting Harder to Predict",
+     "platform": "x",
+     "format": "contrarian",
+     "hook": "اگر هوش مصنوعی از انسان‌ها باهوش‌تر شود، پیش‌بینی آینده الزاماً آسان‌تر نمی‌شود.",
+     "angle": "به‌جای پیش‌بینی مقصد، سناریوهای مختلف را برای تصمیم بعدی‌ات بنویس.",
+     "why": "با نزدیک‌شدن بحث هوش مصنوعی فراتر از انسان، وقت بازنگری در شیوهٔ برنامه‌ریزی است.",
+     "title": "آینده چرا مبهم‌تر شده؟",
+     "score": 63.4,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "google_news",
+      "youtube"
+     ],
+     "id": 281
+    },
+    {
+     "topic_key": "c7bdbff4638f",
+     "topic_fa": "آینده چرا مبهم‌تر شده؟",
+     "topic": "Sam Altman on Why The Future is Getting Harder to Predict",
+     "platform": "x",
+     "format": "teardown",
+     "hook": "وقتی آلتمن می‌گوید آینده سخت‌تر پیش‌بینی می‌شود، مسئله فقط سرعت پیشرفت نیست.",
+     "angle": "گفتهٔ آلتمن را کنار ادعای نزدیک‌بودن هوش مصنوعیِ باهوش‌تر از انسان بگذار و تنش میانشان را بررسی کن.",
+     "why": "این دو موضوع هم‌زمان در کانون توجه‌اند و کنار هم خواندنی‌تر می‌شوند.",
+     "title": "آینده چرا مبهم‌تر شده؟",
+     "score": 63.4,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "google_news",
+      "youtube"
+     ],
+     "id": 282
+    },
+    {
+     "topic_key": "c7bdbff4638f",
+     "topic_fa": "آینده چرا مبهم‌تر شده؟",
+     "topic": "Sam Altman on Why The Future is Getting Harder to Predict",
+     "platform": "x",
+     "format": "checklist",
+     "hook": "برای روزهایی که آینده روشن نیست، این چک‌لیست پنج‌مرحله‌ای را اجرا کن.",
+     "angle": "پنج گام را انجام بده: فرض‌هایت را بنویس، موارد نامطمئن را جدا کن، چند سناریو بساز، تصمیم برگشت‌پذیر را جلو بینداز و زمان بازبینی تعیین کن.",
+     "why": "بحث تازه دربارهٔ دشوارترشدن پیش‌بینی، فرصتی برای اصلاح برنامهٔ امروز است.",
+     "title": "آینده چرا مبهم‌تر شده؟",
+     "score": 63.4,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "google_news",
+      "youtube"
+     ],
+     "id": 283
+    },
+    {
+     "topic_key": "c7bdbff4638f",
+     "topic_fa": "آینده چرا مبهم‌تر شده؟",
+     "topic": "Sam Altman on Why The Future is Getting Harder to Predict",
+     "platform": "linkedin",
+     "format": "story",
+     "hook": "میان تصمیم سریع و انتظار برای قطعیت، هزینهٔ واقعی معمولاً پنهان می‌ماند.",
+     "angle": "روایت کن که در برابر آیندهٔ مبهم چه تصمیمی گرفتی، چه چیزی را کنار گذاشتی و هزینه‌اش چه بود.",
+     "why": "وقتی پیش‌بینی سخت‌تر می‌شود، تجربهٔ تصمیم‌گیری می‌تواند به کار دیگران بیاید.",
+     "title": "آینده چرا مبهم‌تر شده؟",
+     "score": 63.4,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "google_news",
+      "youtube"
+     ],
+     "id": 284
+    },
+    {
+     "topic_key": "c7bdbff4638f",
+     "topic_fa": "آینده چرا مبهم‌تر شده؟",
+     "topic": "Sam Altman on Why The Future is Getting Harder to Predict",
+     "platform": "linkedin",
+     "format": "list",
+     "hook": "وقتی آینده مبهم‌تر است، این سه عادتِ فکری ارزش امتحان‌کردن دارند.",
+     "angle": "۱) فرض‌ها را آشکار کن؛ ۲) سناریوی جایگزین بساز؛ ۳) تصمیم را بازبینی‌پذیر نگه دار.",
+     "why": "گفت‌وگو دربارهٔ آیندهٔ دشوارپیش‌بینی، زمان مناسبی برای مرور عادت‌های تصمیم‌گیری است.",
+     "title": "آینده چرا مبهم‌تر شده؟",
+     "score": 63.4,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "google_news",
+      "youtube"
+     ],
+     "id": 285
+    },
+    {
+     "topic_key": "c7bdbff4638f",
+     "topic_fa": "آینده چرا مبهم‌تر شده؟",
+     "topic": "Sam Altman on Why The Future is Getting Harder to Predict",
+     "platform": "linkedin",
+     "format": "casestudy",
+     "hook": "از پیش‌بینی قطعی تا برنامهٔ قابل‌بازنگری: همین تغییر، نقطهٔ شروع مطالعهٔ موردی است.",
+     "angle": "یک مورد واقعی از کار خودت را در سه بخش وضعیت پیشین، اقدام برای مواجهه با ابهام و نتیجهٔ ثبت‌شده شرح بده.",
+     "why": "بحث پیش‌بینی‌ناپذیری آینده، فرصتی برای سنجش روش‌های واقعی برنامه‌ریزی است.",
+     "title": "آینده چرا مبهم‌تر شده؟",
+     "score": 63.4,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "google_news",
+      "youtube"
+     ],
+     "id": 286
+    },
+    {
+     "topic_key": "c7bdbff4638f",
+     "topic_fa": "آینده چرا مبهم‌تر شده؟",
+     "topic": "Sam Altman on Why The Future is Getting Harder to Predict",
+     "platform": "linkedin",
+     "format": "myth",
+     "hook": "باور رایج این است که دادهٔ بیشتر، آینده را قابل‌پیش‌بینی‌تر می‌کند؛ همیشه نه.",
+     "angle": "باوری را که در پروژه‌ات با افزایش اطلاعات شکست، توضیح بده و نشان بده چطور تصمیم را اصلاح کردی.",
+     "why": "اکنون که دشواری پیش‌بینی آینده بیشتر مطرح شده، باید فرض‌های قدیمی را هم آزمود.",
+     "title": "آینده چرا مبهم‌تر شده؟",
+     "score": 63.4,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "google_news",
+      "youtube"
+     ],
+     "id": 287
+    },
+    {
+     "topic_key": "c7bdbff4638f",
+     "topic_fa": "آینده چرا مبهم‌تر شده؟",
+     "topic": "Sam Altman on Why The Future is Getting Harder to Predict",
+     "platform": "instagram",
+     "format": "reel",
+     "hook": "سه ثانیه وقت داری: آینده چرا سخت‌تر پیش‌بینی می‌شود؟",
+     "angle": "در یک ریل بیست‌ثانیه‌ای، پرسش را مطرح کن، به گفتهٔ آلتمن اشاره کن و بین پیشرفت هوش مصنوعی و عدم‌قطعیت پیوند بزن.",
+     "why": "بحث هم‌زمان دربارهٔ هوش مصنوعیِ فراتر از انسان، قلابی به‌روز برای ویدئو می‌سازد.",
+     "title": "آینده چرا مبهم‌تر شده؟",
+     "score": 63.4,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "google_news",
+      "youtube"
+     ],
+     "id": 288
+    },
+    {
+     "topic_key": "c7bdbff4638f",
+     "topic_fa": "آینده چرا مبهم‌تر شده؟",
+     "topic": "Sam Altman on Why The Future is Getting Harder to Predict",
+     "platform": "telegram",
+     "format": "analysis",
+     "hook": "سه عنوان، یک تنش: هوش مصنوعی نزدیک‌تر می‌شود و آینده مبهم‌تر.",
+     "angle": "سه سرنخ را کنار هم تحلیل کن: گفتهٔ آلتمن دربارهٔ پیش‌بینی دشوارتر، ادعای نزدیک‌بودن هوش مصنوعیِ باهوش‌تر از انسان و پرداخت هنری به سوژهٔ او؛ سپس نتیجه بگیر که قطعیت کمتر، بازبینی مداوم را مهم‌تر می‌کند.",
+     "why": "هم‌زمانی این سه موضوع، فرصت مناسبی برای دیدن بحث از زاویه‌ای فراتر از فناوری است.",
+     "title": "آینده چرا مبهم‌تر شده؟",
+     "score": 63.4,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "google_news",
+      "youtube"
+     ],
+     "id": 289
+    },
+    {
+     "topic_key": "c7bdbff4638f",
+     "topic_fa": "آینده چرا مبهم‌تر شده؟",
+     "topic": "Sam Altman on Why The Future is Getting Harder to Predict",
+     "platform": "telegram",
+     "format": "roundup",
+     "hook": "من از این سه خبر یک برداشت دارم: هرچه توانایی هوش مصنوعی بالاتر می‌رود، قطعیت کمتر می‌شود.",
+     "angle": "سه موضوع را جمع‌بندی کن: دشوارترشدن پیش‌بینی از نگاه آلتمن، ادعای نزدیک‌بودن هوش مصنوعیِ باهوش‌تر از انسان و پرداخت موسیقایی دیمون آلبارن؛ نظر شخصی‌ات را دربارهٔ این پیوند بیان کن.",
+     "why": "کنارهم‌گذاشتن خبرهای تازه، حالا بحث فناوری را به فرهنگ هم وصل می‌کند.",
+     "title": "آینده چرا مبهم‌تر شده؟",
+     "score": 63.4,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "google_news",
+      "youtube"
+     ],
+     "id": 290
+    }
+   ]
+  },
+  {
+   "key": "6432fe47c878",
+   "label": "سهام عدالت کی واریز میشود",
+   "keywords": [
+    "سهام",
+    "عدالت",
+    "واریز",
+    "۱۴۰۵"
+   ],
+   "platforms": [
+    "google_trends"
+   ],
+   "post_count": 2,
+   "sources": 1,
+   "velocity": 359.19,
+   "baseline": 5.07,
+   "lift": 71.89,
+   "score": 45.9,
+   "niche": "general",
+   "evidence": [
+    {
+     "platform": "google_trends",
+     "author": "google-trends:IR",
+     "url": "https://trends.google.com/trends/explore?geo=IR&q=%D8%B3%D9%87%D8%A7%D9%85%20%D8%B9%D8%AF%D8%A7%D9%84%D8%AA%20%DA%A9%DB%8C%20%D9%88%D8%A7%D8%B1%DB%8C%D8%B2%20%D9%85%DB%8C%D8%B4%D9%88%D8%AF",
+     "title": "سهام عدالت کی واریز میشود",
+     "engagement": 712.6,
+     "age_hours": 1.4
+    }
+   ],
+   "first_seen": 1796332800,
+   "last_seen": 1796638800,
+   "fa": "واریز سهام عدالت؛ چه می‌دانیم؟",
+   "ideas": [
+    {
+     "topic_key": "6432fe47c878",
+     "topic": "سهام عدالت کی واریز میشود",
+     "title": "واریز سهام عدالت؛ چه می‌دانیم؟",
+     "platform": "x",
+     "format": "thread",
+     "hook": "«سهام عدالت کی واریز می‌شود؟» فعلاً داده‌ای که داریم فقط همین پرسش پرتکرار است.",
+     "angle": "رشته‌توییتی بسازید که میان جست‌وجوی مردم و اعلام رسمی زمان واریز فرق بگذارد.",
+     "why": "پاسخ‌گویی شفاف به ابهام، از بازنشر تاریخ‌های تأییدنشده جلوگیری می‌کند.",
+     "score": 45.9,
+     "confidence": "medium",
+     "language": "fa",
+     "topic_fa": "واریز سهام عدالت؛ چه می‌دانیم؟",
+     "id": 260,
+     "sources": [
+      "google_trends"
+     ]
+    },
+    {
+     "topic_key": "6432fe47c878",
+     "topic": "سهام عدالت کی واریز میشود",
+     "title": "خبر واریز را راستی‌آزمایی کنید",
+     "platform": "instagram",
+     "format": "carousel",
+     "hook": "قبل از باور تاریخ واریز سهام عدالت، این نشانه‌ها را بررسی کنید.",
+     "angle": "اسلایدهایی درباره بررسی منبع خبر، تاریخ انتشار و تطبیق ادعا با اطلاعیه رسمی منتشر کنید.",
+     "why": "موضوع داغ جست‌وجو با قالب ذخیره‌پذیر و قابل‌اشتراک اینستاگرام هم‌خوان است.",
+     "score": 45.9,
+     "confidence": "medium",
+     "language": "fa",
+     "topic_fa": "واریز سهام عدالت؛ چه می‌دانیم؟",
+     "id": 261,
+     "sources": [
+      "google_trends"
+     ]
+    },
+    {
+     "topic_key": "6432fe47c878",
+     "topic": "سهام عدالت کی واریز میشود",
+     "title": "چرا همه دنبال زمان واریزند؟",
+     "platform": "telegram",
+     "format": "analysis",
+     "hook": "جست‌وجوی «سهام عدالت کی واریز می‌شود» نشان می‌دهد زمان پرداخت برای مردم مبهم است.",
+     "angle": "یک تحلیل کوتاه از پرسش پرتکرار ارائه دهید و فقط اطلاعات تأییدشده را از گمانه‌زنی جدا کنید.",
+     "why": "کاربران تلگرام می‌توانند تحلیل متنی را سریع بخوانند و در کانال‌ها بازنشر کنند.",
+     "score": 45.9,
+     "confidence": "medium",
+     "language": "fa",
+     "topic_fa": "واریز سهام عدالت؛ چه می‌دانیم؟",
+     "id": 262,
+     "sources": [
+      "google_trends"
+     ]
+    },
+    {
+     "topic_key": "6432fe47c878",
+     "topic_fa": "واریز سهام عدالت؛ چه می‌دانیم؟",
+     "topic": "سهام عدالت کی واریز میشود",
+     "platform": "x",
+     "format": "contrarian",
+     "hook": "همه دنبال تاریخ واریزند؛ اما فعلاً تنها شاهد موجود، تکرار همین پرسش است.",
+     "angle": "پیش از باور به هر زمان‌بندی، وجود اطلاعیهٔ معتبر را بررسی کن.",
+     "why": "ابهام دربارهٔ واریز در سال ۱۴۰۵ هنوز برای مخاطبان مسئله است.",
+     "title": "واریز سهام عدالت؛ چه می‌دانیم؟",
+     "score": 45.9,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "google_trends"
+     ],
+     "id": 291
+    },
+    {
+     "topic_key": "6432fe47c878",
+     "topic_fa": "واریز سهام عدالت؛ چه می‌دانیم؟",
+     "topic": "سهام عدالت کی واریز میشود",
+     "platform": "x",
+     "format": "teardown",
+     "hook": "نمونهٔ واقعی همین پرسش پرتکرار است: «سهام عدالت کی واریز می‌شود؟»",
+     "angle": "همین پرسش را باز کن و تفاوتِ سؤال پرتکرار با خبرِ تأییدشده را نشان بده.",
+     "why": "وقتی اطلاعات محدود است، جداکردن پرسش از پاسخ اهمیت بیشتری دارد.",
+     "title": "واریز سهام عدالت؛ چه می‌دانیم؟",
+     "score": 45.9,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "google_trends"
+     ],
+     "id": 292
+    },
+    {
+     "topic_key": "6432fe47c878",
+     "topic_fa": "واریز سهام عدالت؛ چه می‌دانیم؟",
+     "topic": "سهام عدالت کی واریز میشود",
+     "platform": "x",
+     "format": "checklist",
+     "hook": "برای پیگیری واریز سهام عدالت، این پنج قدم را امروز انجام بده.",
+     "angle": "۱) منبع را پیدا کن؛ ۲) تاریخ انتشار را ببین؛ ۳) اطلاعیه را بخوان؛ ۴) خبر را با منبع رسمی بسنج؛ ۵) شایعه را بازنشر نکن.",
+     "why": "پیش از انتشار اطلاعات تازه، یک روش پیگیری روشن به‌کار بیاور.",
+     "title": "واریز سهام عدالت؛ چه می‌دانیم؟",
+     "score": 45.9,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "google_trends"
+     ],
+     "id": 293
+    },
+    {
+     "topic_key": "6432fe47c878",
+     "topic_fa": "واریز سهام عدالت؛ چه می‌دانیم؟",
+     "topic": "سهام عدالت کی واریز میشود",
+     "platform": "linkedin",
+     "format": "analysis",
+     "hook": "از پرسش دربارهٔ واریز سهام عدالت چه نتیجه‌ای می‌شود گرفت؟ فعلاً فقط اینکه زمان‌بندی روشن نیست.",
+     "angle": "پرسش پرتکرار را شاهدِ توجه مخاطبان بدان، نه مدرکِ اعلام زمان پرداخت.",
+     "why": "در فضای جست‌وجوی فعال، مرزبندی میان توجه و تأیید ضروری است.",
+     "title": "واریز سهام عدالت؛ چه می‌دانیم؟",
+     "score": 45.9,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "google_trends"
+     ],
+     "id": 294
+    },
+    {
+     "topic_key": "6432fe47c878",
+     "topic_fa": "واریز سهام عدالت؛ چه می‌دانیم؟",
+     "topic": "سهام عدالت کی واریز میشود",
+     "platform": "linkedin",
+     "format": "story",
+     "hook": "وقتی خواستم خبر واریز را بازنشر کنم، یک تصمیم ساده گرفتم: اول منبع را پیدا کنم.",
+     "angle": "پیش از بازنشر، انتشار خبر را تا پیدا شدن منبع معتبر عقب بینداز.",
+     "why": "با ادامهٔ ابهام دربارهٔ زمان واریز، عجله می‌تواند گمراه‌کننده باشد.",
+     "title": "واریز سهام عدالت؛ چه می‌دانیم؟",
+     "score": 45.9,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "google_trends"
+     ],
+     "id": 295
+    },
+    {
+     "topic_key": "6432fe47c878",
+     "topic_fa": "واریز سهام عدالت؛ چه می‌دانیم؟",
+     "topic": "سهام عدالت کی واریز میشود",
+     "platform": "linkedin",
+     "format": "list",
+     "hook": "سه پرسش، پیش از باور به خبر واریز سهام عدالت:",
+     "angle": "۱) منبع چیست؟ ۲) زمان اعلام خبر مشخص است؟ ۳) متن واقعاً از واریز می‌گوید یا فقط درباره‌اش می‌پرسد؟",
+     "why": "این پرسش‌ها را هنگام بررسی هر خبر تازه به کار ببر.",
+     "title": "واریز سهام عدالت؛ چه می‌دانیم؟",
+     "score": 45.9,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "google_trends"
+     ],
+     "id": 296
+    },
+    {
+     "topic_key": "6432fe47c878",
+     "topic_fa": "واریز سهام عدالت؛ چه می‌دانیم؟",
+     "topic": "سهام عدالت کی واریز میشود",
+     "platform": "linkedin",
+     "format": "casestudy",
+     "hook": "یک نمونهٔ قابل بررسی داریم: جست‌وجوی پرتکرارِ زمان واریز، نه یک پرداخت تأییدشده.",
+     "angle": "وضعیتِ پرسش پرتکرار را از اقدامِ بررسی منبع جدا کن و نتیجه را به‌روشنی بیان کن.",
+     "why": "تا وقتی مدرک محدود است، دقت در گزارش‌کردن از حدس‌زدن مهم‌تر است.",
+     "title": "واریز سهام عدالت؛ چه می‌دانیم؟",
+     "score": 45.9,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "google_trends"
+     ],
+     "id": 297
+    },
+    {
+     "topic_key": "6432fe47c878",
+     "topic_fa": "واریز سهام عدالت؛ چه می‌دانیم؟",
+     "topic": "سهام عدالت کی واریز میشود",
+     "platform": "linkedin",
+     "format": "myth",
+     "hook": "باور رایج این است که تکرار خبرِ واریز، یعنی زمانش قطعی شده؛ اما این دو یکی نیستند.",
+     "angle": "پرسش دربارهٔ زمان پرداخت را با اعلام رسمی زمان پرداخت اشتباه نگیر.",
+     "why": "تکرار پرسش‌ها می‌تواند شایعه را شبیه خبر جلوه دهد.",
+     "title": "واریز سهام عدالت؛ چه می‌دانیم؟",
+     "score": 45.9,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "google_trends"
+     ],
+     "id": 298
+    },
+    {
+     "topic_key": "6432fe47c878",
+     "topic_fa": "واریز سهام عدالت؛ چه می‌دانیم؟",
+     "topic": "سهام عدالت کی واریز میشود",
+     "platform": "instagram",
+     "format": "reel",
+     "hook": "سه ثانیهٔ اول: «زمان واریز سهام عدالت را می‌دانی یا فقط شنیده‌ای؟»",
+     "angle": "در یک ریل ۲۰ ثانیه‌ای، پرسش پرتکرار را مطرح کن و تفاوت شایعه با اطلاعیهٔ معتبر را بگو.",
+     "why": "ابهام دربارهٔ واریز، موضوع را برای یک پاسخ کوتاه و دقیق به‌موقع کرده است.",
+     "title": "واریز سهام عدالت؛ چه می‌دانیم؟",
+     "score": 45.9,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "google_trends"
+     ],
+     "id": 299
+    },
+    {
+     "topic_key": "6432fe47c878",
+     "topic_fa": "واریز سهام عدالت؛ چه می‌دانیم؟",
+     "topic": "سهام عدالت کی واریز میشود",
+     "platform": "telegram",
+     "format": "roundup",
+     "hook": "جمع‌بندی امروز: پرسش دربارهٔ واریز سهام عدالت مطرح است؛ زمان قطعی در شواهد موجود نیست.",
+     "angle": "گزارش را به همین موضوع محدود کن و روشن بگو برای تعیین زمان، اطلاعیهٔ معتبر لازم است.",
+     "why": "تا زمان روشن‌شدن جزئیات، جمع‌بندی محتاطانه از وعدهٔ بی‌پشتوانه مفیدتر است.",
+     "title": "واریز سهام عدالت؛ چه می‌دانیم؟",
+     "score": 45.9,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "google_trends"
+     ],
+     "id": 300
+    }
+   ]
+  },
+  {
+   "key": "00cc1f0538a1",
+   "label": "hermes-agent",
+   "keywords": [
+    "ai-agents",
+    "claude-code"
+   ],
+   "platforms": [
+    "github"
+   ],
+   "post_count": 2,
+   "sources": 1,
+   "velocity": 294166.53,
+   "baseline": 67648.79,
+   "lift": 5.35,
+   "score": 40.5,
+   "niche": "ai",
+   "evidence": [
+    {
+     "platform": "github",
+     "author": "NousResearch",
+     "url": "https://github.com/NousResearch/hermes-agent",
+     "title": "NousResearch/hermes-agent: The agent that grows with you ai ai-agent ai-agents anthropic chatgpt claude…",
+     "engagement": 514174,
+     "age_hours": 0.1
+    },
+    {
+     "platform": "github",
+     "author": "affaan-m",
+     "url": "https://github.com/affaan-m/ECC",
+     "title": "affaan-m/ECC: The agent harness performance optimization system. Skills, instincts, memory, security, and…",
+     "engagement": 74159.1,
+     "age_hours": 6.8
+    }
+   ],
+   "first_seen": 1796619378,
+   "last_seen": 1796643567,
+   "fa": "عاملی که با تو رشد می‌کند",
+   "ideas": [
+    {
+     "topic_key": "00cc1f0538a1",
+     "topic": "hermes-agent",
+     "title": "عاملی که با تو رشد می‌کند",
+     "platform": "x",
+     "format": "thread",
+     "hook": "«عاملی که با تو رشد می‌کند» یعنی چه؟",
+     "angle": "رشته‌ای بسازید که همین وعده را به پرسش‌هایی درباره رشد، حافظه و کاربرد روزمره تبدیل کند.",
+     "why": "نام‌گذاری کنجکاوی‌برانگیز پروژه می‌تواند گفت‌وگو درباره معنای رشد یک عامل هوش مصنوعی را راه بیندازد.",
+     "score": 40.5,
+     "confidence": "medium",
+     "language": "fa",
+     "topic_fa": "عاملی که با تو رشد می‌کند",
+     "id": 263,
+     "sources": [
+      "github"
+     ]
+    },
+    {
+     "topic_key": "00cc1f0538a1",
+     "topic": "hermes-agent",
+     "title": "از نام تا تجربه واقعی",
+     "platform": "linkedin",
+     "format": "analysis",
+     "hook": "اسم یک عامل هوش مصنوعی، به‌تنهایی تجربه‌اش را توضیح نمی‌دهد.",
+     "angle": "صفحه گیت‌هاب NousResearch/hermes-agent را با وعده «عاملی که با تو رشد می‌کند» مقایسه کنید و بگویید برای ارزیابی‌اش چه شواهدی لازم است.",
+     "why": "این زاویه به‌جای تکرار شعار پروژه، مخاطب حرفه‌ای را به ارزیابی مبتنی بر شواهد دعوت می‌کند.",
+     "score": 40.5,
+     "confidence": "medium",
+     "language": "fa",
+     "topic_fa": "عاملی که با تو رشد می‌کند",
+     "id": 264,
+     "sources": [
+      "github"
+     ]
+    },
+    {
+     "topic_key": "00cc1f0538a1",
+     "topic": "hermes-agent",
+     "title": "رشد عامل را تصویر کن",
+     "platform": "instagram",
+     "format": "carousel",
+     "hook": "اسلاید اول: «عامل هوش مصنوعی چطور با تو رشد می‌کند؟»",
+     "angle": "کاروسلی بسازید که در هر اسلاید یک پرسش مشخص برای سنجش این وعده مطرح کند و مخاطب را به صفحه پروژه هدایت کند.",
+     "why": "پرسش‌های کوتاه و تصویری، وعده مبهم پروژه را به محتوایی قابل ذخیره و مشارکت تبدیل می‌کنند.",
+     "score": 40.5,
+     "confidence": "medium",
+     "language": "fa",
+     "topic_fa": "عاملی که با تو رشد می‌کند",
+     "id": 265,
+     "sources": [
+      "github"
+     ]
+    },
+    {
+     "topic_key": "00cc1f0538a1",
+     "topic_fa": "عاملی که با تو رشد می‌کند",
+     "topic": "hermes-agent",
+     "platform": "x",
+     "format": "contrarian",
+     "hook": "شاید عامل هوشمند را نباید هر بار از نو ساخت؛ نام Hermes-Agent روی رشد تدریجی تأکید دارد.",
+     "angle": "قبل از تعویض عامل، بررسی کن چه چیزهایی می‌تواند از تعامل‌های قبلی یاد بگیرد.",
+     "why": "بحث درباره عامل‌های هوشمند دوباره به تجربهٔ کار مداوم با آن‌ها گره خورده است.",
+     "title": "عاملی که با تو رشد می‌کند",
+     "score": 40.5,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "github"
+     ],
+     "id": 301
+    },
+    {
+     "topic_key": "00cc1f0538a1",
+     "topic_fa": "عاملی که با تو رشد می‌کند",
+     "topic": "hermes-agent",
+     "platform": "x",
+     "format": "teardown",
+     "hook": "در نمونهٔ Hermes-Agent، نکته فقط اجرای دستور نیست؛ خودِ رشد عامل هم بخشی از ایده است.",
+     "angle": "اجزای تجربهٔ کار با عامل را از مهارت و حافظه تا امنیت جداگانه بررسی کن.",
+     "why": "وقتی ابزارهای عامل‌محور بیشتر دیده می‌شوند، دیدن طراحی پشت تجربه اهمیت پیدا می‌کند.",
+     "title": "عاملی که با تو رشد می‌کند",
+     "score": 40.5,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "github"
+     ],
+     "id": 302
+    },
+    {
+     "topic_key": "00cc1f0538a1",
+     "topic_fa": "عاملی که با تو رشد می‌کند",
+     "topic": "hermes-agent",
+     "platform": "x",
+     "format": "checklist",
+     "hook": "برای سنجیدن یک عامل، امروز این چک‌لیست پنج‌مرحله‌ای را اجرا کن.",
+     "angle": "هدف را مشخص کن، یک وظیفه بده، خروجی را بسنج، حافظه را بررسی کن و دسترسی‌ها را محدود کن.",
+     "why": "ارزیابی پیش از سپردن کارهای بیشتر، همین حالا قابل انجام است.",
+     "title": "عاملی که با تو رشد می‌کند",
+     "score": 40.5,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "github"
+     ],
+     "id": 303
+    },
+    {
+     "topic_key": "00cc1f0538a1",
+     "topic_fa": "عاملی که با تو رشد می‌کند",
+     "topic": "hermes-agent",
+     "platform": "linkedin",
+     "format": "story",
+     "hook": "برای من، انتخاب میان عامل تازه و عاملِ قابل‌رشد یک تصمیم واقعی است.",
+     "angle": "یک کار تکراری را به عامل بسپار و هزینهٔ آماده‌سازی اولیه را با نیاز به بازآموزی مقایسه کن.",
+     "why": "پیش از گسترش استفاده از عامل‌ها، سنجیدن هزینهٔ تداوم کار به‌موقع است.",
+     "title": "عاملی که با تو رشد می‌کند",
+     "score": 40.5,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "github"
+     ],
+     "id": 304
+    },
+    {
+     "topic_key": "00cc1f0538a1",
+     "topic_fa": "عاملی که با تو رشد می‌کند",
+     "topic": "hermes-agent",
+     "platform": "linkedin",
+     "format": "list",
+     "hook": "پیش از انتخاب عامل هوشمند، این پنج پرسش را از خودم می‌پرسم.",
+     "angle": "پنج معیار را بسنج: مهارت‌ها، حافظه، امنیت، بهینه‌سازی عملکرد و سازگاری با ابزارهایی مثل Claude Code.",
+     "why": "تصمیم‌گیری درباره ابزار، پیش از جاافتادن آن در فرایند کاری ساده‌تر است.",
+     "title": "عاملی که با تو رشد می‌کند",
+     "score": 40.5,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "github"
+     ],
+     "id": 305
+    },
+    {
+     "topic_key": "00cc1f0538a1",
+     "topic_fa": "عاملی که با تو رشد می‌کند",
+     "topic": "hermes-agent",
+     "platform": "linkedin",
+     "format": "casestudy",
+     "hook": "یک عاملِ بی‌حافظه ممکن است کار را انجام دهد، اما آیا می‌تواند با من رشد کند؟",
+     "angle": "وضعیت پیش از استفاده، اقدام با عامل و نتیجهٔ قابل مشاهده را در یک وظیفهٔ تکراری ثبت کن.",
+     "why": "ثبت خط پایه پیش از تغییر روش کار، مقایسهٔ بعدی را ممکن می‌کند.",
+     "title": "عاملی که با تو رشد می‌کند",
+     "score": 40.5,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "github"
+     ],
+     "id": 306
+    },
+    {
+     "topic_key": "00cc1f0538a1",
+     "topic_fa": "عاملی که با تو رشد می‌کند",
+     "topic": "hermes-agent",
+     "platform": "linkedin",
+     "format": "myth",
+     "hook": "باور اینکه عامل بهتر فقط پاسخ دقیق‌تری می‌دهد، وقتی پای حافظه و امنیت وسط است می‌شکند.",
+     "angle": "برای هر عامل، کیفیت پاسخ را کنار حافظه، مهارت‌ها و حدود دسترسی ارزیابی کن.",
+     "why": "با گسترش استفاده از عامل‌ها، کیفیت تصمیم به معیارهای فراتر از پاسخ وابسته می‌شود.",
+     "title": "عاملی که با تو رشد می‌کند",
+     "score": 40.5,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "github"
+     ],
+     "id": 307
+    },
+    {
+     "topic_key": "00cc1f0538a1",
+     "topic_fa": "عاملی که با تو رشد می‌کند",
+     "topic": "hermes-agent",
+     "platform": "instagram",
+     "format": "reel",
+     "hook": "قلاب سه‌ثانیه‌ای: «عامل را هر بار از نو شروع می‌کنی؟»",
+     "angle": "در بیست ثانیه، تفاوت میان اجرای یک‌باره و عاملی با مهارت و حافظه را نشان بده.",
+     "why": "ویدئوی کوتاه می‌تواند پرسش رشد عامل را سریع و روشن مطرح کند.",
+     "title": "عاملی که با تو رشد می‌کند",
+     "score": 40.5,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "github"
+     ],
+     "id": 308
+    },
+    {
+     "topic_key": "00cc1f0538a1",
+     "topic_fa": "عاملی که با تو رشد می‌کند",
+     "topic": "hermes-agent",
+     "platform": "telegram",
+     "format": "analysis",
+     "hook": "Hermes-Agent و ECC دو زاویهٔ متفاوت از مسئلهٔ ساخت عامل را برجسته می‌کنند.",
+     "angle": "ایدهٔ رشد عامل را کنار مهارت، حافظه، امنیت و بهینه‌سازی عملکرد بگذار و مرز شواهد را روشن نگه دار.",
+     "why": "کنار هم دیدن این دو عنوان، برای سنجیدن مسیر فعلی ابزارهای عامل‌محور مناسب است.",
+     "title": "عاملی که با تو رشد می‌کند",
+     "score": 40.5,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "github"
+     ],
+     "id": 309
+    },
+    {
+     "topic_key": "00cc1f0538a1",
+     "topic_fa": "عاملی که با تو رشد می‌کند",
+     "topic": "hermes-agent",
+     "platform": "telegram",
+     "format": "roundup",
+     "hook": "از دو عنوان گیت‌هاب، یک پرسش مشترک بیرون می‌آید: عامل چطور بهتر می‌شود؟",
+     "angle": "سه محور جمع‌بندی را رشد عامل، ابزارهای بهینه‌سازی عملکرد و اهمیت مهارت و حافظه قرار بده.",
+     "why": "این موضوع اکنون فرصتی برای تفکیک ایدهٔ محصول از اجزای فنی آن فراهم می‌کند.",
+     "title": "عاملی که با تو رشد می‌کند",
+     "score": 40.5,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "github"
+     ],
+     "id": 310
+    }
+   ]
+  },
+  {
+   "key": "63cb9fe08bdf",
+   "label": "Ironically, the Muse Charm is helping me deal with Meta's support AIs",
+   "keywords": [
+    "charm",
+    "muse",
+    "ais"
+   ],
+   "platforms": [
+    "x"
+   ],
+   "post_count": 2,
+   "sources": 1,
+   "velocity": 1898.42,
+   "baseline": 454.4,
+   "lift": 5.18,
+   "score": 37.9,
+   "niche": "ai",
+   "evidence": [
+    {
+     "platform": "x",
+     "author": "Ethan Mollick",
+     "url": "https://x.com/emollick/status/2129805609218515324",
+     "title": "Ironically, the Muse Charm is helping me deal with Meta's support AIs about the fact that something went…",
+     "engagement": 2790.4,
+     "age_hours": 6.6
+    },
+    {
+     "platform": "x",
+     "author": "Ethan Mollick",
+     "url": "https://x.com/emollick/status/2129037300768362636",
+     "title": "I bought a Muse Charm and it feels like the first device that gets the new mode of working with AI, despite…",
+     "engagement": 1006.5,
+     "age_hours": 57.5
+    }
+   ],
+   "first_seen": 1796437022,
+   "last_seen": 1796620201,
+   "fa": "طلسمی برای پشتیبانی متا",
+   "ideas": [
+    {
+     "topic_key": "63cb9fe08bdf",
+     "topic": "Ironically, the Muse Charm is helping me deal with Meta's support AIs",
+     "title": "طلسمی برای پشتیبانی متا",
+     "platform": "x",
+     "format": "thread",
+     "hook": "عجیب است؛ برای کنارآمدن با هوش مصنوعی پشتیبانی متا، از طلسم Muse Charm کمک می‌گیرم.",
+     "angle": "روایت رشته‌ای از برخورد با پاسخ‌های ماشینی متا و استفاده طنزآمیز از Muse Charm برای حفظ آرامش.",
+     "why": "ترکیب تجربه روزمره، شوخی و اصطکاک با پشتیبانی هوش مصنوعی، مخاطب را به پاسخ‌دادن و بازنشر ترغیب می‌کند.",
+     "score": 37.9,
+     "confidence": "medium",
+     "language": "fa",
+     "topic_fa": "طلسمی برای پشتیبانی متا",
+     "id": 266,
+     "sources": [
+      "x"
+     ]
+    },
+    {
+     "topic_key": "63cb9fe08bdf",
+     "topic": "Ironically, the Muse Charm is helping me deal with Meta's support AIs",
+     "title": "وقتی چت‌بات نمی‌فهمد",
+     "platform": "linkedin",
+     "format": "contrarian",
+     "hook": "شاید مشکل پشتیبانی متا این نیست که هوش مصنوعی دارد؛ شاید این است که آدم‌ها را وادار می‌کند با آن کنار بیایند.",
+     "angle": "از تجربه Muse Charm برای طرح این پرسش استفاده کن که مسئولیت سازگاری با پشتیبانی خودکار بر عهده کاربر است یا شرکت.",
+     "why": "موضع خلاف‌آمد، تجربه‌ای ملموس را به بحثی حرفه‌ای درباره طراحی خدمات و مسئولیت‌پذیری تبدیل می‌کند.",
+     "score": 37.9,
+     "confidence": "medium",
+     "language": "fa",
+     "topic_fa": "طلسمی برای پشتیبانی متا",
+     "id": 267,
+     "sources": [
+      "x"
+     ]
+    },
+    {
+     "topic_key": "63cb9fe08bdf",
+     "topic": "Ironically, the Muse Charm is helping me deal with Meta's support AIs",
+     "title": "طلسم، چت‌بات و اعصاب",
+     "platform": "instagram",
+     "format": "reel",
+     "hook": "وقتی هوش مصنوعی پشتیبانی متا جواب نمی‌دهد، Muse Charm وارد صحنه می‌شود.",
+     "angle": "یک ریل کوتاه با دو نقش بازی کن: چت‌باتی که پاسخ مبهم می‌دهد و کاربری که با Muse Charm خونسرد می‌ماند.",
+     "why": "تقابل تصویری و شوخی قابل‌فهم، ایده را برای تماشا، اشتراک‌گذاری و بازسازی با تجربه‌های مشابه آماده می‌کند.",
+     "score": 37.9,
+     "confidence": "medium",
+     "language": "fa",
+     "topic_fa": "طلسمی برای پشتیبانی متا",
+     "id": 268,
+     "sources": [
+      "x"
+     ]
+    },
+    {
+     "topic_key": "63cb9fe08bdf",
+     "topic_fa": "طلسمی برای پشتیبانی متا",
+     "topic": "Ironically, the Muse Charm is helping me deal with Meta's support AIs",
+     "platform": "x",
+     "format": "contrarian",
+     "hook": "شاید برای کنار آمدن با هوش مصنوعی پشتیبانی متا، یک طلسم از خودِ هوش مصنوعی مفیدتر باشد.",
+     "angle": "طلسم میوز را کنار گفت‌وگوی پشتیبانی متا بگذار و ارزش کاربردی هرکدام را بسنج.",
+     "why": "وقتی پاسخ‌گرفتن از پشتیبانی خودکار دشوار است، این تناقض ارزش آزمودن دارد.",
+     "title": "طلسمی برای پشتیبانی متا",
+     "score": 37.9,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "x"
+     ],
+     "id": 311
+    },
+    {
+     "topic_key": "63cb9fe08bdf",
+     "topic_fa": "طلسمی برای پشتیبانی متا",
+     "topic": "Ironically, the Muse Charm is helping me deal with Meta's support AIs",
+     "platform": "x",
+     "format": "teardown",
+     "hook": "یک طلسم میوز خریدم و حالا برای پیگیری مشکل، با هوش مصنوعی پشتیبانی متا سروکار دارم.",
+     "angle": "این تجربه را به سه بخش خرید طلسم، مواجهه با پشتیبانی و تفاوت انتظارها باز کن.",
+     "why": "هم‌زمانی ورود ابزارهای هوشمند به کار روزمره، این نمونه را به‌موقع می‌کند.",
+     "title": "طلسمی برای پشتیبانی متا",
+     "score": 37.9,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "x"
+     ],
+     "id": 312
+    },
+    {
+     "topic_key": "63cb9fe08bdf",
+     "topic_fa": "طلسمی برای پشتیبانی متا",
+     "topic": "Ironically, the Muse Charm is helping me deal with Meta's support AIs",
+     "platform": "x",
+     "format": "checklist",
+     "hook": "قبل از سپردن مشکلت به هوش مصنوعی پشتیبانی متا، این پنج قدم را امتحان کن.",
+     "angle": "مشکل را روشن کن، زمینه بده، درخواست مشخص بنویس، پاسخ را بسنج و پیگیری را ثبت کن.",
+     "why": "اگر همین امروز با پشتیبانی متا درگیری، می‌توانی این روند را همان‌جا اجرا کنی.",
+     "title": "طلسمی برای پشتیبانی متا",
+     "score": 37.9,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "x"
+     ],
+     "id": 313
+    },
+    {
+     "topic_key": "63cb9fe08bdf",
+     "topic_fa": "طلسمی برای پشتیبانی متا",
+     "topic": "Ironically, the Muse Charm is helping me deal with Meta's support AIs",
+     "platform": "linkedin",
+     "format": "analysis",
+     "hook": "طلسم میوز کنار هوش مصنوعی پشتیبانی متا، پرسش مهم‌تری از خودِ ابزارها می‌سازد.",
+     "angle": "تفاوت تجربه کار با یک ابزار تازه و پیگیری مسئله از پشتیبانی خودکار را تحلیل کن.",
+     "why": "ابزارهای هوشمند دارند وارد کارهای واقعی می‌شوند و اصطکاک میان آن‌ها دیده می‌شود.",
+     "title": "طلسمی برای پشتیبانی متا",
+     "score": 37.9,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "x"
+     ],
+     "id": 314
+    },
+    {
+     "topic_key": "63cb9fe08bdf",
+     "topic_fa": "طلسمی برای پشتیبانی متا",
+     "topic": "Ironically, the Muse Charm is helping me deal with Meta's support AIs",
+     "platform": "linkedin",
+     "format": "story",
+     "hook": "طلسم میوز را خریدم؛ بعد برای مشکلی دیگر، باید از هوش مصنوعی پشتیبانی متا کمک می‌گرفتم.",
+     "angle": "روایت کن چرا خرید یک ابزار را پذیرفتی و در پیگیری پشتیبانی چه هزینه‌ای از وقت یا انرژی دادی.",
+     "why": "این دوراهی زمانی اهمیت دارد که ابزارهای تازه، توقع ما از خدمات دیجیتال را بالا می‌برند.",
+     "title": "طلسمی برای پشتیبانی متا",
+     "score": 37.9,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "x"
+     ],
+     "id": 315
+    },
+    {
+     "topic_key": "63cb9fe08bdf",
+     "topic_fa": "طلسمی برای پشتیبانی متا",
+     "topic": "Ironically, the Muse Charm is helping me deal with Meta's support AIs",
+     "platform": "linkedin",
+     "format": "list",
+     "hook": "سه نکته از کنار هم قرار گرفتن طلسم میوز و پشتیبانی هوش مصنوعی متا.",
+     "angle": "۱. ابزار تازه؛ ۲. پشتیبانی خودکار؛ ۳. فاصله میان انتظار کاربر و تجربه واقعی را توضیح بده.",
+     "why": "حالا که هوش مصنوعی به خرید و پشتیبانی رسیده، این سه نکته کاربرد روزمره دارند.",
+     "title": "طلسمی برای پشتیبانی متا",
+     "score": 37.9,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "x"
+     ],
+     "id": 316
+    },
+    {
+     "topic_key": "63cb9fe08bdf",
+     "topic_fa": "طلسمی برای پشتیبانی متا",
+     "topic": "Ironically, the Muse Charm is helping me deal with Meta's support AIs",
+     "platform": "linkedin",
+     "format": "casestudy",
+     "hook": "وقتی طلسم میوز خریدم، تصورم از کار با هوش مصنوعی تغییر کرد؛ پشتیبانی متا آزمون دیگری بود.",
+     "angle": "وضعیت پیش از خرید را شرح بده، تجربه کار با طلسم و پشتیبانی را کنار هم بگذار و نتیجه را محدود به همین نمونه نگه دار.",
+     "why": "توجه به تجربه‌های تازه با هوش مصنوعی، مقایسه دو کاربرد متفاوت را به‌موقع می‌کند.",
+     "title": "طلسمی برای پشتیبانی متا",
+     "score": 37.9,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "x"
+     ],
+     "id": 317
+    },
+    {
+     "topic_key": "63cb9fe08bdf",
+     "topic_fa": "طلسمی برای پشتیبانی متا",
+     "topic": "Ironically, the Muse Charm is helping me deal with Meta's support AIs",
+     "platform": "linkedin",
+     "format": "myth",
+     "hook": "باور اینکه هر ابزار هوش مصنوعی تجربه‌ای روان می‌سازد، کنار پشتیبانی متا به چالش می‌خورد.",
+     "angle": "این باور را با تفاوت تجربه خرید طلسم میوز و برخورد با پشتیبانی هوش مصنوعی متا محک بزن.",
+     "why": "با گسترده‌شدن کاربرد هوش مصنوعی، شکاف میان انتظار و تجربه بیشتر به چشم می‌آید.",
+     "title": "طلسمی برای پشتیبانی متا",
+     "score": 37.9,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "x"
+     ],
+     "id": 318
+    },
+    {
+     "topic_key": "63cb9fe08bdf",
+     "topic_fa": "طلسمی برای پشتیبانی متا",
+     "topic": "Ironically, the Muse Charm is helping me deal with Meta's support AIs",
+     "platform": "instagram",
+     "format": "carousel",
+     "hook": "چرا یک طلسم میوز و پشتیبانی هوش مصنوعی متا حس یکسانی از آینده نمی‌دهند؟",
+     "angle": "در شش اسلاید مسئله را نشان بده، سه حرکت برای مقایسه تجربه‌ها پیشنهاد کن و با یک جمع‌بندی تمام کن.",
+     "why": "مقایسه ابزارهای تازه و پشتیبانی دیجیتال، اکنون موضوعی ملموس برای مخاطب است.",
+     "title": "طلسمی برای پشتیبانی متا",
+     "score": 37.9,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "x"
+     ],
+     "id": 319
+    },
+    {
+     "topic_key": "63cb9fe08bdf",
+     "topic_fa": "طلسمی برای پشتیبانی متا",
+     "topic": "Ironically, the Muse Charm is helping me deal with Meta's support AIs",
+     "platform": "telegram",
+     "format": "analysis",
+     "hook": "طلسم میوز برایم حسِ کار تازه با هوش مصنوعی داشت؛ پشتیبانی متا حس دیگری ساخت.",
+     "angle": "دو شاهد را از هم جدا کن: خرید طلسم میوز به‌عنوان تجربه ابزار و مواجهه با هوش مصنوعی پشتیبانی متا.",
+     "why": "وقتی هوش مصنوعی هم ابزار می‌شود و هم واسطه پشتیبانی، تفاوت تجربه مهم است.",
+     "title": "طلسمی برای پشتیبانی متا",
+     "score": 37.9,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "x"
+     ],
+     "id": 320
+    },
+    {
+     "topic_key": "63cb9fe08bdf",
+     "topic_fa": "طلسمی برای پشتیبانی متا",
+     "topic": "Ironically, the Muse Charm is helping me deal with Meta's support AIs",
+     "platform": "telegram",
+     "format": "roundup",
+     "hook": "دو روایت درباره میوز و هوش مصنوعی: یک طلسم تازه و یک پشتیبانی متا.",
+     "angle": "دو مضمون موجود را کنار هم جمع کن: کمک طلسم میوز در مواجهه با پشتیبانی متا و حسِ کار تازه با هوش مصنوعی.",
+     "why": "این دو تجربه اکنون تصویری کوتاه از برخورد روزمره با هوش مصنوعی می‌دهند.",
+     "title": "طلسمی برای پشتیبانی متا",
+     "score": 37.9,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "x"
+     ],
+     "id": 321
+    }
+   ]
+  },
+  {
+   "key": "aef0db27b12e",
+   "label": "‘Stab in the back’: Sellers close shops on Etsy in key Christmas period",
+   "keywords": [
+    "stab",
+    "etsy",
+    "sellers",
+    "christmas",
+    "affairs"
+   ],
+   "platforms": [
+    "google_news",
+    "reddit"
+   ],
+   "post_count": 2,
+   "sources": 2,
+   "velocity": 43.82,
+   "baseline": 0.55,
+   "lift": 44.82,
+   "score": 34.8,
+   "niche": "ai",
+   "evidence": [
+    {
+     "platform": "reddit",
+     "author": "JohnHammond94",
+     "url": "https://www.reddit.com/r/technology/comments/1ye5s4j/stab_in_the_back_sellers_close_shops_on_etsy_in/",
+     "title": "‘Stab in the back’: Sellers close shops on Etsy in key Christmas period over new AI policy | Consumer affairs",
+     "engagement": 87.6,
+     "age_hours": 26.6
+    }
+   ],
+   "first_seen": 1796544000,
+   "last_seen": 1796548093,
+   "fa": "تعطیلی وسط فصل فروش",
+   "ideas": [
+    {
+     "topic_key": "aef0db27b12e",
+     "topic": "‘Stab in the back’: Sellers close shops on Etsy in key Christmas period",
+     "title": "تعطیلی وسط فصل فروش",
+     "platform": "x",
+     "format": "thread",
+     "hook": "چرا بعضی فروشندگان اتسی درست در فصل کریسمس مغازه‌شان را می‌بندند؟",
+     "angle": "رشته‌ای درباره اعتراض فروشندگان به سیاست تازه هوش مصنوعی اتسی و تصمیم پرهزینه تعطیلی فروشگاه.",
+     "why": "تنش میان درآمد فصل شلوغ و مخالفت با سیاست پلتفرم، بحث‌برانگیز و قابل بازنشر است.",
+     "score": 34.8,
+     "confidence": "medium",
+     "language": "fa",
+     "topic_fa": "تعطیلی وسط فصل فروش",
+     "id": 269,
+     "sources": [
+      "google_news",
+      "reddit"
+     ]
+    },
+    {
+     "topic_key": "aef0db27b12e",
+     "topic": "‘Stab in the back’: Sellers close shops on Etsy in key Christmas period",
+     "title": "هزینه پنهان سیاست تازه",
+     "platform": "linkedin",
+     "format": "analysis",
+     "hook": "وقتی سیاست پلتفرم اعتماد فروشنده را می‌شکند، فصل اوج فروش هم کافی نیست.",
+     "angle": "تحلیل کنید ماجرای تعطیلی فروشگاه‌های اتسی چه هشداری درباره رابطه پلتفرم‌ها با فروشندگان مستقل دارد.",
+     "why": "این زاویه به مدیران بازارگاه‌ها و کسب‌وکارهای وابسته به پلتفرم، مسئله‌ای راهبردی و ملموس می‌دهد.",
+     "score": 34.8,
+     "confidence": "medium",
+     "language": "fa",
+     "topic_fa": "تعطیلی وسط فصل فروش",
+     "id": 270,
+     "sources": [
+      "google_news",
+      "reddit"
+     ]
+    },
+    {
+     "topic_key": "aef0db27b12e",
+     "topic": "‘Stab in the back’: Sellers close shops on Etsy in key Christmas period",
+     "title": "فروشگاه را ببندی یا بمانی؟",
+     "platform": "instagram",
+     "format": "carousel",
+     "hook": "سیاست تازه اتسی؛ ادامه بدهی یا مغازه را تعطیل کنی؟",
+     "angle": "کاروسل تصمیم‌گیری بسازید: اعتراض به سیاست هوش مصنوعی، زمان‌بندی فصل کریسمس و پیامدهای هر انتخاب برای فروشنده.",
+     "why": "دوگانه روشن و قابل‌فهم، مخاطب را به ورق‌زدن و گفت‌وگو درباره انتخاب فروشندگان ترغیب می‌کند.",
+     "score": 34.8,
+     "confidence": "medium",
+     "language": "fa",
+     "topic_fa": "تعطیلی وسط فصل فروش",
+     "id": 271,
+     "sources": [
+      "google_news",
+      "reddit"
+     ]
+    },
+    {
+     "topic_key": "aef0db27b12e",
+     "topic_fa": "تعطیلی وسط فصل فروش",
+     "topic": "‘Stab in the back’: Sellers close shops on Etsy in key Christmas period",
+     "platform": "x",
+     "format": "contrarian",
+     "hook": "تعطیلی فروشگاه‌ها وسط فصل کریسمس شاید اعتراض پرهزینه‌ای باشد، اما سکوت هم بی‌هزینه نیست.",
+     "angle": "هزینهٔ توقف فروش را کنار هزینهٔ پذیرفتن سیاست تازهٔ هوش مصنوعی بگذارید.",
+     "why": "تصمیم‌گیری در اوج فصل فروش، فوریت این کشمکش را بیشتر می‌کند.",
+     "title": "تعطیلی وسط فصل فروش",
+     "score": 34.8,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "google_news",
+      "reddit"
+     ],
+     "id": 322
+    },
+    {
+     "topic_key": "aef0db27b12e",
+     "topic_fa": "تعطیلی وسط فصل فروش",
+     "topic": "‘Stab in the back’: Sellers close shops on Etsy in key Christmas period",
+     "platform": "x",
+     "format": "teardown",
+     "hook": "فروشنده‌های اتسی درست وقتی مشتریان کریسمس می‌رسند، فروشگاه را می‌بندند؛ چه چیزی را می‌خواهند دیده شود؟",
+     "angle": "نمونهٔ تعطیلی فروشگاه‌ها را از زاویهٔ پیامی که با توقف فروش به اتسی می‌فرستند باز کنید.",
+     "why": "فصل شلوغ فروش، زمان تعطیلی را به بخشی از اعتراض تبدیل می‌کند.",
+     "title": "تعطیلی وسط فصل فروش",
+     "score": 34.8,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "google_news",
+      "reddit"
+     ],
+     "id": 323
+    },
+    {
+     "topic_key": "aef0db27b12e",
+     "topic_fa": "تعطیلی وسط فصل فروش",
+     "topic": "‘Stab in the back’: Sellers close shops on Etsy in key Christmas period",
+     "platform": "x",
+     "format": "checklist",
+     "hook": "پیش از بستن فروشگاه در فصل کریسمس، این پنج تصمیم را روشن کنید.",
+     "angle": "وابستگی به اتسی، هزینهٔ توقف فروش، پیام اعتراض، گزینهٔ جایگزین و زمان بازگشایی را بررسی کنید.",
+     "why": "تصمیم در میانهٔ فصل فروش نمی‌تواند تا بعد از تعطیلات عقب بیفتد.",
+     "title": "تعطیلی وسط فصل فروش",
+     "score": 34.8,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "google_news",
+      "reddit"
+     ],
+     "id": 324
+    },
+    {
+     "topic_key": "aef0db27b12e",
+     "topic_fa": "تعطیلی وسط فصل فروش",
+     "topic": "‘Stab in the back’: Sellers close shops on Etsy in key Christmas period",
+     "platform": "linkedin",
+     "format": "story",
+     "hook": "اگر فروشگاهت را در اوج فصل کریسمس ببندی، هم درآمد را به خطر می‌اندازی هم اعتراضت را بلندتر می‌کنی.",
+     "angle": "روایت تصمیمی را بنویسید که در آن فروشنده میان حفظ فروش و مخالفت با سیاست هوش مصنوعی یکی را انتخاب می‌کند.",
+     "why": "هر روز از فصل فروش که می‌گذرد، هزینهٔ انتخاب محسوس‌تر می‌شود.",
+     "title": "تعطیلی وسط فصل فروش",
+     "score": 34.8,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "google_news",
+      "reddit"
+     ],
+     "id": 325
+    },
+    {
+     "topic_key": "aef0db27b12e",
+     "topic_fa": "تعطیلی وسط فصل فروش",
+     "topic": "‘Stab in the back’: Sellers close shops on Etsy in key Christmas period",
+     "platform": "linkedin",
+     "format": "list",
+     "hook": "اعتراض فروشندگان اتسی به سیاست هوش مصنوعی را از پنج زاویه ببینید.",
+     "angle": "پنج مورد را فهرست کنید: زمان اعتراض، وابستگی به پلتفرم، درآمد ازدست‌رفته، دیده‌شدن پیام و واکنش خریداران.",
+     "why": "نزدیکی کریسمس باعث می‌شود پیامدهای این موارد همین حالا اهمیت پیدا کنند.",
+     "title": "تعطیلی وسط فصل فروش",
+     "score": 34.8,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "google_news",
+      "reddit"
+     ],
+     "id": 326
+    },
+    {
+     "topic_key": "aef0db27b12e",
+     "topic_fa": "تعطیلی وسط فصل فروش",
+     "topic": "‘Stab in the back’: Sellers close shops on Etsy in key Christmas period",
+     "platform": "linkedin",
+     "format": "casestudy",
+     "hook": "تعطیلی فروشگاه‌های اتسی یک آزمون دشوار است: اعتراض به سیاست تازه یا حفظ فروش کریسمس؟",
+     "angle": "مطالعهٔ موردی را با وضعیت فروشندگان پیش از سیاست، اقدام تعطیلی و نتیجهٔ قابل‌مشاهدهٔ آن تنظیم کنید.",
+     "why": "اوج فصل خرید، زمان مناسبی برای سنجش بهای این تصمیم است.",
+     "title": "تعطیلی وسط فصل فروش",
+     "score": 34.8,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "google_news",
+      "reddit"
+     ],
+     "id": 327
+    },
+    {
+     "topic_key": "aef0db27b12e",
+     "topic_fa": "تعطیلی وسط فصل فروش",
+     "topic": "‘Stab in the back’: Sellers close shops on Etsy in key Christmas period",
+     "platform": "linkedin",
+     "format": "myth",
+     "hook": "این باور که فروشنده باید در فصل شلوغ فقط بفروشد، با تعطیلی فروشگاه‌های اتسی به چالش کشیده می‌شود.",
+     "angle": "باور رایج را با تعارض میان درآمد کریسمس و اعتراض به سیاست هوش مصنوعی بسنجید.",
+     "why": "فصل فروش، شکاف میان مصلحت کوتاه‌مدت و مخالفت را آشکار می‌کند.",
+     "title": "تعطیلی وسط فصل فروش",
+     "score": 34.8,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "google_news",
+      "reddit"
+     ],
+     "id": 328
+    },
+    {
+     "topic_key": "aef0db27b12e",
+     "topic_fa": "تعطیلی وسط فصل فروش",
+     "topic": "‘Stab in the back’: Sellers close shops on Etsy in key Christmas period",
+     "platform": "instagram",
+     "format": "reel",
+     "hook": "قلاب سه‌ثانیه‌ای: «چرا فروشگاه اتسی را درست پیش از کریسمس ببندی؟»",
+     "angle": "در ریل بیست‌ثانیه‌ای، تنش میان فروش ازدست‌رفته و اعتراض به سیاست هوش مصنوعی را نشان دهید.",
+     "why": "نزدیکی کریسمس فوریت این انتخاب را در چند ثانیه منتقل می‌کند.",
+     "title": "تعطیلی وسط فصل فروش",
+     "score": 34.8,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "google_news",
+      "reddit"
+     ],
+     "id": 329
+    },
+    {
+     "topic_key": "aef0db27b12e",
+     "topic_fa": "تعطیلی وسط فصل فروش",
+     "topic": "‘Stab in the back’: Sellers close shops on Etsy in key Christmas period",
+     "platform": "telegram",
+     "format": "analysis",
+     "hook": "تعطیلی فروشگاه‌ها در فصل کریسمس فقط توقف فروش نیست؛ اعتراض به سیاست تازهٔ هوش مصنوعی اتسی هم هست.",
+     "angle": "شاهد تعطیلی فروشگاه‌ها را به‌عنوان نشانهٔ تعارض میان تصمیم پلتفرم و منافع فروشندگان تحلیل کنید.",
+     "why": "زمان‌بندی اعتراض در اوج فصل فروش، هزینه و پیام آن را هم‌زمان برجسته می‌کند.",
+     "title": "تعطیلی وسط فصل فروش",
+     "score": 34.8,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "google_news",
+      "reddit"
+     ],
+     "id": 330
+    },
+    {
+     "topic_key": "aef0db27b12e",
+     "topic_fa": "تعطیلی وسط فصل فروش",
+     "topic": "‘Stab in the back’: Sellers close shops on Etsy in key Christmas period",
+     "platform": "telegram",
+     "format": "roundup",
+     "hook": "دو خبر در یک ماجرا: سیاست هوش مصنوعی اتسی و تعطیلی فروشگاه‌ها در فصل کریسمس.",
+     "angle": "ماجرا را در سه بخش جمع کنید: سیاست تازه، واکنش فروشندگان و تنش فصل فروش؛ سپس نظر خود را دربارهٔ این انتخاب بگویید.",
+     "why": "با نزدیک‌شدن کریسمس، بررسی پیامدهای تعطیلی دیگر صرفاً بحثی نظری نیست.",
+     "title": "تعطیلی وسط فصل فروش",
+     "score": 34.8,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "google_news",
+      "reddit"
+     ],
+     "id": 331
+    }
+   ]
+  },
+  {
+   "key": "8b3b4bc19b13",
+   "label": "Allowing SpaceX to put 1 million satellites in orbit threatens our",
+   "keywords": [
+    "air-breathing",
+    "satellites",
+    "orbit"
+   ],
+   "platforms": [
+    "reddit",
+    "rss"
+   ],
+   "post_count": 3,
+   "sources": 2,
+   "velocity": 23.64,
+   "baseline": 0.55,
+   "lift": 24.64,
+   "score": 26.9,
+   "niche": "ai",
+   "evidence": [
+    {
+     "platform": "reddit",
+     "author": "Immediate-Link490",
+     "url": "https://www.reddit.com/r/technology/comments/1ye67sr/allowing_spacex_to_put_1_million_satellites_in/",
+     "title": "Allowing SpaceX to put 1 million satellites in orbit threatens our environment and our safety, experts say",
+     "engagement": 70.9,
+     "age_hours": 26.1
+    },
+    {
+     "platform": "rss",
+     "author": "https://www.technologyreview.com/feed/",
+     "url": "https://www.technologyreview.com/2026/12/04/1150892/the-download-air-breathing-satellites-ai-drug-industry/",
+     "title": "The Download: Air-breathing satellites and AI’s drug industry takeover This is today s edition of The…",
+     "engagement": 0,
+     "age_hours": 70.6
+    }
+   ],
+   "first_seen": 1796378400,
+   "last_seen": 1796549805,
+   "fa": "آسمان شلوغ، زمین آسیب‌پذیر",
+   "ideas": [
+    {
+     "topic_key": "8b3b4bc19b13",
+     "topic": "Allowing SpaceX to put 1 million satellites in orbit threatens our",
+     "title": "آسمان شلوغ، زمین آسیب‌پذیر",
+     "platform": "x",
+     "format": "thread",
+     "hook": "یک میلیون ماهواره فقط مسئله‌ای فضایی نیست؛ کارشناسان درباره محیط‌زیست و ایمنی هشدار داده‌اند.",
+     "angle": "رشته‌ای کوتاه بسازید که پیامدهای احتمالی ازدحام مدار را برای زندگی روزمره توضیح دهد، بدون ادعای فراتر از شواهد.",
+     "why": "پیوند دادن موضوعی دوردست به ایمنی و محیط‌زیست، بحث‌برانگیز و قابل بازنشر است.",
+     "score": 26.9,
+     "confidence": "medium",
+     "language": "fa",
+     "topic_fa": "آسمان شلوغ، زمین آسیب‌پذیر",
+     "id": 272,
+     "sources": [
+      "reddit",
+      "rss"
+     ]
+    },
+    {
+     "topic_key": "8b3b4bc19b13",
+     "topic": "Allowing SpaceX to put 1 million satellites in orbit threatens our",
+     "title": "ماهواره بیشتر یعنی اینترنت بهتر؟",
+     "platform": "linkedin",
+     "format": "contrarian",
+     "hook": "پیش از جشن گرفتن اینترنت ماهواره‌ای، باید بپرسیم چه بهایی برای مدار و ایمنی می‌پردازیم.",
+     "angle": "مزیت‌های اتصال جهانی را در برابر نگرانی کارشناسان درباره محیط‌زیست و ایمنی قرار دهید و مطالبه ارزیابی شفاف کنید.",
+     "why": "زاویه‌ای متوازن، گفت‌وگوی حرفه‌ای را از تبلیغ فناوری به مسئولیت‌پذیری می‌برد.",
+     "score": 26.9,
+     "confidence": "medium",
+     "language": "fa",
+     "topic_fa": "آسمان شلوغ، زمین آسیب‌پذیر",
+     "id": 273,
+     "sources": [
+      "reddit",
+      "rss"
+     ]
+    },
+    {
+     "topic_key": "8b3b4bc19b13",
+     "topic": "Allowing SpaceX to put 1 million satellites in orbit threatens our",
+     "title": "مدار شلوغ را تصور کن",
+     "platform": "instagram",
+     "format": "carousel",
+     "hook": "اگر مدار زمین روزی میزبان یک میلیون ماهواره شود، چه چیزهایی باید بررسی شوند؟",
+     "angle": "اسلایدهایی تصویری بسازید که نگرانی‌های مطرح‌شده درباره محیط‌زیست و ایمنی را با پرسش‌های روشن نشان دهد.",
+     "why": "پرسش‌های کوتاه و طراحی بصری، موضوع پیچیده را برای ذخیره‌کردن و اشتراک‌گذاری ساده می‌کند.",
+     "score": 26.9,
+     "confidence": "medium",
+     "language": "fa",
+     "topic_fa": "آسمان شلوغ، زمین آسیب‌پذیر",
+     "id": 274,
+     "sources": [
+      "reddit",
+      "rss"
+     ]
+    },
+    {
+     "topic_key": "8b3b4bc19b13",
+     "topic_fa": "آسمان شلوغ، زمین آسیب‌پذیر",
+     "topic": "Allowing SpaceX to put 1 million satellites in orbit threatens our",
+     "platform": "x",
+     "format": "contrarian",
+     "hook": "میلیون ماهواره لزوماً نشانهٔ پیشرفت نیست؛ شاید نشانهٔ ریسکِ انباشته باشد.",
+     "angle": "پیش از دفاع از افزایش ماهواره‌ها، پیامدهای محیطی و ایمنیِ مدار شلوغ را هم وارد بحث کن.",
+     "why": "وقتی خبر از مقیاس یک‌میلیونی می‌گوید، وقت سنجیدن هزینه‌هاست.",
+     "title": "آسمان شلوغ، زمین آسیب‌پذیر",
+     "score": 26.9,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "reddit",
+      "rss"
+     ],
+     "id": 332
+    },
+    {
+     "topic_key": "8b3b4bc19b13",
+     "topic_fa": "آسمان شلوغ، زمین آسیب‌پذیر",
+     "topic": "Allowing SpaceX to put 1 million satellites in orbit threatens our",
+     "platform": "x",
+     "format": "teardown",
+     "hook": "طرحِ یک‌میلیون ماهواره را باز کن: مسئله فقط شلوغی مدار نیست.",
+     "angle": "نمونهٔ اسپیس‌ایکس را از زاویهٔ خطر برای محیط‌زیست و ایمنی بررسی کن و بخش کمتر دیده‌شده، یعنی اثر تجمعی، را برجسته کن.",
+     "why": "بحث دربارهٔ این طرح اکنون با هشدار کارشناسان جدی شده است.",
+     "title": "آسمان شلوغ، زمین آسیب‌پذیر",
+     "score": 26.9,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "reddit",
+      "rss"
+     ],
+     "id": 333
+    },
+    {
+     "topic_key": "8b3b4bc19b13",
+     "topic_fa": "آسمان شلوغ، زمین آسیب‌پذیر",
+     "topic": "Allowing SpaceX to put 1 million satellites in orbit threatens our",
+     "platform": "x",
+     "format": "checklist",
+     "hook": "پیش از حمایت از ماهواره‌های بیشتر، این پنج پرسش را همین امروز مطرح کن.",
+     "angle": "چک‌لیستی پنج‌مرحله‌ای بساز: هدف طرح، تراکم مدار، اثر محیطی، خطر ایمنی و شفافیت ارزیابی را بررسی کن.",
+     "why": "با مطرح‌شدن نگرانی کارشناسان، پرسیدن این سؤال‌ها به‌موقع است.",
+     "title": "آسمان شلوغ، زمین آسیب‌پذیر",
+     "score": 26.9,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "reddit",
+      "rss"
+     ],
+     "id": 334
+    },
+    {
+     "topic_key": "8b3b4bc19b13",
+     "topic_fa": "آسمان شلوغ، زمین آسیب‌پذیر",
+     "topic": "Allowing SpaceX to put 1 million satellites in orbit threatens our",
+     "platform": "linkedin",
+     "format": "analysis",
+     "hook": "وقتی صحبت از یک‌میلیون ماهواره است، مقیاس خودش به یک مسئلهٔ ایمنی تبدیل می‌شود.",
+     "angle": "هشدار کارشناسان دربارهٔ محیط‌زیست و ایمنی را مبنای تحلیل قرار بده و نتیجه بگیر که ارزیابیِ پیامدها باید هم‌پای گسترش طرح باشد.",
+     "why": "اکنون که این مقیاس مطرح شده، سنجش پیامدهایش فوریت دارد.",
+     "title": "آسمان شلوغ، زمین آسیب‌پذیر",
+     "score": 26.9,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "reddit",
+      "rss"
+     ],
+     "id": 335
+    },
+    {
+     "topic_key": "8b3b4bc19b13",
+     "topic_fa": "آسمان شلوغ، زمین آسیب‌پذیر",
+     "topic": "Allowing SpaceX to put 1 million satellites in orbit threatens our",
+     "platform": "linkedin",
+     "format": "story",
+     "hook": "برای گسترش اینترنت ماهواره‌ای، چه هزینه‌ای را حاضریم به محیط و ایمنی تحمیل کنیم؟",
+     "angle": "روایت تصمیمِ حمایت یا مخالفت با افزایش ماهواره‌ها را از دوراهی دسترسی در برابر خطرهای احتمالی شکل بده، بی‌آنکه هزینهٔ واقعی را قطعی جلوه دهی.",
+     "why": "هم‌زمانی وعدهٔ گسترش و هشدار کارشناسان، این دوراهی را فوری کرده است.",
+     "title": "آسمان شلوغ، زمین آسیب‌پذیر",
+     "score": 26.9,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "reddit",
+      "rss"
+     ],
+     "id": 336
+    },
+    {
+     "topic_key": "8b3b4bc19b13",
+     "topic_fa": "آسمان شلوغ، زمین آسیب‌پذیر",
+     "topic": "Allowing SpaceX to put 1 million satellites in orbit threatens our",
+     "platform": "linkedin",
+     "format": "list",
+     "hook": "پیش از قضاوت دربارهٔ یک‌میلیون ماهواره، این سه محور را جداگانه بسنج.",
+     "angle": "فهرست عددی بنویس: یک، تراکم در مدار؛ دو، پیامد محیطی؛ سه، خطر برای ایمنی، و برای هر مورد یک توضیح روشن بده.",
+     "why": "هشدارهای تازه فرصتی برای تفکیک نگرانی‌ها فراهم کرده‌اند.",
+     "title": "آسمان شلوغ، زمین آسیب‌پذیر",
+     "score": 26.9,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "reddit",
+      "rss"
+     ],
+     "id": 337
+    },
+    {
+     "topic_key": "8b3b4bc19b13",
+     "topic_fa": "آسمان شلوغ، زمین آسیب‌پذیر",
+     "topic": "Allowing SpaceX to put 1 million satellites in orbit threatens our",
+     "platform": "linkedin",
+     "format": "casestudy",
+     "hook": "یک طرحِ یک‌میلیون ماهواره، پرسش مهمی را پیش می‌کشد: پیامدها چطور سنجیده می‌شوند؟",
+     "angle": "مطالعهٔ موردی را با وضعیتِ پیش از طرح، اقدامِ پیشنهادی و نتیجهٔ نامعلوم بچین و روشن کن که شواهد موجود فقط از نگرانی کارشناسان می‌گویند.",
+     "why": "پیش از هر نتیجه‌گیری، باید شکاف میان طرح و ارزیابی پیامدها دیده شود.",
+     "title": "آسمان شلوغ، زمین آسیب‌پذیر",
+     "score": 26.9,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "reddit",
+      "rss"
+     ],
+     "id": 338
+    },
+    {
+     "topic_key": "8b3b4bc19b13",
+     "topic_fa": "آسمان شلوغ، زمین آسیب‌پذیر",
+     "topic": "Allowing SpaceX to put 1 million satellites in orbit threatens our",
+     "platform": "linkedin",
+     "format": "myth",
+     "hook": "باورِ «ماهوارهٔ بیشتر یعنی ارتباط بهتر» جایی می‌شکند که ایمنی و محیط‌زیست وارد بحث می‌شوند.",
+     "angle": "این باور را با هشدار کارشناسان دربارهٔ طرح یک‌میلیون ماهواره به چالش بکش و میان فایدهٔ ارتباطی و خطرهای احتمالی فرق بگذار.",
+     "why": "طرحِ بزرگ‌تر، همین حالا پرسش دربارهٔ پیامدهایش را پررنگ کرده است.",
+     "title": "آسمان شلوغ، زمین آسیب‌پذیر",
+     "score": 26.9,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "reddit",
+      "rss"
+     ],
+     "id": 339
+    },
+    {
+     "topic_key": "8b3b4bc19b13",
+     "topic_fa": "آسمان شلوغ، زمین آسیب‌پذیر",
+     "topic": "Allowing SpaceX to put 1 million satellites in orbit threatens our",
+     "platform": "instagram",
+     "format": "reel",
+     "hook": "سه ثانیهٔ اول: یک‌میلیون ماهواره؛ اما خطرش برای زمین چیست؟",
+     "angle": "در ریل ۲۰ثانیه‌ای، از مقیاس طرح شروع کن، هشدار کارشناسان دربارهٔ محیط‌زیست و ایمنی را بگو و با پرسشِ ارزیابی پیامدها تمام کن.",
+     "why": "بحثِ امروز فرصتی کوتاه برای جلب توجه به پیامدهای طرح است.",
+     "title": "آسمان شلوغ، زمین آسیب‌پذیر",
+     "score": 26.9,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "reddit",
+      "rss"
+     ],
+     "id": 340
+    },
+    {
+     "topic_key": "8b3b4bc19b13",
+     "topic_fa": "آسمان شلوغ، زمین آسیب‌پذیر",
+     "topic": "Allowing SpaceX to put 1 million satellites in orbit threatens our",
+     "platform": "telegram",
+     "format": "analysis",
+     "hook": "هشدار کارشناسان دربارهٔ محیط‌زیست و ایمنی را نمی‌شود از بحثِ یک‌میلیون ماهواره جدا کرد.",
+     "angle": "تحلیل را بر فاصلهٔ میان مقیاس پیشنهادی و نگرانی‌های مطرح‌شده بنا کن و نتیجه بگیر که پیش از گسترش، ارزیابی روشن لازم است.",
+     "why": "اکنون که طرح در کانون خبر است، پرسشِ سنجش خطرها اهمیت دارد.",
+     "title": "آسمان شلوغ، زمین آسیب‌پذیر",
+     "score": 26.9,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "reddit",
+      "rss"
+     ],
+     "id": 341
+    },
+    {
+     "topic_key": "8b3b4bc19b13",
+     "topic_fa": "آسمان شلوغ، زمین آسیب‌پذیر",
+     "topic": "Allowing SpaceX to put 1 million satellites in orbit threatens our",
+     "platform": "telegram",
+     "format": "roundup",
+     "hook": "خبرهای امروز از دو مسیر متفاوت می‌گویند: ماهواره‌های تنفس‌کنندهٔ هوا و طرحِ یک‌میلیون ماهواره.",
+     "angle": "سه محور را کنار هم جمع کن: هشدار دربارهٔ پیامدهای ماهواره‌های بسیار، اشاره به ماهواره‌های تنفس‌کنندهٔ هوا و ورود هوش مصنوعی به صنعت دارو؛ سپس دیدگاهت را دربارهٔ نیاز به سنجش دقیق فناوری‌ها بیان کن.",
+     "why": "کنار هم آمدن این خبرها بهانه‌ای مناسب برای مکث روی پیامدهای نوآوری است.",
+     "title": "آسمان شلوغ، زمین آسیب‌پذیر",
+     "score": 26.9,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "reddit",
+      "rss"
+     ],
+     "id": 342
+    }
+   ]
+  },
+  {
+   "key": "87bd739e9bc3",
+   "label": "tool-call results for the December GGUF files on one RTX 5090, plus a",
+   "keywords": [
+    "ud-iq2",
+    "xxs"
+   ],
+   "platforms": [
+    "reddit"
+   ],
+   "post_count": 2,
+   "sources": 1,
+   "velocity": 3.62,
+   "baseline": 0.11,
+   "lift": 4.62,
+   "score": 22.5,
+   "niche": "ai",
+   "evidence": [
+    {
+     "platform": "reddit",
+     "author": "Mean-Loquat-7982",
+     "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yey09p/toolcall_results_for_the_december_gguf_files_on/",
+     "title": "tool-call results for the December GGUF files on one RTX 5090, plus a VRAM fit table by card size I measured…",
+     "engagement": 7.2,
+     "age_hours": 3.3
+    },
+    {
+     "platform": "reddit",
+     "author": "suayptalha",
+     "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ycspdq/qwen435ba3blite_1598_gb_gguf_317_smaller_than/",
+     "title": "Qwen4-35B-A3B-Lite -- 15.98 GB GGUF, 31.7% smaller than Unsloth UD-IQ2_XXS We built Qwen4-35B-A3B-Lite, a…",
+     "engagement": 0,
+     "age_hours": 67.1
+    }
+   ],
+   "first_seen": 1796402244,
+   "last_seen": 1796631894,
+   "fa": "کدام فایل GGUF روی کارت گرافیک شما جا می‌شود؟",
+   "ideas": [
+    {
+     "topic_key": "87bd739e9bc3",
+     "topic": "tool-call results for the December GGUF files on one RTX 5090, plus a",
+     "title": "جدول جا شدن GGUF در VRAM",
+     "platform": "x",
+     "format": "thread",
+     "hook": "کدام فایل GGUF روی کارت گرافیک شما جا می‌شود؟",
+     "angle": "جدول اندازه‌های VRAM را کنار نتایج اجرای tool-call فایل‌های دسامبر روی RTX 5090 بیاورید و ud-iq2 xxS را جدا بررسی کنید.",
+     "why": "ترکیب جدول کاربردی با آزمون واقعی، مخاطب را به ذخیره‌کردن و مقایسه تجربه خودش ترغیب می‌کند.",
+     "score": 22.5,
+     "confidence": "medium",
+     "language": "fa",
+     "topic_fa": "کدام فایل GGUF روی کارت گرافیک شما جا می‌شود؟",
+     "id": 275,
+     "sources": [
+      "reddit"
+     ]
+    },
+    {
+     "topic_key": "87bd739e9bc3",
+     "topic": "tool-call results for the December GGUF files on one RTX 5090, plus a",
+     "title": "ادعای سرعت را زیر ذره‌بین ببرید",
+     "platform": "linkedin",
+     "format": "teardown",
+     "hook": "نتیجه یک بنچمارک، داستان کامل اجرای مدل نیست.",
+     "angle": "نمونه آزمون RTX 5090 را مرحله‌به‌مرحله باز کنید و نشان دهید فایل GGUF، اندازه VRAM و نتیجه tool-call چگونه باید کنار هم خوانده شوند.",
+     "why": "تحلیل روش‌مند، برای متخصصانی که به جزئیات ارزیابی مدل اهمیت می‌دهند، ارزش حرفه‌ای دارد.",
+     "score": 22.5,
+     "confidence": "medium",
+     "language": "fa",
+     "topic_fa": "کدام فایل GGUF روی کارت گرافیک شما جا می‌شود؟",
+     "id": 276,
+     "sources": [
+      "reddit"
+     ]
+    },
+    {
+     "topic_key": "87bd739e9bc3",
+     "topic": "tool-call results for the December GGUF files on one RTX 5090, plus a",
+     "title": "آزمون مدل روی کارت خودت",
+     "platform": "instagram",
+     "format": "carousel",
+     "hook": "این فایل GGUF روی کارت تو جا می‌شود؟",
+     "angle": "اسلایدها را به جدول تناسب VRAM، نتیجه tool-call روی RTX 5090 و پرسش پایانی درباره تجربه کاربران با ud-iq2 xxS اختصاص دهید.",
+     "why": "ساختار تصویری و پرسش مستقیم، مقایسه سریع و مشارکت در کامنت‌ها را آسان می‌کند.",
+     "score": 22.5,
+     "confidence": "medium",
+     "language": "fa",
+     "topic_fa": "کدام فایل GGUF روی کارت گرافیک شما جا می‌شود؟",
+     "id": 277,
+     "sources": [
+      "reddit"
+     ]
+    },
+    {
+     "topic_key": "87bd739e9bc3",
+     "topic_fa": "کدام فایل GGUF روی کارت گرافیک شما جا می‌شود؟",
+     "topic": "tool-call results for the December GGUF files on one RTX 5090, plus a",
+     "platform": "x",
+     "format": "contrarian",
+     "hook": "مدل کوچک‌تر همیشه انتخاب بهتر نیست؛ اول ببینید کدام GGUF در VRAM شما جا می‌شود.",
+     "angle": "اندازهٔ فایل را کنار جدول سازگاری با VRAM کارت خود بگذارید.",
+     "why": "پیش از دانلود فایل‌های دسامبر، فرصت دارید انتخاب را با ظرفیت کارت بسنجید.",
+     "title": "کدام فایل GGUF روی کارت گرافیک شما جا می‌شود؟",
+     "score": 22.5,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "reddit"
+     ],
+     "id": 343
+    },
+    {
+     "topic_key": "87bd739e9bc3",
+     "topic_fa": "کدام فایل GGUF روی کارت گرافیک شما جا می‌شود؟",
+     "topic": "tool-call results for the December GGUF files on one RTX 5090, plus a",
+     "platform": "x",
+     "format": "teardown",
+     "hook": "در آزمایش روی RTX 5090، جدول VRAM می‌گوید اندازهٔ فایل فقط بخشی از ماجراست.",
+     "angle": "نمونهٔ اجرای فایل‌های GGUF دسامبر روی یک RTX 5090 را با ظرفیت کارت‌های مختلف مقایسه کنید.",
+     "why": "نتایج همین حالا برای سنجش فایل‌های در دسترس قابل استفاده‌اند.",
+     "title": "کدام فایل GGUF روی کارت گرافیک شما جا می‌شود؟",
+     "score": 22.5,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "reddit"
+     ],
+     "id": 344
+    },
+    {
+     "topic_key": "87bd739e9bc3",
+     "topic_fa": "کدام فایل GGUF روی کارت گرافیک شما جا می‌شود؟",
+     "topic": "tool-call results for the December GGUF files on one RTX 5090, plus a",
+     "platform": "x",
+     "format": "checklist",
+     "hook": "قبل از دانلود GGUF، این پنج بررسی را برای کارت گرافیکتان انجام دهید.",
+     "angle": "۱) ظرفیت VRAM را پیدا کنید؛ ۲) اندازهٔ فایل را بسنجید؛ ۳) جدول سازگاری را بخوانید؛ ۴) UD-IQ2_XXS را بررسی کنید؛ ۵) گزینهٔ کوچک‌تر را مقایسه کنید.",
+     "why": "این بررسی کوتاه پیش از انتخاب فایل، جلوی حدس‌زدن دربارهٔ جا شدن را می‌گیرد.",
+     "title": "کدام فایل GGUF روی کارت گرافیک شما جا می‌شود؟",
+     "score": 22.5,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "reddit"
+     ],
+     "id": 345
+    },
+    {
+     "topic_key": "87bd739e9bc3",
+     "topic_fa": "کدام فایل GGUF روی کارت گرافیک شما جا می‌شود؟",
+     "topic": "tool-call results for the December GGUF files on one RTX 5090, plus a",
+     "platform": "linkedin",
+     "format": "analysis",
+     "hook": "Qwen4-35B-A3B-Lite با حجم ۱۵٫۹۸ گیگابایت، از Unsloth UD-IQ2_XXS کوچک‌تر گزارش شده است.",
+     "angle": "این شاهد را کنار نتایج اجرای فایل‌های دسامبر روی RTX 5090 و جدول VRAM کارت‌ها تحلیل کنید.",
+     "why": "با در دسترس بودن اندازهٔ فایل و نتایج اجرا، زمان مناسبی برای مقایسهٔ گزینه‌هاست.",
+     "title": "کدام فایل GGUF روی کارت گرافیک شما جا می‌شود؟",
+     "score": 22.5,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "reddit"
+     ],
+     "id": 346
+    },
+    {
+     "topic_key": "87bd739e9bc3",
+     "topic_fa": "کدام فایل GGUF روی کارت گرافیک شما جا می‌شود؟",
+     "topic": "tool-call results for the December GGUF files on one RTX 5090, plus a",
+     "platform": "linkedin",
+     "format": "story",
+     "hook": "برای انتخاب GGUF، به‌جای تکیه بر نام مدل، اندازهٔ فایل و ظرفیت کارت را کنار هم گذاشتم.",
+     "angle": "تصمیم را بر اساس جدول VRAM و نتیجهٔ اجرای فایل‌ها روی RTX 5090 پیش ببرید.",
+     "why": "فایل‌های دسامبر اکنون فرصت می‌دهند انتخاب را پیش از دانلود ارزیابی کنید.",
+     "title": "کدام فایل GGUF روی کارت گرافیک شما جا می‌شود؟",
+     "score": 22.5,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "reddit"
+     ],
+     "id": 347
+    },
+    {
+     "topic_key": "87bd739e9bc3",
+     "topic_fa": "کدام فایل GGUF روی کارت گرافیک شما جا می‌شود؟",
+     "topic": "tool-call results for the December GGUF files on one RTX 5090, plus a",
+     "platform": "linkedin",
+     "format": "list",
+     "hook": "سه شاهد برای انتخاب فایل GGUF؛ هرکدام یک بخش از تصمیم را روشن می‌کند.",
+     "angle": "۱) اجرای فایل‌های دسامبر روی یک RTX 5090؛ شاهدی برای بررسی اجرا. ۲) جدول VRAM بر اساس اندازهٔ کارت؛ راهی برای سنجش جا شدن. ۳) فایل ۱۵٫۹۸ گیگابایتی Qwen4-35B-A3B-Lite؛ گزینه‌ای کوچک‌تر از Unsloth UD-IQ2_XXS طبق گزارش.",
+     "why": "این شواهد با عرضهٔ فایل‌های دسامبر برای مقایسهٔ انتخاب‌ها به‌کار می‌آیند.",
+     "title": "کدام فایل GGUF روی کارت گرافیک شما جا می‌شود؟",
+     "score": 22.5,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "reddit"
+     ],
+     "id": 348
+    },
+    {
+     "topic_key": "87bd739e9bc3",
+     "topic_fa": "کدام فایل GGUF روی کارت گرافیک شما جا می‌شود؟",
+     "topic": "tool-call results for the December GGUF files on one RTX 5090, plus a",
+     "platform": "linkedin",
+     "format": "casestudy",
+     "hook": "یک بررسی روی RTX 5090 و جدول VRAM، انتخاب GGUF را از حدس به مقایسه می‌برد.",
+     "angle": "وضعیت پیش از بررسی را با نتایج اجرای فایل‌های دسامبر و جدول کارت‌ها بسنجید و سپس فایل متناسب را انتخاب کنید.",
+     "why": "نتایج منتشرشده همین حالا مبنایی برای ارزیابی انتخاب فراهم می‌کنند.",
+     "title": "کدام فایل GGUF روی کارت گرافیک شما جا می‌شود؟",
+     "score": 22.5,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "reddit"
+     ],
+     "id": 349
+    },
+    {
+     "topic_key": "87bd739e9bc3",
+     "topic_fa": "کدام فایل GGUF روی کارت گرافیک شما جا می‌شود؟",
+     "topic": "tool-call results for the December GGUF files on one RTX 5090, plus a",
+     "platform": "linkedin",
+     "format": "myth",
+     "hook": "باور نکنید برچسب UD-IQ2_XXS به‌تنهایی می‌گوید فایل برای کارت شما مناسب است.",
+     "angle": "اندازهٔ فایل را با جدول VRAM و نتیجهٔ اجرا روی سخت‌افزار مقایسه کنید.",
+     "why": "هم‌زمانی نتایج دسامبر و جدول ظرفیت کارت‌ها این بررسی را به‌موقع می‌کند.",
+     "title": "کدام فایل GGUF روی کارت گرافیک شما جا می‌شود؟",
+     "score": 22.5,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "reddit"
+     ],
+     "id": 350
+    },
+    {
+     "topic_key": "87bd739e9bc3",
+     "topic_fa": "کدام فایل GGUF روی کارت گرافیک شما جا می‌شود؟",
+     "topic": "tool-call results for the December GGUF files on one RTX 5090, plus a",
+     "platform": "instagram",
+     "format": "reel",
+     "hook": "سه ثانیه: آیا این GGUF روی کارت شما جا می‌شود؟",
+     "angle": "اندازهٔ فایل را نشان دهید، جدول VRAM را باز کنید و گزینهٔ متناسب با کارت را مشخص کنید.",
+     "why": "فایل‌های دسامبر و نتایج اجرای RTX 5090 موضوع آماده‌ای برای یک بررسی سریع‌اند.",
+     "title": "کدام فایل GGUF روی کارت گرافیک شما جا می‌شود؟",
+     "score": 22.5,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "reddit"
+     ],
+     "id": 351
+    },
+    {
+     "topic_key": "87bd739e9bc3",
+     "topic_fa": "کدام فایل GGUF روی کارت گرافیک شما جا می‌شود؟",
+     "topic": "tool-call results for the December GGUF files on one RTX 5090, plus a",
+     "platform": "telegram",
+     "format": "analysis",
+     "hook": "برای سنجش جا شدن GGUF، هم به اندازهٔ فایل نگاه کنید هم به VRAM کارت.",
+     "angle": "نتایج فایل‌های دسامبر روی یک RTX 5090 را با جدول VRAM کارت‌های مختلف و اندازهٔ Qwen4-35B-A3B-Lite مقایسه کنید.",
+     "why": "این شواهد اکنون برای انتخاب میان فایل‌های دسامبر در دسترس‌اند.",
+     "title": "کدام فایل GGUF روی کارت گرافیک شما جا می‌شود؟",
+     "score": 22.5,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "reddit"
+     ],
+     "id": 352
+    },
+    {
+     "topic_key": "87bd739e9bc3",
+     "topic_fa": "کدام فایل GGUF روی کارت گرافیک شما جا می‌شود؟",
+     "topic": "tool-call results for the December GGUF files on one RTX 5090, plus a",
+     "platform": "telegram",
+     "format": "roundup",
+     "hook": "سه نکته از خبرهای GGUF: اجرای دسامبر، جدول VRAM و فایل کوچک‌تر Qwen4-35B-A3B-Lite.",
+     "angle": "۱) نتایج اجرا روی RTX 5090 را برای بررسی عملکرد بخوانید؛ ۲) جدول VRAM را برای سنجش ظرفیت کارت ببینید؛ ۳) حجم ۱۵٫۹۸ گیگابایتی Qwen4-35B-A3B-Lite را با UD-IQ2_XXS مقایسه کنید.",
+     "why": "این سه شاهد هم‌زمان تصویر کاربردی‌تری برای انتخاب فایل‌های موجود می‌دهند.",
+     "title": "کدام فایل GGUF روی کارت گرافیک شما جا می‌شود؟",
+     "score": 22.5,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "reddit"
+     ],
+     "id": 353
+    }
+   ]
+  },
+  {
+   "key": "42169eff4e1a",
+   "label": "AI boom is pricing us out of local AI. the cheapest RTX 5090 in Europe",
+   "keywords": [
+    "scraping",
+    "boom",
+    "cheapest"
+   ],
+   "platforms": [
+    "reddit"
+   ],
+   "post_count": 2,
+   "sources": 1,
+   "velocity": 8.45,
+   "baseline": 0.11,
+   "lift": 9.45,
+   "score": 20.6,
+   "niche": "ai",
+   "evidence": [
+    {
+     "platform": "reddit",
+     "author": "egudegi",
+     "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ye6quk/ai_boom_is_pricing_us_out_of_local_ai_the/",
+     "title": "AI boom is pricing us out of local AI. the cheapest RTX 5090 in Europe went from 3,283€ to 7,500€ this year…",
+     "engagement": 16.7,
+     "age_hours": 25.6
+    }
+   ],
+   "first_seen": 1796551622,
+   "last_seen": 1796551830,
+   "fa": "هوش مصنوعی، گران‌تر از دسترس",
+   "ideas": [
+    {
+     "topic_key": "42169eff4e1a",
+     "topic": "AI boom is pricing us out of local AI. the cheapest RTX 5090 in Europe",
+     "title": "هوش مصنوعی، گران‌تر از دسترس",
+     "platform": "x",
+     "format": "thread",
+     "hook": "ارزان‌ترین RTX 5090 اروپا از ۳٬۲۸۳€ به ۷٬۵۰۰€ رسید.",
+     "angle": "رشته‌ای درباره اینکه جهش قیمت چگونه اجرای مدل‌های هوش مصنوعی روی کامپیوتر شخصی را دور از دسترس‌تر می‌کند.",
+     "why": "یک تغییر قیمت روشن، بحثی ملموس درباره هزینه واقعی رونق هوش مصنوعی می‌سازد.",
+     "score": 20.6,
+     "confidence": "medium",
+     "language": "fa",
+     "topic_fa": "هوش مصنوعی، گران‌تر از دسترس",
+     "id": 278,
+     "sources": [
+      "reddit"
+     ]
+    },
+    {
+     "topic_key": "42169eff4e1a",
+     "topic": "AI boom is pricing us out of local AI. the cheapest RTX 5090 in Europe",
+     "title": "محلی، اما برای چه کسی؟",
+     "platform": "linkedin",
+     "format": "contrarian",
+     "hook": "هوش مصنوعی محلی همیشه انتخاب ارزان‌تر نیست؛ قیمت کارت گرافیک می‌تواند آن را از دسترس خارج کند.",
+     "angle": "استدلال کنید دسترسی به سخت‌افزار، نه فقط نرم‌افزار، تعیین می‌کند چه کسانی از اجرای محلی مدل‌ها بهره ببرند.",
+     "why": "زاویه مخالف تصور رایج، مخاطبان حرفه‌ای را به بحث درباره دسترسی و زیرساخت می‌کشاند.",
+     "score": 20.6,
+     "confidence": "medium",
+     "language": "fa",
+     "topic_fa": "هوش مصنوعی، گران‌تر از دسترس",
+     "id": 279,
+     "sources": [
+      "reddit"
+     ]
+    },
+    {
+     "topic_key": "42169eff4e1a",
+     "topic": "AI boom is pricing us out of local AI. the cheapest RTX 5090 in Europe",
+     "title": "قیمتِ رؤیای اجرای محلی",
+     "platform": "instagram",
+     "format": "carousel",
+     "hook": "از ۳٬۲۸۳€ تا ۷٬۵۰۰€؛ اجرای هوش مصنوعی روی دستگاه شخصی چه بهایی دارد؟",
+     "angle": "کاروسلی بسازید که جهش قیمت RTX 5090 را به پرسشی ساده درباره دسترسی به هوش مصنوعی محلی تبدیل کند.",
+     "why": "مقایسه بصری دو قیمت، پیام را سریع و قابل‌اشتراک می‌کند.",
+     "score": 20.6,
+     "confidence": "medium",
+     "language": "fa",
+     "topic_fa": "هوش مصنوعی، گران‌تر از دسترس",
+     "id": 280,
+     "sources": [
+      "reddit"
+     ]
+    },
+    {
+     "topic_key": "42169eff4e1a",
+     "topic_fa": "هوش مصنوعی، گران‌تر از دسترس",
+     "topic": "AI boom is pricing us out of local AI. the cheapest RTX 5090 in Europe",
+     "platform": "x",
+     "format": "contrarian",
+     "hook": "شاید جهش هوش مصنوعی، محلی‌بودن را از کاربر عادی می‌گیرد، نه فقط از بازار تراشه.",
+     "angle": "افزایش قیمت کارت گرافیک را با وعدهٔ اجرای مدل‌ها در خانه روبه‌رو کن.",
+     "why": "وقتی ارزان‌ترین RTX 5090 در اروپا از ۳٬۲۸۳ یورو به ۷٬۵۰۰ یورو رسیده، بحث دسترسی دیگر انتزاعی نیست.",
+     "title": "هوش مصنوعی، گران‌تر از دسترس",
+     "score": 20.6,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "reddit"
+     ],
+     "id": 354
+    },
+    {
+     "topic_key": "42169eff4e1a",
+     "topic_fa": "هوش مصنوعی، گران‌تر از دسترس",
+     "topic": "AI boom is pricing us out of local AI. the cheapest RTX 5090 in Europe",
+     "platform": "x",
+     "format": "teardown",
+     "hook": "یک RTX 5090، دو قیمت؛ فاصله‌ای که رؤیای اجرای محلی را کوچک می‌کند.",
+     "angle": "تغییر قیمت همین کارت را باز کن و نشان بده هزینهٔ سخت‌افزار چه مانعی می‌سازد.",
+     "why": "این جهش قیمت حالا پرسش خرید سخت‌افزار را فوری کرده است.",
+     "title": "هوش مصنوعی، گران‌تر از دسترس",
+     "score": 20.6,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "reddit"
+     ],
+     "id": 355
+    },
+    {
+     "topic_key": "42169eff4e1a",
+     "topic_fa": "هوش مصنوعی، گران‌تر از دسترس",
+     "topic": "AI boom is pricing us out of local AI. the cheapest RTX 5090 in Europe",
+     "platform": "x",
+     "format": "checklist",
+     "hook": "پیش از خرید سخت‌افزار برای هوش مصنوعی محلی، این پنج مورد را بسنج.",
+     "angle": "امروز بودجه، قیمت فعلی، نیاز واقعی، گزینه‌های جایگزین و ضرورت اجرای محلی را بررسی کن.",
+     "why": "با چنین نوسانی، تصمیم خرید را بهتر است به بررسی امروز گره بزنی.",
+     "title": "هوش مصنوعی، گران‌تر از دسترس",
+     "score": 20.6,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "reddit"
+     ],
+     "id": 356
+    },
+    {
+     "topic_key": "42169eff4e1a",
+     "topic_fa": "هوش مصنوعی، گران‌تر از دسترس",
+     "topic": "AI boom is pricing us out of local AI. the cheapest RTX 5090 in Europe",
+     "platform": "linkedin",
+     "format": "analysis",
+     "hook": "وقتی ارزان‌ترین RTX 5090 در اروپا ۷٬۵۰۰ یورو می‌شود، اجرای محلی دیگر انتخابی ساده نیست.",
+     "angle": "جهش از ۳٬۲۸۳ به ۷٬۵۰۰ یورو را نشانه‌ای از برخورد رونق هوش مصنوعی با دسترسی شخصی تحلیل کن.",
+     "why": "این اختلاف قیمت اکنون هزینهٔ واقعی موج هوش مصنوعی را عیان می‌کند.",
+     "title": "هوش مصنوعی، گران‌تر از دسترس",
+     "score": 20.6,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "reddit"
+     ],
+     "id": 357
+    },
+    {
+     "topic_key": "42169eff4e1a",
+     "topic_fa": "هوش مصنوعی، گران‌تر از دسترس",
+     "topic": "AI boom is pricing us out of local AI. the cheapest RTX 5090 in Europe",
+     "platform": "linkedin",
+     "format": "story",
+     "hook": "برای اجرای مدل در خانه مکث کردم؛ قیمت RTX 5090 تصمیمم را عوض کرد.",
+     "angle": "روایت کن که چگونه روبه‌روشدن با قیمت ۷٬۵۰۰ یورویی، تصمیم خرید را به بازنگری در نیاز واقعی تبدیل می‌کند.",
+     "why": "وقتی قیمت از ۳٬۲۸۳ یورو به این سطح رسیده، مکث پیش از خرید به‌موقع است.",
+     "title": "هوش مصنوعی، گران‌تر از دسترس",
+     "score": 20.6,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "reddit"
+     ],
+     "id": 358
+    },
+    {
+     "topic_key": "42169eff4e1a",
+     "topic_fa": "هوش مصنوعی، گران‌تر از دسترس",
+     "topic": "AI boom is pricing us out of local AI. the cheapest RTX 5090 in Europe",
+     "platform": "linkedin",
+     "format": "list",
+     "hook": "پنج پرسش پیش از آن‌که موج هوش مصنوعی بودجهٔ سخت‌افزارت را ببلعد.",
+     "angle": "۱) اجرای محلی لازم است؟ ۲) کارت مشخص مدنظر است؟ ۳) قیمت امروز را سنجیده‌ای؟ ۴) خرید را می‌توانی عقب بیندازی؟ ۵) هزینه با نیازت می‌خواند؟",
+     "why": "قیمت‌های متغیر، این پرسش‌ها را پیش از پرداخت مهم‌تر می‌کنند.",
+     "title": "هوش مصنوعی، گران‌تر از دسترس",
+     "score": 20.6,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "reddit"
+     ],
+     "id": 359
+    },
+    {
+     "topic_key": "42169eff4e1a",
+     "topic_fa": "هوش مصنوعی، گران‌تر از دسترس",
+     "topic": "AI boom is pricing us out of local AI. the cheapest RTX 5090 in Europe",
+     "platform": "linkedin",
+     "format": "casestudy",
+     "hook": "RTX 5090 ارزان‌ترین اروپا بود؛ حالا قیمتش برای اجرای محلی پرسش تازه‌ای می‌سازد.",
+     "angle": "وضعیت را با ۳٬۲۸۳ یورو آغاز کن، جهش به ۷٬۵۰۰ یورو را اقدامِ بازار بدان و نتیجه را برای دسترسی محلی بررسی کن.",
+     "why": "همین تغییر قیمت، فرصت مناسبی برای سنجش امکان‌پذیری خرید است.",
+     "title": "هوش مصنوعی، گران‌تر از دسترس",
+     "score": 20.6,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "reddit"
+     ],
+     "id": 360
+    },
+    {
+     "topic_key": "42169eff4e1a",
+     "topic_fa": "هوش مصنوعی، گران‌تر از دسترس",
+     "topic": "AI boom is pricing us out of local AI. the cheapest RTX 5090 in Europe",
+     "platform": "linkedin",
+     "format": "myth",
+     "hook": "باورِ «هوش مصنوعی محلی یعنی هزینهٔ کمتر» با یک قیمت به چالش کشیده می‌شود.",
+     "angle": "این باور را با جهش قیمت RTX 5090 از ۳٬۲۸۳ به ۷٬۵۰۰ یورو محک بزن.",
+     "why": "هزینهٔ سخت‌افزار اکنون می‌تواند تصورِ دسترسی آسان را تغییر دهد.",
+     "title": "هوش مصنوعی، گران‌تر از دسترس",
+     "score": 20.6,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "reddit"
+     ],
+     "id": 361
+    },
+    {
+     "topic_key": "42169eff4e1a",
+     "topic_fa": "هوش مصنوعی، گران‌تر از دسترس",
+     "topic": "AI boom is pricing us out of local AI. the cheapest RTX 5090 in Europe",
+     "platform": "instagram",
+     "format": "reel",
+     "hook": "سه ثانیه: اجرای هوش مصنوعی در خانه چقدر خرج دارد؟",
+     "angle": "در یک ریل ۲۰ثانیه‌ای جهش قیمت RTX 5090 را نشان بده و بپرس آیا اجرای محلی هنوز در دسترس است.",
+     "why": "قیمت تازه، همین حالا پاسخِ بدیهی به این پرسش را زیر سؤال می‌برد.",
+     "title": "هوش مصنوعی، گران‌تر از دسترس",
+     "score": 20.6,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "reddit"
+     ],
+     "id": 362
+    },
+    {
+     "topic_key": "42169eff4e1a",
+     "topic_fa": "هوش مصنوعی، گران‌تر از دسترس",
+     "topic": "AI boom is pricing us out of local AI. the cheapest RTX 5090 in Europe",
+     "platform": "telegram",
+     "format": "analysis",
+     "hook": "رونق هوش مصنوعی فقط مدل‌ها را جلو نمی‌برد؛ هزینهٔ اجرای محلی را هم بالا می‌کشد.",
+     "angle": "از تغییر قیمت RTX 5090 از ۳٬۲۸۳ به ۷٬۵۰۰ یورو برای بررسی فشار موج هوش مصنوعی بر دسترسی محلی استفاده کن.",
+     "why": "این شاهد، بحث هزینه را از پیش‌بینی به مسئله‌ای جاری تبدیل می‌کند.",
+     "title": "هوش مصنوعی، گران‌تر از دسترس",
+     "score": 20.6,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "reddit"
+     ],
+     "id": 363
+    },
+    {
+     "topic_key": "42169eff4e1a",
+     "topic_fa": "هوش مصنوعی، گران‌تر از دسترس",
+     "topic": "AI boom is pricing us out of local AI. the cheapest RTX 5090 in Europe",
+     "platform": "telegram",
+     "format": "roundup",
+     "hook": "سه نکته از بحث داغ‌شدن هوش مصنوعی و گران‌شدن اجرای محلی.",
+     "angle": "جهش قیمت RTX 5090، فشار رونق هوش مصنوعی بر خرید شخصی و پرسشِ به‌صرفه‌بودن اجرای محلی را کنار هم بگذار.",
+     "why": "قیمت فعلی دلیل خوبی است که این سه زاویه را همین حالا بسنجیم.",
+     "title": "هوش مصنوعی، گران‌تر از دسترس",
+     "score": 20.6,
+     "confidence": "medium",
+     "source": "llm",
+     "language": "fa",
+     "sources": [
+      "reddit"
+     ],
+     "id": 364
+    }
+   ]
+  }
+ ],
+ "ideas": [
+  {
+   "topic_key": "c7bdbff4638f",
+   "topic": "Sam Altman on Why The Future is Getting Harder to Predict",
+   "title": "آینده چرا مبهم‌تر شده؟",
+   "platform": "x",
+   "format": "thread",
+   "hook": "سم آلتمن می‌گوید پیش‌بینی آینده سخت‌تر شده؛ شاید مسئله، سرعت تغییر باشد.",
+   "angle": "رشته‌ای بساز که تفاوت میان پیش‌بینی روندها و پیش‌بینی زمان‌بندی‌شان را با نمونه‌های ملموس توضیح دهد.",
+   "why": "موضوع مستقیم به گفت‌وگویی واقعی وصل است و قالب رشته فرصت می‌دهد ایده را مرحله‌به‌مرحله باز کنی.",
+   "score": 63.4,
+   "confidence": "medium",
+   "language": "fa",
+   "topic_fa": "آینده چرا مبهم‌تر شده؟",
+   "id": 257,
+   "sources": [
+    "google_news",
+    "youtube"
+   ]
+  },
+  {
+   "topic_key": "c7bdbff4638f",
+   "topic": "Sam Altman on Why The Future is Getting Harder to Predict",
+   "title": "برنامه‌ریزی در مهِ آینده",
+   "platform": "linkedin",
+   "format": "analysis",
+   "hook": "وقتی آینده قابل‌پیش‌بینی نیست، برنامه‌ریزی بلندمدت چه معنایی دارد؟",
+   "angle": "دیدگاه آلتمن را به چالشی برای برنامه‌ریزی شغلی و سازمانی تبدیل کن و بر انعطاف‌پذیری به‌جای پیش‌گویی تأکید کن.",
+   "why": "این قاب، بحث فناوری را به تصمیم‌های کاری مرتبط می‌کند و برای مخاطب حرفه‌ای کاربرد دارد.",
+   "score": 63.4,
+   "confidence": "medium",
+   "language": "fa",
+   "topic_fa": "آینده چرا مبهم‌تر شده؟",
+   "id": 258,
+   "sources": [
+    "google_news",
+    "youtube"
+   ]
+  },
+  {
+   "topic_key": "c7bdbff4638f",
+   "topic": "Sam Altman on Why The Future is Getting Harder to Predict",
+   "title": "سه پرسش برای آینده نامعلوم",
+   "platform": "instagram",
+   "format": "carousel",
+   "hook": "آینده سخت‌تر پیش‌بینی می‌شود؛ این سه پرسش کمک می‌کنند آماده‌تر بمانیم.",
+   "angle": "کاروسلی بساز با پرسش‌هایی درباره فرض‌های فعلی، نشانه‌های تغییر و گزینه‌های جایگزین، با الهام از حرف آلتمن.",
+   "why": "ساختار پرسش‌محور، ایده‌ای انتزاعی را به محتوای تصویری و قابل‌ذخیره تبدیل می‌کند.",
+   "score": 63.4,
+   "confidence": "medium",
+   "language": "fa",
+   "topic_fa": "آینده چرا مبهم‌تر شده؟",
+   "id": 259,
+   "sources": [
+    "google_news",
+    "youtube"
+   ]
+  },
+  {
+   "topic_key": "6432fe47c878",
+   "topic": "سهام عدالت کی واریز میشود",
+   "title": "واریز سهام عدالت؛ چه می‌دانیم؟",
+   "platform": "x",
+   "format": "thread",
+   "hook": "«سهام عدالت کی واریز می‌شود؟» فعلاً داده‌ای که داریم فقط همین پرسش پرتکرار است.",
+   "angle": "رشته‌توییتی بسازید که میان جست‌وجوی مردم و اعلام رسمی زمان واریز فرق بگذارد.",
+   "why": "پاسخ‌گویی شفاف به ابهام، از بازنشر تاریخ‌های تأییدنشده جلوگیری می‌کند.",
+   "score": 45.9,
+   "confidence": "medium",
+   "language": "fa",
+   "topic_fa": "واریز سهام عدالت؛ چه می‌دانیم؟",
+   "id": 260,
+   "sources": [
+    "google_trends"
+   ]
+  },
+  {
+   "topic_key": "6432fe47c878",
+   "topic": "سهام عدالت کی واریز میشود",
+   "title": "خبر واریز را راستی‌آزمایی کنید",
+   "platform": "instagram",
+   "format": "carousel",
+   "hook": "قبل از باور تاریخ واریز سهام عدالت، این نشانه‌ها را بررسی کنید.",
+   "angle": "اسلایدهایی درباره بررسی منبع خبر، تاریخ انتشار و تطبیق ادعا با اطلاعیه رسمی منتشر کنید.",
+   "why": "موضوع داغ جست‌وجو با قالب ذخیره‌پذیر و قابل‌اشتراک اینستاگرام هم‌خوان است.",
+   "score": 45.9,
+   "confidence": "medium",
+   "language": "fa",
+   "topic_fa": "واریز سهام عدالت؛ چه می‌دانیم؟",
+   "id": 261,
+   "sources": [
+    "google_trends"
+   ]
+  },
+  {
+   "topic_key": "6432fe47c878",
+   "topic": "سهام عدالت کی واریز میشود",
+   "title": "چرا همه دنبال زمان واریزند؟",
+   "platform": "telegram",
+   "format": "analysis",
+   "hook": "جست‌وجوی «سهام عدالت کی واریز می‌شود» نشان می‌دهد زمان پرداخت برای مردم مبهم است.",
+   "angle": "یک تحلیل کوتاه از پرسش پرتکرار ارائه دهید و فقط اطلاعات تأییدشده را از گمانه‌زنی جدا کنید.",
+   "why": "کاربران تلگرام می‌توانند تحلیل متنی را سریع بخوانند و در کانال‌ها بازنشر کنند.",
+   "score": 45.9,
+   "confidence": "medium",
+   "language": "fa",
+   "topic_fa": "واریز سهام عدالت؛ چه می‌دانیم؟",
+   "id": 262,
+   "sources": [
+    "google_trends"
+   ]
+  },
+  {
+   "topic_key": "00cc1f0538a1",
+   "topic": "hermes-agent",
+   "title": "عاملی که با تو رشد می‌کند",
+   "platform": "x",
+   "format": "thread",
+   "hook": "«عاملی که با تو رشد می‌کند» یعنی چه؟",
+   "angle": "رشته‌ای بسازید که همین وعده را به پرسش‌هایی درباره رشد، حافظه و کاربرد روزمره تبدیل کند.",
+   "why": "نام‌گذاری کنجکاوی‌برانگیز پروژه می‌تواند گفت‌وگو درباره معنای رشد یک عامل هوش مصنوعی را راه بیندازد.",
+   "score": 40.5,
+   "confidence": "medium",
+   "language": "fa",
+   "topic_fa": "عاملی که با تو رشد می‌کند",
+   "id": 263,
+   "sources": [
+    "github"
+   ]
+  },
+  {
+   "topic_key": "00cc1f0538a1",
+   "topic": "hermes-agent",
+   "title": "از نام تا تجربه واقعی",
+   "platform": "linkedin",
+   "format": "analysis",
+   "hook": "اسم یک عامل هوش مصنوعی، به‌تنهایی تجربه‌اش را توضیح نمی‌دهد.",
+   "angle": "صفحه گیت‌هاب NousResearch/hermes-agent را با وعده «عاملی که با تو رشد می‌کند» مقایسه کنید و بگویید برای ارزیابی‌اش چه شواهدی لازم است.",
+   "why": "این زاویه به‌جای تکرار شعار پروژه، مخاطب حرفه‌ای را به ارزیابی مبتنی بر شواهد دعوت می‌کند.",
+   "score": 40.5,
+   "confidence": "medium",
+   "language": "fa",
+   "topic_fa": "عاملی که با تو رشد می‌کند",
+   "id": 264,
+   "sources": [
+    "github"
+   ]
+  },
+  {
+   "topic_key": "00cc1f0538a1",
+   "topic": "hermes-agent",
+   "title": "رشد عامل را تصویر کن",
+   "platform": "instagram",
+   "format": "carousel",
+   "hook": "اسلاید اول: «عامل هوش مصنوعی چطور با تو رشد می‌کند؟»",
+   "angle": "کاروسلی بسازید که در هر اسلاید یک پرسش مشخص برای سنجش این وعده مطرح کند و مخاطب را به صفحه پروژه هدایت کند.",
+   "why": "پرسش‌های کوتاه و تصویری، وعده مبهم پروژه را به محتوایی قابل ذخیره و مشارکت تبدیل می‌کنند.",
+   "score": 40.5,
+   "confidence": "medium",
+   "language": "fa",
+   "topic_fa": "عاملی که با تو رشد می‌کند",
+   "id": 265,
+   "sources": [
+    "github"
+   ]
+  },
+  {
+   "topic_key": "63cb9fe08bdf",
+   "topic": "Ironically, the Muse Charm is helping me deal with Meta's support AIs",
+   "title": "طلسمی برای پشتیبانی متا",
+   "platform": "x",
+   "format": "thread",
+   "hook": "عجیب است؛ برای کنارآمدن با هوش مصنوعی پشتیبانی متا، از طلسم Muse Charm کمک می‌گیرم.",
+   "angle": "روایت رشته‌ای از برخورد با پاسخ‌های ماشینی متا و استفاده طنزآمیز از Muse Charm برای حفظ آرامش.",
+   "why": "ترکیب تجربه روزمره، شوخی و اصطکاک با پشتیبانی هوش مصنوعی، مخاطب را به پاسخ‌دادن و بازنشر ترغیب می‌کند.",
+   "score": 37.9,
+   "confidence": "medium",
+   "language": "fa",
+   "topic_fa": "طلسمی برای پشتیبانی متا",
+   "id": 266,
+   "sources": [
+    "x"
+   ]
+  },
+  {
+   "topic_key": "63cb9fe08bdf",
+   "topic": "Ironically, the Muse Charm is helping me deal with Meta's support AIs",
+   "title": "وقتی چت‌بات نمی‌فهمد",
+   "platform": "linkedin",
+   "format": "contrarian",
+   "hook": "شاید مشکل پشتیبانی متا این نیست که هوش مصنوعی دارد؛ شاید این است که آدم‌ها را وادار می‌کند با آن کنار بیایند.",
+   "angle": "از تجربه Muse Charm برای طرح این پرسش استفاده کن که مسئولیت سازگاری با پشتیبانی خودکار بر عهده کاربر است یا شرکت.",
+   "why": "موضع خلاف‌آمد، تجربه‌ای ملموس را به بحثی حرفه‌ای درباره طراحی خدمات و مسئولیت‌پذیری تبدیل می‌کند.",
+   "score": 37.9,
+   "confidence": "medium",
+   "language": "fa",
+   "topic_fa": "طلسمی برای پشتیبانی متا",
+   "id": 267,
+   "sources": [
+    "x"
+   ]
+  },
+  {
+   "topic_key": "63cb9fe08bdf",
+   "topic": "Ironically, the Muse Charm is helping me deal with Meta's support AIs",
+   "title": "طلسم، چت‌بات و اعصاب",
+   "platform": "instagram",
+   "format": "reel",
+   "hook": "وقتی هوش مصنوعی پشتیبانی متا جواب نمی‌دهد، Muse Charm وارد صحنه می‌شود.",
+   "angle": "یک ریل کوتاه با دو نقش بازی کن: چت‌باتی که پاسخ مبهم می‌دهد و کاربری که با Muse Charm خونسرد می‌ماند.",
+   "why": "تقابل تصویری و شوخی قابل‌فهم، ایده را برای تماشا، اشتراک‌گذاری و بازسازی با تجربه‌های مشابه آماده می‌کند.",
+   "score": 37.9,
+   "confidence": "medium",
+   "language": "fa",
+   "topic_fa": "طلسمی برای پشتیبانی متا",
+   "id": 268,
+   "sources": [
+    "x"
+   ]
+  },
+  {
+   "topic_key": "aef0db27b12e",
+   "topic": "‘Stab in the back’: Sellers close shops on Etsy in key Christmas period",
+   "title": "تعطیلی وسط فصل فروش",
+   "platform": "x",
+   "format": "thread",
+   "hook": "چرا بعضی فروشندگان اتسی درست در فصل کریسمس مغازه‌شان را می‌بندند؟",
+   "angle": "رشته‌ای درباره اعتراض فروشندگان به سیاست تازه هوش مصنوعی اتسی و تصمیم پرهزینه تعطیلی فروشگاه.",
+   "why": "تنش میان درآمد فصل شلوغ و مخالفت با سیاست پلتفرم، بحث‌برانگیز و قابل بازنشر است.",
+   "score": 34.8,
+   "confidence": "medium",
+   "language": "fa",
+   "topic_fa": "تعطیلی وسط فصل فروش",
+   "id": 269,
+   "sources": [
+    "google_news",
+    "reddit"
+   ]
+  },
+  {
+   "topic_key": "aef0db27b12e",
+   "topic": "‘Stab in the back’: Sellers close shops on Etsy in key Christmas period",
+   "title": "هزینه پنهان سیاست تازه",
+   "platform": "linkedin",
+   "format": "analysis",
+   "hook": "وقتی سیاست پلتفرم اعتماد فروشنده را می‌شکند، فصل اوج فروش هم کافی نیست.",
+   "angle": "تحلیل کنید ماجرای تعطیلی فروشگاه‌های اتسی چه هشداری درباره رابطه پلتفرم‌ها با فروشندگان مستقل دارد.",
+   "why": "این زاویه به مدیران بازارگاه‌ها و کسب‌وکارهای وابسته به پلتفرم، مسئله‌ای راهبردی و ملموس می‌دهد.",
+   "score": 34.8,
+   "confidence": "medium",
+   "language": "fa",
+   "topic_fa": "تعطیلی وسط فصل فروش",
+   "id": 270,
+   "sources": [
+    "google_news",
+    "reddit"
+   ]
+  },
+  {
+   "topic_key": "aef0db27b12e",
+   "topic": "‘Stab in the back’: Sellers close shops on Etsy in key Christmas period",
+   "title": "فروشگاه را ببندی یا بمانی؟",
+   "platform": "instagram",
+   "format": "carousel",
+   "hook": "سیاست تازه اتسی؛ ادامه بدهی یا مغازه را تعطیل کنی؟",
+   "angle": "کاروسل تصمیم‌گیری بسازید: اعتراض به سیاست هوش مصنوعی، زمان‌بندی فصل کریسمس و پیامدهای هر انتخاب برای فروشنده.",
+   "why": "دوگانه روشن و قابل‌فهم، مخاطب را به ورق‌زدن و گفت‌وگو درباره انتخاب فروشندگان ترغیب می‌کند.",
+   "score": 34.8,
+   "confidence": "medium",
+   "language": "fa",
+   "topic_fa": "تعطیلی وسط فصل فروش",
+   "id": 271,
+   "sources": [
+    "google_news",
+    "reddit"
+   ]
+  },
+  {
+   "topic_key": "8b3b4bc19b13",
+   "topic": "Allowing SpaceX to put 1 million satellites in orbit threatens our",
+   "title": "آسمان شلوغ، زمین آسیب‌پذیر",
+   "platform": "x",
+   "format": "thread",
+   "hook": "یک میلیون ماهواره فقط مسئله‌ای فضایی نیست؛ کارشناسان درباره محیط‌زیست و ایمنی هشدار داده‌اند.",
+   "angle": "رشته‌ای کوتاه بسازید که پیامدهای احتمالی ازدحام مدار را برای زندگی روزمره توضیح دهد، بدون ادعای فراتر از شواهد.",
+   "why": "پیوند دادن موضوعی دوردست به ایمنی و محیط‌زیست، بحث‌برانگیز و قابل بازنشر است.",
+   "score": 26.9,
+   "confidence": "medium",
+   "language": "fa",
+   "topic_fa": "آسمان شلوغ، زمین آسیب‌پذیر",
+   "id": 272,
+   "sources": [
+    "reddit",
+    "rss"
+   ]
+  },
+  {
+   "topic_key": "8b3b4bc19b13",
+   "topic": "Allowing SpaceX to put 1 million satellites in orbit threatens our",
+   "title": "ماهواره بیشتر یعنی اینترنت بهتر؟",
+   "platform": "linkedin",
+   "format": "contrarian",
+   "hook": "پیش از جشن گرفتن اینترنت ماهواره‌ای، باید بپرسیم چه بهایی برای مدار و ایمنی می‌پردازیم.",
+   "angle": "مزیت‌های اتصال جهانی را در برابر نگرانی کارشناسان درباره محیط‌زیست و ایمنی قرار دهید و مطالبه ارزیابی شفاف کنید.",
+   "why": "زاویه‌ای متوازن، گفت‌وگوی حرفه‌ای را از تبلیغ فناوری به مسئولیت‌پذیری می‌برد.",
+   "score": 26.9,
+   "confidence": "medium",
+   "language": "fa",
+   "topic_fa": "آسمان شلوغ، زمین آسیب‌پذیر",
+   "id": 273,
+   "sources": [
+    "reddit",
+    "rss"
+   ]
+  },
+  {
+   "topic_key": "8b3b4bc19b13",
+   "topic": "Allowing SpaceX to put 1 million satellites in orbit threatens our",
+   "title": "مدار شلوغ را تصور کن",
+   "platform": "instagram",
+   "format": "carousel",
+   "hook": "اگر مدار زمین روزی میزبان یک میلیون ماهواره شود، چه چیزهایی باید بررسی شوند؟",
+   "angle": "اسلایدهایی تصویری بسازید که نگرانی‌های مطرح‌شده درباره محیط‌زیست و ایمنی را با پرسش‌های روشن نشان دهد.",
+   "why": "پرسش‌های کوتاه و طراحی بصری، موضوع پیچیده را برای ذخیره‌کردن و اشتراک‌گذاری ساده می‌کند.",
+   "score": 26.9,
+   "confidence": "medium",
+   "language": "fa",
+   "topic_fa": "آسمان شلوغ، زمین آسیب‌پذیر",
+   "id": 274,
+   "sources": [
+    "reddit",
+    "rss"
+   ]
+  },
+  {
+   "topic_key": "87bd739e9bc3",
+   "topic": "tool-call results for the December GGUF files on one RTX 5090, plus a",
+   "title": "جدول جا شدن GGUF در VRAM",
+   "platform": "x",
+   "format": "thread",
+   "hook": "کدام فایل GGUF روی کارت گرافیک شما جا می‌شود؟",
+   "angle": "جدول اندازه‌های VRAM را کنار نتایج اجرای tool-call فایل‌های دسامبر روی RTX 5090 بیاورید و ud-iq2 xxS را جدا بررسی کنید.",
+   "why": "ترکیب جدول کاربردی با آزمون واقعی، مخاطب را به ذخیره‌کردن و مقایسه تجربه خودش ترغیب می‌کند.",
+   "score": 22.5,
+   "confidence": "medium",
+   "language": "fa",
+   "topic_fa": "کدام فایل GGUF روی کارت گرافیک شما جا می‌شود؟",
+   "id": 275,
+   "sources": [
+    "reddit"
+   ]
+  },
+  {
+   "topic_key": "87bd739e9bc3",
+   "topic": "tool-call results for the December GGUF files on one RTX 5090, plus a",
+   "title": "ادعای سرعت را زیر ذره‌بین ببرید",
+   "platform": "linkedin",
+   "format": "teardown",
+   "hook": "نتیجه یک بنچمارک، داستان کامل اجرای مدل نیست.",
+   "angle": "نمونه آزمون RTX 5090 را مرحله‌به‌مرحله باز کنید و نشان دهید فایل GGUF، اندازه VRAM و نتیجه tool-call چگونه باید کنار هم خوانده شوند.",
+   "why": "تحلیل روش‌مند، برای متخصصانی که به جزئیات ارزیابی مدل اهمیت می‌دهند، ارزش حرفه‌ای دارد.",
+   "score": 22.5,
+   "confidence": "medium",
+   "language": "fa",
+   "topic_fa": "کدام فایل GGUF روی کارت گرافیک شما جا می‌شود؟",
+   "id": 276,
+   "sources": [
+    "reddit"
+   ]
+  },
+  {
+   "topic_key": "87bd739e9bc3",
+   "topic": "tool-call results for the December GGUF files on one RTX 5090, plus a",
+   "title": "آزمون مدل روی کارت خودت",
+   "platform": "instagram",
+   "format": "carousel",
+   "hook": "این فایل GGUF روی کارت تو جا می‌شود؟",
+   "angle": "اسلایدها را به جدول تناسب VRAM، نتیجه tool-call روی RTX 5090 و پرسش پایانی درباره تجربه کاربران با ud-iq2 xxS اختصاص دهید.",
+   "why": "ساختار تصویری و پرسش مستقیم، مقایسه سریع و مشارکت در کامنت‌ها را آسان می‌کند.",
+   "score": 22.5,
+   "confidence": "medium",
+   "language": "fa",
+   "topic_fa": "کدام فایل GGUF روی کارت گرافیک شما جا می‌شود؟",
+   "id": 277,
+   "sources": [
+    "reddit"
+   ]
+  },
+  {
+   "topic_key": "42169eff4e1a",
+   "topic": "AI boom is pricing us out of local AI. the cheapest RTX 5090 in Europe",
+   "title": "هوش مصنوعی، گران‌تر از دسترس",
+   "platform": "x",
+   "format": "thread",
+   "hook": "ارزان‌ترین RTX 5090 اروپا از ۳٬۲۸۳€ به ۷٬۵۰۰€ رسید.",
+   "angle": "رشته‌ای درباره اینکه جهش قیمت چگونه اجرای مدل‌های هوش مصنوعی روی کامپیوتر شخصی را دور از دسترس‌تر می‌کند.",
+   "why": "یک تغییر قیمت روشن، بحثی ملموس درباره هزینه واقعی رونق هوش مصنوعی می‌سازد.",
+   "score": 20.6,
+   "confidence": "medium",
+   "language": "fa",
+   "topic_fa": "هوش مصنوعی، گران‌تر از دسترس",
+   "id": 278,
+   "sources": [
+    "reddit"
+   ]
+  },
+  {
+   "topic_key": "42169eff4e1a",
+   "topic": "AI boom is pricing us out of local AI. the cheapest RTX 5090 in Europe",
+   "title": "محلی، اما برای چه کسی؟",
+   "platform": "linkedin",
+   "format": "contrarian",
+   "hook": "هوش مصنوعی محلی همیشه انتخاب ارزان‌تر نیست؛ قیمت کارت گرافیک می‌تواند آن را از دسترس خارج کند.",
+   "angle": "استدلال کنید دسترسی به سخت‌افزار، نه فقط نرم‌افزار، تعیین می‌کند چه کسانی از اجرای محلی مدل‌ها بهره ببرند.",
+   "why": "زاویه مخالف تصور رایج، مخاطبان حرفه‌ای را به بحث درباره دسترسی و زیرساخت می‌کشاند.",
+   "score": 20.6,
+   "confidence": "medium",
+   "language": "fa",
+   "topic_fa": "هوش مصنوعی، گران‌تر از دسترس",
+   "id": 279,
+   "sources": [
+    "reddit"
+   ]
+  },
+  {
+   "topic_key": "42169eff4e1a",
+   "topic": "AI boom is pricing us out of local AI. the cheapest RTX 5090 in Europe",
+   "title": "قیمتِ رؤیای اجرای محلی",
+   "platform": "instagram",
+   "format": "carousel",
+   "hook": "از ۳٬۲۸۳€ تا ۷٬۵۰۰€؛ اجرای هوش مصنوعی روی دستگاه شخصی چه بهایی دارد؟",
+   "angle": "کاروسلی بسازید که جهش قیمت RTX 5090 را به پرسشی ساده درباره دسترسی به هوش مصنوعی محلی تبدیل کند.",
+   "why": "مقایسه بصری دو قیمت، پیام را سریع و قابل‌اشتراک می‌کند.",
+   "score": 20.6,
+   "confidence": "medium",
+   "language": "fa",
+   "topic_fa": "هوش مصنوعی، گران‌تر از دسترس",
+   "id": 280,
+   "sources": [
+    "reddit"
+   ]
+  },
+  {
+   "topic_key": "c7bdbff4638f",
+   "topic_fa": "آینده چرا مبهم‌تر شده؟",
+   "topic": "Sam Altman on Why The Future is Getting Harder to Predict",
+   "platform": "x",
+   "format": "contrarian",
+   "hook": "اگر هوش مصنوعی از انسان‌ها باهوش‌تر شود، پیش‌بینی آینده الزاماً آسان‌تر نمی‌شود.",
+   "angle": "به‌جای پیش‌بینی مقصد، سناریوهای مختلف را برای تصمیم بعدی‌ات بنویس.",
+   "why": "با نزدیک‌شدن بحث هوش مصنوعی فراتر از انسان، وقت بازنگری در شیوهٔ برنامه‌ریزی است.",
+   "title": "آینده چرا مبهم‌تر شده؟",
+   "score": 63.4,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "google_news",
+    "youtube"
+   ],
+   "id": 281
+  },
+  {
+   "topic_key": "c7bdbff4638f",
+   "topic_fa": "آینده چرا مبهم‌تر شده؟",
+   "topic": "Sam Altman on Why The Future is Getting Harder to Predict",
+   "platform": "x",
+   "format": "teardown",
+   "hook": "وقتی آلتمن می‌گوید آینده سخت‌تر پیش‌بینی می‌شود، مسئله فقط سرعت پیشرفت نیست.",
+   "angle": "گفتهٔ آلتمن را کنار ادعای نزدیک‌بودن هوش مصنوعیِ باهوش‌تر از انسان بگذار و تنش میانشان را بررسی کن.",
+   "why": "این دو موضوع هم‌زمان در کانون توجه‌اند و کنار هم خواندنی‌تر می‌شوند.",
+   "title": "آینده چرا مبهم‌تر شده؟",
+   "score": 63.4,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "google_news",
+    "youtube"
+   ],
+   "id": 282
+  },
+  {
+   "topic_key": "c7bdbff4638f",
+   "topic_fa": "آینده چرا مبهم‌تر شده؟",
+   "topic": "Sam Altman on Why The Future is Getting Harder to Predict",
+   "platform": "x",
+   "format": "checklist",
+   "hook": "برای روزهایی که آینده روشن نیست، این چک‌لیست پنج‌مرحله‌ای را اجرا کن.",
+   "angle": "پنج گام را انجام بده: فرض‌هایت را بنویس، موارد نامطمئن را جدا کن، چند سناریو بساز، تصمیم برگشت‌پذیر را جلو بینداز و زمان بازبینی تعیین کن.",
+   "why": "بحث تازه دربارهٔ دشوارترشدن پیش‌بینی، فرصتی برای اصلاح برنامهٔ امروز است.",
+   "title": "آینده چرا مبهم‌تر شده؟",
+   "score": 63.4,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "google_news",
+    "youtube"
+   ],
+   "id": 283
+  },
+  {
+   "topic_key": "c7bdbff4638f",
+   "topic_fa": "آینده چرا مبهم‌تر شده؟",
+   "topic": "Sam Altman on Why The Future is Getting Harder to Predict",
+   "platform": "linkedin",
+   "format": "story",
+   "hook": "میان تصمیم سریع و انتظار برای قطعیت، هزینهٔ واقعی معمولاً پنهان می‌ماند.",
+   "angle": "روایت کن که در برابر آیندهٔ مبهم چه تصمیمی گرفتی، چه چیزی را کنار گذاشتی و هزینه‌اش چه بود.",
+   "why": "وقتی پیش‌بینی سخت‌تر می‌شود، تجربهٔ تصمیم‌گیری می‌تواند به کار دیگران بیاید.",
+   "title": "آینده چرا مبهم‌تر شده؟",
+   "score": 63.4,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "google_news",
+    "youtube"
+   ],
+   "id": 284
+  },
+  {
+   "topic_key": "c7bdbff4638f",
+   "topic_fa": "آینده چرا مبهم‌تر شده؟",
+   "topic": "Sam Altman on Why The Future is Getting Harder to Predict",
+   "platform": "linkedin",
+   "format": "list",
+   "hook": "وقتی آینده مبهم‌تر است، این سه عادتِ فکری ارزش امتحان‌کردن دارند.",
+   "angle": "۱) فرض‌ها را آشکار کن؛ ۲) سناریوی جایگزین بساز؛ ۳) تصمیم را بازبینی‌پذیر نگه دار.",
+   "why": "گفت‌وگو دربارهٔ آیندهٔ دشوارپیش‌بینی، زمان مناسبی برای مرور عادت‌های تصمیم‌گیری است.",
+   "title": "آینده چرا مبهم‌تر شده؟",
+   "score": 63.4,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "google_news",
+    "youtube"
+   ],
+   "id": 285
+  },
+  {
+   "topic_key": "c7bdbff4638f",
+   "topic_fa": "آینده چرا مبهم‌تر شده؟",
+   "topic": "Sam Altman on Why The Future is Getting Harder to Predict",
+   "platform": "linkedin",
+   "format": "casestudy",
+   "hook": "از پیش‌بینی قطعی تا برنامهٔ قابل‌بازنگری: همین تغییر، نقطهٔ شروع مطالعهٔ موردی است.",
+   "angle": "یک مورد واقعی از کار خودت را در سه بخش وضعیت پیشین، اقدام برای مواجهه با ابهام و نتیجهٔ ثبت‌شده شرح بده.",
+   "why": "بحث پیش‌بینی‌ناپذیری آینده، فرصتی برای سنجش روش‌های واقعی برنامه‌ریزی است.",
+   "title": "آینده چرا مبهم‌تر شده؟",
+   "score": 63.4,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "google_news",
+    "youtube"
+   ],
+   "id": 286
+  },
+  {
+   "topic_key": "c7bdbff4638f",
+   "topic_fa": "آینده چرا مبهم‌تر شده؟",
+   "topic": "Sam Altman on Why The Future is Getting Harder to Predict",
+   "platform": "linkedin",
+   "format": "myth",
+   "hook": "باور رایج این است که دادهٔ بیشتر، آینده را قابل‌پیش‌بینی‌تر می‌کند؛ همیشه نه.",
+   "angle": "باوری را که در پروژه‌ات با افزایش اطلاعات شکست، توضیح بده و نشان بده چطور تصمیم را اصلاح کردی.",
+   "why": "اکنون که دشواری پیش‌بینی آینده بیشتر مطرح شده، باید فرض‌های قدیمی را هم آزمود.",
+   "title": "آینده چرا مبهم‌تر شده؟",
+   "score": 63.4,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "google_news",
+    "youtube"
+   ],
+   "id": 287
+  },
+  {
+   "topic_key": "c7bdbff4638f",
+   "topic_fa": "آینده چرا مبهم‌تر شده؟",
+   "topic": "Sam Altman on Why The Future is Getting Harder to Predict",
+   "platform": "instagram",
+   "format": "reel",
+   "hook": "سه ثانیه وقت داری: آینده چرا سخت‌تر پیش‌بینی می‌شود؟",
+   "angle": "در یک ریل بیست‌ثانیه‌ای، پرسش را مطرح کن، به گفتهٔ آلتمن اشاره کن و بین پیشرفت هوش مصنوعی و عدم‌قطعیت پیوند بزن.",
+   "why": "بحث هم‌زمان دربارهٔ هوش مصنوعیِ فراتر از انسان، قلابی به‌روز برای ویدئو می‌سازد.",
+   "title": "آینده چرا مبهم‌تر شده؟",
+   "score": 63.4,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "google_news",
+    "youtube"
+   ],
+   "id": 288
+  },
+  {
+   "topic_key": "c7bdbff4638f",
+   "topic_fa": "آینده چرا مبهم‌تر شده؟",
+   "topic": "Sam Altman on Why The Future is Getting Harder to Predict",
+   "platform": "telegram",
+   "format": "analysis",
+   "hook": "سه عنوان، یک تنش: هوش مصنوعی نزدیک‌تر می‌شود و آینده مبهم‌تر.",
+   "angle": "سه سرنخ را کنار هم تحلیل کن: گفتهٔ آلتمن دربارهٔ پیش‌بینی دشوارتر، ادعای نزدیک‌بودن هوش مصنوعیِ باهوش‌تر از انسان و پرداخت هنری به سوژهٔ او؛ سپس نتیجه بگیر که قطعیت کمتر، بازبینی مداوم را مهم‌تر می‌کند.",
+   "why": "هم‌زمانی این سه موضوع، فرصت مناسبی برای دیدن بحث از زاویه‌ای فراتر از فناوری است.",
+   "title": "آینده چرا مبهم‌تر شده؟",
+   "score": 63.4,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "google_news",
+    "youtube"
+   ],
+   "id": 289
+  },
+  {
+   "topic_key": "c7bdbff4638f",
+   "topic_fa": "آینده چرا مبهم‌تر شده؟",
+   "topic": "Sam Altman on Why The Future is Getting Harder to Predict",
+   "platform": "telegram",
+   "format": "roundup",
+   "hook": "من از این سه خبر یک برداشت دارم: هرچه توانایی هوش مصنوعی بالاتر می‌رود، قطعیت کمتر می‌شود.",
+   "angle": "سه موضوع را جمع‌بندی کن: دشوارترشدن پیش‌بینی از نگاه آلتمن، ادعای نزدیک‌بودن هوش مصنوعیِ باهوش‌تر از انسان و پرداخت موسیقایی دیمون آلبارن؛ نظر شخصی‌ات را دربارهٔ این پیوند بیان کن.",
+   "why": "کنارهم‌گذاشتن خبرهای تازه، حالا بحث فناوری را به فرهنگ هم وصل می‌کند.",
+   "title": "آینده چرا مبهم‌تر شده؟",
+   "score": 63.4,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "google_news",
+    "youtube"
+   ],
+   "id": 290
+  },
+  {
+   "topic_key": "6432fe47c878",
+   "topic_fa": "واریز سهام عدالت؛ چه می‌دانیم؟",
+   "topic": "سهام عدالت کی واریز میشود",
+   "platform": "x",
+   "format": "contrarian",
+   "hook": "همه دنبال تاریخ واریزند؛ اما فعلاً تنها شاهد موجود، تکرار همین پرسش است.",
+   "angle": "پیش از باور به هر زمان‌بندی، وجود اطلاعیهٔ معتبر را بررسی کن.",
+   "why": "ابهام دربارهٔ واریز در سال ۱۴۰۵ هنوز برای مخاطبان مسئله است.",
+   "title": "واریز سهام عدالت؛ چه می‌دانیم؟",
+   "score": 45.9,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "google_trends"
+   ],
+   "id": 291
+  },
+  {
+   "topic_key": "6432fe47c878",
+   "topic_fa": "واریز سهام عدالت؛ چه می‌دانیم؟",
+   "topic": "سهام عدالت کی واریز میشود",
+   "platform": "x",
+   "format": "teardown",
+   "hook": "نمونهٔ واقعی همین پرسش پرتکرار است: «سهام عدالت کی واریز می‌شود؟»",
+   "angle": "همین پرسش را باز کن و تفاوتِ سؤال پرتکرار با خبرِ تأییدشده را نشان بده.",
+   "why": "وقتی اطلاعات محدود است، جداکردن پرسش از پاسخ اهمیت بیشتری دارد.",
+   "title": "واریز سهام عدالت؛ چه می‌دانیم؟",
+   "score": 45.9,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "google_trends"
+   ],
+   "id": 292
+  },
+  {
+   "topic_key": "6432fe47c878",
+   "topic_fa": "واریز سهام عدالت؛ چه می‌دانیم؟",
+   "topic": "سهام عدالت کی واریز میشود",
+   "platform": "x",
+   "format": "checklist",
+   "hook": "برای پیگیری واریز سهام عدالت، این پنج قدم را امروز انجام بده.",
+   "angle": "۱) منبع را پیدا کن؛ ۲) تاریخ انتشار را ببین؛ ۳) اطلاعیه را بخوان؛ ۴) خبر را با منبع رسمی بسنج؛ ۵) شایعه را بازنشر نکن.",
+   "why": "پیش از انتشار اطلاعات تازه، یک روش پیگیری روشن به‌کار بیاور.",
+   "title": "واریز سهام عدالت؛ چه می‌دانیم؟",
+   "score": 45.9,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "google_trends"
+   ],
+   "id": 293
+  },
+  {
+   "topic_key": "6432fe47c878",
+   "topic_fa": "واریز سهام عدالت؛ چه می‌دانیم؟",
+   "topic": "سهام عدالت کی واریز میشود",
+   "platform": "linkedin",
+   "format": "analysis",
+   "hook": "از پرسش دربارهٔ واریز سهام عدالت چه نتیجه‌ای می‌شود گرفت؟ فعلاً فقط اینکه زمان‌بندی روشن نیست.",
+   "angle": "پرسش پرتکرار را شاهدِ توجه مخاطبان بدان، نه مدرکِ اعلام زمان پرداخت.",
+   "why": "در فضای جست‌وجوی فعال، مرزبندی میان توجه و تأیید ضروری است.",
+   "title": "واریز سهام عدالت؛ چه می‌دانیم؟",
+   "score": 45.9,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "google_trends"
+   ],
+   "id": 294
+  },
+  {
+   "topic_key": "6432fe47c878",
+   "topic_fa": "واریز سهام عدالت؛ چه می‌دانیم؟",
+   "topic": "سهام عدالت کی واریز میشود",
+   "platform": "linkedin",
+   "format": "story",
+   "hook": "وقتی خواستم خبر واریز را بازنشر کنم، یک تصمیم ساده گرفتم: اول منبع را پیدا کنم.",
+   "angle": "پیش از بازنشر، انتشار خبر را تا پیدا شدن منبع معتبر عقب بینداز.",
+   "why": "با ادامهٔ ابهام دربارهٔ زمان واریز، عجله می‌تواند گمراه‌کننده باشد.",
+   "title": "واریز سهام عدالت؛ چه می‌دانیم؟",
+   "score": 45.9,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "google_trends"
+   ],
+   "id": 295
+  },
+  {
+   "topic_key": "6432fe47c878",
+   "topic_fa": "واریز سهام عدالت؛ چه می‌دانیم؟",
+   "topic": "سهام عدالت کی واریز میشود",
+   "platform": "linkedin",
+   "format": "list",
+   "hook": "سه پرسش، پیش از باور به خبر واریز سهام عدالت:",
+   "angle": "۱) منبع چیست؟ ۲) زمان اعلام خبر مشخص است؟ ۳) متن واقعاً از واریز می‌گوید یا فقط درباره‌اش می‌پرسد؟",
+   "why": "این پرسش‌ها را هنگام بررسی هر خبر تازه به کار ببر.",
+   "title": "واریز سهام عدالت؛ چه می‌دانیم؟",
+   "score": 45.9,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "google_trends"
+   ],
+   "id": 296
+  },
+  {
+   "topic_key": "6432fe47c878",
+   "topic_fa": "واریز سهام عدالت؛ چه می‌دانیم؟",
+   "topic": "سهام عدالت کی واریز میشود",
+   "platform": "linkedin",
+   "format": "casestudy",
+   "hook": "یک نمونهٔ قابل بررسی داریم: جست‌وجوی پرتکرارِ زمان واریز، نه یک پرداخت تأییدشده.",
+   "angle": "وضعیتِ پرسش پرتکرار را از اقدامِ بررسی منبع جدا کن و نتیجه را به‌روشنی بیان کن.",
+   "why": "تا وقتی مدرک محدود است، دقت در گزارش‌کردن از حدس‌زدن مهم‌تر است.",
+   "title": "واریز سهام عدالت؛ چه می‌دانیم؟",
+   "score": 45.9,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "google_trends"
+   ],
+   "id": 297
+  },
+  {
+   "topic_key": "6432fe47c878",
+   "topic_fa": "واریز سهام عدالت؛ چه می‌دانیم؟",
+   "topic": "سهام عدالت کی واریز میشود",
+   "platform": "linkedin",
+   "format": "myth",
+   "hook": "باور رایج این است که تکرار خبرِ واریز، یعنی زمانش قطعی شده؛ اما این دو یکی نیستند.",
+   "angle": "پرسش دربارهٔ زمان پرداخت را با اعلام رسمی زمان پرداخت اشتباه نگیر.",
+   "why": "تکرار پرسش‌ها می‌تواند شایعه را شبیه خبر جلوه دهد.",
+   "title": "واریز سهام عدالت؛ چه می‌دانیم؟",
+   "score": 45.9,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "google_trends"
+   ],
+   "id": 298
+  },
+  {
+   "topic_key": "6432fe47c878",
+   "topic_fa": "واریز سهام عدالت؛ چه می‌دانیم؟",
+   "topic": "سهام عدالت کی واریز میشود",
+   "platform": "instagram",
+   "format": "reel",
+   "hook": "سه ثانیهٔ اول: «زمان واریز سهام عدالت را می‌دانی یا فقط شنیده‌ای؟»",
+   "angle": "در یک ریل ۲۰ ثانیه‌ای، پرسش پرتکرار را مطرح کن و تفاوت شایعه با اطلاعیهٔ معتبر را بگو.",
+   "why": "ابهام دربارهٔ واریز، موضوع را برای یک پاسخ کوتاه و دقیق به‌موقع کرده است.",
+   "title": "واریز سهام عدالت؛ چه می‌دانیم؟",
+   "score": 45.9,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "google_trends"
+   ],
+   "id": 299
+  },
+  {
+   "topic_key": "6432fe47c878",
+   "topic_fa": "واریز سهام عدالت؛ چه می‌دانیم؟",
+   "topic": "سهام عدالت کی واریز میشود",
+   "platform": "telegram",
+   "format": "roundup",
+   "hook": "جمع‌بندی امروز: پرسش دربارهٔ واریز سهام عدالت مطرح است؛ زمان قطعی در شواهد موجود نیست.",
+   "angle": "گزارش را به همین موضوع محدود کن و روشن بگو برای تعیین زمان، اطلاعیهٔ معتبر لازم است.",
+   "why": "تا زمان روشن‌شدن جزئیات، جمع‌بندی محتاطانه از وعدهٔ بی‌پشتوانه مفیدتر است.",
+   "title": "واریز سهام عدالت؛ چه می‌دانیم؟",
+   "score": 45.9,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "google_trends"
+   ],
+   "id": 300
+  },
+  {
+   "topic_key": "00cc1f0538a1",
+   "topic_fa": "عاملی که با تو رشد می‌کند",
+   "topic": "hermes-agent",
+   "platform": "x",
+   "format": "contrarian",
+   "hook": "شاید عامل هوشمند را نباید هر بار از نو ساخت؛ نام Hermes-Agent روی رشد تدریجی تأکید دارد.",
+   "angle": "قبل از تعویض عامل، بررسی کن چه چیزهایی می‌تواند از تعامل‌های قبلی یاد بگیرد.",
+   "why": "بحث درباره عامل‌های هوشمند دوباره به تجربهٔ کار مداوم با آن‌ها گره خورده است.",
+   "title": "عاملی که با تو رشد می‌کند",
+   "score": 40.5,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "github"
+   ],
+   "id": 301
+  },
+  {
+   "topic_key": "00cc1f0538a1",
+   "topic_fa": "عاملی که با تو رشد می‌کند",
+   "topic": "hermes-agent",
+   "platform": "x",
+   "format": "teardown",
+   "hook": "در نمونهٔ Hermes-Agent، نکته فقط اجرای دستور نیست؛ خودِ رشد عامل هم بخشی از ایده است.",
+   "angle": "اجزای تجربهٔ کار با عامل را از مهارت و حافظه تا امنیت جداگانه بررسی کن.",
+   "why": "وقتی ابزارهای عامل‌محور بیشتر دیده می‌شوند، دیدن طراحی پشت تجربه اهمیت پیدا می‌کند.",
+   "title": "عاملی که با تو رشد می‌کند",
+   "score": 40.5,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "github"
+   ],
+   "id": 302
+  },
+  {
+   "topic_key": "00cc1f0538a1",
+   "topic_fa": "عاملی که با تو رشد می‌کند",
+   "topic": "hermes-agent",
+   "platform": "x",
+   "format": "checklist",
+   "hook": "برای سنجیدن یک عامل، امروز این چک‌لیست پنج‌مرحله‌ای را اجرا کن.",
+   "angle": "هدف را مشخص کن، یک وظیفه بده، خروجی را بسنج، حافظه را بررسی کن و دسترسی‌ها را محدود کن.",
+   "why": "ارزیابی پیش از سپردن کارهای بیشتر، همین حالا قابل انجام است.",
+   "title": "عاملی که با تو رشد می‌کند",
+   "score": 40.5,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "github"
+   ],
+   "id": 303
+  },
+  {
+   "topic_key": "00cc1f0538a1",
+   "topic_fa": "عاملی که با تو رشد می‌کند",
+   "topic": "hermes-agent",
+   "platform": "linkedin",
+   "format": "story",
+   "hook": "برای من، انتخاب میان عامل تازه و عاملِ قابل‌رشد یک تصمیم واقعی است.",
+   "angle": "یک کار تکراری را به عامل بسپار و هزینهٔ آماده‌سازی اولیه را با نیاز به بازآموزی مقایسه کن.",
+   "why": "پیش از گسترش استفاده از عامل‌ها، سنجیدن هزینهٔ تداوم کار به‌موقع است.",
+   "title": "عاملی که با تو رشد می‌کند",
+   "score": 40.5,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "github"
+   ],
+   "id": 304
+  },
+  {
+   "topic_key": "00cc1f0538a1",
+   "topic_fa": "عاملی که با تو رشد می‌کند",
+   "topic": "hermes-agent",
+   "platform": "linkedin",
+   "format": "list",
+   "hook": "پیش از انتخاب عامل هوشمند، این پنج پرسش را از خودم می‌پرسم.",
+   "angle": "پنج معیار را بسنج: مهارت‌ها، حافظه، امنیت، بهینه‌سازی عملکرد و سازگاری با ابزارهایی مثل Claude Code.",
+   "why": "تصمیم‌گیری درباره ابزار، پیش از جاافتادن آن در فرایند کاری ساده‌تر است.",
+   "title": "عاملی که با تو رشد می‌کند",
+   "score": 40.5,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "github"
+   ],
+   "id": 305
+  },
+  {
+   "topic_key": "00cc1f0538a1",
+   "topic_fa": "عاملی که با تو رشد می‌کند",
+   "topic": "hermes-agent",
+   "platform": "linkedin",
+   "format": "casestudy",
+   "hook": "یک عاملِ بی‌حافظه ممکن است کار را انجام دهد، اما آیا می‌تواند با من رشد کند؟",
+   "angle": "وضعیت پیش از استفاده، اقدام با عامل و نتیجهٔ قابل مشاهده را در یک وظیفهٔ تکراری ثبت کن.",
+   "why": "ثبت خط پایه پیش از تغییر روش کار، مقایسهٔ بعدی را ممکن می‌کند.",
+   "title": "عاملی که با تو رشد می‌کند",
+   "score": 40.5,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "github"
+   ],
+   "id": 306
+  },
+  {
+   "topic_key": "00cc1f0538a1",
+   "topic_fa": "عاملی که با تو رشد می‌کند",
+   "topic": "hermes-agent",
+   "platform": "linkedin",
+   "format": "myth",
+   "hook": "باور اینکه عامل بهتر فقط پاسخ دقیق‌تری می‌دهد، وقتی پای حافظه و امنیت وسط است می‌شکند.",
+   "angle": "برای هر عامل، کیفیت پاسخ را کنار حافظه، مهارت‌ها و حدود دسترسی ارزیابی کن.",
+   "why": "با گسترش استفاده از عامل‌ها، کیفیت تصمیم به معیارهای فراتر از پاسخ وابسته می‌شود.",
+   "title": "عاملی که با تو رشد می‌کند",
+   "score": 40.5,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "github"
+   ],
+   "id": 307
+  },
+  {
+   "topic_key": "00cc1f0538a1",
+   "topic_fa": "عاملی که با تو رشد می‌کند",
+   "topic": "hermes-agent",
+   "platform": "instagram",
+   "format": "reel",
+   "hook": "قلاب سه‌ثانیه‌ای: «عامل را هر بار از نو شروع می‌کنی؟»",
+   "angle": "در بیست ثانیه، تفاوت میان اجرای یک‌باره و عاملی با مهارت و حافظه را نشان بده.",
+   "why": "ویدئوی کوتاه می‌تواند پرسش رشد عامل را سریع و روشن مطرح کند.",
+   "title": "عاملی که با تو رشد می‌کند",
+   "score": 40.5,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "github"
+   ],
+   "id": 308
+  },
+  {
+   "topic_key": "00cc1f0538a1",
+   "topic_fa": "عاملی که با تو رشد می‌کند",
+   "topic": "hermes-agent",
+   "platform": "telegram",
+   "format": "analysis",
+   "hook": "Hermes-Agent و ECC دو زاویهٔ متفاوت از مسئلهٔ ساخت عامل را برجسته می‌کنند.",
+   "angle": "ایدهٔ رشد عامل را کنار مهارت، حافظه، امنیت و بهینه‌سازی عملکرد بگذار و مرز شواهد را روشن نگه دار.",
+   "why": "کنار هم دیدن این دو عنوان، برای سنجیدن مسیر فعلی ابزارهای عامل‌محور مناسب است.",
+   "title": "عاملی که با تو رشد می‌کند",
+   "score": 40.5,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "github"
+   ],
+   "id": 309
+  },
+  {
+   "topic_key": "00cc1f0538a1",
+   "topic_fa": "عاملی که با تو رشد می‌کند",
+   "topic": "hermes-agent",
+   "platform": "telegram",
+   "format": "roundup",
+   "hook": "از دو عنوان گیت‌هاب، یک پرسش مشترک بیرون می‌آید: عامل چطور بهتر می‌شود؟",
+   "angle": "سه محور جمع‌بندی را رشد عامل، ابزارهای بهینه‌سازی عملکرد و اهمیت مهارت و حافظه قرار بده.",
+   "why": "این موضوع اکنون فرصتی برای تفکیک ایدهٔ محصول از اجزای فنی آن فراهم می‌کند.",
+   "title": "عاملی که با تو رشد می‌کند",
+   "score": 40.5,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "github"
+   ],
+   "id": 310
+  },
+  {
+   "topic_key": "63cb9fe08bdf",
+   "topic_fa": "طلسمی برای پشتیبانی متا",
+   "topic": "Ironically, the Muse Charm is helping me deal with Meta's support AIs",
+   "platform": "x",
+   "format": "contrarian",
+   "hook": "شاید برای کنار آمدن با هوش مصنوعی پشتیبانی متا، یک طلسم از خودِ هوش مصنوعی مفیدتر باشد.",
+   "angle": "طلسم میوز را کنار گفت‌وگوی پشتیبانی متا بگذار و ارزش کاربردی هرکدام را بسنج.",
+   "why": "وقتی پاسخ‌گرفتن از پشتیبانی خودکار دشوار است، این تناقض ارزش آزمودن دارد.",
+   "title": "طلسمی برای پشتیبانی متا",
+   "score": 37.9,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "x"
+   ],
+   "id": 311
+  },
+  {
+   "topic_key": "63cb9fe08bdf",
+   "topic_fa": "طلسمی برای پشتیبانی متا",
+   "topic": "Ironically, the Muse Charm is helping me deal with Meta's support AIs",
+   "platform": "x",
+   "format": "teardown",
+   "hook": "یک طلسم میوز خریدم و حالا برای پیگیری مشکل، با هوش مصنوعی پشتیبانی متا سروکار دارم.",
+   "angle": "این تجربه را به سه بخش خرید طلسم، مواجهه با پشتیبانی و تفاوت انتظارها باز کن.",
+   "why": "هم‌زمانی ورود ابزارهای هوشمند به کار روزمره، این نمونه را به‌موقع می‌کند.",
+   "title": "طلسمی برای پشتیبانی متا",
+   "score": 37.9,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "x"
+   ],
+   "id": 312
+  },
+  {
+   "topic_key": "63cb9fe08bdf",
+   "topic_fa": "طلسمی برای پشتیبانی متا",
+   "topic": "Ironically, the Muse Charm is helping me deal with Meta's support AIs",
+   "platform": "x",
+   "format": "checklist",
+   "hook": "قبل از سپردن مشکلت به هوش مصنوعی پشتیبانی متا، این پنج قدم را امتحان کن.",
+   "angle": "مشکل را روشن کن، زمینه بده، درخواست مشخص بنویس، پاسخ را بسنج و پیگیری را ثبت کن.",
+   "why": "اگر همین امروز با پشتیبانی متا درگیری، می‌توانی این روند را همان‌جا اجرا کنی.",
+   "title": "طلسمی برای پشتیبانی متا",
+   "score": 37.9,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "x"
+   ],
+   "id": 313
+  },
+  {
+   "topic_key": "63cb9fe08bdf",
+   "topic_fa": "طلسمی برای پشتیبانی متا",
+   "topic": "Ironically, the Muse Charm is helping me deal with Meta's support AIs",
+   "platform": "linkedin",
+   "format": "analysis",
+   "hook": "طلسم میوز کنار هوش مصنوعی پشتیبانی متا، پرسش مهم‌تری از خودِ ابزارها می‌سازد.",
+   "angle": "تفاوت تجربه کار با یک ابزار تازه و پیگیری مسئله از پشتیبانی خودکار را تحلیل کن.",
+   "why": "ابزارهای هوشمند دارند وارد کارهای واقعی می‌شوند و اصطکاک میان آن‌ها دیده می‌شود.",
+   "title": "طلسمی برای پشتیبانی متا",
+   "score": 37.9,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "x"
+   ],
+   "id": 314
+  },
+  {
+   "topic_key": "63cb9fe08bdf",
+   "topic_fa": "طلسمی برای پشتیبانی متا",
+   "topic": "Ironically, the Muse Charm is helping me deal with Meta's support AIs",
+   "platform": "linkedin",
+   "format": "story",
+   "hook": "طلسم میوز را خریدم؛ بعد برای مشکلی دیگر، باید از هوش مصنوعی پشتیبانی متا کمک می‌گرفتم.",
+   "angle": "روایت کن چرا خرید یک ابزار را پذیرفتی و در پیگیری پشتیبانی چه هزینه‌ای از وقت یا انرژی دادی.",
+   "why": "این دوراهی زمانی اهمیت دارد که ابزارهای تازه، توقع ما از خدمات دیجیتال را بالا می‌برند.",
+   "title": "طلسمی برای پشتیبانی متا",
+   "score": 37.9,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "x"
+   ],
+   "id": 315
+  },
+  {
+   "topic_key": "63cb9fe08bdf",
+   "topic_fa": "طلسمی برای پشتیبانی متا",
+   "topic": "Ironically, the Muse Charm is helping me deal with Meta's support AIs",
+   "platform": "linkedin",
+   "format": "list",
+   "hook": "سه نکته از کنار هم قرار گرفتن طلسم میوز و پشتیبانی هوش مصنوعی متا.",
+   "angle": "۱. ابزار تازه؛ ۲. پشتیبانی خودکار؛ ۳. فاصله میان انتظار کاربر و تجربه واقعی را توضیح بده.",
+   "why": "حالا که هوش مصنوعی به خرید و پشتیبانی رسیده، این سه نکته کاربرد روزمره دارند.",
+   "title": "طلسمی برای پشتیبانی متا",
+   "score": 37.9,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "x"
+   ],
+   "id": 316
+  },
+  {
+   "topic_key": "63cb9fe08bdf",
+   "topic_fa": "طلسمی برای پشتیبانی متا",
+   "topic": "Ironically, the Muse Charm is helping me deal with Meta's support AIs",
+   "platform": "linkedin",
+   "format": "casestudy",
+   "hook": "وقتی طلسم میوز خریدم، تصورم از کار با هوش مصنوعی تغییر کرد؛ پشتیبانی متا آزمون دیگری بود.",
+   "angle": "وضعیت پیش از خرید را شرح بده، تجربه کار با طلسم و پشتیبانی را کنار هم بگذار و نتیجه را محدود به همین نمونه نگه دار.",
+   "why": "توجه به تجربه‌های تازه با هوش مصنوعی، مقایسه دو کاربرد متفاوت را به‌موقع می‌کند.",
+   "title": "طلسمی برای پشتیبانی متا",
+   "score": 37.9,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "x"
+   ],
+   "id": 317
+  },
+  {
+   "topic_key": "63cb9fe08bdf",
+   "topic_fa": "طلسمی برای پشتیبانی متا",
+   "topic": "Ironically, the Muse Charm is helping me deal with Meta's support AIs",
+   "platform": "linkedin",
+   "format": "myth",
+   "hook": "باور اینکه هر ابزار هوش مصنوعی تجربه‌ای روان می‌سازد، کنار پشتیبانی متا به چالش می‌خورد.",
+   "angle": "این باور را با تفاوت تجربه خرید طلسم میوز و برخورد با پشتیبانی هوش مصنوعی متا محک بزن.",
+   "why": "با گسترده‌شدن کاربرد هوش مصنوعی، شکاف میان انتظار و تجربه بیشتر به چشم می‌آید.",
+   "title": "طلسمی برای پشتیبانی متا",
+   "score": 37.9,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "x"
+   ],
+   "id": 318
+  },
+  {
+   "topic_key": "63cb9fe08bdf",
+   "topic_fa": "طلسمی برای پشتیبانی متا",
+   "topic": "Ironically, the Muse Charm is helping me deal with Meta's support AIs",
+   "platform": "instagram",
+   "format": "carousel",
+   "hook": "چرا یک طلسم میوز و پشتیبانی هوش مصنوعی متا حس یکسانی از آینده نمی‌دهند؟",
+   "angle": "در شش اسلاید مسئله را نشان بده، سه حرکت برای مقایسه تجربه‌ها پیشنهاد کن و با یک جمع‌بندی تمام کن.",
+   "why": "مقایسه ابزارهای تازه و پشتیبانی دیجیتال، اکنون موضوعی ملموس برای مخاطب است.",
+   "title": "طلسمی برای پشتیبانی متا",
+   "score": 37.9,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "x"
+   ],
+   "id": 319
+  },
+  {
+   "topic_key": "63cb9fe08bdf",
+   "topic_fa": "طلسمی برای پشتیبانی متا",
+   "topic": "Ironically, the Muse Charm is helping me deal with Meta's support AIs",
+   "platform": "telegram",
+   "format": "analysis",
+   "hook": "طلسم میوز برایم حسِ کار تازه با هوش مصنوعی داشت؛ پشتیبانی متا حس دیگری ساخت.",
+   "angle": "دو شاهد را از هم جدا کن: خرید طلسم میوز به‌عنوان تجربه ابزار و مواجهه با هوش مصنوعی پشتیبانی متا.",
+   "why": "وقتی هوش مصنوعی هم ابزار می‌شود و هم واسطه پشتیبانی، تفاوت تجربه مهم است.",
+   "title": "طلسمی برای پشتیبانی متا",
+   "score": 37.9,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "x"
+   ],
+   "id": 320
+  },
+  {
+   "topic_key": "63cb9fe08bdf",
+   "topic_fa": "طلسمی برای پشتیبانی متا",
+   "topic": "Ironically, the Muse Charm is helping me deal with Meta's support AIs",
+   "platform": "telegram",
+   "format": "roundup",
+   "hook": "دو روایت درباره میوز و هوش مصنوعی: یک طلسم تازه و یک پشتیبانی متا.",
+   "angle": "دو مضمون موجود را کنار هم جمع کن: کمک طلسم میوز در مواجهه با پشتیبانی متا و حسِ کار تازه با هوش مصنوعی.",
+   "why": "این دو تجربه اکنون تصویری کوتاه از برخورد روزمره با هوش مصنوعی می‌دهند.",
+   "title": "طلسمی برای پشتیبانی متا",
+   "score": 37.9,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "x"
+   ],
+   "id": 321
+  },
+  {
+   "topic_key": "aef0db27b12e",
+   "topic_fa": "تعطیلی وسط فصل فروش",
+   "topic": "‘Stab in the back’: Sellers close shops on Etsy in key Christmas period",
+   "platform": "x",
+   "format": "contrarian",
+   "hook": "تعطیلی فروشگاه‌ها وسط فصل کریسمس شاید اعتراض پرهزینه‌ای باشد، اما سکوت هم بی‌هزینه نیست.",
+   "angle": "هزینهٔ توقف فروش را کنار هزینهٔ پذیرفتن سیاست تازهٔ هوش مصنوعی بگذارید.",
+   "why": "تصمیم‌گیری در اوج فصل فروش، فوریت این کشمکش را بیشتر می‌کند.",
+   "title": "تعطیلی وسط فصل فروش",
+   "score": 34.8,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "google_news",
+    "reddit"
+   ],
+   "id": 322
+  },
+  {
+   "topic_key": "aef0db27b12e",
+   "topic_fa": "تعطیلی وسط فصل فروش",
+   "topic": "‘Stab in the back’: Sellers close shops on Etsy in key Christmas period",
+   "platform": "x",
+   "format": "teardown",
+   "hook": "فروشنده‌های اتسی درست وقتی مشتریان کریسمس می‌رسند، فروشگاه را می‌بندند؛ چه چیزی را می‌خواهند دیده شود؟",
+   "angle": "نمونهٔ تعطیلی فروشگاه‌ها را از زاویهٔ پیامی که با توقف فروش به اتسی می‌فرستند باز کنید.",
+   "why": "فصل شلوغ فروش، زمان تعطیلی را به بخشی از اعتراض تبدیل می‌کند.",
+   "title": "تعطیلی وسط فصل فروش",
+   "score": 34.8,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "google_news",
+    "reddit"
+   ],
+   "id": 323
+  },
+  {
+   "topic_key": "aef0db27b12e",
+   "topic_fa": "تعطیلی وسط فصل فروش",
+   "topic": "‘Stab in the back’: Sellers close shops on Etsy in key Christmas period",
+   "platform": "x",
+   "format": "checklist",
+   "hook": "پیش از بستن فروشگاه در فصل کریسمس، این پنج تصمیم را روشن کنید.",
+   "angle": "وابستگی به اتسی، هزینهٔ توقف فروش، پیام اعتراض، گزینهٔ جایگزین و زمان بازگشایی را بررسی کنید.",
+   "why": "تصمیم در میانهٔ فصل فروش نمی‌تواند تا بعد از تعطیلات عقب بیفتد.",
+   "title": "تعطیلی وسط فصل فروش",
+   "score": 34.8,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "google_news",
+    "reddit"
+   ],
+   "id": 324
+  },
+  {
+   "topic_key": "aef0db27b12e",
+   "topic_fa": "تعطیلی وسط فصل فروش",
+   "topic": "‘Stab in the back’: Sellers close shops on Etsy in key Christmas period",
+   "platform": "linkedin",
+   "format": "story",
+   "hook": "اگر فروشگاهت را در اوج فصل کریسمس ببندی، هم درآمد را به خطر می‌اندازی هم اعتراضت را بلندتر می‌کنی.",
+   "angle": "روایت تصمیمی را بنویسید که در آن فروشنده میان حفظ فروش و مخالفت با سیاست هوش مصنوعی یکی را انتخاب می‌کند.",
+   "why": "هر روز از فصل فروش که می‌گذرد، هزینهٔ انتخاب محسوس‌تر می‌شود.",
+   "title": "تعطیلی وسط فصل فروش",
+   "score": 34.8,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "google_news",
+    "reddit"
+   ],
+   "id": 325
+  },
+  {
+   "topic_key": "aef0db27b12e",
+   "topic_fa": "تعطیلی وسط فصل فروش",
+   "topic": "‘Stab in the back’: Sellers close shops on Etsy in key Christmas period",
+   "platform": "linkedin",
+   "format": "list",
+   "hook": "اعتراض فروشندگان اتسی به سیاست هوش مصنوعی را از پنج زاویه ببینید.",
+   "angle": "پنج مورد را فهرست کنید: زمان اعتراض، وابستگی به پلتفرم، درآمد ازدست‌رفته، دیده‌شدن پیام و واکنش خریداران.",
+   "why": "نزدیکی کریسمس باعث می‌شود پیامدهای این موارد همین حالا اهمیت پیدا کنند.",
+   "title": "تعطیلی وسط فصل فروش",
+   "score": 34.8,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "google_news",
+    "reddit"
+   ],
+   "id": 326
+  },
+  {
+   "topic_key": "aef0db27b12e",
+   "topic_fa": "تعطیلی وسط فصل فروش",
+   "topic": "‘Stab in the back’: Sellers close shops on Etsy in key Christmas period",
+   "platform": "linkedin",
+   "format": "casestudy",
+   "hook": "تعطیلی فروشگاه‌های اتسی یک آزمون دشوار است: اعتراض به سیاست تازه یا حفظ فروش کریسمس؟",
+   "angle": "مطالعهٔ موردی را با وضعیت فروشندگان پیش از سیاست، اقدام تعطیلی و نتیجهٔ قابل‌مشاهدهٔ آن تنظیم کنید.",
+   "why": "اوج فصل خرید، زمان مناسبی برای سنجش بهای این تصمیم است.",
+   "title": "تعطیلی وسط فصل فروش",
+   "score": 34.8,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "google_news",
+    "reddit"
+   ],
+   "id": 327
+  },
+  {
+   "topic_key": "aef0db27b12e",
+   "topic_fa": "تعطیلی وسط فصل فروش",
+   "topic": "‘Stab in the back’: Sellers close shops on Etsy in key Christmas period",
+   "platform": "linkedin",
+   "format": "myth",
+   "hook": "این باور که فروشنده باید در فصل شلوغ فقط بفروشد، با تعطیلی فروشگاه‌های اتسی به چالش کشیده می‌شود.",
+   "angle": "باور رایج را با تعارض میان درآمد کریسمس و اعتراض به سیاست هوش مصنوعی بسنجید.",
+   "why": "فصل فروش، شکاف میان مصلحت کوتاه‌مدت و مخالفت را آشکار می‌کند.",
+   "title": "تعطیلی وسط فصل فروش",
+   "score": 34.8,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "google_news",
+    "reddit"
+   ],
+   "id": 328
+  },
+  {
+   "topic_key": "aef0db27b12e",
+   "topic_fa": "تعطیلی وسط فصل فروش",
+   "topic": "‘Stab in the back’: Sellers close shops on Etsy in key Christmas period",
+   "platform": "instagram",
+   "format": "reel",
+   "hook": "قلاب سه‌ثانیه‌ای: «چرا فروشگاه اتسی را درست پیش از کریسمس ببندی؟»",
+   "angle": "در ریل بیست‌ثانیه‌ای، تنش میان فروش ازدست‌رفته و اعتراض به سیاست هوش مصنوعی را نشان دهید.",
+   "why": "نزدیکی کریسمس فوریت این انتخاب را در چند ثانیه منتقل می‌کند.",
+   "title": "تعطیلی وسط فصل فروش",
+   "score": 34.8,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "google_news",
+    "reddit"
+   ],
+   "id": 329
+  },
+  {
+   "topic_key": "aef0db27b12e",
+   "topic_fa": "تعطیلی وسط فصل فروش",
+   "topic": "‘Stab in the back’: Sellers close shops on Etsy in key Christmas period",
+   "platform": "telegram",
+   "format": "analysis",
+   "hook": "تعطیلی فروشگاه‌ها در فصل کریسمس فقط توقف فروش نیست؛ اعتراض به سیاست تازهٔ هوش مصنوعی اتسی هم هست.",
+   "angle": "شاهد تعطیلی فروشگاه‌ها را به‌عنوان نشانهٔ تعارض میان تصمیم پلتفرم و منافع فروشندگان تحلیل کنید.",
+   "why": "زمان‌بندی اعتراض در اوج فصل فروش، هزینه و پیام آن را هم‌زمان برجسته می‌کند.",
+   "title": "تعطیلی وسط فصل فروش",
+   "score": 34.8,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "google_news",
+    "reddit"
+   ],
+   "id": 330
+  },
+  {
+   "topic_key": "aef0db27b12e",
+   "topic_fa": "تعطیلی وسط فصل فروش",
+   "topic": "‘Stab in the back’: Sellers close shops on Etsy in key Christmas period",
+   "platform": "telegram",
+   "format": "roundup",
+   "hook": "دو خبر در یک ماجرا: سیاست هوش مصنوعی اتسی و تعطیلی فروشگاه‌ها در فصل کریسمس.",
+   "angle": "ماجرا را در سه بخش جمع کنید: سیاست تازه، واکنش فروشندگان و تنش فصل فروش؛ سپس نظر خود را دربارهٔ این انتخاب بگویید.",
+   "why": "با نزدیک‌شدن کریسمس، بررسی پیامدهای تعطیلی دیگر صرفاً بحثی نظری نیست.",
+   "title": "تعطیلی وسط فصل فروش",
+   "score": 34.8,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "google_news",
+    "reddit"
+   ],
+   "id": 331
+  },
+  {
+   "topic_key": "8b3b4bc19b13",
+   "topic_fa": "آسمان شلوغ، زمین آسیب‌پذیر",
+   "topic": "Allowing SpaceX to put 1 million satellites in orbit threatens our",
+   "platform": "x",
+   "format": "contrarian",
+   "hook": "میلیون ماهواره لزوماً نشانهٔ پیشرفت نیست؛ شاید نشانهٔ ریسکِ انباشته باشد.",
+   "angle": "پیش از دفاع از افزایش ماهواره‌ها، پیامدهای محیطی و ایمنیِ مدار شلوغ را هم وارد بحث کن.",
+   "why": "وقتی خبر از مقیاس یک‌میلیونی می‌گوید، وقت سنجیدن هزینه‌هاست.",
+   "title": "آسمان شلوغ، زمین آسیب‌پذیر",
+   "score": 26.9,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "reddit",
+    "rss"
+   ],
+   "id": 332
+  },
+  {
+   "topic_key": "8b3b4bc19b13",
+   "topic_fa": "آسمان شلوغ، زمین آسیب‌پذیر",
+   "topic": "Allowing SpaceX to put 1 million satellites in orbit threatens our",
+   "platform": "x",
+   "format": "teardown",
+   "hook": "طرحِ یک‌میلیون ماهواره را باز کن: مسئله فقط شلوغی مدار نیست.",
+   "angle": "نمونهٔ اسپیس‌ایکس را از زاویهٔ خطر برای محیط‌زیست و ایمنی بررسی کن و بخش کمتر دیده‌شده، یعنی اثر تجمعی، را برجسته کن.",
+   "why": "بحث دربارهٔ این طرح اکنون با هشدار کارشناسان جدی شده است.",
+   "title": "آسمان شلوغ، زمین آسیب‌پذیر",
+   "score": 26.9,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "reddit",
+    "rss"
+   ],
+   "id": 333
+  },
+  {
+   "topic_key": "8b3b4bc19b13",
+   "topic_fa": "آسمان شلوغ، زمین آسیب‌پذیر",
+   "topic": "Allowing SpaceX to put 1 million satellites in orbit threatens our",
+   "platform": "x",
+   "format": "checklist",
+   "hook": "پیش از حمایت از ماهواره‌های بیشتر، این پنج پرسش را همین امروز مطرح کن.",
+   "angle": "چک‌لیستی پنج‌مرحله‌ای بساز: هدف طرح، تراکم مدار، اثر محیطی، خطر ایمنی و شفافیت ارزیابی را بررسی کن.",
+   "why": "با مطرح‌شدن نگرانی کارشناسان، پرسیدن این سؤال‌ها به‌موقع است.",
+   "title": "آسمان شلوغ، زمین آسیب‌پذیر",
+   "score": 26.9,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "reddit",
+    "rss"
+   ],
+   "id": 334
+  },
+  {
+   "topic_key": "8b3b4bc19b13",
+   "topic_fa": "آسمان شلوغ، زمین آسیب‌پذیر",
+   "topic": "Allowing SpaceX to put 1 million satellites in orbit threatens our",
+   "platform": "linkedin",
+   "format": "analysis",
+   "hook": "وقتی صحبت از یک‌میلیون ماهواره است، مقیاس خودش به یک مسئلهٔ ایمنی تبدیل می‌شود.",
+   "angle": "هشدار کارشناسان دربارهٔ محیط‌زیست و ایمنی را مبنای تحلیل قرار بده و نتیجه بگیر که ارزیابیِ پیامدها باید هم‌پای گسترش طرح باشد.",
+   "why": "اکنون که این مقیاس مطرح شده، سنجش پیامدهایش فوریت دارد.",
+   "title": "آسمان شلوغ، زمین آسیب‌پذیر",
+   "score": 26.9,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "reddit",
+    "rss"
+   ],
+   "id": 335
+  },
+  {
+   "topic_key": "8b3b4bc19b13",
+   "topic_fa": "آسمان شلوغ، زمین آسیب‌پذیر",
+   "topic": "Allowing SpaceX to put 1 million satellites in orbit threatens our",
+   "platform": "linkedin",
+   "format": "story",
+   "hook": "برای گسترش اینترنت ماهواره‌ای، چه هزینه‌ای را حاضریم به محیط و ایمنی تحمیل کنیم؟",
+   "angle": "روایت تصمیمِ حمایت یا مخالفت با افزایش ماهواره‌ها را از دوراهی دسترسی در برابر خطرهای احتمالی شکل بده، بی‌آنکه هزینهٔ واقعی را قطعی جلوه دهی.",
+   "why": "هم‌زمانی وعدهٔ گسترش و هشدار کارشناسان، این دوراهی را فوری کرده است.",
+   "title": "آسمان شلوغ، زمین آسیب‌پذیر",
+   "score": 26.9,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "reddit",
+    "rss"
+   ],
+   "id": 336
+  },
+  {
+   "topic_key": "8b3b4bc19b13",
+   "topic_fa": "آسمان شلوغ، زمین آسیب‌پذیر",
+   "topic": "Allowing SpaceX to put 1 million satellites in orbit threatens our",
+   "platform": "linkedin",
+   "format": "list",
+   "hook": "پیش از قضاوت دربارهٔ یک‌میلیون ماهواره، این سه محور را جداگانه بسنج.",
+   "angle": "فهرست عددی بنویس: یک، تراکم در مدار؛ دو، پیامد محیطی؛ سه، خطر برای ایمنی، و برای هر مورد یک توضیح روشن بده.",
+   "why": "هشدارهای تازه فرصتی برای تفکیک نگرانی‌ها فراهم کرده‌اند.",
+   "title": "آسمان شلوغ، زمین آسیب‌پذیر",
+   "score": 26.9,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "reddit",
+    "rss"
+   ],
+   "id": 337
+  },
+  {
+   "topic_key": "8b3b4bc19b13",
+   "topic_fa": "آسمان شلوغ، زمین آسیب‌پذیر",
+   "topic": "Allowing SpaceX to put 1 million satellites in orbit threatens our",
+   "platform": "linkedin",
+   "format": "casestudy",
+   "hook": "یک طرحِ یک‌میلیون ماهواره، پرسش مهمی را پیش می‌کشد: پیامدها چطور سنجیده می‌شوند؟",
+   "angle": "مطالعهٔ موردی را با وضعیتِ پیش از طرح، اقدامِ پیشنهادی و نتیجهٔ نامعلوم بچین و روشن کن که شواهد موجود فقط از نگرانی کارشناسان می‌گویند.",
+   "why": "پیش از هر نتیجه‌گیری، باید شکاف میان طرح و ارزیابی پیامدها دیده شود.",
+   "title": "آسمان شلوغ، زمین آسیب‌پذیر",
+   "score": 26.9,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "reddit",
+    "rss"
+   ],
+   "id": 338
+  },
+  {
+   "topic_key": "8b3b4bc19b13",
+   "topic_fa": "آسمان شلوغ، زمین آسیب‌پذیر",
+   "topic": "Allowing SpaceX to put 1 million satellites in orbit threatens our",
+   "platform": "linkedin",
+   "format": "myth",
+   "hook": "باورِ «ماهوارهٔ بیشتر یعنی ارتباط بهتر» جایی می‌شکند که ایمنی و محیط‌زیست وارد بحث می‌شوند.",
+   "angle": "این باور را با هشدار کارشناسان دربارهٔ طرح یک‌میلیون ماهواره به چالش بکش و میان فایدهٔ ارتباطی و خطرهای احتمالی فرق بگذار.",
+   "why": "طرحِ بزرگ‌تر، همین حالا پرسش دربارهٔ پیامدهایش را پررنگ کرده است.",
+   "title": "آسمان شلوغ، زمین آسیب‌پذیر",
+   "score": 26.9,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "reddit",
+    "rss"
+   ],
+   "id": 339
+  },
+  {
+   "topic_key": "8b3b4bc19b13",
+   "topic_fa": "آسمان شلوغ، زمین آسیب‌پذیر",
+   "topic": "Allowing SpaceX to put 1 million satellites in orbit threatens our",
+   "platform": "instagram",
+   "format": "reel",
+   "hook": "سه ثانیهٔ اول: یک‌میلیون ماهواره؛ اما خطرش برای زمین چیست؟",
+   "angle": "در ریل ۲۰ثانیه‌ای، از مقیاس طرح شروع کن، هشدار کارشناسان دربارهٔ محیط‌زیست و ایمنی را بگو و با پرسشِ ارزیابی پیامدها تمام کن.",
+   "why": "بحثِ امروز فرصتی کوتاه برای جلب توجه به پیامدهای طرح است.",
+   "title": "آسمان شلوغ، زمین آسیب‌پذیر",
+   "score": 26.9,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "reddit",
+    "rss"
+   ],
+   "id": 340
+  },
+  {
+   "topic_key": "8b3b4bc19b13",
+   "topic_fa": "آسمان شلوغ، زمین آسیب‌پذیر",
+   "topic": "Allowing SpaceX to put 1 million satellites in orbit threatens our",
+   "platform": "telegram",
+   "format": "analysis",
+   "hook": "هشدار کارشناسان دربارهٔ محیط‌زیست و ایمنی را نمی‌شود از بحثِ یک‌میلیون ماهواره جدا کرد.",
+   "angle": "تحلیل را بر فاصلهٔ میان مقیاس پیشنهادی و نگرانی‌های مطرح‌شده بنا کن و نتیجه بگیر که پیش از گسترش، ارزیابی روشن لازم است.",
+   "why": "اکنون که طرح در کانون خبر است، پرسشِ سنجش خطرها اهمیت دارد.",
+   "title": "آسمان شلوغ، زمین آسیب‌پذیر",
+   "score": 26.9,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "reddit",
+    "rss"
+   ],
+   "id": 341
+  },
+  {
+   "topic_key": "8b3b4bc19b13",
+   "topic_fa": "آسمان شلوغ، زمین آسیب‌پذیر",
+   "topic": "Allowing SpaceX to put 1 million satellites in orbit threatens our",
+   "platform": "telegram",
+   "format": "roundup",
+   "hook": "خبرهای امروز از دو مسیر متفاوت می‌گویند: ماهواره‌های تنفس‌کنندهٔ هوا و طرحِ یک‌میلیون ماهواره.",
+   "angle": "سه محور را کنار هم جمع کن: هشدار دربارهٔ پیامدهای ماهواره‌های بسیار، اشاره به ماهواره‌های تنفس‌کنندهٔ هوا و ورود هوش مصنوعی به صنعت دارو؛ سپس دیدگاهت را دربارهٔ نیاز به سنجش دقیق فناوری‌ها بیان کن.",
+   "why": "کنار هم آمدن این خبرها بهانه‌ای مناسب برای مکث روی پیامدهای نوآوری است.",
+   "title": "آسمان شلوغ، زمین آسیب‌پذیر",
+   "score": 26.9,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "reddit",
+    "rss"
+   ],
+   "id": 342
+  },
+  {
+   "topic_key": "87bd739e9bc3",
+   "topic_fa": "کدام فایل GGUF روی کارت گرافیک شما جا می‌شود؟",
+   "topic": "tool-call results for the December GGUF files on one RTX 5090, plus a",
+   "platform": "x",
+   "format": "contrarian",
+   "hook": "مدل کوچک‌تر همیشه انتخاب بهتر نیست؛ اول ببینید کدام GGUF در VRAM شما جا می‌شود.",
+   "angle": "اندازهٔ فایل را کنار جدول سازگاری با VRAM کارت خود بگذارید.",
+   "why": "پیش از دانلود فایل‌های دسامبر، فرصت دارید انتخاب را با ظرفیت کارت بسنجید.",
+   "title": "کدام فایل GGUF روی کارت گرافیک شما جا می‌شود؟",
+   "score": 22.5,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "reddit"
+   ],
+   "id": 343
+  },
+  {
+   "topic_key": "87bd739e9bc3",
+   "topic_fa": "کدام فایل GGUF روی کارت گرافیک شما جا می‌شود؟",
+   "topic": "tool-call results for the December GGUF files on one RTX 5090, plus a",
+   "platform": "x",
+   "format": "teardown",
+   "hook": "در آزمایش روی RTX 5090، جدول VRAM می‌گوید اندازهٔ فایل فقط بخشی از ماجراست.",
+   "angle": "نمونهٔ اجرای فایل‌های GGUF دسامبر روی یک RTX 5090 را با ظرفیت کارت‌های مختلف مقایسه کنید.",
+   "why": "نتایج همین حالا برای سنجش فایل‌های در دسترس قابل استفاده‌اند.",
+   "title": "کدام فایل GGUF روی کارت گرافیک شما جا می‌شود؟",
+   "score": 22.5,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "reddit"
+   ],
+   "id": 344
+  },
+  {
+   "topic_key": "87bd739e9bc3",
+   "topic_fa": "کدام فایل GGUF روی کارت گرافیک شما جا می‌شود؟",
+   "topic": "tool-call results for the December GGUF files on one RTX 5090, plus a",
+   "platform": "x",
+   "format": "checklist",
+   "hook": "قبل از دانلود GGUF، این پنج بررسی را برای کارت گرافیکتان انجام دهید.",
+   "angle": "۱) ظرفیت VRAM را پیدا کنید؛ ۲) اندازهٔ فایل را بسنجید؛ ۳) جدول سازگاری را بخوانید؛ ۴) UD-IQ2_XXS را بررسی کنید؛ ۵) گزینهٔ کوچک‌تر را مقایسه کنید.",
+   "why": "این بررسی کوتاه پیش از انتخاب فایل، جلوی حدس‌زدن دربارهٔ جا شدن را می‌گیرد.",
+   "title": "کدام فایل GGUF روی کارت گرافیک شما جا می‌شود؟",
+   "score": 22.5,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "reddit"
+   ],
+   "id": 345
+  },
+  {
+   "topic_key": "87bd739e9bc3",
+   "topic_fa": "کدام فایل GGUF روی کارت گرافیک شما جا می‌شود؟",
+   "topic": "tool-call results for the December GGUF files on one RTX 5090, plus a",
+   "platform": "linkedin",
+   "format": "analysis",
+   "hook": "Qwen4-35B-A3B-Lite با حجم ۱۵٫۹۸ گیگابایت، از Unsloth UD-IQ2_XXS کوچک‌تر گزارش شده است.",
+   "angle": "این شاهد را کنار نتایج اجرای فایل‌های دسامبر روی RTX 5090 و جدول VRAM کارت‌ها تحلیل کنید.",
+   "why": "با در دسترس بودن اندازهٔ فایل و نتایج اجرا، زمان مناسبی برای مقایسهٔ گزینه‌هاست.",
+   "title": "کدام فایل GGUF روی کارت گرافیک شما جا می‌شود؟",
+   "score": 22.5,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "reddit"
+   ],
+   "id": 346
+  },
+  {
+   "topic_key": "87bd739e9bc3",
+   "topic_fa": "کدام فایل GGUF روی کارت گرافیک شما جا می‌شود؟",
+   "topic": "tool-call results for the December GGUF files on one RTX 5090, plus a",
+   "platform": "linkedin",
+   "format": "story",
+   "hook": "برای انتخاب GGUF، به‌جای تکیه بر نام مدل، اندازهٔ فایل و ظرفیت کارت را کنار هم گذاشتم.",
+   "angle": "تصمیم را بر اساس جدول VRAM و نتیجهٔ اجرای فایل‌ها روی RTX 5090 پیش ببرید.",
+   "why": "فایل‌های دسامبر اکنون فرصت می‌دهند انتخاب را پیش از دانلود ارزیابی کنید.",
+   "title": "کدام فایل GGUF روی کارت گرافیک شما جا می‌شود؟",
+   "score": 22.5,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "reddit"
+   ],
+   "id": 347
+  },
+  {
+   "topic_key": "87bd739e9bc3",
+   "topic_fa": "کدام فایل GGUF روی کارت گرافیک شما جا می‌شود؟",
+   "topic": "tool-call results for the December GGUF files on one RTX 5090, plus a",
+   "platform": "linkedin",
+   "format": "list",
+   "hook": "سه شاهد برای انتخاب فایل GGUF؛ هرکدام یک بخش از تصمیم را روشن می‌کند.",
+   "angle": "۱) اجرای فایل‌های دسامبر روی یک RTX 5090؛ شاهدی برای بررسی اجرا. ۲) جدول VRAM بر اساس اندازهٔ کارت؛ راهی برای سنجش جا شدن. ۳) فایل ۱۵٫۹۸ گیگابایتی Qwen4-35B-A3B-Lite؛ گزینه‌ای کوچک‌تر از Unsloth UD-IQ2_XXS طبق گزارش.",
+   "why": "این شواهد با عرضهٔ فایل‌های دسامبر برای مقایسهٔ انتخاب‌ها به‌کار می‌آیند.",
+   "title": "کدام فایل GGUF روی کارت گرافیک شما جا می‌شود؟",
+   "score": 22.5,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "reddit"
+   ],
+   "id": 348
+  },
+  {
+   "topic_key": "87bd739e9bc3",
+   "topic_fa": "کدام فایل GGUF روی کارت گرافیک شما جا می‌شود؟",
+   "topic": "tool-call results for the December GGUF files on one RTX 5090, plus a",
+   "platform": "linkedin",
+   "format": "casestudy",
+   "hook": "یک بررسی روی RTX 5090 و جدول VRAM، انتخاب GGUF را از حدس به مقایسه می‌برد.",
+   "angle": "وضعیت پیش از بررسی را با نتایج اجرای فایل‌های دسامبر و جدول کارت‌ها بسنجید و سپس فایل متناسب را انتخاب کنید.",
+   "why": "نتایج منتشرشده همین حالا مبنایی برای ارزیابی انتخاب فراهم می‌کنند.",
+   "title": "کدام فایل GGUF روی کارت گرافیک شما جا می‌شود؟",
+   "score": 22.5,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "reddit"
+   ],
+   "id": 349
+  },
+  {
+   "topic_key": "87bd739e9bc3",
+   "topic_fa": "کدام فایل GGUF روی کارت گرافیک شما جا می‌شود؟",
+   "topic": "tool-call results for the December GGUF files on one RTX 5090, plus a",
+   "platform": "linkedin",
+   "format": "myth",
+   "hook": "باور نکنید برچسب UD-IQ2_XXS به‌تنهایی می‌گوید فایل برای کارت شما مناسب است.",
+   "angle": "اندازهٔ فایل را با جدول VRAM و نتیجهٔ اجرا روی سخت‌افزار مقایسه کنید.",
+   "why": "هم‌زمانی نتایج دسامبر و جدول ظرفیت کارت‌ها این بررسی را به‌موقع می‌کند.",
+   "title": "کدام فایل GGUF روی کارت گرافیک شما جا می‌شود؟",
+   "score": 22.5,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "reddit"
+   ],
+   "id": 350
+  },
+  {
+   "topic_key": "87bd739e9bc3",
+   "topic_fa": "کدام فایل GGUF روی کارت گرافیک شما جا می‌شود؟",
+   "topic": "tool-call results for the December GGUF files on one RTX 5090, plus a",
+   "platform": "instagram",
+   "format": "reel",
+   "hook": "سه ثانیه: آیا این GGUF روی کارت شما جا می‌شود؟",
+   "angle": "اندازهٔ فایل را نشان دهید، جدول VRAM را باز کنید و گزینهٔ متناسب با کارت را مشخص کنید.",
+   "why": "فایل‌های دسامبر و نتایج اجرای RTX 5090 موضوع آماده‌ای برای یک بررسی سریع‌اند.",
+   "title": "کدام فایل GGUF روی کارت گرافیک شما جا می‌شود؟",
+   "score": 22.5,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "reddit"
+   ],
+   "id": 351
+  },
+  {
+   "topic_key": "87bd739e9bc3",
+   "topic_fa": "کدام فایل GGUF روی کارت گرافیک شما جا می‌شود؟",
+   "topic": "tool-call results for the December GGUF files on one RTX 5090, plus a",
+   "platform": "telegram",
+   "format": "analysis",
+   "hook": "برای سنجش جا شدن GGUF، هم به اندازهٔ فایل نگاه کنید هم به VRAM کارت.",
+   "angle": "نتایج فایل‌های دسامبر روی یک RTX 5090 را با جدول VRAM کارت‌های مختلف و اندازهٔ Qwen4-35B-A3B-Lite مقایسه کنید.",
+   "why": "این شواهد اکنون برای انتخاب میان فایل‌های دسامبر در دسترس‌اند.",
+   "title": "کدام فایل GGUF روی کارت گرافیک شما جا می‌شود؟",
+   "score": 22.5,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "reddit"
+   ],
+   "id": 352
+  },
+  {
+   "topic_key": "87bd739e9bc3",
+   "topic_fa": "کدام فایل GGUF روی کارت گرافیک شما جا می‌شود؟",
+   "topic": "tool-call results for the December GGUF files on one RTX 5090, plus a",
+   "platform": "telegram",
+   "format": "roundup",
+   "hook": "سه نکته از خبرهای GGUF: اجرای دسامبر، جدول VRAM و فایل کوچک‌تر Qwen4-35B-A3B-Lite.",
+   "angle": "۱) نتایج اجرا روی RTX 5090 را برای بررسی عملکرد بخوانید؛ ۲) جدول VRAM را برای سنجش ظرفیت کارت ببینید؛ ۳) حجم ۱۵٫۹۸ گیگابایتی Qwen4-35B-A3B-Lite را با UD-IQ2_XXS مقایسه کنید.",
+   "why": "این سه شاهد هم‌زمان تصویر کاربردی‌تری برای انتخاب فایل‌های موجود می‌دهند.",
+   "title": "کدام فایل GGUF روی کارت گرافیک شما جا می‌شود؟",
+   "score": 22.5,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "reddit"
+   ],
+   "id": 353
+  },
+  {
+   "topic_key": "42169eff4e1a",
+   "topic_fa": "هوش مصنوعی، گران‌تر از دسترس",
+   "topic": "AI boom is pricing us out of local AI. the cheapest RTX 5090 in Europe",
+   "platform": "x",
+   "format": "contrarian",
+   "hook": "شاید جهش هوش مصنوعی، محلی‌بودن را از کاربر عادی می‌گیرد، نه فقط از بازار تراشه.",
+   "angle": "افزایش قیمت کارت گرافیک را با وعدهٔ اجرای مدل‌ها در خانه روبه‌رو کن.",
+   "why": "وقتی ارزان‌ترین RTX 5090 در اروپا از ۳٬۲۸۳ یورو به ۷٬۵۰۰ یورو رسیده، بحث دسترسی دیگر انتزاعی نیست.",
+   "title": "هوش مصنوعی، گران‌تر از دسترس",
+   "score": 20.6,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "reddit"
+   ],
+   "id": 354
+  },
+  {
+   "topic_key": "42169eff4e1a",
+   "topic_fa": "هوش مصنوعی، گران‌تر از دسترس",
+   "topic": "AI boom is pricing us out of local AI. the cheapest RTX 5090 in Europe",
+   "platform": "x",
+   "format": "teardown",
+   "hook": "یک RTX 5090، دو قیمت؛ فاصله‌ای که رؤیای اجرای محلی را کوچک می‌کند.",
+   "angle": "تغییر قیمت همین کارت را باز کن و نشان بده هزینهٔ سخت‌افزار چه مانعی می‌سازد.",
+   "why": "این جهش قیمت حالا پرسش خرید سخت‌افزار را فوری کرده است.",
+   "title": "هوش مصنوعی، گران‌تر از دسترس",
+   "score": 20.6,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "reddit"
+   ],
+   "id": 355
+  },
+  {
+   "topic_key": "42169eff4e1a",
+   "topic_fa": "هوش مصنوعی، گران‌تر از دسترس",
+   "topic": "AI boom is pricing us out of local AI. the cheapest RTX 5090 in Europe",
+   "platform": "x",
+   "format": "checklist",
+   "hook": "پیش از خرید سخت‌افزار برای هوش مصنوعی محلی، این پنج مورد را بسنج.",
+   "angle": "امروز بودجه، قیمت فعلی، نیاز واقعی، گزینه‌های جایگزین و ضرورت اجرای محلی را بررسی کن.",
+   "why": "با چنین نوسانی، تصمیم خرید را بهتر است به بررسی امروز گره بزنی.",
+   "title": "هوش مصنوعی، گران‌تر از دسترس",
+   "score": 20.6,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "reddit"
+   ],
+   "id": 356
+  },
+  {
+   "topic_key": "42169eff4e1a",
+   "topic_fa": "هوش مصنوعی، گران‌تر از دسترس",
+   "topic": "AI boom is pricing us out of local AI. the cheapest RTX 5090 in Europe",
+   "platform": "linkedin",
+   "format": "analysis",
+   "hook": "وقتی ارزان‌ترین RTX 5090 در اروپا ۷٬۵۰۰ یورو می‌شود، اجرای محلی دیگر انتخابی ساده نیست.",
+   "angle": "جهش از ۳٬۲۸۳ به ۷٬۵۰۰ یورو را نشانه‌ای از برخورد رونق هوش مصنوعی با دسترسی شخصی تحلیل کن.",
+   "why": "این اختلاف قیمت اکنون هزینهٔ واقعی موج هوش مصنوعی را عیان می‌کند.",
+   "title": "هوش مصنوعی، گران‌تر از دسترس",
+   "score": 20.6,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "reddit"
+   ],
+   "id": 357
+  },
+  {
+   "topic_key": "42169eff4e1a",
+   "topic_fa": "هوش مصنوعی، گران‌تر از دسترس",
+   "topic": "AI boom is pricing us out of local AI. the cheapest RTX 5090 in Europe",
+   "platform": "linkedin",
+   "format": "story",
+   "hook": "برای اجرای مدل در خانه مکث کردم؛ قیمت RTX 5090 تصمیمم را عوض کرد.",
+   "angle": "روایت کن که چگونه روبه‌روشدن با قیمت ۷٬۵۰۰ یورویی، تصمیم خرید را به بازنگری در نیاز واقعی تبدیل می‌کند.",
+   "why": "وقتی قیمت از ۳٬۲۸۳ یورو به این سطح رسیده، مکث پیش از خرید به‌موقع است.",
+   "title": "هوش مصنوعی، گران‌تر از دسترس",
+   "score": 20.6,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "reddit"
+   ],
+   "id": 358
+  },
+  {
+   "topic_key": "42169eff4e1a",
+   "topic_fa": "هوش مصنوعی، گران‌تر از دسترس",
+   "topic": "AI boom is pricing us out of local AI. the cheapest RTX 5090 in Europe",
+   "platform": "linkedin",
+   "format": "list",
+   "hook": "پنج پرسش پیش از آن‌که موج هوش مصنوعی بودجهٔ سخت‌افزارت را ببلعد.",
+   "angle": "۱) اجرای محلی لازم است؟ ۲) کارت مشخص مدنظر است؟ ۳) قیمت امروز را سنجیده‌ای؟ ۴) خرید را می‌توانی عقب بیندازی؟ ۵) هزینه با نیازت می‌خواند؟",
+   "why": "قیمت‌های متغیر، این پرسش‌ها را پیش از پرداخت مهم‌تر می‌کنند.",
+   "title": "هوش مصنوعی، گران‌تر از دسترس",
+   "score": 20.6,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "reddit"
+   ],
+   "id": 359
+  },
+  {
+   "topic_key": "42169eff4e1a",
+   "topic_fa": "هوش مصنوعی، گران‌تر از دسترس",
+   "topic": "AI boom is pricing us out of local AI. the cheapest RTX 5090 in Europe",
+   "platform": "linkedin",
+   "format": "casestudy",
+   "hook": "RTX 5090 ارزان‌ترین اروپا بود؛ حالا قیمتش برای اجرای محلی پرسش تازه‌ای می‌سازد.",
+   "angle": "وضعیت را با ۳٬۲۸۳ یورو آغاز کن، جهش به ۷٬۵۰۰ یورو را اقدامِ بازار بدان و نتیجه را برای دسترسی محلی بررسی کن.",
+   "why": "همین تغییر قیمت، فرصت مناسبی برای سنجش امکان‌پذیری خرید است.",
+   "title": "هوش مصنوعی، گران‌تر از دسترس",
+   "score": 20.6,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "reddit"
+   ],
+   "id": 360
+  },
+  {
+   "topic_key": "42169eff4e1a",
+   "topic_fa": "هوش مصنوعی، گران‌تر از دسترس",
+   "topic": "AI boom is pricing us out of local AI. the cheapest RTX 5090 in Europe",
+   "platform": "linkedin",
+   "format": "myth",
+   "hook": "باورِ «هوش مصنوعی محلی یعنی هزینهٔ کمتر» با یک قیمت به چالش کشیده می‌شود.",
+   "angle": "این باور را با جهش قیمت RTX 5090 از ۳٬۲۸۳ به ۷٬۵۰۰ یورو محک بزن.",
+   "why": "هزینهٔ سخت‌افزار اکنون می‌تواند تصورِ دسترسی آسان را تغییر دهد.",
+   "title": "هوش مصنوعی، گران‌تر از دسترس",
+   "score": 20.6,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "reddit"
+   ],
+   "id": 361
+  },
+  {
+   "topic_key": "42169eff4e1a",
+   "topic_fa": "هوش مصنوعی، گران‌تر از دسترس",
+   "topic": "AI boom is pricing us out of local AI. the cheapest RTX 5090 in Europe",
+   "platform": "instagram",
+   "format": "reel",
+   "hook": "سه ثانیه: اجرای هوش مصنوعی در خانه چقدر خرج دارد؟",
+   "angle": "در یک ریل ۲۰ثانیه‌ای جهش قیمت RTX 5090 را نشان بده و بپرس آیا اجرای محلی هنوز در دسترس است.",
+   "why": "قیمت تازه، همین حالا پاسخِ بدیهی به این پرسش را زیر سؤال می‌برد.",
+   "title": "هوش مصنوعی، گران‌تر از دسترس",
+   "score": 20.6,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "reddit"
+   ],
+   "id": 362
+  },
+  {
+   "topic_key": "42169eff4e1a",
+   "topic_fa": "هوش مصنوعی، گران‌تر از دسترس",
+   "topic": "AI boom is pricing us out of local AI. the cheapest RTX 5090 in Europe",
+   "platform": "telegram",
+   "format": "analysis",
+   "hook": "رونق هوش مصنوعی فقط مدل‌ها را جلو نمی‌برد؛ هزینهٔ اجرای محلی را هم بالا می‌کشد.",
+   "angle": "از تغییر قیمت RTX 5090 از ۳٬۲۸۳ به ۷٬۵۰۰ یورو برای بررسی فشار موج هوش مصنوعی بر دسترسی محلی استفاده کن.",
+   "why": "این شاهد، بحث هزینه را از پیش‌بینی به مسئله‌ای جاری تبدیل می‌کند.",
+   "title": "هوش مصنوعی، گران‌تر از دسترس",
+   "score": 20.6,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "reddit"
+   ],
+   "id": 363
+  },
+  {
+   "topic_key": "42169eff4e1a",
+   "topic_fa": "هوش مصنوعی، گران‌تر از دسترس",
+   "topic": "AI boom is pricing us out of local AI. the cheapest RTX 5090 in Europe",
+   "platform": "telegram",
+   "format": "roundup",
+   "hook": "سه نکته از بحث داغ‌شدن هوش مصنوعی و گران‌شدن اجرای محلی.",
+   "angle": "جهش قیمت RTX 5090، فشار رونق هوش مصنوعی بر خرید شخصی و پرسشِ به‌صرفه‌بودن اجرای محلی را کنار هم بگذار.",
+   "why": "قیمت فعلی دلیل خوبی است که این سه زاویه را همین حالا بسنجیم.",
+   "title": "هوش مصنوعی، گران‌تر از دسترس",
+   "score": 20.6,
+   "confidence": "medium",
+   "source": "llm",
+   "language": "fa",
+   "sources": [
+    "reddit"
+   ],
+   "id": 364
+  }
+ ],
+ "picks": [
+  {
+   "topic_key": "c7bdbff4638f",
+   "topic": "Sam Altman on Why The Future is Getting Harder to Predict",
+   "title": "آینده چرا مبهم‌تر شده؟",
+   "platform": "x",
+   "format": "thread",
+   "hook": "سم آلتمن می‌گوید پیش‌بینی آینده سخت‌تر شده؛ شاید مسئله، سرعت تغییر باشد.",
+   "angle": "رشته‌ای بساز که تفاوت میان پیش‌بینی روندها و پیش‌بینی زمان‌بندی‌شان را با نمونه‌های ملموس توضیح دهد.",
+   "why": "موضوع مستقیم به گفت‌وگویی واقعی وصل است و قالب رشته فرصت می‌دهد ایده را مرحله‌به‌مرحله باز کنی.",
+   "score": 63.4,
+   "confidence": "medium",
+   "language": "fa",
+   "topic_fa": "آینده چرا مبهم‌تر شده؟",
+   "id": 257,
+   "sources": [
+    "google_news",
+    "youtube"
+   ]
+  },
+  {
+   "topic_key": "00cc1f0538a1",
+   "topic": "hermes-agent",
+   "title": "از نام تا تجربه واقعی",
+   "platform": "linkedin",
+   "format": "analysis",
+   "hook": "اسم یک عامل هوش مصنوعی، به‌تنهایی تجربه‌اش را توضیح نمی‌دهد.",
+   "angle": "صفحه گیت‌هاب NousResearch/hermes-agent را با وعده «عاملی که با تو رشد می‌کند» مقایسه کنید و بگویید برای ارزیابی‌اش چه شواهدی لازم است.",
+   "why": "این زاویه به‌جای تکرار شعار پروژه، مخاطب حرفه‌ای را به ارزیابی مبتنی بر شواهد دعوت می‌کند.",
+   "score": 40.5,
+   "confidence": "medium",
+   "language": "fa",
+   "topic_fa": "عاملی که با تو رشد می‌کند",
+   "id": 264,
+   "sources": [
+    "github"
+   ]
+  },
+  {
+   "topic_key": "63cb9fe08bdf",
+   "topic": "Ironically, the Muse Charm is helping me deal with Meta's support AIs",
+   "title": "طلسم، چت‌بات و اعصاب",
+   "platform": "instagram",
+   "format": "reel",
+   "hook": "وقتی هوش مصنوعی پشتیبانی متا جواب نمی‌دهد، Muse Charm وارد صحنه می‌شود.",
+   "angle": "یک ریل کوتاه با دو نقش بازی کن: چت‌باتی که پاسخ مبهم می‌دهد و کاربری که با Muse Charm خونسرد می‌ماند.",
+   "why": "تقابل تصویری و شوخی قابل‌فهم، ایده را برای تماشا، اشتراک‌گذاری و بازسازی با تجربه‌های مشابه آماده می‌کند.",
+   "score": 37.9,
+   "confidence": "medium",
+   "language": "fa",
+   "topic_fa": "طلسمی برای پشتیبانی متا",
+   "id": 268,
+   "sources": [
+    "x"
+   ]
+  }
+ ],
+ "engine": {
+  "ideas_backend": "llm+expanded",
+  "feedback_samples": 0,
+  "confidence": "low",
+  "calibration": {
+   "samples": 0,
+   "median": 0,
+   "median_rate": 0,
+   "platforms": {},
+   "formats": {},
+   "metric": "engagement_rate"
+  },
+  "ratings": {
+   "total": 0,
+   "liked": 0,
+   "formats": {}
+  }
+ },
+ "date_label": "16 آذر 1405"
+}

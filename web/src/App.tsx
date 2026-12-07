@@ -8,7 +8,7 @@ import { SonarField } from "./components/SonarField";
 import { SourceSheet } from "./components/SourceSheet";
 import { Studio } from "./components/Studio";
 import { Today } from "./components/Today";
-import { digestAgeDays } from "./lib/data";
+import { digestAgeDays, lateDigest } from "./lib/data";
 import { fa } from "./lib/format";
 import { SOURCES } from "./lib/sources";
 
@@ -64,7 +64,7 @@ function Shell() {
         آفلاین · آخرین نسخهٔ ذخیره‌شده
       </div>
 
-      {staleDays >= 1 ? (
+      {lateDigest(staleDays) ? (
         <div className="stale" role="status">
           <b>دیجست امروز منتشر نشده</b>
           <span>
