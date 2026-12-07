@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>شواهد نسخه · رادار ترند</title>
+    <title>کارنامهٔ رادار ترند</title>
     <style>
       :root {
         --bg: #f6f4ef;
@@ -12,7 +12,7 @@
         --muted: #5d5a52;
         --faint: #8a867c;
         --line: #ded9cd;
-        --accent: #b4432c;
+        --accent: #a83c26;
         --green: #2f6d4f;
       }
       * { box-sizing: border-box; }
@@ -27,26 +27,28 @@
       main { max-width: 860px; margin: 0 auto; padding: 32px 18px 80px; }
       header { border-bottom: 2px solid var(--ink); padding-bottom: 14px; margin-bottom: 22px; }
       .kicker { font-size: 11px; letter-spacing: 0.16em; color: var(--faint); }
-      h1 { font-size: 28px; margin: 6px 0 8px; line-height: 1.4; }
+      h1 { font-size: 27px; margin: 6px 0 8px; line-height: 1.45; }
       header p { margin: 0; color: var(--muted); font-size: 13.5px; }
       h2 { font-size: 17px; margin: 30px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
       p { margin: 8px 0; }
       table { width: 100%; border-collapse: collapse; margin: 10px 0 4px; font-size: 13.5px; }
-      th, td { text-align: start; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+      th, td { text-align: start; padding: 7px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
       th { font-size: 12px; color: var(--faint); font-weight: 500; }
       td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
       code { font-family: Consolas, monospace; font-size: 12.5px; background: #efece3; padding: 1px 4px; border-radius: 4px; direction: ltr; unicode-bidi: embed; }
       .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 14px 0; }
       .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
-      .card b { display: block; font-size: 22px; line-height: 1.3; }
+      .card b { display: block; font-size: 24px; line-height: 1.3; font-variant-numeric: tabular-nums; }
       .card span { font-size: 12px; color: var(--faint); }
+      .card.bad b { color: var(--accent); }
       .ok { color: var(--green); font-weight: 500; }
       .warn { color: var(--accent); font-weight: 500; }
-      ul { margin: 8px 0; padding-inline-start: 20px; }
-      li { margin: 4px 0; font-size: 13.5px; }
+      ul, ol { margin: 8px 0; padding-inline-start: 20px; }
+      li { margin: 5px 0; font-size: 13.5px; }
+      .note { background: var(--card); border: 1px solid var(--line); border-inline-start: 3px solid var(--accent); border-radius: 10px; padding: 10px 14px; font-size: 13.5px; }
       footer { margin-top: 34px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12px; color: var(--faint); }
       a { color: var(--accent); }
-      @media (max-width: 520px) {
+      @media (max-width: 560px) {
         h1 { font-size: 22px; }
         table { font-size: 12.5px; }
       }
@@ -55,80 +57,129 @@
   <body>
     <main>
       <header>
-        <div class="kicker">EVIDENCE · SHAHED</div>
-        <h1>شواهد همین نسخه، بدون عددسازی</h1>
+        <div class="kicker">AUDIT · ۱۶ آذر ۱۴۰۵</div>
+        <h1>کارنامهٔ بی‌رحمانهٔ رادار ترند</h1>
         <p>
-          هر ردیف پایین با اجرای واقعی روی همین کد و همین دامنه سنجیده شده است؛ جای هر ادعای
-          تأییدنشده هم خالی مانده. عدد نهایی ۱۰۰تایی عمداً نوشته نشده، چون سه محور هنوز اندازه‌گیری
-          نشده‌اند.
+          دوازده محور وزن‌دار، هر کدام با شاهدی که در همین نسخه اجرا شد. محوری که شاهد نداشت عدد
+          نگرفت و در بخش «تأیید نشد» ماند.
         </p>
       </header>
 
       <section class="cards">
-        <div class="card"><b>۴۵ / ۴۵</b><span>تست سبز در ۵ فایل</span></div>
-        <div class="card"><b>۱۰۵</b><span>ایده روی ۸ موضوع</span></div>
-        <div class="card"><b>۱۴</b><span>ترکیب پلتفرم × قالب</span></div>
-        <div class="card"><b>۰</b><span>خطای lint و type</span></div>
+        <div class="card bad"><b>۶۶.۵</b><span>محصول روزانه از ۱۰۰</span></div>
+        <div class="card"><b>۷۴.۷</b><span>نسخهٔ نمایشی (بدون سه محور عملیاتی)</span></div>
+        <div class="card"><b>۵۱ / ۵۱</b><span>تست سبز در ۷ فایل</span></div>
+        <div class="card"><b>۶۶.۸٪</b><span>پوشش دستور · ۵۲.۷٪ شاخه</span></div>
       </section>
 
+      <div class="note">
+        <strong>چرا نمره پایین است؟</strong> وعدهٔ محصول «دیجست تازهٔ هر روز» است؛ امروز دیجست
+        دیروز سرو می‌شود و انتشار هم دستی است. این دو واقعیت، سقف نمره را می‌بندند، هرچند رابط و
+        محتوای خود اپ سالم است.
+      </div>
+
       <section>
-        <h2>۱) کیفیت کد</h2>
+        <h2>۱) جدول دوازده محور</h2>
         <table>
           <thead>
-            <tr><th>سنجه</th><th class="n">نتیجه</th><th>شاهد</th></tr>
+            <tr><th>محور</th><th class="n">وزن</th><th class="n">امتیاز</th><th class="n">وزن‌دار</th><th>شاهد</th></tr>
           </thead>
           <tbody>
             <tr>
-              <td>تست واحد</td>
-              <td class="n ok">۴۵ سبز</td>
-              <td><code>vitest run</code> · ۵ فایل · صفر شکست</td>
+              <td>تازگی و خودکارسازی داده</td><td class="n">۱۱</td><td class="n warn">۴.۰</td><td class="n">۴۴</td>
+              <td>دیجست ۱۵ آذر، امروز ۱۶ آذر؛ اپ خودش هشدار می‌دهد. watchdog هر ۲ ساعت و daily سه‌بار در روز، ولی اجرای زمان‌بندی‌شده در تاریخچه ۸ تا ۱۰ ساعت دیر رسیده.</td>
             </tr>
             <tr>
-              <td>لینت</td>
-              <td class="n ok">پاک</td>
-              <td><code>eslint .</code> بدون خطا و هشدار</td>
+              <td>کیفیت محتوا و ایده</td><td class="n">۱۱</td><td class="n">۷.۰</td><td class="n">۷۷</td>
+              <td>۱۰۵ ایده، صفر قلاب/دلیل/زاویهٔ تکراری، ۱۰۵/۱۰۵ با منبع. ضعف: ۵ قلاب الگوی ثابت، ۲۴ ایده بدون فیلد <code>source</code>، همه <code>medium</code>، هر موضوع ۱–۲ شاهد.</td>
             </tr>
             <tr>
-              <td>تایپ</td>
-              <td class="n ok">پاک</td>
-              <td><code>tsc --noEmit</code> بدون خطا</td>
+              <td>تجربهٔ کاربری</td><td class="n">۱۱</td><td class="n">۸.۰</td><td class="n">۸۸</td>
+              <td>پنج فیلتر با شمارندهٔ زنده، جست‌وجو، مرتب‌سازی، گروه‌بندی، حالت خالی، استودیوی پیش‌نویس‌اول. در مرورگر واقعی روی دامنه چک شد.</td>
             </tr>
             <tr>
-              <td>پوشش تست</td>
-              <td class="n warn">تأیید نشد</td>
-              <td>ابزار پوشش نصب نیست؛ عددی اعلام نمی‌شود</td>
+              <td>دسترس‌پذیری</td><td class="n">۷</td><td class="n ok">۹.۵</td><td class="n">۶۶.۵</td>
+              <td>Lighthouse ۱۰۰، axe روی چهار مسیر صفر تخلف (تست خودکار)، تضاد رنگ برچسب ۱۲px اصلاح شد، کیبورد و کاهش حرکت پوشش دارد. ضعف: تست دستی screen reader انجام نشد.</td>
+            </tr>
+            <tr>
+              <td>عملکرد</td><td class="n">۹</td><td class="n">۶.۰</td><td class="n">۵۴</td>
+              <td>Lighthouse محلی ۶۴–۷۱؛ LCP ۴.۶–۴.۹s، TBT ۱۶۰–۴۸۰ms، CLS صفر. <code>digest.json</code> ۲۰۳KB و ۱۰۵ ایده در هر بازدید. لبه بروتلی و immutable دارد، ولی تأخیر واقعی لبه اندازه‌گیری نشد.</td>
+            </tr>
+            <tr>
+              <td>تست و پوشش</td><td class="n">۸</td><td class="n">۷.۰</td><td class="n">۵۶</td>
+              <td>۵۱ تست سبز، پوشش ۶۶.۸/۵۲.۷/۵۱.۱. آستانه در پیکربندی هست. ضعف: CI وب هرگز اجرا نشده.</td>
+            </tr>
+            <tr>
+              <td>معماری و تایپ</td><td class="n">۸</td><td class="n">۷.۵</td><td class="n">۶۰</td>
+              <td>strict و noUncheckedIndexedAccess، صفر any، lint و tsc پاک، مرز خطا اضافه شد. ضعف: Ideas حدود ۲۰KB و store حدود ۱۲KB تک‌فایلی.</td>
+            </tr>
+            <tr>
+              <td>امنیت</td><td class="n">۹</td><td class="n">۷.۵</td><td class="n">۶۷.۵</td>
+              <td>CSP، HSTS preload، XFO DENY، nosniff، Referrer و Permissions روی پاسخ زنده. صفر آسیب‌پذیری تولیدی؛ ۶ مورد در ابزار توسعه (۲ بحرانی) وصله نشده.</td>
+            </tr>
+            <tr>
+              <td>پایش و اطمینان</td><td class="n">۸</td><td class="n">۵.۰</td><td class="n">۴۰</td>
+              <td>watchdog عقب‌افتادگی را می‌فهمد، daily را صدا می‌زند و issue باز می‌کند؛ بنر کهنگی و آفلاین هست. ضعف: صفر گزارش خطای زمان‌اجرا و صفر پایش uptime برای خود وب‌اپ.</td>
+            </tr>
+            <tr>
+              <td>استقرار و انتشار</td><td class="n">۷</td><td class="n warn">۴.۰</td><td class="n">۲۸</td>
+              <td>پروژه به گیت وصل نیست (<code>link: null</code>)؛ انتشار دستی و مستعد خطاست. workflow وب اضافه شد ولی تا push اجرا نمی‌شود.</td>
+            </tr>
+            <tr>
+              <td>ردیابی منبع</td><td class="n">۶</td><td class="n">۶.۵</td><td class="n">۳۹</td>
+              <td>هر ایده sources دارد و هر موضوع URL شاهد می‌دهد. ضعف: عمق شاهد ۱–۲ آیتم و ۲۴ ایده بدون منبع ساختاری.</td>
+            </tr>
+            <tr>
+              <td>PWA و SEO</td><td class="n">۵</td><td class="n ok">۹.۰</td><td class="n">۴۵</td>
+              <td>manifest، آیکون maskable، سرویس‌ورکر نسخه‌دار، robots، sitemap، canonical و OG/Twitter؛ SEO در Lighthouse ۱۰۰.</td>
+            </tr>
+            <tr>
+              <td><b>جمع</b></td><td class="n"><b>۱۰۰</b></td><td class="n">—</td><td class="n"><b>۶۶۵</b></td>
+              <td><b>۶۶.۵ از ۱۰۰</b> · نسخهٔ نمایشی ۵۵۳ از ۷۴ وزن → ۷۴.۷</td>
             </tr>
           </tbody>
         </table>
       </section>
 
       <section>
-        <h2>۲) باندل و بارگذاری</h2>
+        <h2>۲) کیفیت کد و تست</h2>
         <table>
-          <thead>
-            <tr><th>فایل</th><th class="n">حجم</th><th class="n">gzip</th></tr>
-          </thead>
+          <thead><tr><th>سنجه</th><th class="n">نتیجه</th><th>شاهد</th></tr></thead>
           <tbody>
-            <tr><td><code>index.js</code></td><td class="n">۲۱۴.۴۱ ک‌بایت</td><td class="n">۷۲.۴۱ ک‌بایت</td></tr>
-            <tr><td><code>index.css</code></td><td class="n">۴۶.۸۶ ک‌بایت</td><td class="n">۱۰.۳۷ ک‌بایت</td></tr>
-            <tr><td>فونت وزیرمتن</td><td class="n">۳ فایل woff2</td><td class="n">~۵۱ ک‌بایت هر یک</td></tr>
+            <tr><td>تست</td><td class="n ok">۵۱ سبز</td><td><code>vitest run</code> · ۷ فایل · صفر شکست</td></tr>
+            <tr><td>پوشش</td><td class="n">۶۶.۸ / ۵۲.۷ / ۵۱.۱</td><td>دستور / شاخه / تابع با <code>@vitest/coverage-v8</code></td></tr>
+            <tr><td>lint</td><td class="n ok">پاک</td><td><code>eslint .</code></td></tr>
+            <tr><td>type</td><td class="n ok">پاک</td><td><code>tsc --noEmit</code></td></tr>
+            <tr><td>دسترس‌پذیری</td><td class="n ok">صفر تخلف</td><td>axe روی امروز، زاویه‌ها، استودیو و تنظیمات</td></tr>
+            <tr><td>CI وب</td><td class="n warn">اجرا نشده</td><td><code>.github/workflows/web.yml</code> تازه است؛ تا push هیچ اجرایی ندارد</td></tr>
           </tbody>
         </table>
-        <p>زمان واقعی لبهٔ Vercel اندازه‌گیری نشد؛ درخواست‌های این پاس از پروکسی رد شدند و عدد آن قابل استناد نیست.</p>
       </section>
 
       <section>
-        <h2>۳) سرویس زنده</h2>
+        <h2>۳) عملکرد و تحویل</h2>
         <table>
-          <thead>
-            <tr><th>مسیر</th><th class="n">وضعیت</th><th>نکته</th></tr>
-          </thead>
+          <thead><tr><th>سنجه</th><th class="n">نتیجه</th><th>نکته</th></tr></thead>
           <tbody>
-            <tr><td><code>/</code></td><td class="n ok">۲۰۰</td><td>باندل تازه، فونت محلی</td></tr>
-            <tr><td><code>/data/digest.json</code></td><td class="n ok">۲۰۰</td><td>۸ موضوع، ۱۰۵ ایده، ۱۴ ترکیب</td></tr>
-            <tr><td><code>/robots.txt</code></td><td class="n ok">۲۰۰</td><td>نقشهٔ سایت اعلام شده</td></tr>
-            <tr><td><code>/sitemap.xml</code></td><td class="n ok">۲۰۰</td><td>صفحهٔ اصلی و همین گزارش</td></tr>
-            <tr><td><code>/sw.js</code></td><td class="n ok">۲۰۰</td><td>نسخهٔ <code>tp-react-v3</code> · داده‌ها network-first</td></tr>
+            <tr><td>Lighthouse کارایی</td><td class="n">۶۴–۷۱</td><td>سه اجرای محلی، شبیه‌سازی موبایل، سرور بدون فشرده‌سازی و کش</td></tr>
+            <tr><td>LCP / TBT / CLS</td><td class="n">۴.۶–۴.۹s / ۱۶۰–۴۸۰ms / ۰</td><td>عدد LCP با نبود brotli در سرور محلی بدبینانه است</td></tr>
+            <tr><td>دسترس‌پذیری / BP / SEO</td><td class="n ok">۱۰۰ / ۱۰۰ / ۱۰۰</td><td>Lighthouse</td></tr>
+            <tr><td>باندل</td><td class="n">۲۱۵KB JS · ۴۷.۶KB CSS</td><td>۷۲.۷KB و ۱۰.۵KB با gzip</td></tr>
+            <tr><td>دارایی روی لبه</td><td class="n ok">br + immutable</td><td><code>max-age=31536000, immutable</code></td></tr>
+            <tr><td>دادهٔ اولیه</td><td class="n warn">۲۰۳KB</td><td><code>digest.json</code> همهٔ ۱۰۵ ایده را با خود دارد</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>۴) سرویس زنده</h2>
+        <table>
+          <thead><tr><th>مسیر</th><th class="n">وضعیت</th><th>نکته</th></tr></thead>
+          <tbody>
+            <tr><td><code>/</code></td><td class="n ok">۲۰۰</td><td>باندل تازه</td></tr>
+            <tr><td><code>/data/digest.json</code></td><td class="n ok">۲۰۰</td><td>۱۰۵ ایده، ۸ موضوع</td></tr>
+            <tr><td><code>/report</code></td><td class="n ok">۲۰۰</td><td>همین صفحه</td></tr>
+            <tr><td><code>/robots.txt</code> · <code>/sitemap.xml</code> · <code>/sw.js</code></td><td class="n ok">۲۰۰</td><td>سرویس‌ورکر نسخهٔ <code>tp-react-v3</code></td></tr>
           </tbody>
         </table>
         <p>
@@ -138,61 +189,52 @@
       </section>
 
       <section>
-        <h2>۴) دسته‌بندی و ایده‌ها</h2>
+        <h2>۵) داده و محتوا</h2>
         <table>
-          <thead>
-            <tr><th>محور</th><th class="n">تعداد</th><th>توزیع</th></tr>
-          </thead>
+          <thead><tr><th>سنجه</th><th class="n">نتیجه</th><th>نکته</th></tr></thead>
           <tbody>
-            <tr><td>موضوع</td><td class="n">۸</td><td>از ۲٬۶۳۷ آیتم همان اجرا</td></tr>
-            <tr><td>ایده</td><td class="n">۱۰۵</td><td>۱۳ ایده برای هر موضوع، صفر قلاب تکراری</td></tr>
-            <tr><td>پلتفرم</td><td class="n">۴</td><td>X ۳۲ · لینکدین ۴۱ · اینستاگرام ۱۶ · تلگرام ۱۶</td></tr>
-            <tr><td>قالب</td><td class="n">۱۲</td><td>تحلیل، تشریح، رشته، خلاف جریان، چک‌لیست، داستان، فهرست، مطالعه موردی، باور رایج، کاروسل، ریل، جمع‌بندی</td></tr>
-            <tr><td>دستهٔ موضوعی</td><td class="n">۵</td><td>هوش مصنوعی ۵۲ · توسعه و کد ۱۴ · کسب‌وکار ۱۳ · علم و فضا ۱۳ · ورزش ۱۳</td></tr>
-            <tr><td>هدف پست</td><td class="n">۴</td><td>دیده‌شدن، اعتبار، رشد و فروش، جامعه</td></tr>
-            <tr><td>جنس زاویه</td><td class="n">۴</td><td>تحلیلی، عملی، روایی، بصری</td></tr>
+            <tr><td>ایده</td><td class="n">۱۰۵</td><td>۱۳ برای هر موضوع از ۸ موضوع</td></tr>
+            <tr><td>قلاب تکراری</td><td class="n ok">۰</td><td>دلیل و زاویه هم صفر تکرار</td></tr>
+            <tr><td>منبع</td><td class="n ok">۱۰۵ / ۱۰۵</td><td>حداقل یک شاهد با URL</td></tr>
+            <tr><td>قلاب الگوی ثابت</td><td class="n warn">۵</td><td>با عبارت‌های آغازین تکراری شروع می‌شوند</td></tr>
+            <tr><td>فیلد <code>source</code></td><td class="n warn">۲۴ بدون مقدار</td><td>از اجرای قبلی مانده‌اند</td></tr>
+            <tr><td>اطمینان</td><td class="n warn">همه medium</td><td>تمایزی بین ایده‌ها نیست</td></tr>
+            <tr><td>شاهد هر موضوع</td><td class="n warn">۱–۲</td><td>عمق شاهد کم است</td></tr>
           </tbody>
         </table>
-        <p>
-          فیلترها مستقل‌اند و شمارندهٔ هر گزینه با فیلترهای دیگر بازمحاسبه می‌شود؛ ترکیب خالی هم
-          دکمهٔ «پاک کردن فیلترها» دارد. هر ایده یک «کتاب راهنما» با قدم‌های اجرایی دارد.
-        </p>
-      </section>
-
-      <section>
-        <h2>۵) استودیو</h2>
-        <ul>
-          <li>هیچ درخواست مدلی با تغییر فیلتر اجرا نمی‌شود؛ فقط با دکمهٔ «ساخت با مدل».</li>
-          <li>پیش‌نویس اول از قلاب، «چرا الان» و تیتر منبع ساخته می‌شود؛ عدد یا نقل‌قول تازه اضافه نمی‌کند.</li>
-          <li>متن در کادر قابل ویرایش است؛ کپی و دانلود دارد؛ برای X تعداد توییت و بلندترین توییت جدا سنجیده می‌شود.</li>
-          <li>پاسخ مدل فقط اگر فارسی، به‌اندازه و در سقف پلتفرم باشد پذیرفته می‌شود؛ وگرنه پیش‌نویس می‌ماند.</li>
-        </ul>
       </section>
 
       <section>
         <h2>۶) آنچه تأیید نشد</h2>
         <ul>
-          <li><b>تازگی داده:</b> آخرین دیجست تاریخ ۱۵ آذر ۱۴۰۵ است و اپ خودش هشدار «دیجست امروز منتشر نشده» نشان می‌دهد؛ زمان‌بند هنوز اجرای روزانهٔ سروقت ندارد.</li>
-          <li><b>استقرار خودکار:</b> پروژهٔ Vercel به مخزن گیت وصل نیست؛ انتشار این نسخه دستی انجام شد.</li>
-          <li><b>CI برای وب:</b> هیچ workflow‌ای تست و بیلد این پوشه را اجرا نمی‌کند.</li>
-          <li><b>دسترس‌پذیری:</b> ممیزی axe اجرا نشد؛ فقط برچسب‌های ARIA و تضاد رنگ‌های پایه بررسی چشمی شد.</li>
-          <li><b>پوشش تست و تأخیر لبه:</b> ابزار یا مسیر اندازه‌گیری در دسترس نبود.</li>
+          <li>تأخیر واقعی لبهٔ Vercel؛ درخواست‌های این ماشین از پروکسی رد شدند.</li>
+          <li>کارایی روی دستگاه موبایل واقعی و اجرای دسکتاپ Lighthouse.</li>
+          <li>نصب PWA، iOS Safari و رفتار آفلاین در قطعی طولانی.</li>
+          <li>اجرای موفق CI وب؛ فقط وجود فایل workflow تأیید شد.</li>
+          <li>پیمایش کامل با کیبورد و ممیزی screen reader.</li>
+          <li>اتکای زمان‌بند در بازهٔ چندروزه؛ فقط تاریخچهٔ موجود بررسی شد.</li>
         </ul>
       </section>
 
       <section>
-        <h2>۷) ترتیب کار بعدی</h2>
+        <h2>۷) ترتیب اصلاح</h2>
         <ol>
-          <li>وصل‌کردن اجرای روزانه به یک زمان‌بند قابل‌اتکا و نمایش تاریخ واقعی.</li>
-          <li>workflow تست/بیلد برای <code>web/</code> تا هر تغییر قبل از انتشار سنجیده شود.</li>
-          <li>افزودن <code>@vitest/coverage-v8</code> و آستانهٔ پوشش.</li>
-          <li>اجرای axe روی سه عرض ۳۲۰/۷۶۸/۱۴۴۰ و رفع موارد.</li>
+          <li>جدا کردن <code>ideas</code> از <code>digest.json</code> و بارگذاری فقط در مسیر زاویه‌ها.</li>
+          <li>زمان‌بند قابل‌اتکا (Vercel Cron یا تریگر بیرونی) به‌جای تکیه بر زمان‌بند GitHub.</li>
+          <li>اتصال پروژه به گیت، انتشار خودکار و اجرای اجباری workflow وب.</li>
+          <li>پایش خطای زمان‌اجرا و uptime برای خود اپ.</li>
+          <li>بالا بردن پوشش شاخه به ۷۰٪ و تست جریان مدل و آفلاین.</li>
+          <li>حذف الگوهای ثابت قلاب و افزودن شاهد دوم/سوم برای هر موضوع.</li>
         </ol>
+        <p>
+          با پنج مورد اول، سقف واقع‌بینانه ۷۷ تا ۷۹ است. نمرهٔ ۹۵ با این حجم شاهد، پوشش و زیرساخت
+          قابل دفاع نیست.
+        </p>
       </section>
 
       <footer>
-        سنجیده‌شده روی همین نسخهٔ منتشرشده · گزارش قبلی (۸۲.۰۲) مربوط به خط لولهٔ پایتون بود و در این
-        نسخه جای خودش را به شواهد همین اپ داد.
+        سنجیده‌شده روی نسخهٔ منتشرشده · گزارش قبلی (۸۲.۰۲) مربوط به خط لولهٔ پایتون بود و در این
+        نسخه جای خود را به شواهد همین اپ داد.
       </footer>
     </main>
   </body>

@@ -27,7 +27,8 @@
   --line: #d3ddd9;
   --line-soft: #e0e8e5;
   --card: #fbfdfc;
-  --accent: #0e7c6b;
+  /* Dark enough that 12px accent labels clear 4.5:1 on the tinted chips. */
+  --accent: #0a6a5b;
   --accent-ink: #f0fffb;
   --accent-2: #3a4bd0;
   --ok: #1f7a52;
@@ -1736,7 +1737,8 @@ h1.display {
   font-family: var(--mono-stack);
   font-size: 12px;
   font-weight: 700;
-  color: var(--accent);
+  /* Accent mixed toward ink keeps 4.5:1 on both themes at 12px. */
+  color: color-mix(in srgb, var(--accent) 82%, var(--ink));
 }
 .tk-set i {
   width: 3px;
@@ -3078,4 +3080,58 @@ h1.display {
 .anglebrief b {
   color: var(--ink);
   font-weight: 500;
+}
+
+/* Last-resort crash panel; must read even when every other style failed. */
+.crash {
+  max-width: 560px;
+  margin: 18vh auto 0;
+  padding: 22px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  color: var(--ink);
+  text-align: center;
+}
+.crash b {
+  display: block;
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+.crash p {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+.crash code {
+  display: block;
+  direction: ltr;
+  font-size: 12px;
+  color: var(--muted);
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 8px;
+  overflow-wrap: anywhere;
+}
+.crash-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 14px;
+}
+.crash-actions button {
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* 105 cards is a long list: let the browser skip off-screen layout, and keep
+   the estimated height close to a real card so the scrollbar does not jump. */
+.idea-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 300px;
 }
