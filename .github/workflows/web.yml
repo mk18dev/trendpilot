@@ -15,7 +15,9 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: web-release
+  # Both this workflow and daily.yml publish production. One shared group makes
+  # the second wait instead of racing the first for the project alias.
+  group: vercel-production
   cancel-in-progress: false
 
 jobs:
