@@ -14,5 +14,12 @@ export default defineConfig({
     setupFiles: ["./src/test/setup.ts"],
     css: false,
     restoreMocks: true,
+    coverage: {
+      provider: "v8",
+      reporter: ["text-summary"],
+      // main.tsx only mounts the tree; every other line must be reachable.
+      exclude: ["src/test/**", "src/main.tsx"],
+      thresholds: { statements: 60, branches: 48, functions: 50, lines: 60 },
+    },
   },
 });

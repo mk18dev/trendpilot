@@ -83,7 +83,7 @@ export function Settings() {
           <span>{health.version ?? "—"}</span>
         </div>
         <div className="kv" style={{ border: 0 }}>
-          <span>شواهد نسخه</span>
+          <span>کارنامهٔ ممیزی</span>
           <a href="./report" target="_blank" rel="noopener">
             باز کردن
           </a>
