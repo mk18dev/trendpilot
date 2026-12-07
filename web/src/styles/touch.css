@@ -1,0 +1,37 @@
+/* Touch targets -------------------------------------------------------------
+   Nothing interactive is smaller than 44x44 CSS px (WCAG 2.5.5). The theme was
+   drawn for a mouse; on a phone the brand mark, the small pills and the angle
+   tabs sat under the threshold. Height only, so the visual rhythm survives. */
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.btn,
+.btn.sm {
+  height: auto;
+  min-height: 44px;
+}
+
+.linkbtn,
+.src {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.angle-tabs button {
+  height: auto;
+  min-height: 44px;
+}
+
+/* The topic title and its chips are one button, so the whole row is a target. */
+.topic-link {
+  all: unset;
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  cursor: pointer;
+}

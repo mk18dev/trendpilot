@@ -1,0 +1,322 @@
+/**
+ * Expand the published digest's idea set.
+ *
+ * The engine emitted three ideas per topic, always the same three slots, so the
+ * angle tab had only three real categories. This script keeps every existing
+ * LLM idea and fills the empty (platform × format) slots with new ones from the
+ * same model, then falls back to an honest template when the provider is down.
+ *
+ * It never invents a number: the prompt only sees real evidence titles and the
+ * validator rejects a non-Persian or empty hook.
+ *
+ *   node scripts/expand-ideas.mjs            # all topics
+ *   node scripts/expand-ideas.mjs --limit 2  # first two topics
+ */
+import { readFile, writeFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import path from "node:path";
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const DATA = path.join(HERE, "..", "public", "data", "digest.json");
+
+const ENDPOINT = process.env.MODEL_URL || "https://text.pollinations.ai/v1/chat/completions";
+const MODEL = process.env.MODEL_NAME || "openai";
+
+const SLOTS = [
+  ["x", "thread"],
+  ["x", "contrarian"],
+  ["x", "teardown"],
+  ["x", "checklist"],
+  ["linkedin", "analysis"],
+  ["linkedin", "story"],
+  ["linkedin", "list"],
+  ["linkedin", "casestudy"],
+  ["linkedin", "myth"],
+  ["instagram", "carousel"],
+  ["instagram", "reel"],
+  ["telegram", "analysis"],
+  ["telegram", "roundup"],
+];
+
+const SLOT_FA = {
+  thread: "رشته‌ی توییتری با قلاب مستقل و ۵ تا ۷ توییت",
+  contrarian: "نظر خلاف جریان با یک شاهد مشخص",
+  teardown: "تشریح یک نمونهٔ واقعی و چیزی که اکثرها نمی‌بینند",
+  checklist: "چک‌لیست ۵ مرحله‌ای که امروز قابل اجراست",
+  analysis: "تحلیل کوتاه با شاهد و نتیجه‌گیری",
+  story: "روایت یک تصمیم و هزینهٔ واقعی‌اش",
+  list: "فهرست عددی با یک خط توضیح برای هر مورد",
+  casestudy: "مطالعهٔ موردی: وضعیت قبل، اقدام، نتیجه",
+  myth: "یک باور رایج و جایی که در عمل می‌شکند",
+  carousel: "کاروسل ۶ اسلایدی: مسئله، سه حرکت، جمع‌بندی",
+  reel: "ریل ۲۰ ثانیه‌ای با قلاب سه‌ثانیهٔ اول",
+  roundup: "جمع‌بندی سه خبر مهم با نظر شخصی",
+};
+
+const FA = {
+  contrarian: (topic) =>
+    `همه «${topic}» را یک خبر بزرگ می‌بینند؛ بخش مهمش چیز دیگری است:`,
+  teardown: (topic) => `«${topic}» را باز کردم: چه چیزی واقعاً کار می‌کند و چه چیزی فقط سر‌و‌صدا است`,
+  checklist: (topic) => `اگر می‌خواهی از موج «${topic}» استفاده کنی، این ۵ کار را به ترتیب انجام بده:`,
+  story: (topic) => `یک تصمیم درباره «${topic}» که هزینه داشت؛ درسش این بود:`,
+  list: (topic) => `۵ چیزی که درباره «${topic}» باید بدانی، نه آن‌طور که تیترها می‌گویند:`,
+  casestudy: (topic) => `«${topic}» از تیتر تا پیامد: چه اتفاقی افتاد و چه بخشی قابل تکرار است`,
+  myth: (topic) => `باور رایج درباره «${topic}» در عمل شکست می‌خورد؛ دلیلش این است:`,
+  reel: (topic) => `سه ثانیهٔ اول: چیزی درباره «${topic}» که کمتر کسی گفته`,
+  analysis: (topic) => `امروز «${topic}» در چند منبع بالا آمد؛ تحلیل کوتاه:`,
+  roundup: (topic) => `سه چیز مهم امروز، و نظر من درباره «${topic}»:`,
+  thread: (topic) => `«${topic}» در چند منبع همزمان بالا آمد؛ سه نکته‌ای که در تایم‌لاین کسی نگفت:`,
+  carousel: (topic) => `۶ اسلاید درباره «${topic}»: از مسئله تا کاری که فردا می‌توانی بکنی`,
+};
+
+const ANGLE = {
+  thread: "سه نکتهٔ مستقل بنویس که هر کدام به‌تنهایی ارزش خواندن داشته باشد.",
+  contrarian: "اکثریت را در یک جمله بگو، بعد با یک شاهد مشخص مخالفت کن.",
+  teardown: "اجزای یک نمونهٔ واقعی را جدا کن و بگو هر جزء چه چیزی را قربانی می‌کند.",
+  checklist: "پنج قدم عملی با فعل امری بنویس و یک تلهٔ رایج را علامت بزن.",
+  analysis: "یک شاهد، یک پیامد، یک نتیجه‌گیری قابل اجرا.",
+  story: "از یک لحظهٔ مشخص شروع کن و درس را بدون نصیحت بگو.",
+  list: "هر مورد یک خط با دلیل؛ آخرین مورد را غیرمنتظره‌ترین بگذار.",
+  casestudy: "وضعیت قبل، تصمیم، نتیجه؛ فقط با شاهد واقعی.",
+  myth: "باور رایج را دقیق نقل کن و با شاهد محدودش کن.",
+  carousel: "شش اسلاید شماره‌دار؛ هر اسلاید یک ایده.",
+  reel: "سه ثانیهٔ اول باید ادعا یا تناقض باشد، نه مقدمه.",
+  roundup: "سه مورد با یک خط دلیل و یک نظر شخصی در پایان.",
+};
+
+const norm = (value) =>
+  String(value ?? "")
+    .replace(/\s+/g, " ")
+    .trim();
+
+const arabic = (text) => (String(text).match(/[\u0600-\u06FF]/g) || []).length;
+const latin = (text) => (String(text).match(/[A-Za-z]/g) || []).length;
+
+function usableHook(hook) {
+  const text = norm(hook);
+  if (text.length < 18 || text.length > 240) return false;
+  if (arabic(text) < 8) return false;
+  if (latin(text) > arabic(text) * 0.8) return false;
+  if (/[{}]|\bnull\b|\[object/i.test(text)) return false;
+  return true;
+}
+
+async function chat(messages, attempt = 0) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 90000);
+  try {
+    const res = await fetch(ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      signal: controller.signal,
+      body: JSON.stringify({
+        model: MODEL,
+        messages,
+        stream: false,
+        temperature: 0.85,
+        referrer: "https://trendpilot-eight.vercel.app",
+      }),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    return String(data?.choices?.[0]?.message?.content ?? "");
+  } catch (error) {
+    if (attempt < 4) {
+      const wait = error?.message?.includes("402") ? 12000 * (attempt + 1) : 3000 * (attempt + 1);
+      await new Promise((resolve) => setTimeout(resolve, wait));
+      return chat(messages, attempt + 1);
+    }
+    throw error;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function firstJson(raw) {
+  const text = String(raw ?? "").replace(/```[a-zA-Z]*/g, "");
+  const start = text.indexOf("{");
+  const end = text.lastIndexOf("}");
+  if (start < 0 || end <= start) return null;
+  try {
+    return JSON.parse(text.slice(start, end + 1));
+  } catch {
+    return null;
+  }
+}
+
+function topicFa(topic) {
+  return norm(topic.fa || topic.label || "").replace(/["'«»]/g, "").slice(0, 48);
+}
+
+function fallbackIdea(topic, platform, format, signal) {
+  const name = topicFa(topic);
+  const make = FA[format] ?? FA.analysis;
+  return {
+    hook: make(name),
+    angle: ANGLE[format] ?? ANGLE.analysis,
+    why: signal,
+  };
+}
+
+async function expandTopic(topic, existingIdeas, signal) {
+  const existing = (existingIdeas ?? []).filter((idea) => idea.hook);
+  const taken = new Set(existing.map((idea) => `${idea.platform}|${idea.format}`));
+  const missing = SLOTS.filter(([platform, format]) => !taken.has(`${platform}|${format}`));
+  if (!missing.length) return [];
+
+  const evidence = (topic.evidence ?? []).slice(0, 4).map((row) => norm(row.title).slice(0, 180));
+  const lines = missing
+    .map(
+      ([platform, format], index) =>
+        `${index + 1}. platform=${platform} format=${format} — ${SLOT_FA[format] ?? format}`
+    )
+    .join("\n");
+
+  const prompt =
+    "You are a senior Persian social-media strategist. Output language: Persian (Farsi) only.\n" +
+    "Write exactly one post idea for each numbered slot below. One row per slot, same order.\n" +
+    "Every slot must be genuinely different: different opening, different argument, no recycled sentence.\n" +
+    "Write like the creator publishing the post, never like someone describing the article: " +
+    "never write 'در تیتر', 'این تیتر', 'تیتر خبر' or talk about the headline itself. " +
+    "The reader must get a claim, a tension or a useful question about the subject in the hook.\n" +
+    "Hard rules: never invent a number, date, quote or claim. Use only the topic and evidence titles given. " +
+    "No cliché openers such as 'در دنیای امروز'. Each hook is the first line of the post, max 18 words. " +
+    "angle is one imperative Persian sentence naming the concrete move. why is one short Persian sentence about timing, not a summary of the title.\n" +
+    'Return only: {"ideas":[{"slot":1,"hook":"...","angle":"...","why":"..."}]}\n\n' +
+    `Topic: ${topic.label}\n` +
+    `Persian label: ${topic.fa || ""}\n` +
+    `Keywords: ${(topic.keywords ?? []).join(", ")}\n` +
+    `Sources: ${(topic.platforms ?? []).join(", ")} · posts: ${topic.post_count}\n` +
+    `Evidence headlines:\n${evidence.map((title) => `- ${title}`).join("\n") || "- " + topic.label}\n\n` +
+    `Slots:\n${lines}`;
+
+  let rows = [];
+  try {
+    const raw = await chat([
+      { role: "system", content: "Reply with a single JSON object. No markdown, no prose." },
+      { role: "user", content: prompt },
+    ]);
+    const parsed = firstJson(raw);
+    rows = Array.isArray(parsed?.ideas) ? parsed.ideas : [];
+    if (!rows.length) console.warn(`  ! unparsable answer: ${raw.slice(0, 120)}`);
+  } catch (error) {
+    console.warn(`  ! model failed (${error.message}); using templates`);
+  }
+
+  const out = [];
+  const used = new Set(existing.map((idea) => norm(idea.hook).toLowerCase()));
+  for (let index = 0; index < missing.length; index++) {
+    const [platform, format] = missing[index];
+    const row =
+      rows.find((item) => Number(item?.slot) === index + 1) ??
+      rows[index] ??
+      {};
+    const made = fallbackIdea(topic, platform, format, signal);
+    let hook = norm(row.hook);
+    let template = false;
+    if (!usableHook(hook) || used.has(hook.toLowerCase())) {
+      hook = made.hook;
+      template = true;
+    }
+    const angle = usableHook(row.angle) ? norm(row.angle) : made.angle;
+    const why = norm(row.why) || made.why;
+    used.add(hook.toLowerCase());
+    out.push({
+      platform,
+      format,
+      hook,
+      angle,
+      why,
+      title: norm(row.title) || "",
+      confidence: template ? "low" : "medium",
+      source: template ? "template" : "llm",
+      language: "fa",
+      sources: topic.platforms ?? [],
+    });
+  }
+  return out;
+}
+
+async function pool(items, worker, size = 3) {
+  const results = new Array(items.length);
+  let cursor = 0;
+  const runners = Array.from({ length: Math.min(size, items.length) }, async () => {
+    while (cursor < items.length) {
+      const index = cursor++;
+      results[index] = await worker(items[index], index);
+    }
+  });
+  await Promise.all(runners);
+  return results;
+}
+
+async function main() {
+  const digest = JSON.parse(await readFile(DATA, "utf8"));
+  const limitArg = process.argv.indexOf("--limit");
+  const limit = limitArg > 0 ? Number(process.argv[limitArg + 1]) : 0;
+  const topics = (digest.topics ?? []).slice(0, limit || undefined);
+  let nextId = Math.max(0, ...(digest.ideas ?? []).map((idea) => Number(idea.id) || 0)) + 1;
+  const added = [];
+
+  const faNames = new Map(topics.map((topic) => [topic.key, topicFa(topic)]));
+  const results = await pool(
+    topics,
+    async (topic) => {
+      const faName = faNames.get(topic.key);
+      const signal = `${topic.post_count ?? 0} پست از ${(topic.platforms ?? []).length} منبع؛ همین موضوع در چند پلتفرم همزمان دیده شد.`;
+      console.log(`· ${faName}`);
+      const mine = (digest.ideas ?? []).filter((idea) => idea.topic_key === topic.key);
+      const rows = await expandTopic(topic, mine, signal);
+      console.log(`  + ${rows.length} ideas`);
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+      return { topic, rows };
+    },
+    1
+  );
+
+  for (const { topic, rows } of results) {
+    for (const row of rows) {
+      const idea = {
+        topic_key: topic.key,
+        topic_fa: topic.fa || topic.label,
+        topic: topic.label,
+        platform: row.platform,
+        format: row.format,
+        hook: row.hook,
+        angle: row.angle,
+        why: row.why,
+        title: row.title || faNames.get(topic.key),
+        score: topic.score,
+        confidence: row.confidence,
+        source: row.source,
+        language: row.language,
+        sources: row.sources,
+        id: nextId++,
+      };
+      added.push(idea);
+    }
+  }
+
+  const ideas = [...(digest.ideas ?? [])];
+  const seen = new Set(ideas.map((idea) => `${idea.topic_key}|${idea.platform}|${idea.format}`));
+  for (const idea of added) {
+    const key = `${idea.topic_key}|${idea.platform}|${idea.format}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    ideas.push(idea);
+  }
+
+  digest.ideas = ideas;
+  digest.stats = { ...(digest.stats ?? {}), ideas: ideas.length };
+  digest.engine = { ...(digest.engine ?? {}), ideas_backend: "llm+expanded" };
+  for (const topic of digest.topics ?? []) {
+    topic.ideas = ideas.filter((idea) => idea.topic_key === topic.key);
+  }
+  await writeFile(DATA, JSON.stringify(digest, null, 1) + "\n", "utf8");
+  console.log(`\nWrote ${ideas.length} ideas (${added.length} new) to ${DATA}`);
+}
+
+main().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});

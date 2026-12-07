@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>شواهد نسخه · رادار ترند</title>
+    <style>
+      :root {
+        --bg: #f6f4ef;
+        --card: #fffdf8;
+        --ink: #1b1a17;
+        --muted: #5d5a52;
+        --faint: #8a867c;
+        --line: #ded9cd;
+        --accent: #b4432c;
+        --green: #2f6d4f;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: Vazirmatn, "Segoe UI", Tahoma, sans-serif;
+        line-height: 1.95;
+        font-size: 15px;
+      }
+      main { max-width: 860px; margin: 0 auto; padding: 32px 18px 80px; }
+      header { border-bottom: 2px solid var(--ink); padding-bottom: 14px; margin-bottom: 22px; }
+      .kicker { font-size: 11px; letter-spacing: 0.16em; color: var(--faint); }
+      h1 { font-size: 28px; margin: 6px 0 8px; line-height: 1.4; }
+      header p { margin: 0; color: var(--muted); font-size: 13.5px; }
+      h2 { font-size: 17px; margin: 30px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+      p { margin: 8px 0; }
+      table { width: 100%; border-collapse: collapse; margin: 10px 0 4px; font-size: 13.5px; }
+      th, td { text-align: start; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+      th { font-size: 12px; color: var(--faint); font-weight: 500; }
+      td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+      code { font-family: Consolas, monospace; font-size: 12.5px; background: #efece3; padding: 1px 4px; border-radius: 4px; direction: ltr; unicode-bidi: embed; }
+      .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 14px 0; }
+      .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+      .card b { display: block; font-size: 22px; line-height: 1.3; }
+      .card span { font-size: 12px; color: var(--faint); }
+      .ok { color: var(--green); font-weight: 500; }
+      .warn { color: var(--accent); font-weight: 500; }
+      ul { margin: 8px 0; padding-inline-start: 20px; }
+      li { margin: 4px 0; font-size: 13.5px; }
+      footer { margin-top: 34px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12px; color: var(--faint); }
+      a { color: var(--accent); }
+      @media (max-width: 520px) {
+        h1 { font-size: 22px; }
+        table { font-size: 12.5px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="kicker">EVIDENCE · SHAHED</div>
+        <h1>شواهد همین نسخه، بدون عددسازی</h1>
+        <p>
+          هر ردیف پایین با اجرای واقعی روی همین کد و همین دامنه سنجیده شده است؛ جای هر ادعای
+          تأییدنشده هم خالی مانده. عدد نهایی ۱۰۰تایی عمداً نوشته نشده، چون سه محور هنوز اندازه‌گیری
+          نشده‌اند.
+        </p>
+      </header>
+
+      <section class="cards">
+        <div class="card"><b>۴۵ / ۴۵</b><span>تست سبز در ۵ فایل</span></div>
+        <div class="card"><b>۱۰۵</b><span>ایده روی ۸ موضوع</span></div>
+        <div class="card"><b>۱۴</b><span>ترکیب پلتفرم × قالب</span></div>
+        <div class="card"><b>۰</b><span>خطای lint و type</span></div>
+      </section>
+
+      <section>
+        <h2>۱) کیفیت کد</h2>
+        <table>
+          <thead>
+            <tr><th>سنجه</th><th class="n">نتیجه</th><th>شاهد</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>تست واحد</td>
+              <td class="n ok">۴۵ سبز</td>
+              <td><code>vitest run</code> · ۵ فایل · صفر شکست</td>
+            </tr>
+            <tr>
+              <td>لینت</td>
+              <td class="n ok">پاک</td>
+              <td><code>eslint .</code> بدون خطا و هشدار</td>
+            </tr>
+            <tr>
+              <td>تایپ</td>
+              <td class="n ok">پاک</td>
+              <td><code>tsc --noEmit</code> بدون خطا</td>
+            </tr>
+            <tr>
+              <td>پوشش تست</td>
+              <td class="n warn">تأیید نشد</td>
+              <td>ابزار پوشش نصب نیست؛ عددی اعلام نمی‌شود</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>۲) باندل و بارگذاری</h2>
+        <table>
+          <thead>
+            <tr><th>فایل</th><th class="n">حجم</th><th class="n">gzip</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>index.js</code></td><td class="n">۲۱۴.۴۱ ک‌بایت</td><td class="n">۷۲.۴۱ ک‌بایت</td></tr>
+            <tr><td><code>index.css</code></td><td class="n">۴۶.۸۶ ک‌بایت</td><td class="n">۱۰.۳۷ ک‌بایت</td></tr>
+            <tr><td>فونت وزیرمتن</td><td class="n">۳ فایل woff2</td><td class="n">~۵۱ ک‌بایت هر یک</td></tr>
+          </tbody>
+        </table>
+        <p>زمان واقعی لبهٔ Vercel اندازه‌گیری نشد؛ درخواست‌های این پاس از پروکسی رد شدند و عدد آن قابل استناد نیست.</p>
+      </section>
+
+      <section>
+        <h2>۳) سرویس زنده</h2>
+        <table>
+          <thead>
+            <tr><th>مسیر</th><th class="n">وضعیت</th><th>نکته</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>/</code></td><td class="n ok">۲۰۰</td><td>باندل تازه، فونت محلی</td></tr>
+            <tr><td><code>/data/digest.json</code></td><td class="n ok">۲۰۰</td><td>۸ موضوع، ۱۰۵ ایده، ۱۴ ترکیب</td></tr>
+            <tr><td><code>/robots.txt</code></td><td class="n ok">۲۰۰</td><td>نقشهٔ سایت اعلام شده</td></tr>
+            <tr><td><code>/sitemap.xml</code></td><td class="n ok">۲۰۰</td><td>صفحهٔ اصلی و همین گزارش</td></tr>
+            <tr><td><code>/sw.js</code></td><td class="n ok">۲۰۰</td><td>نسخهٔ <code>tp-react-v3</code> · داده‌ها network-first</td></tr>
+          </tbody>
+        </table>
+        <p>
+          هدرهای امنیتی روی پاسخ زنده حاضرند: CSP، HSTS با preload، <code>X-Frame-Options: DENY</code>،
+          <code>nosniff</code>، <code>Referrer-Policy</code> و <code>Permissions-Policy</code>.
+        </p>
+      </section>
+
+      <section>
+        <h2>۴) دسته‌بندی و ایده‌ها</h2>
+        <table>
+          <thead>
+            <tr><th>محور</th><th class="n">تعداد</th><th>توزیع</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>موضوع</td><td class="n">۸</td><td>از ۲٬۶۳۷ آیتم همان اجرا</td></tr>
+            <tr><td>ایده</td><td class="n">۱۰۵</td><td>۱۳ ایده برای هر موضوع، صفر قلاب تکراری</td></tr>
+            <tr><td>پلتفرم</td><td class="n">۴</td><td>X ۳۲ · لینکدین ۴۱ · اینستاگرام ۱۶ · تلگرام ۱۶</td></tr>
+            <tr><td>قالب</td><td class="n">۱۲</td><td>تحلیل، تشریح، رشته، خلاف جریان، چک‌لیست، داستان، فهرست، مطالعه موردی، باور رایج، کاروسل، ریل، جمع‌بندی</td></tr>
+            <tr><td>دستهٔ موضوعی</td><td class="n">۵</td><td>هوش مصنوعی ۵۲ · توسعه و کد ۱۴ · کسب‌وکار ۱۳ · علم و فضا ۱۳ · ورزش ۱۳</td></tr>
+            <tr><td>هدف پست</td><td class="n">۴</td><td>دیده‌شدن، اعتبار، رشد و فروش، جامعه</td></tr>
+            <tr><td>جنس زاویه</td><td class="n">۴</td><td>تحلیلی، عملی، روایی، بصری</td></tr>
+          </tbody>
+        </table>
+        <p>
+          فیلترها مستقل‌اند و شمارندهٔ هر گزینه با فیلترهای دیگر بازمحاسبه می‌شود؛ ترکیب خالی هم
+          دکمهٔ «پاک کردن فیلترها» دارد. هر ایده یک «کتاب راهنما» با قدم‌های اجرایی دارد.
+        </p>
+      </section>
+
+      <section>
+        <h2>۵) استودیو</h2>
+        <ul>
+          <li>هیچ درخواست مدلی با تغییر فیلتر اجرا نمی‌شود؛ فقط با دکمهٔ «ساخت با مدل».</li>
+          <li>پیش‌نویس اول از قلاب، «چرا الان» و تیتر منبع ساخته می‌شود؛ عدد یا نقل‌قول تازه اضافه نمی‌کند.</li>
+          <li>متن در کادر قابل ویرایش است؛ کپی و دانلود دارد؛ برای X تعداد توییت و بلندترین توییت جدا سنجیده می‌شود.</li>
+          <li>پاسخ مدل فقط اگر فارسی، به‌اندازه و در سقف پلتفرم باشد پذیرفته می‌شود؛ وگرنه پیش‌نویس می‌ماند.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>۶) آنچه تأیید نشد</h2>
+        <ul>
+          <li><b>تازگی داده:</b> آخرین دیجست تاریخ ۱۵ آذر ۱۴۰۵ است و اپ خودش هشدار «دیجست امروز منتشر نشده» نشان می‌دهد؛ زمان‌بند هنوز اجرای روزانهٔ سروقت ندارد.</li>
+          <li><b>استقرار خودکار:</b> پروژهٔ Vercel به مخزن گیت وصل نیست؛ انتشار این نسخه دستی انجام شد.</li>
+          <li><b>CI برای وب:</b> هیچ workflow‌ای تست و بیلد این پوشه را اجرا نمی‌کند.</li>
+          <li><b>دسترس‌پذیری:</b> ممیزی axe اجرا نشد؛ فقط برچسب‌های ARIA و تضاد رنگ‌های پایه بررسی چشمی شد.</li>
+          <li><b>پوشش تست و تأخیر لبه:</b> ابزار یا مسیر اندازه‌گیری در دسترس نبود.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>۷) ترتیب کار بعدی</h2>
+        <ol>
+          <li>وصل‌کردن اجرای روزانه به یک زمان‌بند قابل‌اتکا و نمایش تاریخ واقعی.</li>
+          <li>workflow تست/بیلد برای <code>web/</code> تا هر تغییر قبل از انتشار سنجیده شود.</li>
+          <li>افزودن <code>@vitest/coverage-v8</code> و آستانهٔ پوشش.</li>
+          <li>اجرای axe روی سه عرض ۳۲۰/۷۶۸/۱۴۴۰ و رفع موارد.</li>
+        </ol>
+      </section>
+
+      <footer>
+        سنجیده‌شده روی همین نسخهٔ منتشرشده · گزارش قبلی (۸۲.۰۲) مربوط به خط لولهٔ پایتون بود و در این
+        نسخه جای خودش را به شواهد همین اپ داد.
+      </footer>
+    </main>
+  </body>
+</html>
