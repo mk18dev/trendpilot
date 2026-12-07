@@ -408,12 +408,34 @@ trendpilot/
 │   └── runner/      home_runner.py
 ├── tests/           test_core.py
 ├── scripts/         site_build.py (نسخهٔ ایستا)  package.py (زیپ تحویل)
+│                    smoke_live.py (گیت Pages)  smoke_web.py (گیت اپ)  watchdog_state.py
+├── web/             اپ React (Vite): رابط فارسی، ۱۰۰+ ایده، استودیوی پیش‌نویس
+│                    scripts/deploy-vercel.mjs (انتشار بدون CLI)
+│                    public/data/ (عکس لحظه‌ای منتشرشده؛ در گیت هست)
 ├── config.example.toml  pyproject.toml
 ├── deploy/  (systemd, install.sh, check.ps1/sh)
-├── .github/workflows/  ci.yml  daily.yml (Pages)
+├── .github/workflows/  ci.yml  daily.yml (Pages + اپ)  web.yml (کیفیت و انتشار اپ)
 ├── Dockerfile  docker-compose.yml
 └── data/  (ساخته می‌شود، در گیت نیست)
 ```
+
+---
+
+## زنجیرهٔ انتشار اپ React
+
+اپی که خواننده باز می‌کند React است و روی Vercel می‌نشیند: <https://trendpilot-eight.vercel.app>
+
+| رویداد | چه می‌شود |
+|---|---|
+| push روی `main` با تغییر در `web/**` | `web.yml`: lint، type، تست با پوشش، بیلد، انتشار تولیدی، سپس گیت زنده |
+| پایان اجرای `daily.yml` | داده به `web/public/data` کشیده می‌شود، ایده‌ها کامل می‌شوند، بیلد و انتشار، سپس همان گیت زنده |
+| هر انتشار | `scripts/smoke_web.py` تاریخ دیجست، تعداد موضوع/پیک/ایده و وجود باندل را روی دامنهٔ زنده می‌سنجد |
+
+- انتشار با `VERCEL_TOKEN` (در GitHub secrets) و `web/scripts/deploy-vercel.mjs` انجام می‌شود؛
+  CLI ورمال لازم نیست و اگر انتشار `ERROR` شود اجرا قرمز می‌شود.
+- پنل Vercel خودش به گیت وصل نیست، چون اتصال به یک «Login Connection» مرورگری نیاز دارد؛ API
+  با خطای `You need to add a Login Connection to your GitHub account first` رد می‌کند.
+- هر دو workflow گروه هم‌زمانی `vercel-production` دارند تا دو انتشار برای یک alias مسابقه ندهند.
 
 ---
 
