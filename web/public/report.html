@@ -57,7 +57,7 @@
   <body>
     <main>
       <header>
-        <div class="kicker">AUDIT · ۱۷ آذر ۱۴۰۵</div>
+        <div class="kicker">AUDIT · ۱۸ آذر ۱۴۰۵</div>
         <h1>کارنامهٔ بی‌رحمانهٔ رادار ترند</h1>
         <p>
           دوازده محور وزن‌دار، هر کدام با شاهدی که در همین نسخه اجرا شد. محوری که شاهد نداشت
@@ -66,18 +66,19 @@
       </header>
 
       <section class="cards">
-        <div class="card"><b>۶۱.۵</b><span>محصول از ۱۰۰</span></div>
-        <div class="card"><b>۶۵ / ۶۵</b><span>تست سبز در ۸ فایل</span></div>
-        <div class="card"><b>۶۴.۵٪</b><span>پوشش دستور · ۵۴.۸٪ شاخه</span></div>
-        <div class="card"><b>۶۶</b><span>کارایی موبایل Lighthouse</span></div>
+        <div class="card"><b>۶۴.۲</b><span>محصول از ۱۰۰</span></div>
+        <div class="card"><b>۶۹ / ۶۹</b><span>تست سبز در ۸ فایل</span></div>
+        <div class="card"><b>۶۴.۴٪</b><span>پوشش دستور · ۵۵.۷٪ شاخه</span></div>
+        <div class="card"><b>۸۸</b><span>میانهٔ کارایی موبایل</span></div>
       </section>
 
       <div class="note">
-        <strong>چرا عدد پایین آمد؟</strong> کارنامهٔ قبلی ۷۳.۹ بود، ولی با همان معیار و شاهد
-        مستقل، آن نسخه هم حدود ۶۲ می‌گرفت. چهار ادعایش اندازه‌گیری امروز را رد کرد: «۱۱۰/۱۱۰
-        ایده با URL» (هیچ ایده‌ای URL ندارد)، «صفر دلیل تکراری» (۶ مورد بود)، «پوشش ۶۶.۸٪»
-        (۶۴.۵٪ است) و «۲۱۳KB در هر بازدید» (۳۴KB روی شبکه، چون لبه gzip می‌کند). امروز در عوض
-        پنج اصلاح و دو باگ واقعی بسته شد.
+        <strong>چرا عدد عوض شد؟</strong> کارنامهٔ قبلی ۶۱.۵ بود و امروز ۶۴.۲ است — ولی این
+        بهبود محصول نیست: عدد کارایی قبلی با تنظیم غلط اندازه‌گیری شده بود. با GPU این ماشین
+        TBT به ۷ و ۱۲ ثانیه می‌رسد و بدون آن ۱۸۰ تا ۱۰۸۴ میلی‌ثانیه؛ هر دو یک اپ‌اند.
+        پنج ادعای کارنامه‌های قبلی هم رد شد: «۱۱۰/۱۱۰ ایده با URL» (هیچ ایده‌ای ندارد)،
+        «صفر دلیل تکراری» (۶ مورد)، «پوشش ۶۶.۸٪» (۶۴.۴٪)، «۲۱۳KB در هر بازدید» (۳۲–۳۴KB
+        با gzip) و «کارایی ۶۶ با TBT ۲۰۴۰ms» (ابزار را می‌سنجید، نه اپ را).
       </div>
 
       <section>
@@ -89,7 +90,7 @@
           <tbody>
             <tr>
               <td>زنجیرهٔ انتشار و CI</td><td class="n">۱۲</td><td class="n ok">۹.۰</td><td class="n">۱۰.۸</td>
-              <td>هر دو workflow واقعاً منتشر می‌کنند؛ اجرای <code>48127464689</code> برای <code>27bf48a</code> سبز. شکست واقعی <code>48123391518</code> (قلاب تکراری) دیده و بسته شد. ضعف: بدون e2e مرورگری و بدون rollback خودکار.</td>
+              <td>هر دو workflow واقعاً منتشر می‌کنند. شکست واقعی <code>48123391518</code> (قلاب تکراری) دیده و بسته شد و اجرای بعدی سبز ماند. ضعف: بدون e2e مرورگری و بدون rollback خودکار.</td>
             </tr>
             <tr>
               <td>تازگی و پایداری داده</td><td class="n">۹</td><td class="n ok">۸.۰</td><td class="n">۷.۲</td>
@@ -97,54 +98,54 @@
             </tr>
             <tr>
               <td>عمق شاهد و استناد</td><td class="n">۱۲</td><td class="n warn">۴.۰</td><td class="n">۴.۸</td>
-              <td>۸ موضوع با ۱ تا ۳ شاهد (۲ موضوع فقط یک شاهد)؛ صفر ایده با URL اختصاصی؛ اطمینان ۹۶ <code>medium</code> و ۱۱ <code>low</code>. امروز لینک «منبع» روی هر کارت اضافه شد.</td>
+              <td>۸ موضوع با ۱ تا ۳ شاهد (۲ موضوع فقط یک شاهد)؛ هیچ موضوعی ۳ شاهد از ۲ پلتفرم ندارد؛ صفر ایده با URL اختصاصی. امروز همهٔ شاهدهای موضوع روی کارت لینک شد و تعداد شاهد و برچسب اطمینان روی خود کارت آمد.</td>
             </tr>
             <tr>
               <td>کیفیت محتوا</td><td class="n">۱۰</td><td class="n">۵.۰</td><td class="n">۵.۰</td>
-              <td>۱۰۷ ایده، ۱۵ اسلات پلتفرم×فرمت، صفر قلاب تکراری پس از اصلاح. ضعف: متن الگوی فرمت‌محور است، ۲۴ ایده فیلد <code>source</code> ندارند، هیچ بازخوردی به پرامپت برنمی‌گردد.</td>
+              <td>۱۰۷ ایده، ۱۵ اسلات، صفر قلاب تکراری. ضعف: متن الگو-فرمتی است، ۲۴ ایدهٔ اولیه فیلد <code>source</code> ندارند (منشأشان تأیید نشد، پس برچسب حدسی نگذاشتم)، هیچ بازخوردی به پرامپت برنمی‌گردد.</td>
             </tr>
             <tr>
               <td>مهندسی فرانت</td><td class="n">۹</td><td class="n">۶.۵</td><td class="n">۵.۸۵</td>
-              <td><code>strict</code> و <code>noUncheckedIndexedAccess</code>، صفر <code>any</code>، lint و tsc پاک، مرز خطا. ضعف: یک باندل ۲۱۵KB بدون code-split، CSS ۴۷.۹KB، <code>Ideas.tsx</code> حدود ۲۰KB.</td>
+              <td><code>strict</code>، <code>noUncheckedIndexedAccess</code>، صفر <code>any</code>، lint/tsc پاک، مرز خطا. ضعف: یک باندل ۲۱۶KB بدون code-split، CSS ۴۷.۹KB، <code>Ideas.tsx</code> حدود ۲۱KB.</td>
             </tr>
             <tr>
               <td>تست و پوشش</td><td class="n">۸</td><td class="n warn">۵.۰</td><td class="n">۴.۰</td>
-              <td>۶۵ تست در ۸ فایل، axe روی چهار مسیر، آستانه در پیکربندی. ضعف: پوشش ۶۴.۵/۵۴.۸/۵۳.۵ و صفر تست رابط واقعی — همان شکافی که باگ رأی را زنده نگه داشته بود.</td>
+              <td>۶۹ تست در ۸ فایل (۴ تست تازهٔ امروز)، axe روی چهار مسیر. ضعف: پوشش ۶۴.۴/۵۵.۷/۵۴.۵ و صفر تست رابط واقعی — همان شکافی که باگ رأی را زنده نگه داشته بود.</td>
             </tr>
             <tr>
-              <td>کارایی</td><td class="n">۱۱</td><td class="n">۵.۵</td><td class="n">۶.۰۵</td>
-              <td>Lighthouse موبایل با سرور gzip: کارایی ۶۶ در دو اجرا؛ TBT ۱۵۷۰–۲۰۴۰ms، FCP ۲.۱–۲.۳s، LCP ۲.۶–۲.۷s، انتقال ۱۸۳–۲۱۶KB. فونت‌ها ۵۰KB سبک‌تر شدند. ضعف: TBT هنوز بالاست.</td>
+              <td>کارایی</td><td class="n">۱۱</td><td class="n">۸.۰</td><td class="n">۸.۸</td>
+              <td>پروتکل ثابت: Lighthouse ۱۲.۸.۲، موبایل، هدرلس، <code>--disable-gpu</code>، سرور محلی با gzip. میانهٔ ۵ اجرای قبل ۸۴ و ۳ اجرای بعد ۸۸؛ TBT میانه ۳۹۰→۲۴۶ms، FCP ۲.۱–۲.۴s، LCP ۲.۶–۲.۸s. سقف ۱۰ نشد چون لبه و دستگاه واقعی اندازه‌گیری نشد.</td>
             </tr>
             <tr>
               <td>دسترس‌پذیری</td><td class="n">۸</td><td class="n">۷.۰</td><td class="n">۵.۶</td>
-              <td>axe صفر تخلف، Lighthouse ۱۰۰، <code>dialog</code> بومی، <code>aria-pressed</code>، کاهش حرکت. ضعف: پیمایش دستی کیبورد و screen reader انجام نشد؛ تضاد رنگ تم شب اندازه‌گیری نشد.</td>
+              <td>axe صفر تخلف، Lighthouse ۱۰۰، <code>dialog</code> بومی، <code>aria-pressed</code>، کاهش حرکت. ضعف: پیمایش دستی کیبورد و screen reader انجام نشد؛ تضاد رنگ شب اندازه‌گیری نشد.</td>
             </tr>
             <tr>
               <td>امنیت</td><td class="n">۶</td><td class="n">۶.۵</td><td class="n">۳.۹</td>
-              <td>CSP، HSTS با preload، <code>X-Frame-Options</code>، <code>nosniff</code>، Referrer و Permissions روی پاسخ زنده؛ صفر آسیب‌پذیری تولیدی. ضعف: ۶ آسیب‌پذیری ابزار توسعه (۲ بحرانی) وصله نشده.</td>
+              <td>CSP، HSTS با preload، <code>X-Frame-Options</code>، <code>nosniff</code>، Referrer و Permissions روی پاسخ زنده؛ صفر آسیب‌پذیری تولیدی. ضعف: ۶ آسیب‌پذیری ابزار توسعه (۲ بحرانی).</td>
             </tr>
             <tr>
               <td>PWA و آفلاین</td><td class="n">۶</td><td class="n">۶.۰</td><td class="n">۳.۶</td>
-              <td>manifest با آیکون maskable، سرویس‌ورکر نسخه‌دار، کش دیجست برای آفلاین، robots و sitemap. ضعف: نصب روی دستگاه واقعی آزمایش نشد و آفلاین فقط پوسته و دیجست را دارد.</td>
+              <td>manifest با آیکون maskable، سرویس‌ورکر نسخه‌دار، کش دیجست، robots و sitemap. ضعف: نصب روی دستگاه واقعی آزمایش نشد.</td>
             </tr>
             <tr>
               <td>پایش و عملیات</td><td class="n">۵</td><td class="n warn">۴.۵</td><td class="n">۲.۲۵</td>
-              <td>گیت زندهٔ هر انتشار، watchdog عقب‌افتادگی، issue روی شکست. ضعف: صفر پایش uptime و صفر گزارش خطای زمان‌اجرا برای خود اپ.</td>
+              <td>گیت زندهٔ هر انتشار، watchdog عقب‌افتادگی، issue روی شکست. ضعف: صفر پایش uptime و صفر گزارش خطای زمان‌اجرا.</td>
             </tr>
             <tr>
               <td>مستندات و شفافیت</td><td class="n">۴</td><td class="n">۶.۰</td><td class="n">۲.۴</td>
-              <td>README، کارنامه، همین صفحه، بخش «تأیید نشد». ضعف: کارنامهٔ قبلی چهار ادعای غلط داشت که امروز تصحیح شد.</td>
+              <td>README، کارنامه، همین صفحه، بخش «تأیید نشد». ضعف: پنج ادعای کارنامه‌های قبلی امروز تصحیح شد؛ اعتماد به عدد فقط با انتشار روش اندازه‌گیری ممکن است.</td>
             </tr>
             <tr>
-              <td><b>جمع</b></td><td class="n"><b>۱۰۰</b></td><td class="n">—</td><td class="n"><b>۶۱.۵</b></td>
-              <td><b>۶۱.۵ از ۱۰۰</b></td>
+              <td><b>جمع</b></td><td class="n"><b>۱۰۰</b></td><td class="n">—</td><td class="n"><b>۶۴.۲</b></td>
+              <td><b>۶۴.۲ از ۱۰۰</b></td>
             </tr>
           </tbody>
         </table>
       </section>
 
       <section>
-        <h2>۲) پنج اصلاح امروز</h2>
+        <h2>۲) اصلاحات این دور</h2>
         <table>
           <thead><tr><th>اصلاح</th><th>شاهدش</th></tr></thead>
           <tbody>
@@ -152,44 +153,61 @@
             <tr><td>خطای ۴۰۴ یک بار تکرار می‌شود</td><td><code>throw</code> داخل همان <code>try</code> بود و در <code>catch</code> دوباره حلقه می‌خورد: هر ۴۰۴ سه درخواست و ۲.۱ ثانیه تأخیر داشت.</td></tr>
             <tr><td>فونت‌ها نصف شدند</td><td>Vazirmatn به بازه‌های فارسی/لاتین زیرمجموعه شد: ۱۴۹٬۸۳۲ به ۹۹٬۷۹۶ بایت (−۵۰KB).</td></tr>
             <tr><td>سونار روی موبایل خاموش است</td><td>هر پینگ ۳.۲ ثانیه و هر حلقه حدود ۵ ثانیه زنده بود، پس حلقهٔ ۶۰fps هرگز نمی‌خوابید. لمسی‌ها یک فریم ثابت می‌گیرند.</td></tr>
-            <tr><td>قلاب تکراری از منبع بسته شد</td><td>اجرای <code>48123391518</code> قرمز شد چون یک موضوع دو قلاب یکسان داشت. تولیدکننده حالا پیش از نوشتن ترمیم می‌کند (<code>--dedupe-only</code>) و اسنپ‌شات هم درست شد.</td></tr>
+            <tr><td>قلاب تکراری از منبع بسته شد</td><td>اجرای <code>48123391518</code> به‌خاطر یک قلاب تکراری قرمز شد. تولیدکننده حالا پیش از نوشتن ترمیم می‌کند (<code>--dedupe-only</code>) و اسنپ‌شات هم درست شد.</td></tr>
+            <tr><td>«اطمینان» دیگر ثابت نیست</td><td>همهٔ ایده‌ها <code>medium</code> داشتند چون پیش‌فرض رشته بود، و نمایش هم داده نمی‌شد. حالا از تعداد و تنوع شاهد موضوع حساب می‌شود، روی کارت دیده می‌شود و تست دارد. نتیجهٔ واقعی: ۸۱ <code>medium</code>، ۲۶ <code>low</code>، صفر <code>high</code>.</td></tr>
+            <tr><td>همهٔ شاهدهای موضوع روی کارت</td><td>قبلاً فقط شاهد اول لینک می‌شد و چیپ «N منبع خبر» در واقع تعداد <b>پلتفرم</b> را می‌شمرد. حالا هر شاهد با نام پلتفرمش لینک است و چیپ می‌گوید «N شاهد · اطمینان X».</td></tr>
           </tbody>
         </table>
       </section>
 
       <section>
-        <h2>۳) کیفیت کد و تست</h2>
+        <h2>۳) پروتکل اندازه‌گیری کارایی</h2>
+        <table>
+          <thead><tr><th>حالت اجرا</th><th class="n">امتیاز</th><th class="n">TBT</th><th>خوانش</th></tr></thead>
+          <tbody>
+            <tr><td><code>--disable-gpu</code> · ۵ اجرا قبل از تغییر</td><td class="n">۸۴ · ۹۱ · ۷۲ · ۷۸ · ۸۸</td><td class="n">۳۹۰ms (میانه)</td><td>عددی که منتشر می‌شود.</td></tr>
+            <tr><td><code>--disable-gpu</code> · ۳ اجرا بعد از تغییر</td><td class="n">۸۷ · ۹۴ · ۸۸</td><td class="n">۲۴۶ms (میانه)</td><td>اختلاف داخل پراکندگی است؛ بهبود حساب نشد.</td></tr>
+            <tr><td>بدون <code>--disable-gpu</code> · ۲ اجرا</td><td class="n">۵۴ · ۵۱</td><td class="n">۷٫۲s · ۱۲٫۴s</td><td>یک تسک ۳٫۲ تا ۴۶ ثانیه‌ای «unattributable» که هیچ کدی در اپ صدا نمی‌زند: رستر نرم‌افزاری Chrome روی این ماشین.</td></tr>
+          </tbody>
+        </table>
+        <p>
+          عدد قبلی (۶۶ با TBT ۲۰۴۰ms) از خانوادهٔ سوم بود و کنار گذاشته شد. عدد منتشرشده
+          حالا میانه با پروتکل ثابت است، نه بهترین اجرا.
+        </p>
+      </section>
+
+      <section>
+        <h2>۴) کیفیت کد و تست</h2>
         <table>
           <thead><tr><th>سنجه</th><th class="n">نتیجه</th><th>شاهد</th></tr></thead>
           <tbody>
-            <tr><td>تست</td><td class="n ok">۶۵ سبز</td><td><code>vitest run</code> · ۸ فایل · صفر شکست</td></tr>
-            <tr><td>پوشش</td><td class="n">۶۴.۵ / ۵۴.۸ / ۵۳.۵</td><td>دستور / شاخه / تابع با <code>@vitest/coverage-v8</code></td></tr>
+            <tr><td>تست</td><td class="n ok">۶۹ سبز</td><td><code>vitest run</code> · ۸ فایل · صفر شکست</td></tr>
+            <tr><td>پوشش</td><td class="n">۶۴.۴ / ۵۵.۷ / ۵۴.۵</td><td>دستور / شاخه / تابع با <code>@vitest/coverage-v8</code></td></tr>
             <tr><td>lint</td><td class="n ok">پاک</td><td><code>eslint .</code></td></tr>
             <tr><td>type</td><td class="n ok">پاک</td><td><code>tsc --noEmit</code></td></tr>
             <tr><td>دسترس‌پذیری</td><td class="n ok">صفر تخلف</td><td>axe روی امروز، زاویه‌ها، استودیو و تنظیمات</td></tr>
-            <tr><td>CI وب</td><td class="n ok">سبز</td><td>run <code>48127464689</code> · کیفیت، انتشار و گیت زنده</td></tr>
           </tbody>
         </table>
       </section>
 
       <section>
-        <h2>۴) عملکرد و تحویل</h2>
+        <h2>۵) عملکرد و تحویل</h2>
         <table>
           <thead><tr><th>سنجه</th><th class="n">نتیجه</th><th>نکته</th></tr></thead>
           <tbody>
-            <tr><td>Lighthouse کارایی</td><td class="n">۶۶ · ۶۶</td><td>دو اجرای محلی، شبیه‌سازی موبایل، سرور محلی با gzip</td></tr>
-            <tr><td>LCP / TBT / CLS</td><td class="n">۲.۶–۲.۷s / ۱۵۷۰–۲۰۴۰ms / ۰</td><td>عدد لبه اندازه‌گیری نشد؛ این‌ها از سرور محلی است</td></tr>
+            <tr><td>Lighthouse کارایی</td><td class="n">۸۸ · ۹۴ · ۸۷</td><td>میانه ۸۸؛ شبیه‌سازی موبایل، سرور محلی با gzip</td></tr>
+            <tr><td>LCP / TBT / CLS</td><td class="n">۲.۶–۲.۸s / ۲۴۶ms / ۰</td><td>عدد لبه اندازه‌گیری نشد؛ این‌ها از سرور محلی است</td></tr>
             <tr><td>دسترس‌پذیری / BP / SEO</td><td class="n ok">۱۰۰ / ۱۰۰ / ۱۰۰</td><td>Lighthouse</td></tr>
-            <tr><td>باندل</td><td class="n">۲۱۵.۶KB JS · ۴۷.۹KB CSS</td><td>۷۲.۹KB و ۱۰.۶KB با gzip</td></tr>
+            <tr><td>باندل</td><td class="n">۲۱۶.۱KB JS · ۴۷.۹KB CSS</td><td>۷۳.۱KB و ۱۰.۶KB با gzip</td></tr>
             <tr><td>فونت</td><td class="n ok">۹۹.۸KB</td><td>از ۱۴۹.۸KB با زیرمجموعه‌سازی</td></tr>
-            <tr><td>دادهٔ اولیه</td><td class="n">۲۱۳KB خام</td><td><code>digest.json</code> با ۱۰۷ ایده؛ روی شبکه ۳۴.۲KB با gzip</td></tr>
+            <tr><td>دادهٔ اولیه</td><td class="n">۲۱۳KB خام</td><td><code>digest.json</code> با ۱۰۷ ایده؛ روی شبکه ۳۲–۳۴KB با gzip</td></tr>
             <tr><td>دارایی روی لبه</td><td class="n ok">gzip + immutable</td><td><code>max-age=31536000, immutable</code> برای دارایی هش‌دار؛ داده <code>max-age=300</code></td></tr>
           </tbody>
         </table>
       </section>
 
       <section>
-        <h2>۵) سرویس زنده</h2>
+        <h2>۶) سرویس زنده</h2>
         <table>
           <thead><tr><th>مسیر</th><th class="n">وضعیت</th><th>نکته</th></tr></thead>
           <tbody>
@@ -206,27 +224,27 @@
       </section>
 
       <section>
-        <h2>۶) داده و محتوا</h2>
+        <h2>۷) داده و محتوا</h2>
         <table>
           <thead><tr><th>سنجه</th><th class="n">نتیجه</th><th>نکته</th></tr></thead>
           <tbody>
             <tr><td>ایده</td><td class="n">۱۰۷</td><td>۱۲ تا ۱۴ برای هر موضوع از ۸ موضوع</td></tr>
-            <tr><td>قلاب تکراری</td><td class="n ok">۰</td><td>پس از ترمیم منبع؛ یک مورد در اجرای ۴۸۱۲۳۳۹۵۱۸ گرفتار شد</td></tr>
-            <tr><td>لینک منبع روی کارت</td><td class="n ok">دارد</td><td>از شاهد همان موضوع؛ داده هنوز URL اختصاصی برای هر ایده ندارد</td></tr>
-            <tr><td>فیلد <code>source</code></td><td class="n warn">۲۴ بدون مقدار</td><td>۷۲ از مدل، ۱۱ از الگو</td></tr>
-            <tr><td>اطمینان</td><td class="n warn">۹۶ medium · ۱۱ low</td><td>تمایز واقعی بین ایده‌ها نیست</td></tr>
+            <tr><td>قلاب تکراری</td><td class="n ok">۰</td><td>پس از ترمیم منبع؛ یک مورد در اجرای ۴۸۱۲۳۳۹۱۵۱۸ گرفتار شد</td></tr>
+            <tr><td>لینک شاهد روی کارت</td><td class="n ok">همه</td><td>هر شاهد با نام پلتفرمش، تا ۳ مورد؛ داده هنوز URL اختصاصی برای هر ایده ندارد</td></tr>
+            <tr><td>اطمینان</td><td class="n">۸۱ medium · ۲۶ low · ۰ high</td><td>حساب‌شده از تعداد و تنوع شاهد؛ هیچ موضوعی ۳ شاهد از ۲ پلتفرم ندارد</td></tr>
+            <tr><td>فیلد <code>source</code></td><td class="n warn">۲۴ بدون مقدار</td><td>۷۲ از مدل، ۱۱ از الگو؛ منشأ ۲۴ ایدهٔ اولیه تأیید نشد</td></tr>
             <tr><td>شاهد هر موضوع</td><td class="n warn">۱–۳</td><td>دو موضوع فقط یک شاهد دارند</td></tr>
           </tbody>
         </table>
       </section>
 
       <section>
-        <h2>۷) زنجیرهٔ انتشار</h2>
+        <h2>۸) زنجیرهٔ انتشار</h2>
         <table>
           <thead><tr><th>گام</th><th class="n">وضعیت</th><th>شاهد</th></tr></thead>
           <tbody>
             <tr><td>push → تست</td><td class="n ok">سبز</td><td><code>web.yml</code> · lint، type، تست با پوشش، بیلد</td></tr>
-            <tr><td>push → انتشار</td><td class="n ok">سبز</td><td><code>deploy-vercel.mjs</code> بدون CLI · run <code>48127464689</code></td></tr>
+            <tr><td>push → انتشار</td><td class="n ok">سبز</td><td><code>deploy-vercel.mjs</code> بدون CLI</td></tr>
             <tr><td>خط لوله → اپ</td><td class="n ok">سبز</td><td><code>daily.yml</code> · سینک داده، گسترش ایده‌ها، بیلد، انتشار، گیت زنده</td></tr>
             <tr><td>گیت زنده</td><td class="n ok">تاریخ امروز</td><td><code>smoke_web.py</code>: تاریخ، موضوع، پیک، ایده، وجود باندل</td></tr>
             <tr><td>پیوند گیت در Vercel</td><td class="n warn">ندارد</td><td>API: «Add a Login Connection»؛ انتشار با توکن انجام می‌شود</td></tr>
@@ -236,36 +254,37 @@
       </section>
 
       <section>
-        <h2>۸) آنچه تأیید نشد</h2>
+        <h2>۹) آنچه تأیید نشد</h2>
         <ul>
           <li>تأخیر واقعی لبهٔ Vercel؛ درخواست‌های این ماشین از پروکسی رد شدند.</li>
-          <li>کارایی روی دامنهٔ زنده؛ اجرای Lighthouse زنده وسط کار سقوط کرد.</li>
-          <li>دستگاه موبایل واقعی، iOS Safari، نصب PWA و آفلاین در قطعی طولانی.</li>
+          <li>کارایی روی دامنهٔ زنده و روی دستگاه واقعی؛ هر عدد کارایی این صفحه از سرور محلی است.</li>
+          <li>نصب PWA، آفلاین در قطعی طولانی و iOS Safari.</li>
           <li>پیمایش کامل با کیبورد، ممیزی screen reader و تضاد رنگ تم شب.</li>
           <li>اتکای زمان‌بند GitHub در بازهٔ چندروزه؛ فقط تاریخچهٔ موجود بررسی شد.</li>
-          <li>اتصال پروژه به گیت از پنل Vercel؛ API رد کرد و نیاز به ورود مرورگری دارد.</li>
+          <li>منشأ ۲۴ ایدهٔ سه‌گانهٔ اولیه (فیلد <code>source</code> ندارند) — عمداً برچسب حدسی نگذاشتم.</li>
         </ul>
       </section>
 
       <section>
-        <h2>۹) ترتیب اصلاح</h2>
+        <h2>۱۰) ترتیب اصلاح</h2>
         <ol>
-          <li>code-split مسیرها (<code>Ideas</code>، <code>Studio</code>، <code>Feeds</code>) برای بار اولیهٔ کمتر.</li>
+          <li>عمق شاهد: ۳ شاهد از ۲ پلتفرم برای هر موضوع تا «بالا» معنا پیدا کند؛ URL اختصاصی هر ایده.</li>
+          <li>code-split مسیرها (<code>Ideas</code>، <code>Studio</code>، <code>Feeds</code>) — سود کم، چون TBT دیگر گلوگاه نیست.</li>
           <li>زمان‌بند قابل‌اتکا (Vercel Cron یا تریگر بیرونی) به‌جای تکیه بر GitHub.</li>
           <li>پایش uptime و خطای زمان‌اجرا برای خود اپ.</li>
-          <li>عمق شاهد: سه شاهد برای هر موضوع، اطمینان واقعی، URL اختصاصی هر ایده.</li>
           <li>e2e مرورگری برای رأی، استودیو و آفلاین.</li>
           <li>اتصال پنل Vercel به گیت با یک ورود مرورگری.</li>
         </ol>
         <p>
-          سه مورد اول سقف را به حدود ۶۸ می‌رساند؛ ۸۰ به عمق شاهد و e2e و پایش زمان‌اجرا نیاز
-          دارد. نمرهٔ ۹۵ با این حجم شاهد قابل دفاع نیست.
+          سه مورد اول سقف را به حدود ۷۱ می‌رساند؛ ۸۰ به عمق شاهد و e2e و پایش زمان‌اجرا نیاز
+          دارد. عدد بالای ۹۰ با این حجم شاهد قابل دفاع نیست.
         </p>
       </section>
 
       <footer>
-        سنجیده‌شده روی نسخهٔ منتشرشده و زنجیرهٔ انتشارش · کارنامهٔ قبلی این اپ ۷۳.۹ بود و با
-        معیار امروز حدود ۶۲ می‌شد · گزارش ۸۲.۰۲ مربوط به خط لولهٔ پایتون پیش از این اپ بود.
+        سنجیده‌شده روی نسخهٔ منتشرشده و زنجیرهٔ انتشارش · کارنامهٔ قبلی ۶۱.۵ بود و امروز ۶۴.۲،
+        بیشترش به‌خاطر تصحیح روش اندازه‌گیری کارایی نه بهبود محصول · گزارش ۸۲.۰۲ مربوط به خط
+        لولهٔ پایتون پیش از این اپ بود.
       </footer>
     </main>
   </body>

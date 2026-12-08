@@ -1,5 +1,16 @@
 import { describe, expect, it } from "vitest";
-import { anglesFor, faTitle, freshLine, freshStats, healthFor, lateDigest, padAngles, statusOf } from "../lib/data";
+import {
+  anglesFor,
+  evidenceDepth,
+  evidenceLinks,
+  faTitle,
+  freshLine,
+  freshStats,
+  healthFor,
+  lateDigest,
+  padAngles,
+  statusOf,
+} from "../lib/data";
 import type { Digest, Topic } from "../lib/types";
 
 const topic: Topic = {
@@ -112,5 +123,51 @@ describe("freshness line", () => {
     expect(lateDigest(1, 3)).toBe(false);
     expect(lateDigest(1, 9)).toBe(true);
     expect(lateDigest(2, 1)).toBe(true);
+  });
+});
+
+describe("evidence depth", () => {
+  it("counts the evidence behind a topic instead of guessing", () => {
+    expect(evidenceDepth(topic)).toEqual({ count: 1, platforms: 1, confidence: "low" });
+    expect(evidenceDepth(undefined)).toEqual({ count: 0, platforms: 0, confidence: "low" });
+  });
+
+  it("only calls it high with three sources on two platforms", () => {
+    const three: Topic = {
+      ...topic,
+      evidence: [
+        { platform: "reddit", url: "https://example.com/a" },
+        { platform: "reddit", url: "https://example.com/b" },
+        { platform: "reddit", url: "https://example.com/c" },
+      ],
+    };
+    expect(evidenceDepth(three).confidence).toBe("medium");
+    const mixed: Topic = {
+      ...topic,
+      evidence: [
+        { platform: "reddit", url: "https://example.com/a" },
+        { platform: "hn", url: "https://example.com/b" },
+        { platform: "reddit", url: "https://example.com/c" },
+      ],
+    };
+    expect(evidenceDepth(mixed)).toEqual({ count: 3, platforms: 2, confidence: "high" });
+    expect(evidenceDepth({ ...topic, evidence: [] } as Topic).confidence).toBe("low");
+  });
+
+  it("links every evidence item that has a URL", () => {
+    const list = evidenceLinks({
+      ...topic,
+      evidence: [
+        { platform: "reddit", url: "https://example.com/a", title: "A" },
+        { platform: "hn", title: "no url" },
+        { platform: "x", url: "https://example.com/c" },
+      ],
+    });
+    expect(list.map((item) => item.url)).toEqual([
+      "https://example.com/a",
+      "https://example.com/c",
+    ]);
+    expect(list[0]?.title).toBe("A");
+    expect(list[1]?.title).toBe("منبع این موضوع");
   });
 });
