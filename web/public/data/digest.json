@@ -196,7 +196,7 @@
      "angle": "رشته‌ای بساز که ادعا، شواهد منتشرشده و پرسش‌های بی‌پاسخ را جداگانه بررسی کند.",
      "why": "موضوعی حساس و مبهم است و تفکیک ادعا از واقعیت، مخاطب را به دنبال‌کردن رشته ترغیب می‌کند.",
      "score": 73.5,
-     "confidence": "medium",
+     "confidence": "low",
      "language": "fa",
      "topic_fa": "ردیابی ادعای جنجالی",
      "id": 329,
@@ -214,7 +214,7 @@
      "angle": "پیوند احتمالی فناوری، واسطه‌های تأمین و کاربرد نظامی را بدون نتیجه‌گیری فراتر از اسناد تحلیل کن.",
      "why": "تحلیل مسئولانه زنجیره تأمین برای مخاطبان فناوری و سیاست‌گذاری ارزش حرفه‌ای دارد.",
      "score": 73.5,
-     "confidence": "medium",
+     "confidence": "low",
      "language": "fa",
      "topic_fa": "ردیابی ادعای جنجالی",
      "id": 330,
@@ -232,7 +232,7 @@
      "angle": "اسلایدها را به بررسی منبع، معنای واقعی ارتباط با تراشه‌ها و تفاوت ادعا با اثبات اختصاص بده.",
      "why": "قالب اسلایدی نکته‌های راستی‌آزمایی را سریع و قابل ذخیره و اشتراک‌گذاری می‌کند.",
      "score": 73.5,
-     "confidence": "medium",
+     "confidence": "low",
      "language": "fa",
      "topic_fa": "ردیابی ادعای جنجالی",
      "id": 331,
@@ -251,7 +251,7 @@
      "why": "تا وقتی ادعا تازه است، مرزبندی میان سرنخ و اثبات اهمیت دارد.",
      "title": "ردیابی ادعای جنجالی",
      "score": 73.5,
-     "confidence": "medium",
+     "confidence": "low",
      "source": "llm",
      "language": "fa",
      "sources": [
@@ -270,7 +270,7 @@
      "why": "بحث تازه است و جزئیات زنجیرهٔ ارتباط هنوز تعیین‌کننده‌اند.",
      "title": "ردیابی ادعای جنجالی",
      "score": 73.5,
-     "confidence": "medium",
+     "confidence": "low",
      "source": "llm",
      "language": "fa",
      "sources": [
@@ -289,7 +289,7 @@
      "why": "همین حالا می‌شود پیش از انتشار، جلوی قطعی جلوه‌دادن ادعای تأییدنشده را گرفت.",
      "title": "ردیابی ادعای جنجالی",
      "score": 73.5,
-     "confidence": "medium",
+     "confidence": "low",
      "source": "llm",
      "language": "fa",
      "sources": [
@@ -308,7 +308,7 @@
      "why": "در موج خبرهای تازه، هزینهٔ شتاب می‌تواند از هزینهٔ مکث بیشتر باشد.",
      "title": "ردیابی ادعای جنجالی",
      "score": 73.5,
-     "confidence": "medium",
+     "confidence": "low",
      "source": "llm",
      "language": "fa",
      "sources": [
@@ -327,7 +327,7 @@
      "why": "اکنون که ادعا در گردش است، پرسش‌های روشن از واکنش عجولانه مفیدترند.",
      "title": "ردیابی ادعای جنجالی",
      "score": 73.5,
-     "confidence": "medium",
+     "confidence": "low",
      "source": "llm",
      "language": "fa",
      "sources": [
@@ -346,7 +346,7 @@
      "why": "تازگی موضوع فرصتی است تا معیارهای بررسی را قبل از قضاوت روشن کنیم.",
      "title": "ردیابی ادعای جنجالی",
      "score": 73.5,
-     "confidence": "medium",
+     "confidence": "low",
      "source": "llm",
      "language": "fa",
      "sources": [
@@ -365,7 +365,7 @@
      "why": "اکنون که موضوع حساس است، تفاوت میان امکان و اثبات اهمیت بیشتری دارد.",
      "title": "ردیابی ادعای جنجالی",
      "score": 73.5,
-     "confidence": "medium",
+     "confidence": "low",
      "source": "llm",
      "language": "fa",
      "sources": [
@@ -384,7 +384,7 @@
      "why": "موضوع تازه است و قالب کوتاه می‌تواند مانع یکی‌گرفتن ادعا با اثبات شود.",
      "title": "ردیابی ادعای جنجالی",
      "score": 73.5,
-     "confidence": "medium",
+     "confidence": "low",
      "source": "llm",
      "language": "fa",
      "sources": [
@@ -403,7 +403,7 @@
      "why": "تا وقتی خبر در حال گردش است، روشن‌کردن حد شواهد ضروری است.",
      "title": "ردیابی ادعای جنجالی",
      "score": 73.5,
-     "confidence": "medium",
+     "confidence": "low",
      "source": "llm",
      "language": "fa",
      "sources": [
@@ -422,7 +422,7 @@
      "why": "همین حالا دقت در تعداد و استقلال شواهد از جمع‌بندی نمایشی مهم‌تر است.",
      "title": "ردیابی ادعای جنجالی",
      "score": 73.5,
-     "confidence": "medium",
+     "confidence": "low",
      "source": "llm",
      "language": "fa",
      "sources": [
@@ -786,7 +786,7 @@
      "angle": "رشته‌ای کوتاه بسازید که فقط از نام و شواهد موجود شروع کند و مرز دانسته‌ها و حدس‌ها را روشن نگه دارد.",
      "why": "نام غیرمعمول موضوع همراه با ابهام، مخاطب را به پاسخ‌دادن و بازنشر دعوت می‌کند.",
      "score": 47.4,
-     "confidence": "medium",
+     "confidence": "low",
      "language": "fa",
      "topic_fa": "اسم عجیب، کنجکاوی واقعی",
      "id": 335,
@@ -805,7 +805,7 @@
      "angle": "دادهٔ محدود را واکاوی کنید: امتیاز ۴۷٫۴، سه پست و حضور در Hacker News و RSS، بدون ادعای رشد گسترده.",
      "why": "خوانش محتاطانهٔ سیگنال‌های ترند به متخصصان محتوا کمک می‌کند میان توجه محدود و تقاضای واقعی فرق بگذارند.",
      "score": 47.4,
-     "confidence": "medium",
+     "confidence": "low",
      "language": "fa",
      "topic_fa": "اسم عجیب، کنجکاوی واقعی",
      "id": 336,
@@ -824,7 +824,7 @@
      "angle": "کاروسلی بسازید که ابتدا فقط نام را نشان دهد، سپس شواهد موجود را بیاورد و در پایان از مخاطب بخواهد برداشتش را بنویسد.",
      "why": "روند کشف مرحله‌ای، مکث و ورق‌زدن اسلایدها را بیشتر می‌کند، بی‌آنکه اطلاعات تأییدنشده بسازد.",
      "score": 47.4,
-     "confidence": "medium",
+     "confidence": "low",
      "language": "fa",
      "topic_fa": "اسم عجیب، کنجکاوی واقعی",
      "id": 337,
@@ -844,7 +844,7 @@
      "why": "وقتی تنها سه پست در دسترس است، احتیاط از هیجان جلوتر است.",
      "title": "اسم عجیب، کنجکاوی واقعی",
      "score": 47.4,
-     "confidence": "medium",
+     "confidence": "low",
      "source": "llm",
      "language": "fa",
      "sources": [
@@ -864,7 +864,7 @@
      "why": "الان زمان خوبی است تا پیش از شکل‌گیری شایعه، خلأ اطلاعات را روشن کنیم.",
      "title": "اسم عجیب، کنجکاوی واقعی",
      "score": 47.4,
-     "confidence": "medium",
+     "confidence": "low",
      "source": "llm",
      "language": "fa",
      "sources": [
@@ -884,7 +884,7 @@
      "why": "چون پیش از بازنشر، بررسی سریع و منظم اهمیت دارد.",
      "title": "اسم عجیب، کنجکاوی واقعی",
      "score": 47.4,
-     "confidence": "medium",
+     "confidence": "low",
      "source": "llm",
      "language": "fa",
      "sources": [
@@ -904,7 +904,7 @@
      "why": "با چند اشارهٔ محدود، مکث پیش از انتشار به‌موقع است.",
      "title": "اسم عجیب، کنجکاوی واقعی",
      "score": 47.4,
-     "confidence": "medium",
+     "confidence": "low",
      "source": "llm",
      "language": "fa",
      "sources": [
@@ -924,7 +924,7 @@
      "why": "هم‌زمان با دیده‌شدن اسم، مشخص‌کردن سؤال‌های بی‌پاسخ کمک می‌کند.",
      "title": "اسم عجیب، کنجکاوی واقعی",
      "score": 47.4,
-     "confidence": "medium",
+     "confidence": "low",
      "source": "llm",
      "language": "fa",
      "sources": [
@@ -944,7 +944,7 @@
      "why": "اکنون که داده‌ها محدودند، ثبت دقیقِ نادانسته‌ها مانع نتیجه‌گیری شتاب‌زده می‌شود.",
      "title": "اسم عجیب، کنجکاوی واقعی",
      "score": 47.4,
-     "confidence": "medium",
+     "confidence": "low",
      "source": "llm",
      "language": "fa",
      "sources": [
@@ -964,7 +964,7 @@
      "why": "وقتی اطلاعات کم است، اسم‌ها راحت‌تر از واقعیت معنا می‌سازند.",
      "title": "اسم عجیب، کنجکاوی واقعی",
      "score": 47.4,
-     "confidence": "medium",
+     "confidence": "low",
      "source": "llm",
      "language": "fa",
      "sources": [
@@ -984,7 +984,7 @@
      "why": "کنجکاوی اسم، فرصتی مناسب برای یادآوری مرز دانسته‌هاست.",
      "title": "اسم عجیب، کنجکاوی واقعی",
      "score": 47.4,
-     "confidence": "medium",
+     "confidence": "low",
      "source": "llm",
      "language": "fa",
      "sources": [
@@ -1004,7 +1004,7 @@
      "why": "با این حجم محدود از اشاره‌ها، تحلیل محتاطانه از گمانه‌زنی به‌موقع‌تر است.",
      "title": "اسم عجیب، کنجکاوی واقعی",
      "score": 47.4,
-     "confidence": "medium",
+     "confidence": "low",
      "source": "llm",
      "language": "fa",
      "sources": [
@@ -1024,7 +1024,7 @@
      "why": "اکنون که اطلاعات کم است، شفاف‌گفتنِ آنچه نمی‌دانیم ارزش بیشتری دارد.",
      "title": "اسم عجیب، کنجکاوی واقعی",
      "score": 47.4,
-     "confidence": "medium",
+     "confidence": "low",
      "source": "llm",
      "language": "fa",
      "sources": [
@@ -2336,7 +2336,7 @@
      "why": "3 پست از 1 منبع؛ همین موضوع در چند پلتفرم همزمان دیده شد.",
      "title": "مدل تازه، حجم کمتر؟",
      "score": 25.2,
-     "confidence": "low",
+     "confidence": "medium",
      "source": "template",
      "language": "fa",
      "sources": [
@@ -2355,7 +2355,7 @@
      "why": "3 پست از 1 منبع؛ همین موضوع در چند پلتفرم همزمان دیده شد.",
      "title": "مدل تازه، حجم کمتر؟",
      "score": 25.2,
-     "confidence": "low",
+     "confidence": "medium",
      "source": "template",
      "language": "fa",
      "sources": [
@@ -2374,7 +2374,7 @@
      "why": "3 پست از 1 منبع؛ همین موضوع در چند پلتفرم همزمان دیده شد.",
      "title": "مدل تازه، حجم کمتر؟",
      "score": 25.2,
-     "confidence": "low",
+     "confidence": "medium",
      "source": "template",
      "language": "fa",
      "sources": [
@@ -2393,7 +2393,7 @@
      "why": "3 پست از 1 منبع؛ همین موضوع در چند پلتفرم همزمان دیده شد.",
      "title": "مدل تازه، حجم کمتر؟",
      "score": 25.2,
-     "confidence": "low",
+     "confidence": "medium",
      "source": "template",
      "language": "fa",
      "sources": [
@@ -2412,7 +2412,7 @@
      "why": "3 پست از 1 منبع؛ همین موضوع در چند پلتفرم همزمان دیده شد.",
      "title": "مدل تازه، حجم کمتر؟",
      "score": 25.2,
-     "confidence": "low",
+     "confidence": "medium",
      "source": "template",
      "language": "fa",
      "sources": [
@@ -2431,7 +2431,7 @@
      "why": "3 پست از 1 منبع؛ همین موضوع در چند پلتفرم همزمان دیده شد.",
      "title": "مدل تازه، حجم کمتر؟",
      "score": 25.2,
-     "confidence": "low",
+     "confidence": "medium",
      "source": "template",
      "language": "fa",
      "sources": [
@@ -2450,7 +2450,7 @@
      "why": "3 پست از 1 منبع؛ همین موضوع در چند پلتفرم همزمان دیده شد.",
      "title": "مدل تازه، حجم کمتر؟",
      "score": 25.2,
-     "confidence": "low",
+     "confidence": "medium",
      "source": "template",
      "language": "fa",
      "sources": [
@@ -2469,7 +2469,7 @@
      "why": "3 پست از 1 منبع؛ همین موضوع در چند پلتفرم همزمان دیده شد.",
      "title": "مدل تازه، حجم کمتر؟",
      "score": 25.2,
-     "confidence": "low",
+     "confidence": "medium",
      "source": "template",
      "language": "fa",
      "sources": [
@@ -2488,7 +2488,7 @@
      "why": "3 پست از 1 منبع؛ همین موضوع در چند پلتفرم همزمان دیده شد.",
      "title": "مدل تازه، حجم کمتر؟",
      "score": 25.2,
-     "confidence": "low",
+     "confidence": "medium",
      "source": "template",
      "language": "fa",
      "sources": [
@@ -2507,7 +2507,7 @@
      "why": "3 پست از 1 منبع؛ همین موضوع در چند پلتفرم همزمان دیده شد.",
      "title": "مدل تازه، حجم کمتر؟",
      "score": 25.2,
-     "confidence": "low",
+     "confidence": "medium",
      "source": "template",
      "language": "fa",
      "sources": [
@@ -2526,7 +2526,7 @@
      "why": "3 پست از 1 منبع؛ همین موضوع در چند پلتفرم همزمان دیده شد.",
      "title": "مدل تازه، حجم کمتر؟",
      "score": 25.2,
-     "confidence": "low",
+     "confidence": "medium",
      "source": "template",
      "language": "fa",
      "sources": [
@@ -2548,7 +2548,7 @@
    "angle": "رشته‌ای بساز که ادعا، شواهد منتشرشده و پرسش‌های بی‌پاسخ را جداگانه بررسی کند.",
    "why": "موضوعی حساس و مبهم است و تفکیک ادعا از واقعیت، مخاطب را به دنبال‌کردن رشته ترغیب می‌کند.",
    "score": 73.5,
-   "confidence": "medium",
+   "confidence": "low",
    "language": "fa",
    "topic_fa": "ردیابی ادعای جنجالی",
    "id": 329,
@@ -2566,7 +2566,7 @@
    "angle": "پیوند احتمالی فناوری، واسطه‌های تأمین و کاربرد نظامی را بدون نتیجه‌گیری فراتر از اسناد تحلیل کن.",
    "why": "تحلیل مسئولانه زنجیره تأمین برای مخاطبان فناوری و سیاست‌گذاری ارزش حرفه‌ای دارد.",
    "score": 73.5,
-   "confidence": "medium",
+   "confidence": "low",
    "language": "fa",
    "topic_fa": "ردیابی ادعای جنجالی",
    "id": 330,
@@ -2584,7 +2584,7 @@
    "angle": "اسلایدها را به بررسی منبع، معنای واقعی ارتباط با تراشه‌ها و تفاوت ادعا با اثبات اختصاص بده.",
    "why": "قالب اسلایدی نکته‌های راستی‌آزمایی را سریع و قابل ذخیره و اشتراک‌گذاری می‌کند.",
    "score": 73.5,
-   "confidence": "medium",
+   "confidence": "low",
    "language": "fa",
    "topic_fa": "ردیابی ادعای جنجالی",
    "id": 331,
@@ -2656,7 +2656,7 @@
    "angle": "رشته‌ای کوتاه بسازید که فقط از نام و شواهد موجود شروع کند و مرز دانسته‌ها و حدس‌ها را روشن نگه دارد.",
    "why": "نام غیرمعمول موضوع همراه با ابهام، مخاطب را به پاسخ‌دادن و بازنشر دعوت می‌کند.",
    "score": 47.4,
-   "confidence": "medium",
+   "confidence": "low",
    "language": "fa",
    "topic_fa": "اسم عجیب، کنجکاوی واقعی",
    "id": 335,
@@ -2675,7 +2675,7 @@
    "angle": "دادهٔ محدود را واکاوی کنید: امتیاز ۴۷٫۴، سه پست و حضور در Hacker News و RSS، بدون ادعای رشد گسترده.",
    "why": "خوانش محتاطانهٔ سیگنال‌های ترند به متخصصان محتوا کمک می‌کند میان توجه محدود و تقاضای واقعی فرق بگذارند.",
    "score": 47.4,
-   "confidence": "medium",
+   "confidence": "low",
    "language": "fa",
    "topic_fa": "اسم عجیب، کنجکاوی واقعی",
    "id": 336,
@@ -2694,7 +2694,7 @@
    "angle": "کاروسلی بسازید که ابتدا فقط نام را نشان دهد، سپس شواهد موجود را بیاورد و در پایان از مخاطب بخواهد برداشتش را بنویسد.",
    "why": "روند کشف مرحله‌ای، مکث و ورق‌زدن اسلایدها را بیشتر می‌کند، بی‌آنکه اطلاعات تأییدنشده بسازد.",
    "score": 47.4,
-   "confidence": "medium",
+   "confidence": "low",
    "language": "fa",
    "topic_fa": "اسم عجیب، کنجکاوی واقعی",
    "id": 337,
@@ -2990,7 +2990,7 @@
    "why": "تا وقتی ادعا تازه است، مرزبندی میان سرنخ و اثبات اهمیت دارد.",
    "title": "ردیابی ادعای جنجالی",
    "score": 73.5,
-   "confidence": "medium",
+   "confidence": "low",
    "source": "llm",
    "language": "fa",
    "sources": [
@@ -3009,7 +3009,7 @@
    "why": "بحث تازه است و جزئیات زنجیرهٔ ارتباط هنوز تعیین‌کننده‌اند.",
    "title": "ردیابی ادعای جنجالی",
    "score": 73.5,
-   "confidence": "medium",
+   "confidence": "low",
    "source": "llm",
    "language": "fa",
    "sources": [
@@ -3028,7 +3028,7 @@
    "why": "همین حالا می‌شود پیش از انتشار، جلوی قطعی جلوه‌دادن ادعای تأییدنشده را گرفت.",
    "title": "ردیابی ادعای جنجالی",
    "score": 73.5,
-   "confidence": "medium",
+   "confidence": "low",
    "source": "llm",
    "language": "fa",
    "sources": [
@@ -3047,7 +3047,7 @@
    "why": "در موج خبرهای تازه، هزینهٔ شتاب می‌تواند از هزینهٔ مکث بیشتر باشد.",
    "title": "ردیابی ادعای جنجالی",
    "score": 73.5,
-   "confidence": "medium",
+   "confidence": "low",
    "source": "llm",
    "language": "fa",
    "sources": [
@@ -3066,7 +3066,7 @@
    "why": "اکنون که ادعا در گردش است، پرسش‌های روشن از واکنش عجولانه مفیدترند.",
    "title": "ردیابی ادعای جنجالی",
    "score": 73.5,
-   "confidence": "medium",
+   "confidence": "low",
    "source": "llm",
    "language": "fa",
    "sources": [
@@ -3085,7 +3085,7 @@
    "why": "تازگی موضوع فرصتی است تا معیارهای بررسی را قبل از قضاوت روشن کنیم.",
    "title": "ردیابی ادعای جنجالی",
    "score": 73.5,
-   "confidence": "medium",
+   "confidence": "low",
    "source": "llm",
    "language": "fa",
    "sources": [
@@ -3104,7 +3104,7 @@
    "why": "اکنون که موضوع حساس است، تفاوت میان امکان و اثبات اهمیت بیشتری دارد.",
    "title": "ردیابی ادعای جنجالی",
    "score": 73.5,
-   "confidence": "medium",
+   "confidence": "low",
    "source": "llm",
    "language": "fa",
    "sources": [
@@ -3123,7 +3123,7 @@
    "why": "موضوع تازه است و قالب کوتاه می‌تواند مانع یکی‌گرفتن ادعا با اثبات شود.",
    "title": "ردیابی ادعای جنجالی",
    "score": 73.5,
-   "confidence": "medium",
+   "confidence": "low",
    "source": "llm",
    "language": "fa",
    "sources": [
@@ -3142,7 +3142,7 @@
    "why": "تا وقتی خبر در حال گردش است، روشن‌کردن حد شواهد ضروری است.",
    "title": "ردیابی ادعای جنجالی",
    "score": 73.5,
-   "confidence": "medium",
+   "confidence": "low",
    "source": "llm",
    "language": "fa",
    "sources": [
@@ -3161,7 +3161,7 @@
    "why": "همین حالا دقت در تعداد و استقلال شواهد از جمع‌بندی نمایشی مهم‌تر است.",
    "title": "ردیابی ادعای جنجالی",
    "score": 73.5,
-   "confidence": "medium",
+   "confidence": "low",
    "source": "llm",
    "language": "fa",
    "sources": [
@@ -3389,7 +3389,7 @@
    "why": "وقتی تنها سه پست در دسترس است، احتیاط از هیجان جلوتر است.",
    "title": "اسم عجیب، کنجکاوی واقعی",
    "score": 47.4,
-   "confidence": "medium",
+   "confidence": "low",
    "source": "llm",
    "language": "fa",
    "sources": [
@@ -3409,7 +3409,7 @@
    "why": "الان زمان خوبی است تا پیش از شکل‌گیری شایعه، خلأ اطلاعات را روشن کنیم.",
    "title": "اسم عجیب، کنجکاوی واقعی",
    "score": 47.4,
-   "confidence": "medium",
+   "confidence": "low",
    "source": "llm",
    "language": "fa",
    "sources": [
@@ -3429,7 +3429,7 @@
    "why": "چون پیش از بازنشر، بررسی سریع و منظم اهمیت دارد.",
    "title": "اسم عجیب، کنجکاوی واقعی",
    "score": 47.4,
-   "confidence": "medium",
+   "confidence": "low",
    "source": "llm",
    "language": "fa",
    "sources": [
@@ -3449,7 +3449,7 @@
    "why": "با چند اشارهٔ محدود، مکث پیش از انتشار به‌موقع است.",
    "title": "اسم عجیب، کنجکاوی واقعی",
    "score": 47.4,
-   "confidence": "medium",
+   "confidence": "low",
    "source": "llm",
    "language": "fa",
    "sources": [
@@ -3469,7 +3469,7 @@
    "why": "هم‌زمان با دیده‌شدن اسم، مشخص‌کردن سؤال‌های بی‌پاسخ کمک می‌کند.",
    "title": "اسم عجیب، کنجکاوی واقعی",
    "score": 47.4,
-   "confidence": "medium",
+   "confidence": "low",
    "source": "llm",
    "language": "fa",
    "sources": [
@@ -3489,7 +3489,7 @@
    "why": "اکنون که داده‌ها محدودند، ثبت دقیقِ نادانسته‌ها مانع نتیجه‌گیری شتاب‌زده می‌شود.",
    "title": "اسم عجیب، کنجکاوی واقعی",
    "score": 47.4,
-   "confidence": "medium",
+   "confidence": "low",
    "source": "llm",
    "language": "fa",
    "sources": [
@@ -3509,7 +3509,7 @@
    "why": "وقتی اطلاعات کم است، اسم‌ها راحت‌تر از واقعیت معنا می‌سازند.",
    "title": "اسم عجیب، کنجکاوی واقعی",
    "score": 47.4,
-   "confidence": "medium",
+   "confidence": "low",
    "source": "llm",
    "language": "fa",
    "sources": [
@@ -3529,7 +3529,7 @@
    "why": "کنجکاوی اسم، فرصتی مناسب برای یادآوری مرز دانسته‌هاست.",
    "title": "اسم عجیب، کنجکاوی واقعی",
    "score": 47.4,
-   "confidence": "medium",
+   "confidence": "low",
    "source": "llm",
    "language": "fa",
    "sources": [
@@ -3549,7 +3549,7 @@
    "why": "با این حجم محدود از اشاره‌ها، تحلیل محتاطانه از گمانه‌زنی به‌موقع‌تر است.",
    "title": "اسم عجیب، کنجکاوی واقعی",
    "score": 47.4,
-   "confidence": "medium",
+   "confidence": "low",
    "source": "llm",
    "language": "fa",
    "sources": [
@@ -3569,7 +3569,7 @@
    "why": "اکنون که اطلاعات کم است، شفاف‌گفتنِ آنچه نمی‌دانیم ارزش بیشتری دارد.",
    "title": "اسم عجیب، کنجکاوی واقعی",
    "score": 47.4,
-   "confidence": "medium",
+   "confidence": "low",
    "source": "llm",
    "language": "fa",
    "sources": [
@@ -4388,7 +4388,7 @@
    "why": "3 پست از 1 منبع؛ همین موضوع در چند پلتفرم همزمان دیده شد.",
    "title": "مدل تازه، حجم کمتر؟",
    "score": 25.2,
-   "confidence": "low",
+   "confidence": "medium",
    "source": "template",
    "language": "fa",
    "sources": [
@@ -4407,7 +4407,7 @@
    "why": "3 پست از 1 منبع؛ همین موضوع در چند پلتفرم همزمان دیده شد.",
    "title": "مدل تازه، حجم کمتر؟",
    "score": 25.2,
-   "confidence": "low",
+   "confidence": "medium",
    "source": "template",
    "language": "fa",
    "sources": [
@@ -4426,7 +4426,7 @@
    "why": "3 پست از 1 منبع؛ همین موضوع در چند پلتفرم همزمان دیده شد.",
    "title": "مدل تازه، حجم کمتر؟",
    "score": 25.2,
-   "confidence": "low",
+   "confidence": "medium",
    "source": "template",
    "language": "fa",
    "sources": [
@@ -4445,7 +4445,7 @@
    "why": "3 پست از 1 منبع؛ همین موضوع در چند پلتفرم همزمان دیده شد.",
    "title": "مدل تازه، حجم کمتر؟",
    "score": 25.2,
-   "confidence": "low",
+   "confidence": "medium",
    "source": "template",
    "language": "fa",
    "sources": [
@@ -4464,7 +4464,7 @@
    "why": "3 پست از 1 منبع؛ همین موضوع در چند پلتفرم همزمان دیده شد.",
    "title": "مدل تازه، حجم کمتر؟",
    "score": 25.2,
-   "confidence": "low",
+   "confidence": "medium",
    "source": "template",
    "language": "fa",
    "sources": [
@@ -4483,7 +4483,7 @@
    "why": "3 پست از 1 منبع؛ همین موضوع در چند پلتفرم همزمان دیده شد.",
    "title": "مدل تازه، حجم کمتر؟",
    "score": 25.2,
-   "confidence": "low",
+   "confidence": "medium",
    "source": "template",
    "language": "fa",
    "sources": [
@@ -4502,7 +4502,7 @@
    "why": "3 پست از 1 منبع؛ همین موضوع در چند پلتفرم همزمان دیده شد.",
    "title": "مدل تازه، حجم کمتر؟",
    "score": 25.2,
-   "confidence": "low",
+   "confidence": "medium",
    "source": "template",
    "language": "fa",
    "sources": [
@@ -4521,7 +4521,7 @@
    "why": "3 پست از 1 منبع؛ همین موضوع در چند پلتفرم همزمان دیده شد.",
    "title": "مدل تازه، حجم کمتر؟",
    "score": 25.2,
-   "confidence": "low",
+   "confidence": "medium",
    "source": "template",
    "language": "fa",
    "sources": [
@@ -4540,7 +4540,7 @@
    "why": "3 پست از 1 منبع؛ همین موضوع در چند پلتفرم همزمان دیده شد.",
    "title": "مدل تازه، حجم کمتر؟",
    "score": 25.2,
-   "confidence": "low",
+   "confidence": "medium",
    "source": "template",
    "language": "fa",
    "sources": [
@@ -4559,7 +4559,7 @@
    "why": "3 پست از 1 منبع؛ همین موضوع در چند پلتفرم همزمان دیده شد.",
    "title": "مدل تازه، حجم کمتر؟",
    "score": 25.2,
-   "confidence": "low",
+   "confidence": "medium",
    "source": "template",
    "language": "fa",
    "sources": [
@@ -4578,7 +4578,7 @@
    "why": "3 پست از 1 منبع؛ همین موضوع در چند پلتفرم همزمان دیده شد.",
    "title": "مدل تازه، حجم کمتر؟",
    "score": 25.2,
-   "confidence": "low",
+   "confidence": "medium",
    "source": "template",
    "language": "fa",
    "sources": [

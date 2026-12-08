@@ -204,3 +204,41 @@ export function lateDigest(ageDays: number, hour = new Date().getHours()): boole
 export function sourceLabel(key: string): string {
   return SOURCES[key]?.fa ?? key;
 }
+
+/**
+ * Confidence is a claim about the evidence, so it is counted, not typed in by
+ * hand. Every idea used to carry "medium" because that was the default string,
+ * which told the reader nothing. Three independent sources on two platforms is
+ * the only case that earns "high"; one source is honestly "low".
+ */
+export function evidenceDepth(topic: Topic | null | undefined): {
+  count: number;
+  platforms: number;
+  confidence: "low" | "medium" | "high";
+} {
+  const items = (topic?.evidence ?? []).filter((item) => Boolean(item));
+  const platforms = new Set(items.map((item) => item.platform).filter(Boolean)).size;
+  const confidence =
+    items.length >= 3 && platforms >= 2 ? "high" : items.length >= 2 ? "medium" : "low";
+  return { count: items.length, platforms, confidence };
+}
+
+export const CONFIDENCE_FA: Record<string, string> = {
+  high: "بالا",
+  medium: "متوسط",
+  low: "کم",
+};
+
+/** Every evidence item with a link, so a card is not limited to the first one. */
+export function evidenceLinks(
+  topic: Topic | null | undefined
+): Array<{ url: string; title: string; platform: string; label: string }> {
+  return (topic?.evidence ?? [])
+    .filter((item): item is typeof item & { url: string } => Boolean(item?.url))
+    .map((item) => ({
+      url: item.url,
+      title: item.title || "منبع این موضوع",
+      platform: item.platform,
+      label: sourceLabel(item.platform),
+    }));
+}

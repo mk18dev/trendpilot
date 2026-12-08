@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import digest from "../../public/data/digest.json";
 import { categoryOf } from "../lib/taxonomy";
+import { evidenceDepth } from "../lib/data";
 import { familyOf, goalOf, playbookFor } from "../lib/playbook";
 import { localDraft, limitsFor, trimToLimit, usableAnswer } from "../lib/compose";
 import type { Digest, Topic } from "../lib/types";
@@ -62,6 +63,17 @@ describe("facet taxonomy", () => {
       expect(["analysis", "practical", "story", "visual"]).toContain(familyOf(idea.format));
       expect(["reach", "authority", "growth", "community"]).toContain(goalOf(idea.format));
       expect(playbookFor(idea.format).length).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  it("labels every idea's confidence from the evidence it really has", () => {
+    const byKey = new Map((snapshot.topics ?? []).map((topic) => [topic.key, topic]));
+    for (const idea of snapshot.ideas ?? []) {
+      const depth = evidenceDepth(byKey.get(idea.topic_key ?? ""));
+      expect(
+        idea.confidence,
+        `${idea.topic_key}/${idea.platform}/${idea.format}`
+      ).toBe(depth.confidence);
     }
   });
 });

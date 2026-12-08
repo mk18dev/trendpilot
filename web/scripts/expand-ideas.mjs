@@ -306,16 +306,44 @@ async function pool(items, worker, size = 3) {
   return results;
 }
 
+/**
+ * `confidence` is a statement about the evidence, so it is counted here and not
+ * typed in by hand. It used to be the constant "medium" for every model-written
+ * idea, which told the reader nothing, and the reader could not tell a claim
+ * with one source from one with three.
+ */
+function rescoreConfidence(digest) {
+  const topics = new Map((digest.topics ?? []).map((topic) => [topic.key, topic]));
+  let changed = 0;
+  for (const idea of digest.ideas ?? []) {
+    const items = (topics.get(idea.topic_key)?.evidence ?? []).filter(Boolean);
+    const platforms = new Set(items.map((item) => item.platform).filter(Boolean)).size;
+    const confidence =
+      items.length >= 3 && platforms >= 2 ? "high" : items.length >= 2 ? "medium" : "low";
+    if (idea.confidence !== confidence) {
+      idea.confidence = confidence;
+      changed += 1;
+    }
+  }
+  return changed;
+}
+
+function publish(digest) {
+  digest.ideas = digest.ideas ?? [];
+  digest.stats = { ...(digest.stats ?? {}), ideas: digest.ideas.length };
+  for (const topic of digest.topics ?? []) {
+    topic.ideas = digest.ideas.filter((idea) => idea.topic_key === topic.key);
+  }
+}
+
 async function main() {
   const digest = JSON.parse(await readFile(DATA, "utf8"));
   const repaired = dedupeHooks(digest);
   if (repaired) console.log(`· repaired ${repaired} duplicate hook(s)`);
+  const rescored = rescoreConfidence(digest);
+  if (rescored) console.log(`· rescored ${rescored} confidence label(s)`);
   if (process.argv.includes("--dedupe-only")) {
-    digest.ideas = digest.ideas ?? [];
-    digest.stats = { ...(digest.stats ?? {}), ideas: digest.ideas.length };
-    for (const topic of digest.topics ?? []) {
-      topic.ideas = digest.ideas.filter((idea) => idea.topic_key === topic.key);
-    }
+    publish(digest);
     await writeFile(DATA, JSON.stringify(digest, null, 1) + "\n", "utf8");
     console.log(`Wrote ${digest.ideas.length} ideas to ${DATA}`);
     return;
@@ -377,9 +405,9 @@ async function main() {
   digest.ideas = ideas;
   digest.stats = { ...(digest.stats ?? {}), ideas: ideas.length };
   digest.engine = { ...(digest.engine ?? {}), ideas_backend: "llm+expanded" };
-  for (const topic of digest.topics ?? []) {
-    topic.ideas = ideas.filter((idea) => idea.topic_key === topic.key);
-  }
+  // The fresh rows still carry the placeholder label from expandTopic.
+  rescoreConfidence(digest);
+  publish(digest);
   await writeFile(DATA, JSON.stringify(digest, null, 1) + "\n", "utf8");
   console.log(`\nWrote ${ideas.length} ideas (${added.length} new) to ${DATA}`);
 }

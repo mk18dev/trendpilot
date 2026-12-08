@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { faTitle, topicByKey } from "../lib/data";
+import { evidenceDepth, evidenceLinks, faTitle, topicByKey, CONFIDENCE_FA } from "../lib/data";
 import { fa } from "../lib/format";
 import { ratingOf, saveRating } from "../lib/api";
 import {
@@ -448,9 +448,11 @@ export function Ideas() {
               const steps = playbookFor(idea.format);
               const platformStep = PLATFORM_STEPS[idea.platform ?? ""];
               const catMeta = categoryMeta(cat);
-              // Every claim here came from one topic; without this link a reader
-              // can see the hook but never check it.
-              const evidence = (topic.evidence ?? [])[0];
+              // Every claim here came from one topic; without these links a
+              // reader can see the hook but never check it. All evidence, not
+              // just the first item, so nothing hides behind one guess.
+              const links = evidenceLinks(topic).slice(0, 3);
+              const depth = evidenceDepth(topic);
               return (
                 <article
                   className="angle-card idea-card"
@@ -483,7 +485,9 @@ export function Ideas() {
                       {catMeta.fa}
                     </span>
                     <span className="chip">{fa(row.effort)} دقیقه کار</span>
-                    <span className="chip">{fa((topic.platforms ?? []).length)} منبع خبر</span>
+                    <span className="chip">
+                      {fa(depth.count)} شاهد · اطمینان {CONFIDENCE_FA[depth.confidence]}
+                    </span>
                   </div>
 
                   <details className="playbook">
@@ -500,18 +504,20 @@ export function Ideas() {
                   </details>
 
                   <div className="angle-foot">
-                    {evidence?.url ? (
+                    {links.map((link) => (
                       <a
                         className="srclink"
-                        href={evidence.url}
+                        key={link.url}
+                        href={link.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        title={evidence.title || "منبع این موضوع"}
+                        title={link.title}
+                        aria-label={`منبع ${link.label}: ${link.title}`}
                       >
-                        <Icon name="external" />
-                        منبع
+                        <Icon name={SOURCES[link.platform]?.icon ?? "external"} />
+                        {link.label}
                       </a>
-                    ) : null}
+                    ))}
                     <div className="heat">
                       <span>کشش</span>
                       <i style={vars({ "--w": `${Math.round(idea.score ?? 0)}%` })} />
