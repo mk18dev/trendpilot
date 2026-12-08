@@ -63,14 +63,16 @@ const FA = {
   casestudy: (topic) => `«${topic}» از تیتر تا پیامد: چه اتفاقی افتاد و چه بخشی قابل تکرار است`,
   myth: (topic) => `باور رایج درباره «${topic}» در عمل شکست می‌خورد؛ دلیلش این است:`,
   reel: (topic) => `سه ثانیهٔ اول: چیزی درباره «${topic}» که کمتر کسی گفته`,
-  analysis: (topic) => `امروز «${topic}» در چند منبع بالا آمد؛ تحلیل کوتاه:`,
+  analysis: (topic, platform) =>
+    platform === "telegram"
+      ? `«${topic}» را در کانال چطور جمع‌بندی کنیم؟ سه نکته که تیتر نگفت:`
+      : `امروز «${topic}» در چند منبع بالا آمد؛ تحلیل کوتاه:`,
   roundup: (topic) => `سه چیز مهم امروز، و نظر من درباره «${topic}»:`,
   thread: (topic) => `«${topic}» در چند منبع همزمان بالا آمد؛ سه نکته‌ای که در تایم‌لاین کسی نگفت:`,
   carousel: (topic) => `۶ اسلاید درباره «${topic}»: از مسئله تا کاری که فردا می‌توانی بکنی`,
 };
 
-const ANGLE = {
-  thread: "سه نکتهٔ مستقل بنویس که هر کدام به‌تنهایی ارزش خواندن داشته باشد.",
+const ANGLE = {  thread: "سه نکتهٔ مستقل بنویس که هر کدام به‌تنهایی ارزش خواندن داشته باشد.",
   contrarian: "اکثریت را در یک جمله بگو، بعد با یک شاهد مشخص مخالفت کن.",
   teardown: "اجزای یک نمونهٔ واقعی را جدا کن و بگو هر جزء چه چیزی را قربانی می‌کند.",
   checklist: "پنج قدم عملی با فعل امری بنویس و یک تلهٔ رایج را علامت بزن.",
@@ -152,10 +154,51 @@ function fallbackIdea(topic, platform, format, signal) {
   const name = topicFa(topic);
   const make = FA[format] ?? FA.analysis;
   return {
-    hook: make(name),
+    hook: make(name, platform),
     angle: ANGLE[format] ?? ANGLE.analysis,
     why: signal,
   };
+}
+
+/**
+ * Two slots can share a format (analysis ships to LinkedIn and Telegram), and the
+ * model sometimes repeats itself. Either way the same topic ended up with two
+ * identical hooks — the published 2026-12-08 digest had exactly that, and CI
+ * caught it. Repair in place, keeping the first hook and giving later ones a
+ * platform-specific closer.
+ */
+const TAILS = [
+  "یک شاهد مشخص، یک نتیجه:",
+  "و یک نکته که کمتر دیده شد:",
+  "این بار از زاویهٔ عمل:",
+  "و چیزی که در تیترها نبود:",
+];
+
+function dedupeHooks(digest) {
+  const seen = new Set();
+  let fixed = 0;
+  for (const idea of digest.ideas ?? []) {
+    const original = norm(idea.hook);
+    if (!seen.has(`${idea.topic_key}|${original.toLowerCase()}`)) {
+      seen.add(`${idea.topic_key}|${original.toLowerCase()}`);
+      continue;
+    }
+    const name = topicFa({ fa: idea.topic_fa, label: idea.topic });
+    const make = FA[idea.format];
+    const candidates = [];
+    // Prefer a different, format-appropriate sentence over gluing a tail on.
+    if (make) candidates.push(make(name, idea.platform));
+    for (const tail of TAILS) candidates.push(`${original} ${tail}`);
+    candidates.push(`${original} — ${SLOT_FA[idea.format] ?? idea.format}`);
+    const pick =
+      candidates.find(
+        (value) => value && !seen.has(`${idea.topic_key}|${value.toLowerCase()}`)
+      ) ?? `${original} — ${idea.platform}`;
+    idea.hook = pick;
+    seen.add(`${idea.topic_key}|${pick.toLowerCase()}`);
+    fixed += 1;
+  }
+  return fixed;
 }
 
 async function expandTopic(topic, existingIdeas, signal) {
@@ -220,6 +263,18 @@ async function expandTopic(topic, existingIdeas, signal) {
     }
     const angle = usableHook(row.angle) ? norm(row.angle) : made.angle;
     const why = norm(row.why) || made.why;
+    // A template can still land on a hook the topic already uses (the model may
+    // have written it first). Close it with a platform line rather than shipping
+    // two identical cards.
+    if (used.has(hook.toLowerCase())) {
+      for (const tail of TAILS) {
+        const candidate = `${hook} ${tail}`;
+        if (!used.has(candidate.toLowerCase())) {
+          hook = candidate;
+          break;
+        }
+      }
+    }
     used.add(hook.toLowerCase());
     out.push({
       platform,
@@ -252,6 +307,18 @@ async function pool(items, worker, size = 3) {
 
 async function main() {
   const digest = JSON.parse(await readFile(DATA, "utf8"));
+  const repaired = dedupeHooks(digest);
+  if (repaired) console.log(`· repaired ${repaired} duplicate hook(s)`);
+  if (process.argv.includes("--dedupe-only")) {
+    digest.ideas = digest.ideas ?? [];
+    digest.stats = { ...(digest.stats ?? {}), ideas: digest.ideas.length };
+    for (const topic of digest.topics ?? []) {
+      topic.ideas = digest.ideas.filter((idea) => idea.topic_key === topic.key);
+    }
+    await writeFile(DATA, JSON.stringify(digest, null, 1) + "\n", "utf8");
+    console.log(`Wrote ${digest.ideas.length} ideas to ${DATA}`);
+    return;
+  }
   const limitArg = process.argv.indexOf("--limit");
   const limit = limitArg > 0 ? Number(process.argv[limitArg + 1]) : 0;
   const topics = (digest.topics ?? []).slice(0, limit || undefined);
