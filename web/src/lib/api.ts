@@ -31,7 +31,9 @@ export async function fetchJson<T>(path: string, init?: RequestInit): Promise<T>
       const payload = data as { ok?: boolean; error?: string };
       if (!res.ok || payload.ok === false) {
         last = new Error(payload.error || `HTTP ${res.status}`);
-        if (res.status < 500) throw last;
+        // A 404 or a rejected payload will not fix itself in 700ms: stop here.
+        // The old `throw` was caught by the block below and retried three times.
+        if (res.status < 500) break;
         continue;
       }
       return data as T;
@@ -112,11 +114,24 @@ function writeQueue<T>(key: string, value: Record<string, T>): void {
   }
 }
 
-export function ratingKey(idea: { id?: number | null; topic_key?: string; format?: string }): string {
-  return idea.id ? `i${idea.id}` : `t:${idea.topic_key || ""}:${idea.format || ""}`;
+export function ratingKey(idea: {
+  id?: number | null;
+  idea_id?: number | null;
+  topic_key?: string;
+  format?: string;
+}): string {
+  // Readers pass an Idea (`id`), the writer passes a RatingRow (`idea_id`).
+  // Using only `id` here saved every verdict under a topic key that nothing read.
+  const id = idea.id ?? idea.idea_id;
+  return id ? `i${id}` : `t:${idea.topic_key || ""}:${idea.format || ""}`;
 }
 
-export function ratingOf<T>(idea: { id?: number | null; topic_key?: string; format?: string }): T | null {
+export function ratingOf<T>(idea: {
+  id?: number | null;
+  idea_id?: number | null;
+  topic_key?: string;
+  format?: string;
+}): T | null {
   return readQueue<T>(RATE_KEY)[ratingKey(idea)] ?? null;
 }
 

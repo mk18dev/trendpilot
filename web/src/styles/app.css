@@ -854,6 +854,26 @@ h1.display {
   font-size: 12px;
 }
 
+.srclink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink-2);
+  font-size: 12px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.srclink:hover,
+.srclink:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 /* ---------- feeds grid ---------- */
 
 .feedgrid {
