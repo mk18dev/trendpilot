@@ -44,6 +44,11 @@ export function SonarField() {
     if (!ctx) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    // Decoration only. A ping fired every 3.2s and a ring lived ~5s, so the loop
+    // never idled: a phone redrew ~540 dots at 60fps the whole session for a
+    // background. Touch screens and reduced motion now get one still frame.
+    const animate = window.matchMedia("(pointer: fine) and (min-width: 1024px)");
+    const still = () => reduced.matches || !animate.matches;
     const rings: Ring[] = [];
     let width = 0;
     let height = 0;
@@ -131,7 +136,7 @@ export function SonarField() {
       if (!seeded) {
         seeded = true;
         readColor();
-        if (!reduced.matches) {
+        if (!still()) {
           addRing(width * 0.62, height * 0.3, performance.now() - 600);
         }
       }
@@ -146,7 +151,7 @@ export function SonarField() {
     const tick = (now: number) => {
       raf = 0;
       if (document.hidden) return;
-      if (reduced.matches) {
+      if (still()) {
         rings.length = 0;
         draw(now);
         return;
@@ -168,7 +173,7 @@ export function SonarField() {
     }
 
     const onPointer = (event: PointerEvent) => {
-      if (reduced.matches) return;
+      if (still()) return;
       addRing(event.clientX, event.clientY, performance.now());
       wake();
     };
@@ -194,6 +199,7 @@ export function SonarField() {
     window.addEventListener("pointerdown", onPointer, { passive: true });
     document.addEventListener("visibilitychange", onVisibility);
     reduced.addEventListener("change", onTheme);
+    animate.addEventListener("change", onTheme);
     wake();
 
     return () => {
@@ -202,6 +208,7 @@ export function SonarField() {
       window.removeEventListener("pointerdown", onPointer);
       document.removeEventListener("visibilitychange", onVisibility);
       reduced.removeEventListener("change", onTheme);
+      animate.removeEventListener("change", onTheme);
       cancelAnimationFrame(raf);
       window.clearTimeout(timer);
     };

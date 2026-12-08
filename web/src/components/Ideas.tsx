@@ -448,6 +448,9 @@ export function Ideas() {
               const steps = playbookFor(idea.format);
               const platformStep = PLATFORM_STEPS[idea.platform ?? ""];
               const catMeta = categoryMeta(cat);
+              // Every claim here came from one topic; without this link a reader
+              // can see the hook but never check it.
+              const evidence = (topic.evidence ?? [])[0];
               return (
                 <article
                   className="angle-card idea-card"
@@ -497,6 +500,18 @@ export function Ideas() {
                   </details>
 
                   <div className="angle-foot">
+                    {evidence?.url ? (
+                      <a
+                        className="srclink"
+                        href={evidence.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={evidence.title || "منبع این موضوع"}
+                      >
+                        <Icon name="external" />
+                        منبع
+                      </a>
+                    ) : null}
                     <div className="heat">
                       <span>کشش</span>
                       <i style={vars({ "--w": `${Math.round(idea.score ?? 0)}%` })} />
