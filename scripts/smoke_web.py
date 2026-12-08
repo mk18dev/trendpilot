@@ -50,6 +50,18 @@ def _json(url: str) -> dict:
     return json.loads(body.decode("utf-8"))
 
 
+def _is_late(age: int, allow_days: int) -> bool:
+    """One day of lag is the app's own policy, so the gate must not be stricter.
+
+    The release gate ran with ``--allow-days 0`` in its default, which failed
+    every manual check made after midnight and before the morning publish: at
+    02:46 today's digest cannot exist yet. The workflows already passed
+    ``--allow-days 1``; the default now matches them and the app, which shows a
+    one-day-old digest without a warning.
+    """
+    return age > allow_days
+
+
 def check(base: str, tz: str, allow_days: int) -> dict:
     base = base.rstrip("/")
     digest = _json(base + PATHS["digest"])
@@ -68,7 +80,8 @@ def check(base: str, tz: str, allow_days: int) -> dict:
     shell_ok = b"assets/index-" in html
 
     failures: list[str] = []
-    if age > allow_days:
+    late = _is_late(age, allow_days)
+    if late:
         failures.append(f"digest is {age} day(s) old ({date} vs {today})")
     if len(topics) < 5:
         failures.append(f"only {len(topics)} topics")
@@ -87,6 +100,7 @@ def check(base: str, tz: str, allow_days: int) -> dict:
         "digest_date": date,
         "today": today,
         "age_days": age,
+        "late": late,
         "topics": len(topics),
         "picks": len(picks),
         "ideas": len(ideas),
@@ -101,7 +115,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="verify the live app digest")
     parser.add_argument("--url", default=DEFAULT_URL)
     parser.add_argument("--timezone", default="Asia/Tehran")
-    parser.add_argument("--allow-days", type=int, default=0)
+    parser.add_argument("--allow-days", type=int, default=1)
     parser.add_argument("--wait", type=int, default=0, help="seconds to keep retrying")
     args = parser.parse_args(argv)
 
