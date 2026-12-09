@@ -82,8 +82,7 @@ describe("app shell", () => {
     expect(shown).toBe(expected.replace(/\s+/g, " ").trim());
   });
 
-  it("opens a source and lists its posts", async () => {
-    render(<App />);
+  it("opens a source and lists its posts", async () => {    render(<App />);
     const nav = await screen.findByRole("navigation", { name: "منو" });
     fireEvent.click(within(nav).getByRole("button", { name: /منابع/ }));
     await waitFor(() => expect(window.location.hash).toBe("#feeds"));
@@ -95,5 +94,30 @@ describe("app shell", () => {
     fireEvent.click(within(grid).getByRole("button", { name: /ایکس/ }));
     await waitFor(() => expect(window.location.hash).toBe("#feed/x"));
     expect((await screen.findAllByText("Paul Graham")).length).toBeGreaterThan(0);
+  });
+
+  it("links every source of a topic, not only the first one", async () => {
+    window.location.hash = "#ideas";
+    render(<App />);
+    const cards = await waitFor(() => {
+      const nodes = document.querySelectorAll<HTMLElement>(".idea-card");
+      if (!nodes.length) throw new Error("no idea cards yet");
+      return [...nodes];
+    });
+    for (const card of cards) {
+      expect(card.querySelectorAll("a.srclink").length).toBeLessThanOrEqual(3);
+      expect(card.textContent).toContain("شاهد · اطمینان");
+    }
+    const linked = new Set(
+      [...document.querySelectorAll<HTMLAnchorElement>(".idea-card a.srclink")].map((node) =>
+        node.getAttribute("href")
+      )
+    );
+    const evidenceUrls = (digest.topics ?? [])
+      .flatMap((topic) => topic.evidence ?? [])
+      .map((item) => item.url)
+      .filter((url): url is string => Boolean(url));
+    for (const url of evidenceUrls) expect(linked.has(url)).toBe(true);
+    expect(document.body.textContent).not.toContain("منبع خبر");
   });
 });
