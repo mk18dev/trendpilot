@@ -53,6 +53,13 @@ const SLOT_FA = {
   roundup: "جمع‌بندی سه خبر مهم با نظر شخصی",
 };
 
+const PLATFORM_FA = {
+  x: "توییتر",
+  linkedin: "لینکدین",
+  instagram: "اینستاگرام",
+  telegram: "تلگرام",
+};
+
 const FA = {
   contrarian: (topic) =>
     `همه «${topic}» را یک خبر بزرگ می‌بینند؛ بخش مهمش چیز دیگری است:`,
@@ -157,8 +164,56 @@ function fallbackIdea(topic, platform, format, signal) {
   return {
     hook: make(name, platform),
     angle: ANGLE[format] ?? ANGLE.analysis,
-    why: signal,
+    why: `${signal} ${WHY_BY_FORMAT[format] ?? ""}`.trim(),
   };
+}
+
+/**
+ * `why` answers "why this angle, today". The topic-level signal is the same
+ * sentence for every idea on a topic, so eleven template ideas shipped with
+ * eleven identical reasons and the studio read like a copy-paste. The second
+ * clause is the format's own argument for existing and adds no new claim.
+ */
+const WHY_BY_FORMAT = {
+  thread: "رشته‌ای می‌شود چون این سوژه در یک توییت جا نمی‌شود.",
+  contrarian: "وقتی چند منبع هم‌زمان تیتر زده‌اند، جای یک خوانش خلاف‌جریان خالی است.",
+  teardown: "منبع‌ها جزئیات متفاوتی دارند و کنار هم گذاشتن‌شان کالبدشکافی می‌سازد.",
+  checklist: "برای کسی که امروز می‌خواهد اقدام کند، فهرست کوتاه از تحلیل کارسازتر است.",
+  analysis: "پوشش هم‌زمان چند منبع، جمع‌بندی تحلیلی را ارزشمند می‌کند.",
+  carousel: "این سوژه روایت تصویری دارد و در اسکرول اینستاگرام دیده می‌شود.",
+  story: "زاویهٔ انسانی این خبر در قالب روایت بهتر شنیده می‌شود.",
+  list: "عددها و نکته‌های پراکنده در قالب فهرست خوانده می‌شوند.",
+  casestudy: "یک نمونهٔ واقعی از این سوژه، ادعا را باورپذیر می‌کند.",
+  myth: "باور غلط رایج حول این موضوع، خودش قلاب است.",
+  reel: "سه ثانیهٔ اول ریل، همان قلاب این سوژه است.",
+  roundup: "خبرهای هم‌خانوادهٔ این موضوع یک دورهمی می‌سازند.",
+};
+
+function diversifyWhy(digest) {
+  const seen = new Set();
+  let fixed = 0;
+  for (const idea of digest.ideas ?? []) {
+    const why = norm(idea.why);
+    if (!why) continue;
+    const key = `${idea.topic_key}|${why.toLowerCase()}`;
+    if (!seen.has(key)) {
+      seen.add(key);
+      continue;
+    }
+    const candidates = [
+      why && WHY_BY_FORMAT[idea.format] ? `${why} ${WHY_BY_FORMAT[idea.format]}` : "",
+      `${why} — ${PLATFORM_FA[idea.platform] ?? idea.platform}`,
+      ...TAILS.map((tail) => `${why} ${tail}`),
+    ].filter(Boolean);
+    const pick = candidates.find(
+      (value) => !seen.has(`${idea.topic_key}|${value.toLowerCase()}`)
+    );
+    if (!pick) continue;
+    idea.why = pick;
+    seen.add(`${idea.topic_key}|${pick.toLowerCase()}`);
+    fixed += 1;
+  }
+  return fixed;
 }
 
 /**
@@ -342,6 +397,8 @@ async function main() {
   if (repaired) console.log(`· repaired ${repaired} duplicate hook(s)`);
   const rescored = rescoreConfidence(digest);
   if (rescored) console.log(`· rescored ${rescored} confidence label(s)`);
+  const rewrote = diversifyWhy(digest);
+  if (rewrote) console.log(`· rewrote ${rewrote} repeated reason(s)`);
   if (process.argv.includes("--dedupe-only")) {
     publish(digest);
     await writeFile(DATA, JSON.stringify(digest, null, 1) + "\n", "utf8");
@@ -407,6 +464,7 @@ async function main() {
   digest.engine = { ...(digest.engine ?? {}), ideas_backend: "llm+expanded" };
   // The fresh rows still carry the placeholder label from expandTopic.
   rescoreConfidence(digest);
+  diversifyWhy(digest);
   publish(digest);
   await writeFile(DATA, JSON.stringify(digest, null, 1) + "\n", "utf8");
   console.log(`\nWrote ${ideas.length} ideas (${added.length} new) to ${DATA}`);
