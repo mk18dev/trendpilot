@@ -112,8 +112,8 @@ def _evidence(
         elif best == 1:
             candidates = [pair for score, pair in scored if score == 1]
     rare_stems = rare_stems or set()
-    chosen: list[Evidence] = []
     seen: list[set[str]] = []
+    unique: list[tuple[float, dict[str, Any]]] = []
     for velocity, item in candidates:
         signature = _signature(item.get("text", ""))
         duplicate = False
@@ -131,6 +131,25 @@ def _evidence(
         if duplicate:
             continue
         seen.append(signature)
+        unique.append((velocity, item))
+
+    # One story told by reddit, x and an rss feed is corroborated; three reddit
+    # posts are one platform repeating itself. The score already rewards
+    # cross-platform clusters, and the app only calls evidence "high" with three
+    # items on two platforms, so the first pick of each platform has to come
+    # before a second item from a platform already represented.
+    first_per_platform: dict[str, tuple[float, dict[str, Any]]] = {}
+    rest: list[tuple[float, dict[str, Any]]] = []
+    for pair in unique:
+        platform = str(pair[1].get("platform") or "")
+        if platform not in first_per_platform:
+            first_per_platform[platform] = pair
+        else:
+            rest.append(pair)
+    ordered = list(first_per_platform.values()) + rest
+
+    chosen: list[Evidence] = []
+    for velocity, item in ordered[:limit]:
         chosen.append(
             Evidence(
                 platform=item["platform"],
@@ -141,8 +160,6 @@ def _evidence(
                 age_hours=max(0.0, (now - int(item.get("created_at") or now)) / 3600.0),
             )
         )
-        if len(chosen) >= limit:
-            break
     return chosen
 
 
@@ -282,7 +299,10 @@ def score_clusters(
         # tie at exactly 100 and the order became meaningless.
         score = 100.0 * raw / (raw + 12.0)
 
-        evidence = _evidence(velocities[:8], now, rare_stems=rare_stems, require=set(terms[:3]))
+        # Twelve candidates, not eight: dedupe and the one-per-platform pass can
+        # spend several of them on the same story, and three real sources is the
+        # bar for calling evidence confident.
+        evidence = _evidence(velocities[:12], now, rare_stems=rare_stems, require=set(terms[:3]))
         label_terms = terms[:3] or tokenize(sample_text)[:3] or ["topic"]
         label = _headline_label(evidence) or " · ".join(label_terms)
         topics.append(

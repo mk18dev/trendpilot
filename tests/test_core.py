@@ -416,6 +416,82 @@ class EvidenceTests(unittest.TestCase):
         agent_rows = [title for title in titles if "agent" in title.lower()]
         self.assertEqual(len(agent_rows), 1)
 
+    def test_one_per_platform_beats_three_posts_from_the_same_feed(self):
+        """Corroboration means another platform saw it, not the same feed again."""
+        now = int(time.time())
+        candidates = [
+            (
+                90.0,
+                make_item(
+                    external_id="r1",
+                    platform="reddit",
+                    text="Half-Life 3 leak points to a 2027 release window",
+                    created_at=now - 600,
+                ),
+            ),
+            (
+                80.0,
+                make_item(
+                    external_id="r2",
+                    platform="reddit",
+                    text="Valve leak suggests Half-Life 3 ships in 2027",
+                    created_at=now - 900,
+                ),
+            ),
+            (
+                70.0,
+                make_item(
+                    external_id="r3",
+                    platform="reddit",
+                    text="Half-Life 3 in 2027 per a new Valve leak",
+                    created_at=now - 1200,
+                ),
+            ),
+            (
+                60.0,
+                make_item(
+                    external_id="x1",
+                    platform="x",
+                    text="Valve insiders say the Half-Life franchise returns",
+                    created_at=now - 1500,
+                ),
+            ),
+            (
+                50.0,
+                make_item(
+                    external_id="n1",
+                    platform="rss",
+                    text="Report: Valve prepares a Half-Life announcement",
+                    created_at=now - 1800,
+                ),
+            ),
+        ]
+        evidence = trend_mod._evidence(candidates, now, limit=3)
+        self.assertEqual(len(evidence), 3)
+        self.assertEqual({row.platform for row in evidence}, {"reddit", "x", "rss"})
+
+    def test_a_single_platform_still_fills_the_evidence_list(self):
+        now = int(time.time())
+        candidates = [
+            (
+                float(velocity),
+                make_item(
+                    external_id=f"r{velocity}",
+                    platform="reddit",
+                    text=text,
+                    created_at=now - 600,
+                ),
+            )
+            for velocity, text in [
+                (90.0, "Framework laptop recall hits the 13 inch model"),
+                (80.0, "Rust 1.99 ships faster incremental builds"),
+                (70.0, "Homebrew 5 drops Intel macOS support"),
+            ]
+        ]
+        evidence = trend_mod._evidence(candidates, now, limit=3)
+        self.assertEqual(len(evidence), 3)
+        self.assertEqual({row.platform for row in evidence}, {"reddit"})
+
     def test_distinct_wording_of_one_event_dedupes_and_offtopic_drops(self):
         now = int(time.time())
         candidates = [
