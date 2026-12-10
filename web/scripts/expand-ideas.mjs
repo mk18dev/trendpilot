@@ -390,6 +390,35 @@ function publish(digest) {
     topic.ideas = digest.ideas.filter((idea) => idea.topic_key === topic.key);
   }
   backfillCitations(digest);
+  assertQuality(digest);
+}
+
+/**
+ * A model outage must not become a content downgrade.
+ *
+ * On 2026-12-10 the cloud run could not reach the model from a datacenter IP
+ * and `expandTopic` fell back to templates for 33 of 107 ideas. The job was
+ * green, the site replaced a fully model-written digest with one third filler,
+ * and nothing said so. Above a quarter templates the run now fails before the
+ * file is written: the last good digest stays published and the alert job
+ * opens an issue instead.
+ */
+function assertQuality(digest) {
+  const ideas = digest.ideas ?? [];
+  const count = (label) => ideas.filter((idea) => idea.source === label).length;
+  const origin = { llm: count("llm"), engine: count("engine"), template: count("template") };
+  digest.stats.idea_source = origin;
+  const total = ideas.length;
+  if (total < 20) return;
+  const share = origin.template / total;
+  if (share > 0.25) {
+    throw new Error(
+      `refusing to publish: ${origin.template}/${total} ideas are templates ` +
+        `(${Math.round(share * 100)}%, limit 25%). The model is probably rate-limiting ` +
+        "this IP; keeping the previous digest. Set OPENAI_API_KEY or OPENROUTER_API_KEY " +
+        "in the repo secrets to make the cloud run use a paid endpoint."
+    );
+  }
 }
 
 /**
