@@ -14,6 +14,9 @@ export default defineConfig({
     setupFiles: ["./src/test/setup.ts"],
     css: false,
     restoreMocks: true,
+    // e2e/*.spec.ts belongs to Playwright against the built app; vitest would
+    // try to import @playwright/test and fail on its test() signature.
+    exclude: ["e2e/**", "node_modules/**"],
     // The angles view is a lazy chunk that transforms and mounts 48 cards.
     // Under parallel workers on a busy machine it occasionally outran the
     // default 5s per-test timeout, so the suite failed on speed, not behaviour.

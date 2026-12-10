@@ -17,13 +17,15 @@
     "typecheck": "tsc --noEmit",
     "budget": "node scripts/check-budget.mjs",
     "contrast": "node scripts/check-contrast.mjs",
-    "pwa": "node scripts/check-pwa.mjs"
+    "pwa": "node scripts/check-pwa.mjs",
+    "e2e": "node scripts/prepare-e2e.mjs && playwright test"
   },
   "dependencies": {
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@testing-library/dom": "^10.4.0",
     "@testing-library/jest-dom": "^6.5.0",
     "@testing-library/react": "^16.0.1",

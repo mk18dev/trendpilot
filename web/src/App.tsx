@@ -89,7 +89,9 @@ function Shell() {
         </div>
       ) : null}
 
-      <main id="view" className="view enter" key={key} aria-live="polite">
+      {/* tabIndex -1 makes the skip link move focus, not just the scroll: a
+          fragment alone leaves the next Tab back at the top of the page. */}
+      <main id="view" className="view enter" key={key} aria-live="polite" tabIndex={-1}>
         <Suspense fallback={<RouteLoading />}>
           {route.feed ? (
             SOURCES[route.feed] ? (

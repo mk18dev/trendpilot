@@ -1,0 +1,116 @@
+import { expect, test, type Page } from "@playwright/test";
+
+/** Skip the splash; these specs are about the shell, not the intro. */
+async function open(page: Page, hash = "") {
+  await page.addInitScript(() => sessionStorage.setItem("trendpilot-boot-seen", "1"));
+  await page.goto(`/${hash}`, { waitUntil: "load" });
+  await expect(page.locator(".dock")).toBeVisible();
+}
+
+/** The splash owns the first tab stop while it is up; dismiss it first. */
+async function dismissSplash(page: Page) {
+  const skip = page.getByTestId("boot-skip");
+  if (await skip.isVisible().catch(() => false)) await skip.click();
+  await expect(page.getByTestId("boot-splash")).toHaveCount(0);
+}
+
+async function axeViolations(page: Page) {
+  await page.addScriptTag({ url: "/axe.min.js" });
+  return page.evaluate(async () => {
+    const result = await (
+      window as unknown as {
+        axe: { run: (ctx: Document, opts: unknown) => Promise<{ violations: { id: string }[] }> };
+      }
+    ).axe.run(document, {
+      runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
+    });
+    return result.violations.map((violation) => violation.id);
+  });
+}
+
+test("dock has five destinations and reaches the angle view", async ({ page }) => {
+  await open(page);
+  const dock = page.getByRole("navigation", { name: "منو" });
+  await expect(dock.getByRole("button")).toHaveCount(5);
+
+  await dock.getByRole("button", { name: "زاویه‌ها", exact: true }).click();
+  await expect(page).toHaveURL(/#ideas$/);
+  await expect(page.locator(".angle-card").first()).toBeVisible();
+});
+
+test("the angle view mounts a chunk and every card cites a real post", async ({ page }) => {
+  await open(page, "#ideas");
+  const cards = page.locator(".angle-card");
+  await expect(cards.first()).toBeVisible();
+
+  // Twelve per group, not all 109: 6,469 nodes became 2,978.
+  const first = await cards.count();
+  expect(first).toBe(48);
+  expect(await page.locator("button.more-cards").count()).toBe(4);
+
+  const hrefs = await page
+    .locator(".angle-card a.srclink")
+    .evaluateAll((nodes) => nodes.map((node) => node.getAttribute("href") ?? ""));
+  expect(hrefs.length).toBeGreaterThan(0);
+  expect(hrefs.every((href) => href.startsWith("http"))).toBe(true);
+
+  const own = await page
+    .locator(".angle-card a.srclink")
+    .evaluateAll((nodes) =>
+      nodes.filter((node) => (node.textContent ?? "").includes("منبع این ایده")).length
+    );
+  expect(own).toBe(48);
+
+  await page.locator("button.more-cards").first().click();
+  await expect.poll(async () => cards.count()).toBeGreaterThan(first);
+
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth
+  );
+  expect(overflow).toBe(0);
+});
+
+test("studio opens with a composed draft", async ({ page }) => {
+  await open(page, "#studio");
+  const draft = page.locator("textarea.outtext");
+  await expect(draft).toBeVisible();
+  const text = await draft.inputValue();
+  expect(text.length).toBeGreaterThan(20);
+});
+
+test("settings reports source health", async ({ page }) => {
+  await open(page, "#settings");
+  await expect(page.locator("main#view")).toContainText("منابع سالم");
+  await expect(page.locator("main#view a[href='./report']")).toBeVisible();
+});
+
+test("keyboard: skip link is the first stop and lands on the view", async ({ page }) => {
+  await open(page);
+  await dismissSplash(page);
+  await page.keyboard.press("Tab");
+  const first = await page.evaluate(() => ({
+    className: document.activeElement?.className ?? "",
+    text: document.activeElement?.textContent ?? "",
+  }));
+  expect(first.className).toContain("skip-link");
+  expect(first.text).toContain("پرش به محتوا");
+
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#view$/);
+  const focus = await page.evaluate(() => document.activeElement?.id ?? "");
+  expect(focus).toBe("view");
+});
+
+for (const width of [360, 390]) {
+  test(`axe finds nothing on the angle view at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await open(page, "#ideas");
+    await expect(page.locator(".angle-card").first()).toBeVisible();
+    expect(await axeViolations(page)).toEqual([]);
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth
+      )
+    ).toBe(0);
+  });
+}
