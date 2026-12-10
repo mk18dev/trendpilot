@@ -218,7 +218,11 @@
      "sources": [
       "rss",
       "telegram"
-     ]
+     ],
+     "source": "engine",
+     "source_url": "https://t.me/durov/581",
+     "source_platform": "telegram",
+     "source_title": "The \"RCE\" was an FFmpeg bug, fixed this summer in 8.1.2. Telegram iOS/Android moved to it months ago, so…"
     },
     {
      "topic_key": "590504835320",
@@ -237,7 +241,11 @@
      "sources": [
       "rss",
       "telegram"
-     ]
+     ],
+     "source": "engine",
+     "source_url": "https://t.me/durov/581",
+     "source_platform": "telegram",
+     "source_title": "The \"RCE\" was an FFmpeg bug, fixed this summer in 8.1.2. Telegram iOS/Android moved to it months ago, so…"
     },
     {
      "topic_key": "590504835320",
@@ -256,7 +264,11 @@
      "sources": [
       "rss",
       "telegram"
-     ]
+     ],
+     "source": "engine",
+     "source_url": "https://t.me/durov/581",
+     "source_platform": "telegram",
+     "source_title": "The \"RCE\" was an FFmpeg bug, fixed this summer in 8.1.2. Telegram iOS/Android moved to it months ago, so…"
     },
     {
      "topic_key": "590504835320",
@@ -276,7 +288,10 @@
       "rss",
       "telegram"
      ],
-     "id": 497
+     "id": 497,
+     "source_url": "https://t.me/durov/581",
+     "source_platform": "telegram",
+     "source_title": "The \"RCE\" was an FFmpeg bug, fixed this summer in 8.1.2. Telegram iOS/Android moved to it months ago, so…"
     },
     {
      "topic_key": "590504835320",
@@ -296,7 +311,10 @@
       "rss",
       "telegram"
      ],
-     "id": 498
+     "id": 498,
+     "source_url": "https://t.me/durov/581",
+     "source_platform": "telegram",
+     "source_title": "The \"RCE\" was an FFmpeg bug, fixed this summer in 8.1.2. Telegram iOS/Android moved to it months ago, so…"
     },
     {
      "topic_key": "590504835320",
@@ -316,7 +334,10 @@
       "rss",
       "telegram"
      ],
-     "id": 499
+     "id": 499,
+     "source_url": "https://t.me/durov/581",
+     "source_platform": "telegram",
+     "source_title": "The \"RCE\" was an FFmpeg bug, fixed this summer in 8.1.2. Telegram iOS/Android moved to it months ago, so…"
     },
     {
      "topic_key": "590504835320",
@@ -336,7 +357,10 @@
       "rss",
       "telegram"
      ],
-     "id": 500
+     "id": 500,
+     "source_url": "https://t.me/durov/581",
+     "source_platform": "telegram",
+     "source_title": "The \"RCE\" was an FFmpeg bug, fixed this summer in 8.1.2. Telegram iOS/Android moved to it months ago, so…"
     },
     {
      "topic_key": "590504835320",
@@ -356,7 +380,10 @@
       "rss",
       "telegram"
      ],
-     "id": 501
+     "id": 501,
+     "source_url": "https://t.me/durov/581",
+     "source_platform": "telegram",
+     "source_title": "The \"RCE\" was an FFmpeg bug, fixed this summer in 8.1.2. Telegram iOS/Android moved to it months ago, so…"
     },
     {
      "topic_key": "590504835320",
@@ -376,7 +403,10 @@
       "rss",
       "telegram"
      ],
-     "id": 502
+     "id": 502,
+     "source_url": "https://t.me/durov/581",
+     "source_platform": "telegram",
+     "source_title": "The \"RCE\" was an FFmpeg bug, fixed this summer in 8.1.2. Telegram iOS/Android moved to it months ago, so…"
     },
     {
      "topic_key": "590504835320",
@@ -396,7 +426,10 @@
       "rss",
       "telegram"
      ],
-     "id": 503
+     "id": 503,
+     "source_url": "https://t.me/durov/581",
+     "source_platform": "telegram",
+     "source_title": "The \"RCE\" was an FFmpeg bug, fixed this summer in 8.1.2. Telegram iOS/Android moved to it months ago, so…"
     },
     {
      "topic_key": "590504835320",
@@ -416,7 +449,10 @@
       "rss",
       "telegram"
      ],
-     "id": 504
+     "id": 504,
+     "source_url": "https://t.me/durov/581",
+     "source_platform": "telegram",
+     "source_title": "The \"RCE\" was an FFmpeg bug, fixed this summer in 8.1.2. Telegram iOS/Android moved to it months ago, so…"
     },
     {
      "topic_key": "590504835320",
@@ -436,7 +472,10 @@
       "rss",
       "telegram"
      ],
-     "id": 505
+     "id": 505,
+     "source_url": "https://t.me/durov/581",
+     "source_platform": "telegram",
+     "source_title": "The \"RCE\" was an FFmpeg bug, fixed this summer in 8.1.2. Telegram iOS/Android moved to it months ago, so…"
     },
     {
      "topic_key": "590504835320",
@@ -456,7 +495,10 @@
       "rss",
       "telegram"
      ],
-     "id": 506
+     "id": 506,
+     "source_url": "https://t.me/durov/581",
+     "source_platform": "telegram",
+     "source_title": "The \"RCE\" was an FFmpeg bug, fixed this summer in 8.1.2. Telegram iOS/Android moved to it months ago, so…"
     },
     {
      "topic_key": "590504835320",
@@ -476,7 +518,10 @@
       "rss",
       "telegram"
      ],
-     "id": 507
+     "id": 507,
+     "source_url": "https://t.me/durov/581",
+     "source_platform": "telegram",
+     "source_title": "The \"RCE\" was an FFmpeg bug, fixed this summer in 8.1.2. Telegram iOS/Android moved to it months ago, so…"
     }
    ]
   },
@@ -533,7 +578,11 @@
      "sources": [
       "hackernews",
       "reddit"
-     ]
+     ],
+     "source": "engine",
+     "source_url": "https://www.reddit.com/r/technology/comments/1yh08ye/anthropic_ceo_dario_amodei_admitted_he_personally/",
+     "source_platform": "reddit",
+     "source_title": "Anthropic CEO Dario Amodei admitted he personally approved torrenting the pirate book library LibGen, music…"
     },
     {
      "topic_key": "7e7e1f5ca307",
@@ -552,7 +601,11 @@
      "sources": [
       "hackernews",
       "reddit"
-     ]
+     ],
+     "source": "engine",
+     "source_url": "https://www.reddit.com/r/technology/comments/1yh08ye/anthropic_ceo_dario_amodei_admitted_he_personally/",
+     "source_platform": "reddit",
+     "source_title": "Anthropic CEO Dario Amodei admitted he personally approved torrenting the pirate book library LibGen, music…"
     },
     {
      "topic_key": "7e7e1f5ca307",
@@ -571,7 +624,11 @@
      "sources": [
       "hackernews",
       "reddit"
-     ]
+     ],
+     "source": "engine",
+     "source_url": "https://www.reddit.com/r/technology/comments/1yh08ye/anthropic_ceo_dario_amodei_admitted_he_personally/",
+     "source_platform": "reddit",
+     "source_title": "Anthropic CEO Dario Amodei admitted he personally approved torrenting the pirate book library LibGen, music…"
     },
     {
      "topic_key": "7e7e1f5ca307",
@@ -591,7 +648,10 @@
       "hackernews",
       "reddit"
      ],
-     "id": 508
+     "id": 508,
+     "source_url": "https://www.reddit.com/r/technology/comments/1yh08ye/anthropic_ceo_dario_amodei_admitted_he_personally/",
+     "source_platform": "reddit",
+     "source_title": "Anthropic CEO Dario Amodei admitted he personally approved torrenting the pirate book library LibGen, music…"
     },
     {
      "topic_key": "7e7e1f5ca307",
@@ -611,7 +671,10 @@
       "hackernews",
       "reddit"
      ],
-     "id": 509
+     "id": 509,
+     "source_url": "https://www.reddit.com/r/technology/comments/1yh08ye/anthropic_ceo_dario_amodei_admitted_he_personally/",
+     "source_platform": "reddit",
+     "source_title": "Anthropic CEO Dario Amodei admitted he personally approved torrenting the pirate book library LibGen, music…"
     },
     {
      "topic_key": "7e7e1f5ca307",
@@ -631,7 +694,10 @@
       "hackernews",
       "reddit"
      ],
-     "id": 510
+     "id": 510,
+     "source_url": "https://www.reddit.com/r/technology/comments/1yh08ye/anthropic_ceo_dario_amodei_admitted_he_personally/",
+     "source_platform": "reddit",
+     "source_title": "Anthropic CEO Dario Amodei admitted he personally approved torrenting the pirate book library LibGen, music…"
     },
     {
      "topic_key": "7e7e1f5ca307",
@@ -651,7 +717,10 @@
       "hackernews",
       "reddit"
      ],
-     "id": 511
+     "id": 511,
+     "source_url": "https://www.reddit.com/r/technology/comments/1yh08ye/anthropic_ceo_dario_amodei_admitted_he_personally/",
+     "source_platform": "reddit",
+     "source_title": "Anthropic CEO Dario Amodei admitted he personally approved torrenting the pirate book library LibGen, music…"
     },
     {
      "topic_key": "7e7e1f5ca307",
@@ -671,7 +740,10 @@
       "hackernews",
       "reddit"
      ],
-     "id": 512
+     "id": 512,
+     "source_url": "https://www.reddit.com/r/technology/comments/1yh08ye/anthropic_ceo_dario_amodei_admitted_he_personally/",
+     "source_platform": "reddit",
+     "source_title": "Anthropic CEO Dario Amodei admitted he personally approved torrenting the pirate book library LibGen, music…"
     },
     {
      "topic_key": "7e7e1f5ca307",
@@ -691,7 +763,10 @@
       "hackernews",
       "reddit"
      ],
-     "id": 513
+     "id": 513,
+     "source_url": "https://www.reddit.com/r/technology/comments/1yh08ye/anthropic_ceo_dario_amodei_admitted_he_personally/",
+     "source_platform": "reddit",
+     "source_title": "Anthropic CEO Dario Amodei admitted he personally approved torrenting the pirate book library LibGen, music…"
     },
     {
      "topic_key": "7e7e1f5ca307",
@@ -711,7 +786,10 @@
       "hackernews",
       "reddit"
      ],
-     "id": 514
+     "id": 514,
+     "source_url": "https://www.reddit.com/r/technology/comments/1yh08ye/anthropic_ceo_dario_amodei_admitted_he_personally/",
+     "source_platform": "reddit",
+     "source_title": "Anthropic CEO Dario Amodei admitted he personally approved torrenting the pirate book library LibGen, music…"
     },
     {
      "topic_key": "7e7e1f5ca307",
@@ -731,7 +809,10 @@
       "hackernews",
       "reddit"
      ],
-     "id": 515
+     "id": 515,
+     "source_url": "https://www.reddit.com/r/technology/comments/1yh08ye/anthropic_ceo_dario_amodei_admitted_he_personally/",
+     "source_platform": "reddit",
+     "source_title": "Anthropic CEO Dario Amodei admitted he personally approved torrenting the pirate book library LibGen, music…"
     },
     {
      "topic_key": "7e7e1f5ca307",
@@ -751,7 +832,10 @@
       "hackernews",
       "reddit"
      ],
-     "id": 516
+     "id": 516,
+     "source_url": "https://www.reddit.com/r/technology/comments/1yh08ye/anthropic_ceo_dario_amodei_admitted_he_personally/",
+     "source_platform": "reddit",
+     "source_title": "Anthropic CEO Dario Amodei admitted he personally approved torrenting the pirate book library LibGen, music…"
     },
     {
      "topic_key": "7e7e1f5ca307",
@@ -771,7 +855,10 @@
       "hackernews",
       "reddit"
      ],
-     "id": 517
+     "id": 517,
+     "source_url": "https://www.reddit.com/r/technology/comments/1yh08ye/anthropic_ceo_dario_amodei_admitted_he_personally/",
+     "source_platform": "reddit",
+     "source_title": "Anthropic CEO Dario Amodei admitted he personally approved torrenting the pirate book library LibGen, music…"
     }
    ]
   },
@@ -834,7 +921,11 @@
       "google_trends",
       "reddit",
       "rss"
-     ]
+     ],
+     "source": "engine",
+     "source_url": "https://www.reddit.com/r/technology/comments/1yh0lot/supreme_court_rules_man_can_sue_website_for/",
+     "source_platform": "reddit",
+     "source_title": "Supreme Court rules man can sue website for disclosing video-watching history"
     },
     {
      "topic_key": "0b4b8584061f",
@@ -854,7 +945,11 @@
       "google_trends",
       "reddit",
       "rss"
-     ]
+     ],
+     "source": "engine",
+     "source_url": "https://www.reddit.com/r/technology/comments/1yh0lot/supreme_court_rules_man_can_sue_website_for/",
+     "source_platform": "reddit",
+     "source_title": "Supreme Court rules man can sue website for disclosing video-watching history"
     },
     {
      "topic_key": "0b4b8584061f",
@@ -874,7 +969,11 @@
       "google_trends",
       "reddit",
       "rss"
-     ]
+     ],
+     "source": "engine",
+     "source_url": "https://www.reddit.com/r/technology/comments/1yh0lot/supreme_court_rules_man_can_sue_website_for/",
+     "source_platform": "reddit",
+     "source_title": "Supreme Court rules man can sue website for disclosing video-watching history"
     },
     {
      "topic_key": "0b4b8584061f",
@@ -895,7 +994,10 @@
       "reddit",
       "rss"
      ],
-     "id": 518
+     "id": 518,
+     "source_url": "https://www.reddit.com/r/technology/comments/1yh0lot/supreme_court_rules_man_can_sue_website_for/",
+     "source_platform": "reddit",
+     "source_title": "Supreme Court rules man can sue website for disclosing video-watching history"
     },
     {
      "topic_key": "0b4b8584061f",
@@ -916,7 +1018,10 @@
       "reddit",
       "rss"
      ],
-     "id": 519
+     "id": 519,
+     "source_url": "https://www.reddit.com/r/technology/comments/1yh0lot/supreme_court_rules_man_can_sue_website_for/",
+     "source_platform": "reddit",
+     "source_title": "Supreme Court rules man can sue website for disclosing video-watching history"
     },
     {
      "topic_key": "0b4b8584061f",
@@ -937,7 +1042,10 @@
       "reddit",
       "rss"
      ],
-     "id": 520
+     "id": 520,
+     "source_url": "https://www.reddit.com/r/technology/comments/1yh0lot/supreme_court_rules_man_can_sue_website_for/",
+     "source_platform": "reddit",
+     "source_title": "Supreme Court rules man can sue website for disclosing video-watching history"
     },
     {
      "topic_key": "0b4b8584061f",
@@ -958,7 +1066,10 @@
       "reddit",
       "rss"
      ],
-     "id": 521
+     "id": 521,
+     "source_url": "https://www.reddit.com/r/technology/comments/1yh0lot/supreme_court_rules_man_can_sue_website_for/",
+     "source_platform": "reddit",
+     "source_title": "Supreme Court rules man can sue website for disclosing video-watching history"
     },
     {
      "topic_key": "0b4b8584061f",
@@ -979,7 +1090,10 @@
       "reddit",
       "rss"
      ],
-     "id": 522
+     "id": 522,
+     "source_url": "https://www.reddit.com/r/technology/comments/1yh0lot/supreme_court_rules_man_can_sue_website_for/",
+     "source_platform": "reddit",
+     "source_title": "Supreme Court rules man can sue website for disclosing video-watching history"
     },
     {
      "topic_key": "0b4b8584061f",
@@ -1000,7 +1114,10 @@
       "reddit",
       "rss"
      ],
-     "id": 523
+     "id": 523,
+     "source_url": "https://www.reddit.com/r/technology/comments/1yh0lot/supreme_court_rules_man_can_sue_website_for/",
+     "source_platform": "reddit",
+     "source_title": "Supreme Court rules man can sue website for disclosing video-watching history"
     },
     {
      "topic_key": "0b4b8584061f",
@@ -1021,7 +1138,10 @@
       "reddit",
       "rss"
      ],
-     "id": 524
+     "id": 524,
+     "source_url": "https://www.reddit.com/r/technology/comments/1yh0lot/supreme_court_rules_man_can_sue_website_for/",
+     "source_platform": "reddit",
+     "source_title": "Supreme Court rules man can sue website for disclosing video-watching history"
     },
     {
      "topic_key": "0b4b8584061f",
@@ -1042,7 +1162,10 @@
       "reddit",
       "rss"
      ],
-     "id": 525
+     "id": 525,
+     "source_url": "https://www.reddit.com/r/technology/comments/1yh0lot/supreme_court_rules_man_can_sue_website_for/",
+     "source_platform": "reddit",
+     "source_title": "Supreme Court rules man can sue website for disclosing video-watching history"
     },
     {
      "topic_key": "0b4b8584061f",
@@ -1063,7 +1186,10 @@
       "reddit",
       "rss"
      ],
-     "id": 526
+     "id": 526,
+     "source_url": "https://www.reddit.com/r/technology/comments/1yh0lot/supreme_court_rules_man_can_sue_website_for/",
+     "source_platform": "reddit",
+     "source_title": "Supreme Court rules man can sue website for disclosing video-watching history"
     },
     {
      "topic_key": "0b4b8584061f",
@@ -1084,7 +1210,10 @@
       "reddit",
       "rss"
      ],
-     "id": 527
+     "id": 527,
+     "source_url": "https://www.reddit.com/r/technology/comments/1yh0lot/supreme_court_rules_man_can_sue_website_for/",
+     "source_platform": "reddit",
+     "source_title": "Supreme Court rules man can sue website for disclosing video-watching history"
     }
    ]
   },
@@ -1151,7 +1280,11 @@
      "id": 482,
      "sources": [
       "github"
-     ]
+     ],
+     "source": "engine",
+     "source_url": "https://github.com/morluto/rea",
+     "source_platform": "github",
+     "source_title": "morluto/rea: Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native…"
     },
     {
      "topic_key": "f3b2dc949e18",
@@ -1169,7 +1302,11 @@
      "id": 483,
      "sources": [
       "github"
-     ]
+     ],
+     "source": "engine",
+     "source_url": "https://github.com/morluto/rea",
+     "source_platform": "github",
+     "source_title": "morluto/rea: Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native…"
     },
     {
      "topic_key": "f3b2dc949e18",
@@ -1187,7 +1324,11 @@
      "id": 484,
      "sources": [
       "github"
-     ]
+     ],
+     "source": "engine",
+     "source_url": "https://github.com/morluto/rea",
+     "source_platform": "github",
+     "source_title": "morluto/rea: Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native…"
     },
     {
      "topic_key": "f3b2dc949e18",
@@ -1206,7 +1347,10 @@
      "sources": [
       "github"
      ],
-     "id": 528
+     "id": 528,
+     "source_url": "https://github.com/morluto/rea",
+     "source_platform": "github",
+     "source_title": "morluto/rea: Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native…"
     },
     {
      "topic_key": "f3b2dc949e18",
@@ -1225,7 +1369,10 @@
      "sources": [
       "github"
      ],
-     "id": 529
+     "id": 529,
+     "source_url": "https://github.com/morluto/rea",
+     "source_platform": "github",
+     "source_title": "morluto/rea: Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native…"
     },
     {
      "topic_key": "f3b2dc949e18",
@@ -1244,7 +1391,10 @@
      "sources": [
       "github"
      ],
-     "id": 530
+     "id": 530,
+     "source_url": "https://github.com/morluto/rea",
+     "source_platform": "github",
+     "source_title": "morluto/rea: Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native…"
     },
     {
      "topic_key": "f3b2dc949e18",
@@ -1263,7 +1413,10 @@
      "sources": [
       "github"
      ],
-     "id": 531
+     "id": 531,
+     "source_url": "https://github.com/morluto/rea",
+     "source_platform": "github",
+     "source_title": "morluto/rea: Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native…"
     },
     {
      "topic_key": "f3b2dc949e18",
@@ -1282,7 +1435,10 @@
      "sources": [
       "github"
      ],
-     "id": 532
+     "id": 532,
+     "source_url": "https://github.com/morluto/rea",
+     "source_platform": "github",
+     "source_title": "morluto/rea: Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native…"
     },
     {
      "topic_key": "f3b2dc949e18",
@@ -1301,7 +1457,10 @@
      "sources": [
       "github"
      ],
-     "id": 533
+     "id": 533,
+     "source_url": "https://github.com/morluto/rea",
+     "source_platform": "github",
+     "source_title": "morluto/rea: Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native…"
     },
     {
      "topic_key": "f3b2dc949e18",
@@ -1320,7 +1479,10 @@
      "sources": [
       "github"
      ],
-     "id": 534
+     "id": 534,
+     "source_url": "https://github.com/morluto/rea",
+     "source_platform": "github",
+     "source_title": "morluto/rea: Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native…"
     },
     {
      "topic_key": "f3b2dc949e18",
@@ -1339,7 +1501,10 @@
      "sources": [
       "github"
      ],
-     "id": 535
+     "id": 535,
+     "source_url": "https://github.com/morluto/rea",
+     "source_platform": "github",
+     "source_title": "morluto/rea: Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native…"
     },
     {
      "topic_key": "f3b2dc949e18",
@@ -1358,7 +1523,10 @@
      "sources": [
       "github"
      ],
-     "id": 536
+     "id": 536,
+     "source_url": "https://github.com/morluto/rea",
+     "source_platform": "github",
+     "source_title": "morluto/rea: Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native…"
     },
     {
      "topic_key": "f3b2dc949e18",
@@ -1377,7 +1545,10 @@
      "sources": [
       "github"
      ],
-     "id": 537
+     "id": 537,
+     "source_url": "https://github.com/morluto/rea",
+     "source_platform": "github",
+     "source_title": "morluto/rea: Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native…"
     },
     {
      "topic_key": "f3b2dc949e18",
@@ -1396,7 +1567,10 @@
      "sources": [
       "github"
      ],
-     "id": 538
+     "id": 538,
+     "source_url": "https://github.com/morluto/rea",
+     "source_platform": "github",
+     "source_title": "morluto/rea: Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native…"
     }
    ]
   },
@@ -1461,7 +1635,11 @@
      "sources": [
       "google_news",
       "google_trends"
-     ]
+     ],
+     "source": "engine",
+     "source_url": "https://trends.google.com/trends/explore?geo=US&q=notre%20dame%20women%27s%20basketball%20coach",
+     "source_platform": "google_trends",
+     "source_title": "notre dame women's basketball coach"
     },
     {
      "topic_key": "3888e20f598f",
@@ -1480,7 +1658,11 @@
      "sources": [
       "google_news",
       "google_trends"
-     ]
+     ],
+     "source": "engine",
+     "source_url": "https://trends.google.com/trends/explore?geo=US&q=notre%20dame%20women%27s%20basketball%20coach",
+     "source_platform": "google_trends",
+     "source_title": "notre dame women's basketball coach"
     },
     {
      "topic_key": "3888e20f598f",
@@ -1499,7 +1681,11 @@
      "sources": [
       "google_news",
       "google_trends"
-     ]
+     ],
+     "source": "engine",
+     "source_url": "https://trends.google.com/trends/explore?geo=US&q=notre%20dame%20women%27s%20basketball%20coach",
+     "source_platform": "google_trends",
+     "source_title": "notre dame women's basketball coach"
     },
     {
      "topic_key": "3888e20f598f",
@@ -1519,7 +1705,10 @@
       "google_news",
       "google_trends"
      ],
-     "id": 539
+     "id": 539,
+     "source_url": "https://trends.google.com/trends/explore?geo=US&q=notre%20dame%20women%27s%20basketball%20coach",
+     "source_platform": "google_trends",
+     "source_title": "notre dame women's basketball coach"
     },
     {
      "topic_key": "3888e20f598f",
@@ -1539,7 +1728,10 @@
       "google_news",
       "google_trends"
      ],
-     "id": 540
+     "id": 540,
+     "source_url": "https://trends.google.com/trends/explore?geo=US&q=notre%20dame%20women%27s%20basketball%20coach",
+     "source_platform": "google_trends",
+     "source_title": "notre dame women's basketball coach"
     },
     {
      "topic_key": "3888e20f598f",
@@ -1559,7 +1751,10 @@
       "google_news",
       "google_trends"
      ],
-     "id": 541
+     "id": 541,
+     "source_url": "https://trends.google.com/trends/explore?geo=US&q=notre%20dame%20women%27s%20basketball%20coach",
+     "source_platform": "google_trends",
+     "source_title": "notre dame women's basketball coach"
     },
     {
      "topic_key": "3888e20f598f",
@@ -1579,7 +1774,10 @@
       "google_news",
       "google_trends"
      ],
-     "id": 542
+     "id": 542,
+     "source_url": "https://trends.google.com/trends/explore?geo=US&q=notre%20dame%20women%27s%20basketball%20coach",
+     "source_platform": "google_trends",
+     "source_title": "notre dame women's basketball coach"
     },
     {
      "topic_key": "3888e20f598f",
@@ -1599,7 +1797,10 @@
       "google_news",
       "google_trends"
      ],
-     "id": 543
+     "id": 543,
+     "source_url": "https://trends.google.com/trends/explore?geo=US&q=notre%20dame%20women%27s%20basketball%20coach",
+     "source_platform": "google_trends",
+     "source_title": "notre dame women's basketball coach"
     },
     {
      "topic_key": "3888e20f598f",
@@ -1619,7 +1820,10 @@
       "google_news",
       "google_trends"
      ],
-     "id": 544
+     "id": 544,
+     "source_url": "https://trends.google.com/trends/explore?geo=US&q=notre%20dame%20women%27s%20basketball%20coach",
+     "source_platform": "google_trends",
+     "source_title": "notre dame women's basketball coach"
     },
     {
      "topic_key": "3888e20f598f",
@@ -1639,7 +1843,10 @@
       "google_news",
       "google_trends"
      ],
-     "id": 545
+     "id": 545,
+     "source_url": "https://trends.google.com/trends/explore?geo=US&q=notre%20dame%20women%27s%20basketball%20coach",
+     "source_platform": "google_trends",
+     "source_title": "notre dame women's basketball coach"
     },
     {
      "topic_key": "3888e20f598f",
@@ -1659,7 +1866,10 @@
       "google_news",
       "google_trends"
      ],
-     "id": 546
+     "id": 546,
+     "source_url": "https://trends.google.com/trends/explore?geo=US&q=notre%20dame%20women%27s%20basketball%20coach",
+     "source_platform": "google_trends",
+     "source_title": "notre dame women's basketball coach"
     },
     {
      "topic_key": "3888e20f598f",
@@ -1679,7 +1889,10 @@
       "google_news",
       "google_trends"
      ],
-     "id": 547
+     "id": 547,
+     "source_url": "https://trends.google.com/trends/explore?geo=US&q=notre%20dame%20women%27s%20basketball%20coach",
+     "source_platform": "google_trends",
+     "source_title": "notre dame women's basketball coach"
     },
     {
      "topic_key": "3888e20f598f",
@@ -1699,7 +1912,10 @@
       "google_news",
       "google_trends"
      ],
-     "id": 548
+     "id": 548,
+     "source_url": "https://trends.google.com/trends/explore?geo=US&q=notre%20dame%20women%27s%20basketball%20coach",
+     "source_platform": "google_trends",
+     "source_title": "notre dame women's basketball coach"
     }
    ]
   },
@@ -1766,7 +1982,11 @@
      "id": 488,
      "sources": [
       "github"
-     ]
+     ],
+     "source": "engine",
+     "source_url": "https://github.com/NousResearch/hermes-agent",
+     "source_platform": "github",
+     "source_title": "NousResearch/hermes-agent: The agent that grows with you ai ai-agent ai-agents anthropic chatgpt claude…"
     },
     {
      "topic_key": "00cc1f0538a1",
@@ -1784,7 +2004,11 @@
      "id": 489,
      "sources": [
       "github"
-     ]
+     ],
+     "source": "engine",
+     "source_url": "https://github.com/NousResearch/hermes-agent",
+     "source_platform": "github",
+     "source_title": "NousResearch/hermes-agent: The agent that grows with you ai ai-agent ai-agents anthropic chatgpt claude…"
     },
     {
      "topic_key": "00cc1f0538a1",
@@ -1802,7 +2026,11 @@
      "id": 490,
      "sources": [
       "github"
-     ]
+     ],
+     "source": "engine",
+     "source_url": "https://github.com/NousResearch/hermes-agent",
+     "source_platform": "github",
+     "source_title": "NousResearch/hermes-agent: The agent that grows with you ai ai-agent ai-agents anthropic chatgpt claude…"
     },
     {
      "topic_key": "00cc1f0538a1",
@@ -1821,7 +2049,10 @@
      "sources": [
       "github"
      ],
-     "id": 549
+     "id": 549,
+     "source_url": "https://github.com/NousResearch/hermes-agent",
+     "source_platform": "github",
+     "source_title": "NousResearch/hermes-agent: The agent that grows with you ai ai-agent ai-agents anthropic chatgpt claude…"
     },
     {
      "topic_key": "00cc1f0538a1",
@@ -1840,7 +2071,10 @@
      "sources": [
       "github"
      ],
-     "id": 550
+     "id": 550,
+     "source_url": "https://github.com/NousResearch/hermes-agent",
+     "source_platform": "github",
+     "source_title": "NousResearch/hermes-agent: The agent that grows with you ai ai-agent ai-agents anthropic chatgpt claude…"
     },
     {
      "topic_key": "00cc1f0538a1",
@@ -1859,7 +2093,10 @@
      "sources": [
       "github"
      ],
-     "id": 551
+     "id": 551,
+     "source_url": "https://github.com/NousResearch/hermes-agent",
+     "source_platform": "github",
+     "source_title": "NousResearch/hermes-agent: The agent that grows with you ai ai-agent ai-agents anthropic chatgpt claude…"
     },
     {
      "topic_key": "00cc1f0538a1",
@@ -1878,7 +2115,10 @@
      "sources": [
       "github"
      ],
-     "id": 552
+     "id": 552,
+     "source_url": "https://github.com/NousResearch/hermes-agent",
+     "source_platform": "github",
+     "source_title": "NousResearch/hermes-agent: The agent that grows with you ai ai-agent ai-agents anthropic chatgpt claude…"
     },
     {
      "topic_key": "00cc1f0538a1",
@@ -1897,7 +2137,10 @@
      "sources": [
       "github"
      ],
-     "id": 553
+     "id": 553,
+     "source_url": "https://github.com/NousResearch/hermes-agent",
+     "source_platform": "github",
+     "source_title": "NousResearch/hermes-agent: The agent that grows with you ai ai-agent ai-agents anthropic chatgpt claude…"
     },
     {
      "topic_key": "00cc1f0538a1",
@@ -1916,7 +2159,10 @@
      "sources": [
       "github"
      ],
-     "id": 554
+     "id": 554,
+     "source_url": "https://github.com/NousResearch/hermes-agent",
+     "source_platform": "github",
+     "source_title": "NousResearch/hermes-agent: The agent that grows with you ai ai-agent ai-agents anthropic chatgpt claude…"
     },
     {
      "topic_key": "00cc1f0538a1",
@@ -1935,7 +2181,10 @@
      "sources": [
       "github"
      ],
-     "id": 555
+     "id": 555,
+     "source_url": "https://github.com/NousResearch/hermes-agent",
+     "source_platform": "github",
+     "source_title": "NousResearch/hermes-agent: The agent that grows with you ai ai-agent ai-agents anthropic chatgpt claude…"
     },
     {
      "topic_key": "00cc1f0538a1",
@@ -1954,7 +2203,10 @@
      "sources": [
       "github"
      ],
-     "id": 556
+     "id": 556,
+     "source_url": "https://github.com/NousResearch/hermes-agent",
+     "source_platform": "github",
+     "source_title": "NousResearch/hermes-agent: The agent that grows with you ai ai-agent ai-agents anthropic chatgpt claude…"
     },
     {
      "topic_key": "00cc1f0538a1",
@@ -1973,7 +2225,10 @@
      "sources": [
       "github"
      ],
-     "id": 557
+     "id": 557,
+     "source_url": "https://github.com/NousResearch/hermes-agent",
+     "source_platform": "github",
+     "source_title": "NousResearch/hermes-agent: The agent that grows with you ai ai-agent ai-agents anthropic chatgpt claude…"
     },
     {
      "topic_key": "00cc1f0538a1",
@@ -1992,7 +2247,10 @@
      "sources": [
       "github"
      ],
-     "id": 558
+     "id": 558,
+     "source_url": "https://github.com/NousResearch/hermes-agent",
+     "source_platform": "github",
+     "source_title": "NousResearch/hermes-agent: The agent that grows with you ai ai-agent ai-agents anthropic chatgpt claude…"
     },
     {
      "topic_key": "00cc1f0538a1",
@@ -2011,7 +2269,10 @@
      "sources": [
       "github"
      ],
-     "id": 559
+     "id": 559,
+     "source_url": "https://github.com/NousResearch/hermes-agent",
+     "source_platform": "github",
+     "source_title": "NousResearch/hermes-agent: The agent that grows with you ai ai-agent ai-agents anthropic chatgpt claude…"
     }
    ]
   },
@@ -2070,7 +2331,11 @@
      "id": 491,
      "sources": [
       "reddit"
-     ]
+     ],
+     "source": "engine",
+     "source_url": "https://www.reddit.com/r/LocalLLaMA/comments/1yh2eqf/mit_model_compression_training_architecture/",
+     "source_platform": "reddit",
+     "source_title": "MIT model compression training architecture transfers capabilities to smaller, more-efficient models - huge…"
     },
     {
      "topic_key": "c64bcd40e332",
@@ -2088,7 +2353,11 @@
      "id": 492,
      "sources": [
       "reddit"
-     ]
+     ],
+     "source": "engine",
+     "source_url": "https://www.reddit.com/r/LocalLLaMA/comments/1yh2eqf/mit_model_compression_training_architecture/",
+     "source_platform": "reddit",
+     "source_title": "MIT model compression training architecture transfers capabilities to smaller, more-efficient models - huge…"
     },
     {
      "topic_key": "c64bcd40e332",
@@ -2106,7 +2375,11 @@
      "id": 493,
      "sources": [
       "reddit"
-     ]
+     ],
+     "source": "engine",
+     "source_url": "https://www.reddit.com/r/LocalLLaMA/comments/1yh2eqf/mit_model_compression_training_architecture/",
+     "source_platform": "reddit",
+     "source_title": "MIT model compression training architecture transfers capabilities to smaller, more-efficient models - huge…"
     },
     {
      "topic_key": "c64bcd40e332",
@@ -2125,7 +2398,10 @@
      "sources": [
       "reddit"
      ],
-     "id": 560
+     "id": 560,
+     "source_url": "https://www.reddit.com/r/LocalLLaMA/comments/1yh2eqf/mit_model_compression_training_architecture/",
+     "source_platform": "reddit",
+     "source_title": "MIT model compression training architecture transfers capabilities to smaller, more-efficient models - huge…"
     },
     {
      "topic_key": "c64bcd40e332",
@@ -2144,7 +2420,10 @@
      "sources": [
       "reddit"
      ],
-     "id": 561
+     "id": 561,
+     "source_url": "https://www.reddit.com/r/LocalLLaMA/comments/1yh2eqf/mit_model_compression_training_architecture/",
+     "source_platform": "reddit",
+     "source_title": "MIT model compression training architecture transfers capabilities to smaller, more-efficient models - huge…"
     },
     {
      "topic_key": "c64bcd40e332",
@@ -2163,7 +2442,10 @@
      "sources": [
       "reddit"
      ],
-     "id": 562
+     "id": 562,
+     "source_url": "https://www.reddit.com/r/LocalLLaMA/comments/1yh2eqf/mit_model_compression_training_architecture/",
+     "source_platform": "reddit",
+     "source_title": "MIT model compression training architecture transfers capabilities to smaller, more-efficient models - huge…"
     },
     {
      "topic_key": "c64bcd40e332",
@@ -2182,7 +2464,10 @@
      "sources": [
       "reddit"
      ],
-     "id": 563
+     "id": 563,
+     "source_url": "https://www.reddit.com/r/LocalLLaMA/comments/1yh2eqf/mit_model_compression_training_architecture/",
+     "source_platform": "reddit",
+     "source_title": "MIT model compression training architecture transfers capabilities to smaller, more-efficient models - huge…"
     },
     {
      "topic_key": "c64bcd40e332",
@@ -2201,7 +2486,10 @@
      "sources": [
       "reddit"
      ],
-     "id": 564
+     "id": 564,
+     "source_url": "https://www.reddit.com/r/LocalLLaMA/comments/1yh2eqf/mit_model_compression_training_architecture/",
+     "source_platform": "reddit",
+     "source_title": "MIT model compression training architecture transfers capabilities to smaller, more-efficient models - huge…"
     },
     {
      "topic_key": "c64bcd40e332",
@@ -2220,7 +2508,10 @@
      "sources": [
       "reddit"
      ],
-     "id": 565
+     "id": 565,
+     "source_url": "https://www.reddit.com/r/LocalLLaMA/comments/1yh2eqf/mit_model_compression_training_architecture/",
+     "source_platform": "reddit",
+     "source_title": "MIT model compression training architecture transfers capabilities to smaller, more-efficient models - huge…"
     },
     {
      "topic_key": "c64bcd40e332",
@@ -2239,7 +2530,10 @@
      "sources": [
       "reddit"
      ],
-     "id": 566
+     "id": 566,
+     "source_url": "https://www.reddit.com/r/LocalLLaMA/comments/1yh2eqf/mit_model_compression_training_architecture/",
+     "source_platform": "reddit",
+     "source_title": "MIT model compression training architecture transfers capabilities to smaller, more-efficient models - huge…"
     },
     {
      "topic_key": "c64bcd40e332",
@@ -2258,7 +2552,10 @@
      "sources": [
       "reddit"
      ],
-     "id": 567
+     "id": 567,
+     "source_url": "https://www.reddit.com/r/LocalLLaMA/comments/1yh2eqf/mit_model_compression_training_architecture/",
+     "source_platform": "reddit",
+     "source_title": "MIT model compression training architecture transfers capabilities to smaller, more-efficient models - huge…"
     },
     {
      "topic_key": "c64bcd40e332",
@@ -2277,7 +2574,10 @@
      "sources": [
       "reddit"
      ],
-     "id": 568
+     "id": 568,
+     "source_url": "https://www.reddit.com/r/LocalLLaMA/comments/1yh2eqf/mit_model_compression_training_architecture/",
+     "source_platform": "reddit",
+     "source_title": "MIT model compression training architecture transfers capabilities to smaller, more-efficient models - huge…"
     },
     {
      "topic_key": "c64bcd40e332",
@@ -2296,7 +2596,10 @@
      "sources": [
       "reddit"
      ],
-     "id": 569
+     "id": 569,
+     "source_url": "https://www.reddit.com/r/LocalLLaMA/comments/1yh2eqf/mit_model_compression_training_architecture/",
+     "source_platform": "reddit",
+     "source_title": "MIT model compression training architecture transfers capabilities to smaller, more-efficient models - huge…"
     },
     {
      "topic_key": "c64bcd40e332",
@@ -2315,7 +2618,10 @@
      "sources": [
       "reddit"
      ],
-     "id": 570
+     "id": 570,
+     "source_url": "https://www.reddit.com/r/LocalLLaMA/comments/1yh2eqf/mit_model_compression_training_architecture/",
+     "source_platform": "reddit",
+     "source_title": "MIT model compression training architecture transfers capabilities to smaller, more-efficient models - huge…"
     }
    ]
   },
@@ -2377,7 +2683,11 @@
      "sources": [
       "hackernews",
       "reddit"
-     ]
+     ],
+     "source": "engine",
+     "source_url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844",
+     "source_platform": "hackernews",
+     "source_title": "HashiCorp has identified unauthorized access to HCP Terraform"
     },
     {
      "topic_key": "a24cff9d79df",
@@ -2396,7 +2706,11 @@
      "sources": [
       "hackernews",
       "reddit"
-     ]
+     ],
+     "source": "engine",
+     "source_url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844",
+     "source_platform": "hackernews",
+     "source_title": "HashiCorp has identified unauthorized access to HCP Terraform"
     },
     {
      "topic_key": "a24cff9d79df",
@@ -2415,7 +2729,11 @@
      "sources": [
       "hackernews",
       "reddit"
-     ]
+     ],
+     "source": "engine",
+     "source_url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844",
+     "source_platform": "hackernews",
+     "source_title": "HashiCorp has identified unauthorized access to HCP Terraform"
     },
     {
      "topic_key": "a24cff9d79df",
@@ -2435,7 +2753,10 @@
       "hackernews",
       "reddit"
      ],
-     "id": 571
+     "id": 571,
+     "source_url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844",
+     "source_platform": "hackernews",
+     "source_title": "HashiCorp has identified unauthorized access to HCP Terraform"
     },
     {
      "topic_key": "a24cff9d79df",
@@ -2455,7 +2776,10 @@
       "hackernews",
       "reddit"
      ],
-     "id": 572
+     "id": 572,
+     "source_url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844",
+     "source_platform": "hackernews",
+     "source_title": "HashiCorp has identified unauthorized access to HCP Terraform"
     },
     {
      "topic_key": "a24cff9d79df",
@@ -2475,7 +2799,10 @@
       "hackernews",
       "reddit"
      ],
-     "id": 573
+     "id": 573,
+     "source_url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844",
+     "source_platform": "hackernews",
+     "source_title": "HashiCorp has identified unauthorized access to HCP Terraform"
     },
     {
      "topic_key": "a24cff9d79df",
@@ -2495,7 +2822,10 @@
       "hackernews",
       "reddit"
      ],
-     "id": 574
+     "id": 574,
+     "source_url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844",
+     "source_platform": "hackernews",
+     "source_title": "HashiCorp has identified unauthorized access to HCP Terraform"
     },
     {
      "topic_key": "a24cff9d79df",
@@ -2515,7 +2845,10 @@
       "hackernews",
       "reddit"
      ],
-     "id": 575
+     "id": 575,
+     "source_url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844",
+     "source_platform": "hackernews",
+     "source_title": "HashiCorp has identified unauthorized access to HCP Terraform"
     },
     {
      "topic_key": "a24cff9d79df",
@@ -2535,7 +2868,10 @@
       "hackernews",
       "reddit"
      ],
-     "id": 576
+     "id": 576,
+     "source_url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844",
+     "source_platform": "hackernews",
+     "source_title": "HashiCorp has identified unauthorized access to HCP Terraform"
     },
     {
      "topic_key": "a24cff9d79df",
@@ -2555,7 +2891,10 @@
       "hackernews",
       "reddit"
      ],
-     "id": 577
+     "id": 577,
+     "source_url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844",
+     "source_platform": "hackernews",
+     "source_title": "HashiCorp has identified unauthorized access to HCP Terraform"
     },
     {
      "topic_key": "a24cff9d79df",
@@ -2575,7 +2914,10 @@
       "hackernews",
       "reddit"
      ],
-     "id": 578
+     "id": 578,
+     "source_url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844",
+     "source_platform": "hackernews",
+     "source_title": "HashiCorp has identified unauthorized access to HCP Terraform"
     },
     {
      "topic_key": "a24cff9d79df",
@@ -2595,7 +2937,10 @@
       "hackernews",
       "reddit"
      ],
-     "id": 579
+     "id": 579,
+     "source_url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844",
+     "source_platform": "hackernews",
+     "source_title": "HashiCorp has identified unauthorized access to HCP Terraform"
     },
     {
      "topic_key": "a24cff9d79df",
@@ -2615,7 +2960,10 @@
       "hackernews",
       "reddit"
      ],
-     "id": 580
+     "id": 580,
+     "source_url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844",
+     "source_platform": "hackernews",
+     "source_title": "HashiCorp has identified unauthorized access to HCP Terraform"
     },
     {
      "topic_key": "a24cff9d79df",
@@ -2635,7 +2983,10 @@
       "hackernews",
       "reddit"
      ],
-     "id": 581
+     "id": 581,
+     "source_url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844",
+     "source_platform": "hackernews",
+     "source_title": "HashiCorp has identified unauthorized access to HCP Terraform"
     }
    ]
   }
@@ -2658,7 +3009,11 @@
    "sources": [
     "rss",
     "telegram"
-   ]
+   ],
+   "source": "engine",
+   "source_url": "https://t.me/durov/581",
+   "source_platform": "telegram",
+   "source_title": "The \"RCE\" was an FFmpeg bug, fixed this summer in 8.1.2. Telegram iOS/Android moved to it months ago, so…"
   },
   {
    "topic_key": "590504835320",
@@ -2677,7 +3032,11 @@
    "sources": [
     "rss",
     "telegram"
-   ]
+   ],
+   "source": "engine",
+   "source_url": "https://t.me/durov/581",
+   "source_platform": "telegram",
+   "source_title": "The \"RCE\" was an FFmpeg bug, fixed this summer in 8.1.2. Telegram iOS/Android moved to it months ago, so…"
   },
   {
    "topic_key": "590504835320",
@@ -2696,7 +3055,11 @@
    "sources": [
     "rss",
     "telegram"
-   ]
+   ],
+   "source": "engine",
+   "source_url": "https://t.me/durov/581",
+   "source_platform": "telegram",
+   "source_title": "The \"RCE\" was an FFmpeg bug, fixed this summer in 8.1.2. Telegram iOS/Android moved to it months ago, so…"
   },
   {
    "topic_key": "7e7e1f5ca307",
@@ -2715,7 +3078,11 @@
    "sources": [
     "hackernews",
     "reddit"
-   ]
+   ],
+   "source": "engine",
+   "source_url": "https://www.reddit.com/r/technology/comments/1yh08ye/anthropic_ceo_dario_amodei_admitted_he_personally/",
+   "source_platform": "reddit",
+   "source_title": "Anthropic CEO Dario Amodei admitted he personally approved torrenting the pirate book library LibGen, music…"
   },
   {
    "topic_key": "7e7e1f5ca307",
@@ -2734,7 +3101,11 @@
    "sources": [
     "hackernews",
     "reddit"
-   ]
+   ],
+   "source": "engine",
+   "source_url": "https://www.reddit.com/r/technology/comments/1yh08ye/anthropic_ceo_dario_amodei_admitted_he_personally/",
+   "source_platform": "reddit",
+   "source_title": "Anthropic CEO Dario Amodei admitted he personally approved torrenting the pirate book library LibGen, music…"
   },
   {
    "topic_key": "7e7e1f5ca307",
@@ -2753,7 +3124,11 @@
    "sources": [
     "hackernews",
     "reddit"
-   ]
+   ],
+   "source": "engine",
+   "source_url": "https://www.reddit.com/r/technology/comments/1yh08ye/anthropic_ceo_dario_amodei_admitted_he_personally/",
+   "source_platform": "reddit",
+   "source_title": "Anthropic CEO Dario Amodei admitted he personally approved torrenting the pirate book library LibGen, music…"
   },
   {
    "topic_key": "0b4b8584061f",
@@ -2773,7 +3148,11 @@
     "google_trends",
     "reddit",
     "rss"
-   ]
+   ],
+   "source": "engine",
+   "source_url": "https://www.reddit.com/r/technology/comments/1yh0lot/supreme_court_rules_man_can_sue_website_for/",
+   "source_platform": "reddit",
+   "source_title": "Supreme Court rules man can sue website for disclosing video-watching history"
   },
   {
    "topic_key": "0b4b8584061f",
@@ -2793,7 +3172,11 @@
     "google_trends",
     "reddit",
     "rss"
-   ]
+   ],
+   "source": "engine",
+   "source_url": "https://www.reddit.com/r/technology/comments/1yh0lot/supreme_court_rules_man_can_sue_website_for/",
+   "source_platform": "reddit",
+   "source_title": "Supreme Court rules man can sue website for disclosing video-watching history"
   },
   {
    "topic_key": "0b4b8584061f",
@@ -2813,7 +3196,11 @@
     "google_trends",
     "reddit",
     "rss"
-   ]
+   ],
+   "source": "engine",
+   "source_url": "https://www.reddit.com/r/technology/comments/1yh0lot/supreme_court_rules_man_can_sue_website_for/",
+   "source_platform": "reddit",
+   "source_title": "Supreme Court rules man can sue website for disclosing video-watching history"
   },
   {
    "topic_key": "f3b2dc949e18",
@@ -2831,7 +3218,11 @@
    "id": 482,
    "sources": [
     "github"
-   ]
+   ],
+   "source": "engine",
+   "source_url": "https://github.com/morluto/rea",
+   "source_platform": "github",
+   "source_title": "morluto/rea: Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native…"
   },
   {
    "topic_key": "f3b2dc949e18",
@@ -2849,7 +3240,11 @@
    "id": 483,
    "sources": [
     "github"
-   ]
+   ],
+   "source": "engine",
+   "source_url": "https://github.com/morluto/rea",
+   "source_platform": "github",
+   "source_title": "morluto/rea: Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native…"
   },
   {
    "topic_key": "f3b2dc949e18",
@@ -2867,7 +3262,11 @@
    "id": 484,
    "sources": [
     "github"
-   ]
+   ],
+   "source": "engine",
+   "source_url": "https://github.com/morluto/rea",
+   "source_platform": "github",
+   "source_title": "morluto/rea: Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native…"
   },
   {
    "topic_key": "3888e20f598f",
@@ -2886,7 +3285,11 @@
    "sources": [
     "google_news",
     "google_trends"
-   ]
+   ],
+   "source": "engine",
+   "source_url": "https://trends.google.com/trends/explore?geo=US&q=notre%20dame%20women%27s%20basketball%20coach",
+   "source_platform": "google_trends",
+   "source_title": "notre dame women's basketball coach"
   },
   {
    "topic_key": "3888e20f598f",
@@ -2905,7 +3308,11 @@
    "sources": [
     "google_news",
     "google_trends"
-   ]
+   ],
+   "source": "engine",
+   "source_url": "https://trends.google.com/trends/explore?geo=US&q=notre%20dame%20women%27s%20basketball%20coach",
+   "source_platform": "google_trends",
+   "source_title": "notre dame women's basketball coach"
   },
   {
    "topic_key": "3888e20f598f",
@@ -2924,7 +3331,11 @@
    "sources": [
     "google_news",
     "google_trends"
-   ]
+   ],
+   "source": "engine",
+   "source_url": "https://trends.google.com/trends/explore?geo=US&q=notre%20dame%20women%27s%20basketball%20coach",
+   "source_platform": "google_trends",
+   "source_title": "notre dame women's basketball coach"
   },
   {
    "topic_key": "00cc1f0538a1",
@@ -2942,7 +3353,11 @@
    "id": 488,
    "sources": [
     "github"
-   ]
+   ],
+   "source": "engine",
+   "source_url": "https://github.com/NousResearch/hermes-agent",
+   "source_platform": "github",
+   "source_title": "NousResearch/hermes-agent: The agent that grows with you ai ai-agent ai-agents anthropic chatgpt claude…"
   },
   {
    "topic_key": "00cc1f0538a1",
@@ -2960,7 +3375,11 @@
    "id": 489,
    "sources": [
     "github"
-   ]
+   ],
+   "source": "engine",
+   "source_url": "https://github.com/NousResearch/hermes-agent",
+   "source_platform": "github",
+   "source_title": "NousResearch/hermes-agent: The agent that grows with you ai ai-agent ai-agents anthropic chatgpt claude…"
   },
   {
    "topic_key": "00cc1f0538a1",
@@ -2978,7 +3397,11 @@
    "id": 490,
    "sources": [
     "github"
-   ]
+   ],
+   "source": "engine",
+   "source_url": "https://github.com/NousResearch/hermes-agent",
+   "source_platform": "github",
+   "source_title": "NousResearch/hermes-agent: The agent that grows with you ai ai-agent ai-agents anthropic chatgpt claude…"
   },
   {
    "topic_key": "c64bcd40e332",
@@ -2996,7 +3419,11 @@
    "id": 491,
    "sources": [
     "reddit"
-   ]
+   ],
+   "source": "engine",
+   "source_url": "https://www.reddit.com/r/LocalLLaMA/comments/1yh2eqf/mit_model_compression_training_architecture/",
+   "source_platform": "reddit",
+   "source_title": "MIT model compression training architecture transfers capabilities to smaller, more-efficient models - huge…"
   },
   {
    "topic_key": "c64bcd40e332",
@@ -3014,7 +3441,11 @@
    "id": 492,
    "sources": [
     "reddit"
-   ]
+   ],
+   "source": "engine",
+   "source_url": "https://www.reddit.com/r/LocalLLaMA/comments/1yh2eqf/mit_model_compression_training_architecture/",
+   "source_platform": "reddit",
+   "source_title": "MIT model compression training architecture transfers capabilities to smaller, more-efficient models - huge…"
   },
   {
    "topic_key": "c64bcd40e332",
@@ -3032,7 +3463,11 @@
    "id": 493,
    "sources": [
     "reddit"
-   ]
+   ],
+   "source": "engine",
+   "source_url": "https://www.reddit.com/r/LocalLLaMA/comments/1yh2eqf/mit_model_compression_training_architecture/",
+   "source_platform": "reddit",
+   "source_title": "MIT model compression training architecture transfers capabilities to smaller, more-efficient models - huge…"
   },
   {
    "topic_key": "a24cff9d79df",
@@ -3051,7 +3486,11 @@
    "sources": [
     "hackernews",
     "reddit"
-   ]
+   ],
+   "source": "engine",
+   "source_url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844",
+   "source_platform": "hackernews",
+   "source_title": "HashiCorp has identified unauthorized access to HCP Terraform"
   },
   {
    "topic_key": "a24cff9d79df",
@@ -3070,7 +3509,11 @@
    "sources": [
     "hackernews",
     "reddit"
-   ]
+   ],
+   "source": "engine",
+   "source_url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844",
+   "source_platform": "hackernews",
+   "source_title": "HashiCorp has identified unauthorized access to HCP Terraform"
   },
   {
    "topic_key": "a24cff9d79df",
@@ -3089,7 +3532,11 @@
    "sources": [
     "hackernews",
     "reddit"
-   ]
+   ],
+   "source": "engine",
+   "source_url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844",
+   "source_platform": "hackernews",
+   "source_title": "HashiCorp has identified unauthorized access to HCP Terraform"
   },
   {
    "topic_key": "590504835320",
@@ -3109,7 +3556,10 @@
     "rss",
     "telegram"
    ],
-   "id": 497
+   "id": 497,
+   "source_url": "https://t.me/durov/581",
+   "source_platform": "telegram",
+   "source_title": "The \"RCE\" was an FFmpeg bug, fixed this summer in 8.1.2. Telegram iOS/Android moved to it months ago, so…"
   },
   {
    "topic_key": "590504835320",
@@ -3129,7 +3579,10 @@
     "rss",
     "telegram"
    ],
-   "id": 498
+   "id": 498,
+   "source_url": "https://t.me/durov/581",
+   "source_platform": "telegram",
+   "source_title": "The \"RCE\" was an FFmpeg bug, fixed this summer in 8.1.2. Telegram iOS/Android moved to it months ago, so…"
   },
   {
    "topic_key": "590504835320",
@@ -3149,7 +3602,10 @@
     "rss",
     "telegram"
    ],
-   "id": 499
+   "id": 499,
+   "source_url": "https://t.me/durov/581",
+   "source_platform": "telegram",
+   "source_title": "The \"RCE\" was an FFmpeg bug, fixed this summer in 8.1.2. Telegram iOS/Android moved to it months ago, so…"
   },
   {
    "topic_key": "590504835320",
@@ -3169,7 +3625,10 @@
     "rss",
     "telegram"
    ],
-   "id": 500
+   "id": 500,
+   "source_url": "https://t.me/durov/581",
+   "source_platform": "telegram",
+   "source_title": "The \"RCE\" was an FFmpeg bug, fixed this summer in 8.1.2. Telegram iOS/Android moved to it months ago, so…"
   },
   {
    "topic_key": "590504835320",
@@ -3189,7 +3648,10 @@
     "rss",
     "telegram"
    ],
-   "id": 501
+   "id": 501,
+   "source_url": "https://t.me/durov/581",
+   "source_platform": "telegram",
+   "source_title": "The \"RCE\" was an FFmpeg bug, fixed this summer in 8.1.2. Telegram iOS/Android moved to it months ago, so…"
   },
   {
    "topic_key": "590504835320",
@@ -3209,7 +3671,10 @@
     "rss",
     "telegram"
    ],
-   "id": 502
+   "id": 502,
+   "source_url": "https://t.me/durov/581",
+   "source_platform": "telegram",
+   "source_title": "The \"RCE\" was an FFmpeg bug, fixed this summer in 8.1.2. Telegram iOS/Android moved to it months ago, so…"
   },
   {
    "topic_key": "590504835320",
@@ -3229,7 +3694,10 @@
     "rss",
     "telegram"
    ],
-   "id": 503
+   "id": 503,
+   "source_url": "https://t.me/durov/581",
+   "source_platform": "telegram",
+   "source_title": "The \"RCE\" was an FFmpeg bug, fixed this summer in 8.1.2. Telegram iOS/Android moved to it months ago, so…"
   },
   {
    "topic_key": "590504835320",
@@ -3249,7 +3717,10 @@
     "rss",
     "telegram"
    ],
-   "id": 504
+   "id": 504,
+   "source_url": "https://t.me/durov/581",
+   "source_platform": "telegram",
+   "source_title": "The \"RCE\" was an FFmpeg bug, fixed this summer in 8.1.2. Telegram iOS/Android moved to it months ago, so…"
   },
   {
    "topic_key": "590504835320",
@@ -3269,7 +3740,10 @@
     "rss",
     "telegram"
    ],
-   "id": 505
+   "id": 505,
+   "source_url": "https://t.me/durov/581",
+   "source_platform": "telegram",
+   "source_title": "The \"RCE\" was an FFmpeg bug, fixed this summer in 8.1.2. Telegram iOS/Android moved to it months ago, so…"
   },
   {
    "topic_key": "590504835320",
@@ -3289,7 +3763,10 @@
     "rss",
     "telegram"
    ],
-   "id": 506
+   "id": 506,
+   "source_url": "https://t.me/durov/581",
+   "source_platform": "telegram",
+   "source_title": "The \"RCE\" was an FFmpeg bug, fixed this summer in 8.1.2. Telegram iOS/Android moved to it months ago, so…"
   },
   {
    "topic_key": "590504835320",
@@ -3309,7 +3786,10 @@
     "rss",
     "telegram"
    ],
-   "id": 507
+   "id": 507,
+   "source_url": "https://t.me/durov/581",
+   "source_platform": "telegram",
+   "source_title": "The \"RCE\" was an FFmpeg bug, fixed this summer in 8.1.2. Telegram iOS/Android moved to it months ago, so…"
   },
   {
    "topic_key": "7e7e1f5ca307",
@@ -3329,7 +3809,10 @@
     "hackernews",
     "reddit"
    ],
-   "id": 508
+   "id": 508,
+   "source_url": "https://www.reddit.com/r/technology/comments/1yh08ye/anthropic_ceo_dario_amodei_admitted_he_personally/",
+   "source_platform": "reddit",
+   "source_title": "Anthropic CEO Dario Amodei admitted he personally approved torrenting the pirate book library LibGen, music…"
   },
   {
    "topic_key": "7e7e1f5ca307",
@@ -3349,7 +3832,10 @@
     "hackernews",
     "reddit"
    ],
-   "id": 509
+   "id": 509,
+   "source_url": "https://www.reddit.com/r/technology/comments/1yh08ye/anthropic_ceo_dario_amodei_admitted_he_personally/",
+   "source_platform": "reddit",
+   "source_title": "Anthropic CEO Dario Amodei admitted he personally approved torrenting the pirate book library LibGen, music…"
   },
   {
    "topic_key": "7e7e1f5ca307",
@@ -3369,7 +3855,10 @@
     "hackernews",
     "reddit"
    ],
-   "id": 510
+   "id": 510,
+   "source_url": "https://www.reddit.com/r/technology/comments/1yh08ye/anthropic_ceo_dario_amodei_admitted_he_personally/",
+   "source_platform": "reddit",
+   "source_title": "Anthropic CEO Dario Amodei admitted he personally approved torrenting the pirate book library LibGen, music…"
   },
   {
    "topic_key": "7e7e1f5ca307",
@@ -3389,7 +3878,10 @@
     "hackernews",
     "reddit"
    ],
-   "id": 511
+   "id": 511,
+   "source_url": "https://www.reddit.com/r/technology/comments/1yh08ye/anthropic_ceo_dario_amodei_admitted_he_personally/",
+   "source_platform": "reddit",
+   "source_title": "Anthropic CEO Dario Amodei admitted he personally approved torrenting the pirate book library LibGen, music…"
   },
   {
    "topic_key": "7e7e1f5ca307",
@@ -3409,7 +3901,10 @@
     "hackernews",
     "reddit"
    ],
-   "id": 512
+   "id": 512,
+   "source_url": "https://www.reddit.com/r/technology/comments/1yh08ye/anthropic_ceo_dario_amodei_admitted_he_personally/",
+   "source_platform": "reddit",
+   "source_title": "Anthropic CEO Dario Amodei admitted he personally approved torrenting the pirate book library LibGen, music…"
   },
   {
    "topic_key": "7e7e1f5ca307",
@@ -3429,7 +3924,10 @@
     "hackernews",
     "reddit"
    ],
-   "id": 513
+   "id": 513,
+   "source_url": "https://www.reddit.com/r/technology/comments/1yh08ye/anthropic_ceo_dario_amodei_admitted_he_personally/",
+   "source_platform": "reddit",
+   "source_title": "Anthropic CEO Dario Amodei admitted he personally approved torrenting the pirate book library LibGen, music…"
   },
   {
    "topic_key": "7e7e1f5ca307",
@@ -3449,7 +3947,10 @@
     "hackernews",
     "reddit"
    ],
-   "id": 514
+   "id": 514,
+   "source_url": "https://www.reddit.com/r/technology/comments/1yh08ye/anthropic_ceo_dario_amodei_admitted_he_personally/",
+   "source_platform": "reddit",
+   "source_title": "Anthropic CEO Dario Amodei admitted he personally approved torrenting the pirate book library LibGen, music…"
   },
   {
    "topic_key": "7e7e1f5ca307",
@@ -3469,7 +3970,10 @@
     "hackernews",
     "reddit"
    ],
-   "id": 515
+   "id": 515,
+   "source_url": "https://www.reddit.com/r/technology/comments/1yh08ye/anthropic_ceo_dario_amodei_admitted_he_personally/",
+   "source_platform": "reddit",
+   "source_title": "Anthropic CEO Dario Amodei admitted he personally approved torrenting the pirate book library LibGen, music…"
   },
   {
    "topic_key": "7e7e1f5ca307",
@@ -3489,7 +3993,10 @@
     "hackernews",
     "reddit"
    ],
-   "id": 516
+   "id": 516,
+   "source_url": "https://www.reddit.com/r/technology/comments/1yh08ye/anthropic_ceo_dario_amodei_admitted_he_personally/",
+   "source_platform": "reddit",
+   "source_title": "Anthropic CEO Dario Amodei admitted he personally approved torrenting the pirate book library LibGen, music…"
   },
   {
    "topic_key": "7e7e1f5ca307",
@@ -3509,7 +4016,10 @@
     "hackernews",
     "reddit"
    ],
-   "id": 517
+   "id": 517,
+   "source_url": "https://www.reddit.com/r/technology/comments/1yh08ye/anthropic_ceo_dario_amodei_admitted_he_personally/",
+   "source_platform": "reddit",
+   "source_title": "Anthropic CEO Dario Amodei admitted he personally approved torrenting the pirate book library LibGen, music…"
   },
   {
    "topic_key": "0b4b8584061f",
@@ -3530,7 +4040,10 @@
     "reddit",
     "rss"
    ],
-   "id": 518
+   "id": 518,
+   "source_url": "https://www.reddit.com/r/technology/comments/1yh0lot/supreme_court_rules_man_can_sue_website_for/",
+   "source_platform": "reddit",
+   "source_title": "Supreme Court rules man can sue website for disclosing video-watching history"
   },
   {
    "topic_key": "0b4b8584061f",
@@ -3551,7 +4064,10 @@
     "reddit",
     "rss"
    ],
-   "id": 519
+   "id": 519,
+   "source_url": "https://www.reddit.com/r/technology/comments/1yh0lot/supreme_court_rules_man_can_sue_website_for/",
+   "source_platform": "reddit",
+   "source_title": "Supreme Court rules man can sue website for disclosing video-watching history"
   },
   {
    "topic_key": "0b4b8584061f",
@@ -3572,7 +4088,10 @@
     "reddit",
     "rss"
    ],
-   "id": 520
+   "id": 520,
+   "source_url": "https://www.reddit.com/r/technology/comments/1yh0lot/supreme_court_rules_man_can_sue_website_for/",
+   "source_platform": "reddit",
+   "source_title": "Supreme Court rules man can sue website for disclosing video-watching history"
   },
   {
    "topic_key": "0b4b8584061f",
@@ -3593,7 +4112,10 @@
     "reddit",
     "rss"
    ],
-   "id": 521
+   "id": 521,
+   "source_url": "https://www.reddit.com/r/technology/comments/1yh0lot/supreme_court_rules_man_can_sue_website_for/",
+   "source_platform": "reddit",
+   "source_title": "Supreme Court rules man can sue website for disclosing video-watching history"
   },
   {
    "topic_key": "0b4b8584061f",
@@ -3614,7 +4136,10 @@
     "reddit",
     "rss"
    ],
-   "id": 522
+   "id": 522,
+   "source_url": "https://www.reddit.com/r/technology/comments/1yh0lot/supreme_court_rules_man_can_sue_website_for/",
+   "source_platform": "reddit",
+   "source_title": "Supreme Court rules man can sue website for disclosing video-watching history"
   },
   {
    "topic_key": "0b4b8584061f",
@@ -3635,7 +4160,10 @@
     "reddit",
     "rss"
    ],
-   "id": 523
+   "id": 523,
+   "source_url": "https://www.reddit.com/r/technology/comments/1yh0lot/supreme_court_rules_man_can_sue_website_for/",
+   "source_platform": "reddit",
+   "source_title": "Supreme Court rules man can sue website for disclosing video-watching history"
   },
   {
    "topic_key": "0b4b8584061f",
@@ -3656,7 +4184,10 @@
     "reddit",
     "rss"
    ],
-   "id": 524
+   "id": 524,
+   "source_url": "https://www.reddit.com/r/technology/comments/1yh0lot/supreme_court_rules_man_can_sue_website_for/",
+   "source_platform": "reddit",
+   "source_title": "Supreme Court rules man can sue website for disclosing video-watching history"
   },
   {
    "topic_key": "0b4b8584061f",
@@ -3677,7 +4208,10 @@
     "reddit",
     "rss"
    ],
-   "id": 525
+   "id": 525,
+   "source_url": "https://www.reddit.com/r/technology/comments/1yh0lot/supreme_court_rules_man_can_sue_website_for/",
+   "source_platform": "reddit",
+   "source_title": "Supreme Court rules man can sue website for disclosing video-watching history"
   },
   {
    "topic_key": "0b4b8584061f",
@@ -3698,7 +4232,10 @@
     "reddit",
     "rss"
    ],
-   "id": 526
+   "id": 526,
+   "source_url": "https://www.reddit.com/r/technology/comments/1yh0lot/supreme_court_rules_man_can_sue_website_for/",
+   "source_platform": "reddit",
+   "source_title": "Supreme Court rules man can sue website for disclosing video-watching history"
   },
   {
    "topic_key": "0b4b8584061f",
@@ -3719,7 +4256,10 @@
     "reddit",
     "rss"
    ],
-   "id": 527
+   "id": 527,
+   "source_url": "https://www.reddit.com/r/technology/comments/1yh0lot/supreme_court_rules_man_can_sue_website_for/",
+   "source_platform": "reddit",
+   "source_title": "Supreme Court rules man can sue website for disclosing video-watching history"
   },
   {
    "topic_key": "f3b2dc949e18",
@@ -3738,7 +4278,10 @@
    "sources": [
     "github"
    ],
-   "id": 528
+   "id": 528,
+   "source_url": "https://github.com/morluto/rea",
+   "source_platform": "github",
+   "source_title": "morluto/rea: Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native…"
   },
   {
    "topic_key": "f3b2dc949e18",
@@ -3757,7 +4300,10 @@
    "sources": [
     "github"
    ],
-   "id": 529
+   "id": 529,
+   "source_url": "https://github.com/morluto/rea",
+   "source_platform": "github",
+   "source_title": "morluto/rea: Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native…"
   },
   {
    "topic_key": "f3b2dc949e18",
@@ -3776,7 +4322,10 @@
    "sources": [
     "github"
    ],
-   "id": 530
+   "id": 530,
+   "source_url": "https://github.com/morluto/rea",
+   "source_platform": "github",
+   "source_title": "morluto/rea: Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native…"
   },
   {
    "topic_key": "f3b2dc949e18",
@@ -3795,7 +4344,10 @@
    "sources": [
     "github"
    ],
-   "id": 531
+   "id": 531,
+   "source_url": "https://github.com/morluto/rea",
+   "source_platform": "github",
+   "source_title": "morluto/rea: Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native…"
   },
   {
    "topic_key": "f3b2dc949e18",
@@ -3814,7 +4366,10 @@
    "sources": [
     "github"
    ],
-   "id": 532
+   "id": 532,
+   "source_url": "https://github.com/morluto/rea",
+   "source_platform": "github",
+   "source_title": "morluto/rea: Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native…"
   },
   {
    "topic_key": "f3b2dc949e18",
@@ -3833,7 +4388,10 @@
    "sources": [
     "github"
    ],
-   "id": 533
+   "id": 533,
+   "source_url": "https://github.com/morluto/rea",
+   "source_platform": "github",
+   "source_title": "morluto/rea: Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native…"
   },
   {
    "topic_key": "f3b2dc949e18",
@@ -3852,7 +4410,10 @@
    "sources": [
     "github"
    ],
-   "id": 534
+   "id": 534,
+   "source_url": "https://github.com/morluto/rea",
+   "source_platform": "github",
+   "source_title": "morluto/rea: Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native…"
   },
   {
    "topic_key": "f3b2dc949e18",
@@ -3871,7 +4432,10 @@
    "sources": [
     "github"
    ],
-   "id": 535
+   "id": 535,
+   "source_url": "https://github.com/morluto/rea",
+   "source_platform": "github",
+   "source_title": "morluto/rea: Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native…"
   },
   {
    "topic_key": "f3b2dc949e18",
@@ -3890,7 +4454,10 @@
    "sources": [
     "github"
    ],
-   "id": 536
+   "id": 536,
+   "source_url": "https://github.com/morluto/rea",
+   "source_platform": "github",
+   "source_title": "morluto/rea: Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native…"
   },
   {
    "topic_key": "f3b2dc949e18",
@@ -3909,7 +4476,10 @@
    "sources": [
     "github"
    ],
-   "id": 537
+   "id": 537,
+   "source_url": "https://github.com/morluto/rea",
+   "source_platform": "github",
+   "source_title": "morluto/rea: Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native…"
   },
   {
    "topic_key": "f3b2dc949e18",
@@ -3928,7 +4498,10 @@
    "sources": [
     "github"
    ],
-   "id": 538
+   "id": 538,
+   "source_url": "https://github.com/morluto/rea",
+   "source_platform": "github",
+   "source_title": "morluto/rea: Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native…"
   },
   {
    "topic_key": "3888e20f598f",
@@ -3948,7 +4521,10 @@
     "google_news",
     "google_trends"
    ],
-   "id": 539
+   "id": 539,
+   "source_url": "https://trends.google.com/trends/explore?geo=US&q=notre%20dame%20women%27s%20basketball%20coach",
+   "source_platform": "google_trends",
+   "source_title": "notre dame women's basketball coach"
   },
   {
    "topic_key": "3888e20f598f",
@@ -3968,7 +4544,10 @@
     "google_news",
     "google_trends"
    ],
-   "id": 540
+   "id": 540,
+   "source_url": "https://trends.google.com/trends/explore?geo=US&q=notre%20dame%20women%27s%20basketball%20coach",
+   "source_platform": "google_trends",
+   "source_title": "notre dame women's basketball coach"
   },
   {
    "topic_key": "3888e20f598f",
@@ -3988,7 +4567,10 @@
     "google_news",
     "google_trends"
    ],
-   "id": 541
+   "id": 541,
+   "source_url": "https://trends.google.com/trends/explore?geo=US&q=notre%20dame%20women%27s%20basketball%20coach",
+   "source_platform": "google_trends",
+   "source_title": "notre dame women's basketball coach"
   },
   {
    "topic_key": "3888e20f598f",
@@ -4008,7 +4590,10 @@
     "google_news",
     "google_trends"
    ],
-   "id": 542
+   "id": 542,
+   "source_url": "https://trends.google.com/trends/explore?geo=US&q=notre%20dame%20women%27s%20basketball%20coach",
+   "source_platform": "google_trends",
+   "source_title": "notre dame women's basketball coach"
   },
   {
    "topic_key": "3888e20f598f",
@@ -4028,7 +4613,10 @@
     "google_news",
     "google_trends"
    ],
-   "id": 543
+   "id": 543,
+   "source_url": "https://trends.google.com/trends/explore?geo=US&q=notre%20dame%20women%27s%20basketball%20coach",
+   "source_platform": "google_trends",
+   "source_title": "notre dame women's basketball coach"
   },
   {
    "topic_key": "3888e20f598f",
@@ -4048,7 +4636,10 @@
     "google_news",
     "google_trends"
    ],
-   "id": 544
+   "id": 544,
+   "source_url": "https://trends.google.com/trends/explore?geo=US&q=notre%20dame%20women%27s%20basketball%20coach",
+   "source_platform": "google_trends",
+   "source_title": "notre dame women's basketball coach"
   },
   {
    "topic_key": "3888e20f598f",
@@ -4068,7 +4659,10 @@
     "google_news",
     "google_trends"
    ],
-   "id": 545
+   "id": 545,
+   "source_url": "https://trends.google.com/trends/explore?geo=US&q=notre%20dame%20women%27s%20basketball%20coach",
+   "source_platform": "google_trends",
+   "source_title": "notre dame women's basketball coach"
   },
   {
    "topic_key": "3888e20f598f",
@@ -4088,7 +4682,10 @@
     "google_news",
     "google_trends"
    ],
-   "id": 546
+   "id": 546,
+   "source_url": "https://trends.google.com/trends/explore?geo=US&q=notre%20dame%20women%27s%20basketball%20coach",
+   "source_platform": "google_trends",
+   "source_title": "notre dame women's basketball coach"
   },
   {
    "topic_key": "3888e20f598f",
@@ -4108,7 +4705,10 @@
     "google_news",
     "google_trends"
    ],
-   "id": 547
+   "id": 547,
+   "source_url": "https://trends.google.com/trends/explore?geo=US&q=notre%20dame%20women%27s%20basketball%20coach",
+   "source_platform": "google_trends",
+   "source_title": "notre dame women's basketball coach"
   },
   {
    "topic_key": "3888e20f598f",
@@ -4128,7 +4728,10 @@
     "google_news",
     "google_trends"
    ],
-   "id": 548
+   "id": 548,
+   "source_url": "https://trends.google.com/trends/explore?geo=US&q=notre%20dame%20women%27s%20basketball%20coach",
+   "source_platform": "google_trends",
+   "source_title": "notre dame women's basketball coach"
   },
   {
    "topic_key": "00cc1f0538a1",
@@ -4147,7 +4750,10 @@
    "sources": [
     "github"
    ],
-   "id": 549
+   "id": 549,
+   "source_url": "https://github.com/NousResearch/hermes-agent",
+   "source_platform": "github",
+   "source_title": "NousResearch/hermes-agent: The agent that grows with you ai ai-agent ai-agents anthropic chatgpt claude…"
   },
   {
    "topic_key": "00cc1f0538a1",
@@ -4166,7 +4772,10 @@
    "sources": [
     "github"
    ],
-   "id": 550
+   "id": 550,
+   "source_url": "https://github.com/NousResearch/hermes-agent",
+   "source_platform": "github",
+   "source_title": "NousResearch/hermes-agent: The agent that grows with you ai ai-agent ai-agents anthropic chatgpt claude…"
   },
   {
    "topic_key": "00cc1f0538a1",
@@ -4185,7 +4794,10 @@
    "sources": [
     "github"
    ],
-   "id": 551
+   "id": 551,
+   "source_url": "https://github.com/NousResearch/hermes-agent",
+   "source_platform": "github",
+   "source_title": "NousResearch/hermes-agent: The agent that grows with you ai ai-agent ai-agents anthropic chatgpt claude…"
   },
   {
    "topic_key": "00cc1f0538a1",
@@ -4204,7 +4816,10 @@
    "sources": [
     "github"
    ],
-   "id": 552
+   "id": 552,
+   "source_url": "https://github.com/NousResearch/hermes-agent",
+   "source_platform": "github",
+   "source_title": "NousResearch/hermes-agent: The agent that grows with you ai ai-agent ai-agents anthropic chatgpt claude…"
   },
   {
    "topic_key": "00cc1f0538a1",
@@ -4223,7 +4838,10 @@
    "sources": [
     "github"
    ],
-   "id": 553
+   "id": 553,
+   "source_url": "https://github.com/NousResearch/hermes-agent",
+   "source_platform": "github",
+   "source_title": "NousResearch/hermes-agent: The agent that grows with you ai ai-agent ai-agents anthropic chatgpt claude…"
   },
   {
    "topic_key": "00cc1f0538a1",
@@ -4242,7 +4860,10 @@
    "sources": [
     "github"
    ],
-   "id": 554
+   "id": 554,
+   "source_url": "https://github.com/NousResearch/hermes-agent",
+   "source_platform": "github",
+   "source_title": "NousResearch/hermes-agent: The agent that grows with you ai ai-agent ai-agents anthropic chatgpt claude…"
   },
   {
    "topic_key": "00cc1f0538a1",
@@ -4261,7 +4882,10 @@
    "sources": [
     "github"
    ],
-   "id": 555
+   "id": 555,
+   "source_url": "https://github.com/NousResearch/hermes-agent",
+   "source_platform": "github",
+   "source_title": "NousResearch/hermes-agent: The agent that grows with you ai ai-agent ai-agents anthropic chatgpt claude…"
   },
   {
    "topic_key": "00cc1f0538a1",
@@ -4280,7 +4904,10 @@
    "sources": [
     "github"
    ],
-   "id": 556
+   "id": 556,
+   "source_url": "https://github.com/NousResearch/hermes-agent",
+   "source_platform": "github",
+   "source_title": "NousResearch/hermes-agent: The agent that grows with you ai ai-agent ai-agents anthropic chatgpt claude…"
   },
   {
    "topic_key": "00cc1f0538a1",
@@ -4299,7 +4926,10 @@
    "sources": [
     "github"
    ],
-   "id": 557
+   "id": 557,
+   "source_url": "https://github.com/NousResearch/hermes-agent",
+   "source_platform": "github",
+   "source_title": "NousResearch/hermes-agent: The agent that grows with you ai ai-agent ai-agents anthropic chatgpt claude…"
   },
   {
    "topic_key": "00cc1f0538a1",
@@ -4318,7 +4948,10 @@
    "sources": [
     "github"
    ],
-   "id": 558
+   "id": 558,
+   "source_url": "https://github.com/NousResearch/hermes-agent",
+   "source_platform": "github",
+   "source_title": "NousResearch/hermes-agent: The agent that grows with you ai ai-agent ai-agents anthropic chatgpt claude…"
   },
   {
    "topic_key": "00cc1f0538a1",
@@ -4337,7 +4970,10 @@
    "sources": [
     "github"
    ],
-   "id": 559
+   "id": 559,
+   "source_url": "https://github.com/NousResearch/hermes-agent",
+   "source_platform": "github",
+   "source_title": "NousResearch/hermes-agent: The agent that grows with you ai ai-agent ai-agents anthropic chatgpt claude…"
   },
   {
    "topic_key": "c64bcd40e332",
@@ -4356,7 +4992,10 @@
    "sources": [
     "reddit"
    ],
-   "id": 560
+   "id": 560,
+   "source_url": "https://www.reddit.com/r/LocalLLaMA/comments/1yh2eqf/mit_model_compression_training_architecture/",
+   "source_platform": "reddit",
+   "source_title": "MIT model compression training architecture transfers capabilities to smaller, more-efficient models - huge…"
   },
   {
    "topic_key": "c64bcd40e332",
@@ -4375,7 +5014,10 @@
    "sources": [
     "reddit"
    ],
-   "id": 561
+   "id": 561,
+   "source_url": "https://www.reddit.com/r/LocalLLaMA/comments/1yh2eqf/mit_model_compression_training_architecture/",
+   "source_platform": "reddit",
+   "source_title": "MIT model compression training architecture transfers capabilities to smaller, more-efficient models - huge…"
   },
   {
    "topic_key": "c64bcd40e332",
@@ -4394,7 +5036,10 @@
    "sources": [
     "reddit"
    ],
-   "id": 562
+   "id": 562,
+   "source_url": "https://www.reddit.com/r/LocalLLaMA/comments/1yh2eqf/mit_model_compression_training_architecture/",
+   "source_platform": "reddit",
+   "source_title": "MIT model compression training architecture transfers capabilities to smaller, more-efficient models - huge…"
   },
   {
    "topic_key": "c64bcd40e332",
@@ -4413,7 +5058,10 @@
    "sources": [
     "reddit"
    ],
-   "id": 563
+   "id": 563,
+   "source_url": "https://www.reddit.com/r/LocalLLaMA/comments/1yh2eqf/mit_model_compression_training_architecture/",
+   "source_platform": "reddit",
+   "source_title": "MIT model compression training architecture transfers capabilities to smaller, more-efficient models - huge…"
   },
   {
    "topic_key": "c64bcd40e332",
@@ -4432,7 +5080,10 @@
    "sources": [
     "reddit"
    ],
-   "id": 564
+   "id": 564,
+   "source_url": "https://www.reddit.com/r/LocalLLaMA/comments/1yh2eqf/mit_model_compression_training_architecture/",
+   "source_platform": "reddit",
+   "source_title": "MIT model compression training architecture transfers capabilities to smaller, more-efficient models - huge…"
   },
   {
    "topic_key": "c64bcd40e332",
@@ -4451,7 +5102,10 @@
    "sources": [
     "reddit"
    ],
-   "id": 565
+   "id": 565,
+   "source_url": "https://www.reddit.com/r/LocalLLaMA/comments/1yh2eqf/mit_model_compression_training_architecture/",
+   "source_platform": "reddit",
+   "source_title": "MIT model compression training architecture transfers capabilities to smaller, more-efficient models - huge…"
   },
   {
    "topic_key": "c64bcd40e332",
@@ -4470,7 +5124,10 @@
    "sources": [
     "reddit"
    ],
-   "id": 566
+   "id": 566,
+   "source_url": "https://www.reddit.com/r/LocalLLaMA/comments/1yh2eqf/mit_model_compression_training_architecture/",
+   "source_platform": "reddit",
+   "source_title": "MIT model compression training architecture transfers capabilities to smaller, more-efficient models - huge…"
   },
   {
    "topic_key": "c64bcd40e332",
@@ -4489,7 +5146,10 @@
    "sources": [
     "reddit"
    ],
-   "id": 567
+   "id": 567,
+   "source_url": "https://www.reddit.com/r/LocalLLaMA/comments/1yh2eqf/mit_model_compression_training_architecture/",
+   "source_platform": "reddit",
+   "source_title": "MIT model compression training architecture transfers capabilities to smaller, more-efficient models - huge…"
   },
   {
    "topic_key": "c64bcd40e332",
@@ -4508,7 +5168,10 @@
    "sources": [
     "reddit"
    ],
-   "id": 568
+   "id": 568,
+   "source_url": "https://www.reddit.com/r/LocalLLaMA/comments/1yh2eqf/mit_model_compression_training_architecture/",
+   "source_platform": "reddit",
+   "source_title": "MIT model compression training architecture transfers capabilities to smaller, more-efficient models - huge…"
   },
   {
    "topic_key": "c64bcd40e332",
@@ -4527,7 +5190,10 @@
    "sources": [
     "reddit"
    ],
-   "id": 569
+   "id": 569,
+   "source_url": "https://www.reddit.com/r/LocalLLaMA/comments/1yh2eqf/mit_model_compression_training_architecture/",
+   "source_platform": "reddit",
+   "source_title": "MIT model compression training architecture transfers capabilities to smaller, more-efficient models - huge…"
   },
   {
    "topic_key": "c64bcd40e332",
@@ -4546,7 +5212,10 @@
    "sources": [
     "reddit"
    ],
-   "id": 570
+   "id": 570,
+   "source_url": "https://www.reddit.com/r/LocalLLaMA/comments/1yh2eqf/mit_model_compression_training_architecture/",
+   "source_platform": "reddit",
+   "source_title": "MIT model compression training architecture transfers capabilities to smaller, more-efficient models - huge…"
   },
   {
    "topic_key": "a24cff9d79df",
@@ -4566,7 +5235,10 @@
     "hackernews",
     "reddit"
    ],
-   "id": 571
+   "id": 571,
+   "source_url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844",
+   "source_platform": "hackernews",
+   "source_title": "HashiCorp has identified unauthorized access to HCP Terraform"
   },
   {
    "topic_key": "a24cff9d79df",
@@ -4586,7 +5258,10 @@
     "hackernews",
     "reddit"
    ],
-   "id": 572
+   "id": 572,
+   "source_url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844",
+   "source_platform": "hackernews",
+   "source_title": "HashiCorp has identified unauthorized access to HCP Terraform"
   },
   {
    "topic_key": "a24cff9d79df",
@@ -4606,7 +5281,10 @@
     "hackernews",
     "reddit"
    ],
-   "id": 573
+   "id": 573,
+   "source_url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844",
+   "source_platform": "hackernews",
+   "source_title": "HashiCorp has identified unauthorized access to HCP Terraform"
   },
   {
    "topic_key": "a24cff9d79df",
@@ -4626,7 +5304,10 @@
     "hackernews",
     "reddit"
    ],
-   "id": 574
+   "id": 574,
+   "source_url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844",
+   "source_platform": "hackernews",
+   "source_title": "HashiCorp has identified unauthorized access to HCP Terraform"
   },
   {
    "topic_key": "a24cff9d79df",
@@ -4646,7 +5327,10 @@
     "hackernews",
     "reddit"
    ],
-   "id": 575
+   "id": 575,
+   "source_url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844",
+   "source_platform": "hackernews",
+   "source_title": "HashiCorp has identified unauthorized access to HCP Terraform"
   },
   {
    "topic_key": "a24cff9d79df",
@@ -4666,7 +5350,10 @@
     "hackernews",
     "reddit"
    ],
-   "id": 576
+   "id": 576,
+   "source_url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844",
+   "source_platform": "hackernews",
+   "source_title": "HashiCorp has identified unauthorized access to HCP Terraform"
   },
   {
    "topic_key": "a24cff9d79df",
@@ -4686,7 +5373,10 @@
     "hackernews",
     "reddit"
    ],
-   "id": 577
+   "id": 577,
+   "source_url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844",
+   "source_platform": "hackernews",
+   "source_title": "HashiCorp has identified unauthorized access to HCP Terraform"
   },
   {
    "topic_key": "a24cff9d79df",
@@ -4706,7 +5396,10 @@
     "hackernews",
     "reddit"
    ],
-   "id": 578
+   "id": 578,
+   "source_url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844",
+   "source_platform": "hackernews",
+   "source_title": "HashiCorp has identified unauthorized access to HCP Terraform"
   },
   {
    "topic_key": "a24cff9d79df",
@@ -4726,7 +5419,10 @@
     "hackernews",
     "reddit"
    ],
-   "id": 579
+   "id": 579,
+   "source_url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844",
+   "source_platform": "hackernews",
+   "source_title": "HashiCorp has identified unauthorized access to HCP Terraform"
   },
   {
    "topic_key": "a24cff9d79df",
@@ -4746,7 +5442,10 @@
     "hackernews",
     "reddit"
    ],
-   "id": 580
+   "id": 580,
+   "source_url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844",
+   "source_platform": "hackernews",
+   "source_title": "HashiCorp has identified unauthorized access to HCP Terraform"
   },
   {
    "topic_key": "a24cff9d79df",
@@ -4766,7 +5465,10 @@
     "hackernews",
     "reddit"
    ],
-   "id": 581
+   "id": 581,
+   "source_url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844",
+   "source_platform": "hackernews",
+   "source_title": "HashiCorp has identified unauthorized access to HCP Terraform"
   }
  ],
  "picks": [

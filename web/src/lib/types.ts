@@ -45,6 +45,12 @@ export interface Idea {
   confidence?: string;
   score?: number;
   sources?: string[];
+  /** Where the idea came from: llm, template or engine. */
+  source?: string;
+  /** The cited post this idea stands on, so one hook can be checked alone. */
+  source_url?: string;
+  source_platform?: string;
+  source_title?: string;
 }
 
 export interface Topic {

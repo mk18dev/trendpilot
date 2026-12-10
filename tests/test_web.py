@@ -145,3 +145,40 @@ class ScorecardTests(unittest.TestCase):
         # Each axis is scored out of ten and the weights already sum to 100,
         # so the weighted average is total / 10 on the published 0-100 scale.
         self.assertAlmostEqual(total / 10, self._published(), delta=0.15)
+
+
+class DigestCitationTests(unittest.TestCase):
+    """Every shipped idea must say where it came from, and point at it.
+
+    Before this, 24 of 109 ideas had no `source` field at all and no idea
+    carried its own citation: the card borrowed its topic's links, so a reader
+    could not check one hook without reading the whole topic.
+    """
+
+    def _digest(self) -> dict:
+        import json
+
+        path = ROOT / "web" / "public" / "data" / "digest.json"
+        return json.loads(path.read_text(encoding="utf-8"))
+
+    def test_each_idea_declares_its_origin(self):
+        ideas = self._digest().get("ideas") or []
+        self.assertGreater(len(ideas), 0)
+        missing = [idea.get("id") for idea in ideas if not (idea.get("source") or "").strip()]
+        self.assertEqual(missing, [], f"{len(missing)} idea(s) ship without a source label")
+
+    def test_each_idea_cites_a_real_topic_source(self):
+        digest = self._digest()
+        allowed: dict[str, set[str]] = {}
+        for topic in digest.get("topics") or []:
+            allowed[topic.get("key", "")] = {
+                row["url"] for row in topic.get("evidence") or [] if row.get("url")
+            }
+        for idea in digest.get("ideas") or []:
+            url = (idea.get("source_url") or "").strip()
+            self.assertTrue(url.startswith("http"), f"idea {idea.get('id')} has no source_url")
+            self.assertIn(
+                url,
+                allowed.get(idea.get("topic_key", ""), set()),
+                f"idea {idea.get('id')} cites {url}, which its topic never published",
+            )

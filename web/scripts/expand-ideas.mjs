@@ -389,7 +389,48 @@ function publish(digest) {
   for (const topic of digest.topics ?? []) {
     topic.ideas = digest.ideas.filter((idea) => idea.topic_key === topic.key);
   }
+  backfillCitations(digest);
 }
+
+/**
+ * Every idea must be able to say where it comes from.
+ *
+ * The engine writes ideas without a provenance label, so 24 of 109 shipped with
+ * no `source` at all, and no idea carried its own citation: the card borrowed
+ * the topic's three links. Neither is a lie, but neither lets a reader check a
+ * single claim. `source` is filled with the honest origin ("engine" for rows
+ * the Python engine wrote, since it no longer records llm vs template), and
+ * `source_url` points at the strongest cited post of the idea's own topic.
+ */
+function backfillCitations(digest) {
+  const best = new Map();
+  for (const topic of digest.topics ?? []) {
+    const items = (topic.evidence ?? [])
+      .filter((row) => row && row.url)
+      .sort((a, b) => (Number(b.engagement) || 0) - (Number(a.engagement) || 0));
+    if (items.length) best.set(topic.key, items[0]);
+  }
+  let labelled = 0;
+  let linked = 0;
+  for (const idea of digest.ideas ?? []) {
+    if (!idea.source) {
+      idea.source = "engine";
+      labelled += 1;
+    }
+    if (!idea.source_url) {
+      const row = best.get(idea.topic_key);
+      if (row) {
+        idea.source_url = row.url;
+        idea.source_platform = row.platform;
+        idea.source_title = norm(row.title).slice(0, 160);
+        linked += 1;
+      }
+    }
+  }
+  if (labelled) console.log(`· labelled ${labelled} idea(s) with their origin`);
+  if (linked) console.log(`· cited ${linked} idea(s) with a source post`);
+}
+
 
 async function main() {
   const digest = JSON.parse(await readFile(DATA, "utf8"));
