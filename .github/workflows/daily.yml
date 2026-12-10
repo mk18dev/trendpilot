@@ -161,8 +161,20 @@ jobs:
         working-directory: web
         run: node scripts/sync-data.mjs
 
+      - name: the model route must answer before a digest is built
+        working-directory: web
+        env:
+          MODEL_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          MODEL_URL: https://integrate.api.nvidia.com/v1/chat/completions
+          MODEL_NAME: nvidia/nemotron-3-ultra-550b-a55b
+        run: node scripts/expand-ideas.mjs --selftest
+
       - name: expand every topic to a full angle set
         working-directory: web
+        env:
+          MODEL_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          MODEL_URL: https://integrate.api.nvidia.com/v1/chat/completions
+          MODEL_NAME: nvidia/nemotron-3-ultra-550b-a55b
         run: node scripts/expand-ideas.mjs
 
       - name: build the app

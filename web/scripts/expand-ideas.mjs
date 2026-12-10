@@ -11,6 +11,12 @@
  *
  *   node scripts/expand-ideas.mjs            # all topics
  *   node scripts/expand-ideas.mjs --limit 2  # first two topics
+ *   node scripts/expand-ideas.mjs --selftest # one real call; exits 1 if the route is dead
+ *
+ * MODEL_URL / MODEL_NAME point at any OpenAI-compatible host and MODEL_API_KEY
+ * is its bearer token. Without them the free Pollinations route is used. The
+ * cloud job sets all three to NVIDIA NIM and runs --selftest first, so a dead
+ * route fails the run instead of publishing template ideas.
  */
 import { readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
@@ -24,6 +30,11 @@ const DATA = path.join(HERE, "..", "public", "data", "digest.json");
 // free OpenAI-compatible route and answers 200 with the same JSON shape.
 const ENDPOINT = process.env.MODEL_URL || "https://text.pollinations.ai/openai";
 const MODEL = process.env.MODEL_NAME || "openai";
+// A paid, OpenAI-compatible host (NVIDIA NIM) needs a bearer token and can
+// spend its budget on hidden reasoning tokens; both are opt-in via env so the
+// free route keeps working unchanged.
+const API_KEY = process.env.MODEL_API_KEY || "";
+const NATIVE_THINKING = /nvidia/i.test(ENDPOINT);
 
 const SLOTS = [
   ["x", "thread"],
@@ -114,30 +125,40 @@ function usableHook(hook) {
   return true;
 }
 
-async function chat(messages, attempt = 0) {
+async function chat(messages, attempt = 0, retries = 4) {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 90000);
+  // A 550B model with 13 slots can take a minute; the old 90s ceiling cut it
+  // off and the caller fell back to templates even though the route worked.
+  const timer = setTimeout(() => controller.abort(), 150000);
   try {
     const res = await fetch(ENDPOINT, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+        ...(API_KEY ? { Authorization: `Bearer ${API_KEY}` } : {}),
+      },
       signal: controller.signal,
       body: JSON.stringify({
         model: MODEL,
         messages,
         stream: false,
         temperature: 0.85,
-        referrer: "https://trendpilot-eight.vercel.app",
+        max_tokens: 4000,
+        // `referrer` is a Pollinations field; a strict OpenAI-compatible host
+        // may reject the request over an unknown key, so it stays on that route.
+        ...(NATIVE_THINKING
+          ? { chat_template_kwargs: { enable_thinking: false } }
+          : { referrer: "https://trendpilot-eight.vercel.app" }),
       }),
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     return String(data?.choices?.[0]?.message?.content ?? "");
   } catch (error) {
-    if (attempt < 4) {
+    if (attempt < retries) {
       const wait = error?.message?.includes("402") ? 12000 * (attempt + 1) : 3000 * (attempt + 1);
       await new Promise((resolve) => setTimeout(resolve, wait));
-      return chat(messages, attempt + 1);
+      return chat(messages, attempt + 1, retries);
     }
     throw error;
   } finally {
@@ -282,6 +303,7 @@ async function expandTopic(topic, existingIdeas, signal) {
     "never write 'در تیتر', 'این تیتر', 'تیتر خبر' or talk about the headline itself. " +
     "The reader must get a claim, a tension or a useful question about the subject in the hook.\n" +
     "Hard rules: never invent a number, date, quote or claim. Use only the topic and evidence titles given. " +
+    "Every field must be written in Persian (Farsi); an English hook is invalid and will be thrown away. " +
     "No cliché openers such as 'در دنیای امروز'. Each hook is the first line of the post, max 18 words. " +
     "angle is one imperative Persian sentence naming the concrete move. why is one short Persian sentence about timing, not a summary of the title.\n" +
     'Return only: {"ideas":[{"slot":1,"hook":"...","angle":"...","why":"..."}]}\n\n' +
@@ -465,6 +487,29 @@ function backfillCitations(digest) {
 
 
 async function main() {
+  if (process.argv.includes("--selftest")) {
+    // Runs the exact production call, once, and prints nothing secret. The
+    // cloud job runs this before it builds a digest so a dead route fails the
+    // run instead of silently publishing template ideas.
+    const target = new URL(ENDPOINT);
+    const reply = await chat(
+      [
+        { role: "system", content: "Reply with a single JSON object. No markdown, no prose." },
+        { role: "user", content: 'Return only: {"ok":true,"word":"آماده"}' },
+      ],
+      0,
+      0
+    );
+    const persian = (reply.match(/[\u0600-\u06FF]/g) || []).length;
+    console.log(
+      `selftest route=${target.host}${target.pathname} model=${MODEL} key=${API_KEY ? "set" : "missing"} chars=${reply.length} persian=${persian} json=${firstJson(reply) ? "yes" : "no"}`
+    );
+    if (!reply.trim() || persian === 0) {
+      console.error("selftest failed: the model answered without Persian text");
+      process.exit(1);
+    }
+    return;
+  }
   const digest = JSON.parse(await readFile(DATA, "utf8"));
   const repaired = dedupeHooks(digest);
   if (repaired) console.log(`· repaired ${repaired} duplicate hook(s)`);
