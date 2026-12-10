@@ -71,19 +71,20 @@
       </header>
 
       <section class="cards">
-        <div class="card"><b>۷۱.۸</b><span>محصول از ۱۰۰</span></div>
+        <div class="card"><b>۶۸.۴</b><span>محصول از ۱۰۰</span></div>
         <div class="card"><b>۸۰ / ۸۰</b><span>تست وب + ۲۳۲ تست پایتون</span></div>
         <div class="card"><b>۶۵.۲٪</b><span>پوشش دستور · ۵۲.۳٪ شاخه</span></div>
         <div class="card"><b>۸۷</b><span>میانهٔ کارایی موبایل</span></div>
       </section>
 
       <div class="note">
-        <strong>چرا عدد عوض شد؟</strong> کارنامهٔ قبلی ۶۵.۶ بود و امروز ۷۱.۸ است (+۶.۲).
-        چهار کار انجام شد و هر چهار شاهد دارند: اسپلش Article Finder با قرارداد تست‌شده،
+        <strong>چرا عدد عوض شد؟</strong> کارنامهٔ قبلی ۶۵.۶ بود و امروز ۶۸.۴ است (+۲.۸)، و
+        ۳.۴ کمتر از ۷۱.۸ که با اتوماسیون روشن می‌گرفت: اجرای خودکار به درخواست خودت خاموش شد
+        و همان کارنامه بهایش را کم کرد. چهار کار انجام شد و هر چهار شاهد دارند: اسپلش Article Finder با قرارداد تست‌شده،
         تقسیم مسیرهای ثانویه (ورودی ۶۴.۸۳KB gzip به‌جای ۷۳.۴۳)، و سه گیت تازه در CI
-        (تضاد رنگ دو تم، بودجهٔ باندل، پوستهٔ PWA) به‌همراه پایش شش‌ساعته، و تمیزکردن صفحهٔ /report که با تضاد ۳.۳۰:۱ و ۸۴px سرریز افقی روی موبایل منتشر شده بود.
-        هیچ‌کدام از این‌ها «ادعا» نیست؛ دستور و خروجی‌اش پایین آمده. ۷۱.۸ همچنان
-        ۲۵.۲ واحد از ۹۷ فاصله دارد و بخش «چرا ۹۷ نیست» می‌گوید چرا.
+        (تضاد رنگ دو تم، بودجهٔ باندل، پوستهٔ PWA) به‌همراه لینک منبع برای هر ایده، و تمیزکردن صفحهٔ /report که با تضاد ۳.۳۰:۱ و ۸۴px سرریز افقی روی موبایل منتشر شده بود.
+        هیچ‌کدام از این‌ها «ادعا» نیست؛ دستور و خروجی‌اش پایین آمده. ۶۸.۴ همچنان
+        ۲۸.۶ واحد از ۹۷ فاصله دارد و بخش «چرا ۹۷ نیست» می‌گوید چرا.
       </div>
 
       <section>
@@ -94,12 +95,12 @@
           </thead>
           <tbody>
             <tr>
-              <td>زنجیرهٔ انتشار و CI</td><td class="n">۱۲</td><td class="n ok">۹.۵</td><td class="n">۱۱.۴</td>
-              <td><code>web</code> run <code>48438508411</code>، <code>ci</code> run <code>48438508349</code> و <code>daily</code> run <code>48434095314</code> سبز. سه گیت تازه در <code>web.yml</code>: <code>npm run contrast</code>، <code>npm run budget</code>، <code>npm run pwa</code>. ضعف: بدون e2e مرورگری در CI و بدون rollback خودکار.</td>
+              <td>زنجیرهٔ انتشار و CI</td><td class="n">۱۲</td><td class="n ok">۹.۰</td><td class="n">۱۰.۸</td>
+              <td><code>web</code> run <code>48620866565</code> و <code>ci</code> run <code>48620866700</code> روی همین کامیت سبز؛ <code>daily</code> آخرین اجرای کاملش <code>48434095314</code> بود و حالا خاموش است. سه گیت تازه در <code>web.yml</code>: <code>npm run contrast</code>، <code>npm run budget</code>، <code>npm run pwa</code>. ضعف: بدون e2e مرورگری در CI و بدون rollback خودکار.</td>
             </tr>
             <tr>
-              <td>تازگی و پایداری داده</td><td class="n">۹</td><td class="n ok">۸.۰</td><td class="n">۷.۲</td>
-              <td>کاوشگر شش‌ساعتهٔ امروز: <code>/data/digest.json</code> تاریخ <code>2026-12-10</code>، <code>age_days 0</code>، ۸ موضوع، ۱۰۹ ایده. ضعف: زمان‌بند GitHub است و در تاریخچه ۸ تا ۱۰ ساعت دیر رسیده.</td>
+              <td>تازگی و پایداری داده</td><td class="n">۹</td><td class="n warn">۶.۰</td><td class="n">۵.۴</td>
+              <td><code>/data/digest.json</code> تاریخ <code>2026-12-10</code>، <code>age_days 0</code>، ۸ موضوع، ۱۰۹ ایده، و مو‌به‌مو با فایل مخزن یکی است. ضعف اصلی: هیچ زمان‌بندی اجرا نمی‌شود (تسک ویندوز و <code>daily</code> خاموش)، پس این عدد امروز درست است و فردا کهنه می‌شود؛ تاریخچهٔ قبلی هم با schedule متغیر GitHub ۸ تا ۱۰ ساعت دیر می‌رسید.</td>
             </tr>
             <tr>
               <td>عمق شاهد و استناد</td><td class="n">۱۲</td><td class="n ok">۵.۰</td><td class="n">۶.۰</td>
@@ -107,11 +108,11 @@
             </tr>
             <tr>
               <td>کیفیت محتوا</td><td class="n">۱۰</td><td class="n">۵.۵</td><td class="n">۵.۵</td>
-              <td>۱۰۹ ایده، ۱۳ فرمت و ۱۷ جفت پلتفرم×فرمت، صفر قلاب تکراری، ۱۰۹ دلیل یکتا. ضعف: این اسنپ‌شات ۸۵ ایده <code>llm</code> و صفر <code>template</code> دارد ولی ۲۴ ایده بدون <code>source</code> است و تولیدکننده هنوز fallback الگو دارد (اجرای قبلی همان روز ۳۲ ایدهٔ الگویی داد)؛ بازخورد خواننده هم به پرامپت برنمی‌گردد.</td>
+              <td>۱۰۹ ایده، ۱۳ فرمت و ۱۷ جفت پلتفرم×فرمت، صفر قلاب تکراری، ۱۰۹ دلیل یکتا. ضعف: این اسنپ‌شات ۸۵ ایده <code>llm</code> و صفر <code>template</code> دارد ولی شاهد همهٔ ایده‌ها از سطح موضوع می‌آید و تولیدکننده هنوز fallback الگو دارد (اجرای قبلی همان روز ۳۲ ایدهٔ الگویی داد)؛ بازخورد خواننده هم به پرامپت برنمی‌گردد.</td>
             </tr>
             <tr>
               <td>مهندسی فرانت</td><td class="n">۹</td><td class="n">۷.۵</td><td class="n">۶.۷۵</td>
-              <td><code>Ideas</code>/<code>Studio</code>/<code>Settings</code> با <code>React.lazy</code> و <code>Suspense</code> جدا شدند: ورودی ۲۲۶.۲۸ → <b>۱۹۶.۳۷KB</b>، gzip ۷۳.۴۳ → <b>۶۴.۸۳KB</b> (−۱۱.۷٪). <code>strict</code>، <code>noUncheckedIndexedAccess</code>، صفر <code>any</code>، lint/tsc پاک، مرز خطا، fallback مسیر. ضعف: CSS هنوز ۴۹.۴KB (۱۰.۹۷ gzip).</td>
+              <td><code>Ideas</code>/<code>Studio</code>/<code>Settings</code> با <code>React.lazy</code> و <code>Suspense</code> جدا شدند: ورودی ۲۲۶.۲۸ → <b>۱۹۶.۳۷KB</b>، gzip ۷۳.۴۳ → <b>۶۴.۸۳KB</b> (−۱۱.۷٪). <code>strict</code>، <code>noUncheckedIndexedAccess</code>، صفر <code>any</code>، lint/tsc پاک، مرز خطا، fallback مسیر. همین دور: <code>Ideas</code> همهٔ ۱۰۹ کارت را یک‌جا می‌ساخت (۶٬۴۶۹ گره DOM) و حالا ۱۲ کارت در هر گروه (۲٬۹۷۸ گره، −۵۴٪) با دکمهٔ «بیشتر»؛ عنوان گروه همچنان همه را می‌شمارد. ضعف: CSS هنوز ۴۹.۴KB (۱۰.۹۷ gzip).</td>
             </tr>
             <tr>
               <td>تست و پوشش</td><td class="n">۸</td><td class="n">۵.۵</td><td class="n">۴.۴</td>
@@ -123,7 +124,7 @@
             </tr>
             <tr>
               <td>دسترس‌پذیری</td><td class="n">۸</td><td class="n">۸.۰</td><td class="n">۶.۴</td>
-              <td>axe روی چهار مسیر و روی خود اسپلش: صفر تخلف؛ Lighthouse ۱۰۰. صفحهٔ <code>/report</code> هم در مرورگر واقعی سنجیده شد: <code>--faint</code> با ۳.۳۰:۱ منتشر شده بود و به <b>۴.۸۹:۱</b> رسید؛ جدول‌های موبایل با <code>tabindex="0"</code> قابل‌فوکوس شدند و سرریز افقی ۸۴px به <b>صفر</b> رسید؛ axe صفر تخلف در ۳۶۰ و ۳۹۰px. تضاد برنامه در هر دو تم: کمینهٔ روز <b>۴.۷۰:۱</b> و شب <b>۶.۸۵:۱</b>؛ گیت <code>npm run contrast</code> حالا صفحهٔ گزارش را هم می‌سنجد. لینک «پرش به محتوا» اضافه شد. ضعف: پیمایش دستی کیبورد و screen reader انجام نشد.</td>
+              <td>axe روی چهار مسیر و روی خود اسپلش: صفر تخلف؛ Lighthouse ۱۰۰. صفحهٔ <code>/report</code> هم در مرورگر واقعی سنجیده شد: <code>--faint</code> با ۳.۳۰:۱ منتشر شده بود و به <b>۴.۸۹:۱</b> رسید؛ جدول‌های موبایل با <code>tabindex="0"</code> قابل‌فوکوس شدند و سرریز افقی ۸۴px به <b>صفر</b> رسید؛ axe صفر تخلف در ۳۶۰ و ۳۹۰px. تضاد برنامه در هر دو تم: کمینهٔ روز <b>۴.۷۰:۱</b> و شب <b>۶.۸۵:۱</b>؛ گیت <code>npm run contrast</code> حالا صفحهٔ گزارش را هم می‌سنجد. لینک «پرش به محتوا» اضافه شد. axe روی نمای زاویه‌ها ۱۶ گرهٔ ۳٫۱۵:۱ دید (شمارندهٔ فیلترها با <code>opacity: 0.72</code> و ۱۱px)؛ شفافیت برداشته شد و axe صفر تخلف داد. ضعف: پیمایش دستی کیبورد و screen reader انجام نشد.</td>
             </tr>
             <tr>
               <td>امنیت</td><td class="n">۶</td><td class="n ok">۸.۰</td><td class="n">۴.۸</td>
@@ -134,16 +135,16 @@
               <td>گیت <code>npm run pwa</code>: manifest معتبر، سه آیکون با ابعاد واقعی PNG از هدر IHDR (۱۹۲/۵۱۲/maskable)، کش <code>tp-react-v4</code>، هر دو استراتژی network-first و cache-first، لینک‌های <code>index.html</code>. ضعف: نصب و آفلاین روی دستگاه واقعی آزمایش نشد.</td>
             </tr>
             <tr>
-              <td>پایش و عملیات</td><td class="n">۵</td><td class="n">۶.۰</td><td class="n">۳.۰</td>
-              <td><code>uptime.yml</code> هر ۶ ساعت <code>scripts/uptime_check.py</code> را اجرا می‌کند: سه مسیر ۲۰۰، تاریخ دیجست، چهار هدر امنیتی، issue خودکار روی شکست. اجرای امروز <code>ok: true</code>. ضعف: تاریخچهٔ چندروزه و گزارش خطای زمان‌اجرا ندارد.</td>
+              <td>پایش و عملیات</td><td class="n">۵</td><td class="n warn">۴.۰</td><td class="n">۲.۰</td>
+              <td>اسکریپت <code>scripts/uptime_check.py</code> وجود دارد و امروز دستی اجرا شد: سه مسیر ۲۰۰، تاریخ دیجست، چهار هدر امنیتی. اما <code>uptime.yml</code> و <code>watchdog.yml</code> به درخواست خودت خاموش‌اند، پس پایش خودکاری اجرا نمی‌شود. ضعف: تاریخچهٔ چندروزه و گزارش خطای زمان‌اجرا ندارد.</td>
             </tr>
             <tr>
               <td>مستندات و شفافیت</td><td class="n">۴</td><td class="n">۶.۵</td><td class="n">۲.۶</td>
               <td><code>SCORECARD.md</code>، همین صفحه، <code>docs/SPLASH.md</code> با قرارداد و نقشهٔ تست، بخش «تأیید نشد». ضعف: پنج ادعای کارنامه‌های قبلی در تاریخچه مانده؛ عدد فقط با روش اندازه‌گیری معنا دارد.</td>
             </tr>
             <tr>
-              <td><b>جمع</b></td><td class="n"><b>۱۰۰</b></td><td class="n">—</td><td class="n"><b>۷۱.۸</b></td>
-              <td><b>۷۱.۸ از ۱۰۰</b></td>
+              <td><b>جمع</b></td><td class="n"><b>۱۰۰</b></td><td class="n">—</td><td class="n"><b>۶۸.۴</b></td>
+              <td><b>۶۸.۴ از ۱۰۰</b></td>
             </tr>
           </tbody>
         </table>
@@ -160,7 +161,7 @@
             <tr><td>تضاد رنگ دو تم</td><td><code>scripts/check-contrast.mjs</code> از خود <code>app.css</code> نسبت‌ها را حساب می‌کند و زیر ۴.۵:۱ شکست می‌دهد؛ ۱۸ توکن متنی در روز و شب قبول.</td></tr>
             <tr><td>پوستهٔ PWA گیت شد</td><td><code>scripts/check-pwa.mjs</code> ابعاد PNG را از خود فایل می‌خواند، نه از ادعای manifest؛ نسخهٔ کش به <code>tp-react-v4</code> رفت.</td></tr>
             <tr><td>اجرای خودکار</td><td class="n">خاموش</td><td>به درخواست کاربر: تسک ویندوز <code>TrendPilot Daily</code> غیرفعال و سه workflow (<code>daily</code>، <code>uptime</code>، <code>watchdog</code>) از API غیرفعال شدند؛ ساخت فقط با push دستی</td></tr>
-            <tr><td>پایش شش‌ساعته</td><td><code>uptime.yml</code> + <code>uptime_check.py</code>. امروز: <code>/</code> ۲۰۰، <code>/report</code> ۲۰۰، دیجست ۲۰۰ با <code>age_days 0</code>، CSP/HSTS/nosniff/XFO حاضر، <code>server: Vercel</code>. یک باگ خودِ کاوشگر (تایپ <code>entries</code>) با mypy پیدا و رفع شد.</td></tr>
+            <tr><td>پایش</td><td><b>خاموش</b>؛ <code>uptime.yml</code> و <code>watchdog.yml</code> به درخواست خودت غیرفعال شدند. اجرای دستی همین امروز با <code>uptime_check.py</code>. امروز: <code>/</code> ۲۰۰، <code>/report</code> ۲۰۰، دیجست ۲۰۰ با <code>age_days 0</code>، CSP/HSTS/nosniff/XFO حاضر، <code>server: Vercel</code>. یک باگ خودِ کاوشگر (تایپ <code>entries</code>) با mypy پیدا و رفع شد.</td></tr>
             <tr><td>پرش به محتوا</td><td>لینک اولین فوکوس‌پذیر صفحه است، تا فوکوس دیده نمی‌شود، رنگ از توکن.</td></tr>
             <tr><td>صفحهٔ /report روی موبایل تمیز شد</td><td>نسخهٔ منتشرشده <code>--faint</code> = ۳.۳۰:۱ و ۸۴px سرریز افقی در ۳۶۰px داشت. حالا ۴.۸۹:۱، جدول‌ها اسکرول مستقل با <code>tabindex="0"</code>، سرریز صفر و axe صفر تخلف در ۳۶۰ و ۳۹۰px. <code>scripts/layout-check.cjs</code>: پنج مسیر و <code>/report</code> در دو عرض، ۱۲ اندازه‌گیری، همه صفر.</td></tr>
             <tr><td>صفر آسیب‌پذیری ابزار</td><td><code>vite</code> 8.4.2، <code>vitest</code> 5.1.2، <code>@vitest/coverage-v8</code> 5.1.2، <code>@vitejs/plugin-react</code> 6.3.1، <code>jsdom</code> 31.0.1: <code>found 0 vulnerabilities</code> (قبلاً ۱۰).</td></tr>
@@ -266,7 +267,7 @@
             <tr><td>push → انتشار</td><td class="n ok">سبز</td><td><code>deploy-vercel.mjs</code> بدون CLI، انتظار تا <code>READY</code></td></tr>
             <tr><td>خط لوله → اپ</td><td class="n ok">سبز</td><td><code>daily.yml</code>: سینک داده، گسترش ایده‌ها، بیلد، انتشار، گیت زنده</td></tr>
             <tr><td>گیت زنده</td><td class="n ok">تاریخ امروز</td><td><code>smoke_web.py</code> و <code>uptime_check.py</code></td></tr>
-            <tr><td>پایش</td><td class="n ok">هر ۶ ساعت</td><td><code>uptime.yml</code> + issue خودکار روی شکست</td></tr>
+            <tr><td>پایش</td><td class="n warn">خاموش</td><td><code>uptime.yml</code> و <code>watchdog.yml</code> غیرفعال‌اند؛ اجرا فقط دستی</td></tr>
             <tr><td>هم‌زمانی</td><td class="n ok">بسته شد</td><td>گروه مشترک <code>vercel-production</code> در دو workflow</td></tr>
             <tr><td>پیوند گیت در Vercel</td><td class="n warn">ندارد</td><td>API: «Add a Login Connection»؛ انتشار با توکن انجام می‌شود</td></tr>
           </tbody>
@@ -280,8 +281,8 @@
           <li>کارایی روی دامنهٔ زنده و روی دستگاه واقعی؛ هر عدد کارایی این صفحه از سرور محلی است.</li>
           <li>نصب PWA، آفلاین در قطعی طولانی و iOS Safari.</li>
           <li>پیمایش کامل با کیبورد و ممیزی screen reader.</li>
-          <li>اتکای زمان‌بند GitHub و تاریخچهٔ چندروزهٔ uptime.</li>
-          <li>منشأ ۲۴ ایدهٔ سه‌گانهٔ اولیه (فیلد <code>source</code> ندارند).</li>
+          <li>تکرارپذیری روزانه و تاریخچهٔ چندروزهٔ uptime؛ زمان‌بند و پایش حالا خاموش‌اند.</li>
+          <li>منشأ واقعی ۲۴ ایدهٔ <code>engine</code>: برچسب گرفتند، ولی شاهدشان شاهد موضوع است، نه پست خودشان.</li>
         </ul>
       </section>
 
@@ -290,14 +291,14 @@
         <table tabindex="0">
           <thead><tr><th>شکاف</th><th class="n">وزن</th><th class="n">سقف امروز</th><th>چه چیزی لازم است</th></tr></thead>
           <tbody>
-            <tr><td>عمق شاهد و استناد</td><td class="n">۱۲</td><td class="n">۴.۰</td><td>۳ شاهد از ۲+ پلتفرم برای هر موضوع و URL اختصاصی هر ایده؛ از کد ساختنش جعل است.</td></tr>
-            <tr><td>کیفیت محتوا</td><td class="n">۱۰</td><td class="n">۵.۵</td><td>بازخورد خواننده به پرامپت، ویرایش انسانی، حذف کامل fallback الگو و برچسب منبع برای ۲۴ ایدهٔ بدون <code>source</code>.</td></tr>
+            <tr><td>عمق شاهد و استناد</td><td class="n">۱۲</td><td class="n">۵.۰</td><td>۳ شاهد از ۲+ پلتفرم برای هر موضوع و URL اختصاصی هر ایده؛ از کد ساختنش جعل است.</td></tr>
+            <tr><td>کیفیت محتوا</td><td class="n">۱۰</td><td class="n">۵.۵</td><td>بازخورد خواننده به پرامپت، ویرایش انسانی، حذف کامل fallback الگو و شاهد اختصاصی برای هر ایده.</td></tr>
             <tr><td>کارایی</td><td class="n">۱۱</td><td class="n">۸.۷</td><td>اندازه‌گیری روی لبه و دستگاه واقعی.</td></tr>
             <tr><td>تست و پوشش</td><td class="n">۸</td><td class="n">۵.۵</td><td>e2e مرورگری در CI و پوشش شاخه بالای ۷۰٪.</td></tr>
             <tr><td>دسترس‌پذیری</td><td class="n">۸</td><td class="n">۷.۵</td><td>یک جلسهٔ واقعی کیبورد و screen reader؛ عدد خودکار جای آن را نمی‌گیرد.</td></tr>
-            <tr><td>پایش و عملیات</td><td class="n">۵</td><td class="n">۶.۰</td><td>تاریخچهٔ چندروزهٔ uptime و گزارش خطای زمان‌اجرا.</td></tr>
+            <tr><td>پایش و عملیات</td><td class="n">۵</td><td class="n">۴.۰</td><td>روشن‌کردن دوبارهٔ پایش، تاریخچهٔ چندروزه و گزارش خطای زمان‌اجرا.</td></tr>
             <tr><td>PWA</td><td class="n">۶</td><td class="n">۷.۰</td><td>نصب و آفلاین روی iOS/Android واقعی.</td></tr>
-            <tr><td>زمان‌بند</td><td class="n">۹</td><td class="n">۸.۰</td><td>Vercel Cron یا تریگر بیرونی به‌جای schedule متغیر GitHub.</td></tr>
+            <tr><td>زمان‌بند</td><td class="n">۹</td><td class="n">۶.۰</td><td>روشن‌کردن دوبارهٔ اجرای خودکار، سپس Vercel Cron یا تریگر بیرونی به‌جای schedule متغیر GitHub.</td></tr>
           </tbody>
         </table>
         <p>
@@ -319,8 +320,8 @@
       </section>
 
       <footer>
-        سنجیده‌شده روی نسخهٔ منتشرشده و زنجیرهٔ انتشارش · کارنامهٔ قبلی ۶۵.۶ بود و امروز ۷۱.۸؛
-        +۶.۲ از اسپلش، تقسیم مسیرها، سه گیت تازه و پایش — همه با شاهد اجرایی، نه ادعا ·
+        سنجیده‌شده روی نسخهٔ منتشرشده و زنجیرهٔ انتشارش · کارنامهٔ قبلی ۶۵.۶ بود و امروز ۶۸.۴؛
+        +۲.۸ از اسپلش، تقسیم مسیرها، سه گیت تازه و لینک منبع هر ایده — و −۳.۴ برای اجرای خودکارِ خاموش ·
         گزارش ۸۲.۰۲ مربوط به خط لولهٔ پایتون پیش از این اپ بود.
       </footer>
     </main>
