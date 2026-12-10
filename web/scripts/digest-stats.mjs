@@ -20,7 +20,10 @@ const LOCAL = path.join(HERE, "..", "public", "data", "digest.json");
 const args = process.argv.slice(2);
 const expectIndex = args.indexOf("--expect-ideas");
 const expected = expectIndex >= 0 ? Number(args[expectIndex + 1]) : null;
-const target = args.find((value, i) => !value.startsWith("--") && i !== expectIndex + 1) ?? LOCAL;
+const positional = args.filter(
+  (value, i) => !value.startsWith("--") && (expectIndex < 0 || i !== expectIndex + 1)
+);
+const target = positional[0] ?? LOCAL;
 
 const load = async () => {
   if (/^https?:/.test(target)) {

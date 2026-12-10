@@ -14,17 +14,19 @@ import { fileURLToPath } from "node:url";
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const CSS = readFileSync(path.join(HERE, "..", "src", "styles", "app.css"), "utf8");
 
-function tokens(selector) {
-  const at = CSS.indexOf(selector);
+function tokensFrom(source, selector) {
+  const at = source.indexOf(selector);
   if (at < 0) throw new Error(`missing ${selector}`);
-  const start = CSS.indexOf("{", at) + 1;
-  const end = CSS.indexOf("}", start);
+  const start = source.indexOf("{", at) + 1;
+  const end = source.indexOf("}", start);
   const out = {};
-  for (const match of CSS.slice(start, end).matchAll(/--([\w-]+):\s*([^;]+);/g)) {
+  for (const match of source.slice(start, end).matchAll(/--([\w-]+):\s*([^;]+);/g)) {
     out[match[1]] = match[2].trim();
   }
   return out;
 }
+
+const tokens = (selector) => tokensFrom(CSS, selector);
 
 const channels = (hex) => {
   const body = hex.replace("#", "");
@@ -67,6 +69,34 @@ for (const [name, theme] of Object.entries(themes)) {
   const accentInk = contrast(theme["accent-ink"], theme.accent);
   console.log(`${name.padEnd(5)} --accent-ink on --accent ${accentInk.toFixed(2)}:1`);
   if (accentInk < 4.5) failures.push(`${name}: --accent-ink on --accent = ${accentInk.toFixed(2)}:1`);
+}
+
+// The published /report page is a separate document with its own palette. It
+// shipped a #8a867c "--faint" that measured 3.30:1 on its background and only
+// surfaced in a browser audit, so its tokens are checked here too.
+const REPORT = path.join(HERE, "..", "public", "report.html");
+const reportHtml = readFileSync(REPORT, "utf8");
+const reportTheme = tokensFrom(reportHtml, ":root {");
+const reportPairs = [
+  ["ink", "bg"],
+  ["ink", "card"],
+  ["muted", "bg"],
+  ["faint", "bg"],
+  ["faint", "card"],
+  ["accent", "bg"],
+  ["green", "bg"],
+];
+for (const [fg, bgName] of reportPairs) {
+  const value = reportTheme[fg];
+  const bg = reportTheme[bgName];
+  if (!value?.startsWith("#") || !bg?.startsWith("#")) {
+    failures.push(`report: --${fg} or --${bgName} is not a hex color`);
+    continue;
+  }
+  const ratio = contrast(value, bg);
+  const ok = ratio >= 4.5;
+  if (!ok) failures.push(`report: --${fg} ${value} on --${bgName} ${bg} = ${ratio.toFixed(2)}:1`);
+  console.log(`report --${fg.padEnd(10)} on --${bgName.padEnd(5)} ${ratio.toFixed(2)}:1 ${ok ? "AA" : "FAIL"}`);
 }
 
 if (failures.length) {
