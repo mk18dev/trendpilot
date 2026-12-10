@@ -1,6 +1,6 @@
 /* TrendPilot shell worker: fresh JSON when online, last good copy offline. */
 
-const VERSION = "tp-react-v3";
+const VERSION = "tp-react-v4";
 const CORE = [
   "./",
   "./index.html",

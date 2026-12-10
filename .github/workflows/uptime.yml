@@ -1,0 +1,51 @@
+name: uptime
+
+# The daily job checks the app once, right after it deploys. A Vercel outage,
+# an expired certificate or a stale edge cache at 14:00 would stay silent until
+# the next morning. This probe runs every six hours, on its own schedule, and
+# opens one issue per outage so the run history itself is the uptime record.
+on:
+  schedule:
+    - cron: "15 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: uptime
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: probe the live app
+        run: python scripts/uptime_check.py
+
+  alert:
+    needs: probe
+    if: failure() && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: open one issue for this outage
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create uptime-failure --repo "$GITHUB_REPOSITORY" --color D93F0B --description "the live app failed the six-hour probe" --force
+          open=$(gh issue list --repo "$GITHUB_REPOSITORY" --label uptime-failure --state open --json number --jq 'length')
+          if [ "$open" = "0" ]; then
+            gh issue create --repo "$GITHUB_REPOSITORY" \
+              --label uptime-failure \
+              --title "uptime probe failed ($(date -u +%F\ %H:%M) UTC)" \
+              --body "The six-hourly probe of https://trendpilot-eight.vercel.app failed. Failed run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. Close this issue after the next green probe."
+          fi

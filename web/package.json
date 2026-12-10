@@ -14,7 +14,10 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "budget": "node scripts/check-budget.mjs",
+    "contrast": "node scripts/check-contrast.mjs",
+    "pwa": "node scripts/check-pwa.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",
