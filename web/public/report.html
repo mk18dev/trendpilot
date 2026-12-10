@@ -10,7 +10,7 @@
         --card: #fffdf8;
         --ink: #1b1a17;
         --muted: #5d5a52;
-        --faint: #8a867c;
+        --faint: #6f6a60;
         --line: #ded9cd;
         --accent: #a83c26;
         --green: #2f6d4f;
@@ -31,10 +31,15 @@
       h2 { font-size: 18px; margin: 32px 0 10px; }
       p { margin: 8px 0; font-size: 14px; }
       table { width: 100%; border-collapse: collapse; margin: 10px 0 6px; }
+      /* Nine tables with numeric columns and long ids: on a 360px phone the
+         page itself must not scroll sideways, so each table scrolls alone. */
+      @media (max-width: 560px) {
+        table { display: block; max-width: 100%; overflow-x: auto; }
+      }
       th, td { border-bottom: 1px solid var(--line); padding: 8px 6px; text-align: start; vertical-align: top; font-size: 13.5px; }
       th { font-size: 12px; color: var(--faint); font-weight: 600; }
       td.n, th.n { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
-      code { font-size: 12px; background: rgba(0, 0, 0, 0.05); padding: 1px 4px; border-radius: 4px; direction: ltr; display: inline-block; }
+      code { font-size: 12px; background: rgba(0, 0, 0, 0.05); padding: 1px 4px; border-radius: 4px; direction: ltr; display: inline-block; max-width: 100%; overflow-wrap: anywhere; }
       .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 18px 0; }
       .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
       .card b { display: block; font-size: 24px; line-height: 1.3; font-variant-numeric: tabular-nums; }
@@ -66,24 +71,24 @@
       </header>
 
       <section class="cards">
-        <div class="card"><b>۷۰.۲</b><span>محصول از ۱۰۰</span></div>
+        <div class="card"><b>۷۰.۶</b><span>محصول از ۱۰۰</span></div>
         <div class="card"><b>۸۰ / ۸۰</b><span>تست وب + ۲۳۰ تست پایتون</span></div>
         <div class="card"><b>۶۵.۲٪</b><span>پوشش دستور · ۵۲.۳٪ شاخه</span></div>
         <div class="card"><b>۸۷</b><span>میانهٔ کارایی موبایل</span></div>
       </section>
 
       <div class="note">
-        <strong>چرا عدد عوض شد؟</strong> کارنامهٔ قبلی ۶۵.۶ بود و امروز ۷۰.۲ است (+۴.۶).
-        سه کار انجام شد و هر سه شاهد دارند: اسپلش Article Finder با قرارداد تست‌شده،
+        <strong>چرا عدد عوض شد؟</strong> کارنامهٔ قبلی ۶۵.۶ بود و امروز ۷۰.۶ است (+۵.۰).
+        چهار کار انجام شد و هر چهار شاهد دارند: اسپلش Article Finder با قرارداد تست‌شده،
         تقسیم مسیرهای ثانویه (ورودی ۶۴.۸۳KB gzip به‌جای ۷۳.۴۳)، و سه گیت تازه در CI
-        (تضاد رنگ دو تم، بودجهٔ باندل، پوستهٔ PWA) به‌همراه پایش شش‌ساعته.
-        هیچ‌کدام از این‌ها «ادعا» نیست؛ دستور و خروجی‌اش پایین آمده. ۷۰.۲ همچنان
-        ۲۶.۸ واحد از ۹۷ فاصله دارد و بخش «چرا ۹۷ نیست» می‌گوید چرا.
+        (تضاد رنگ دو تم، بودجهٔ باندل، پوستهٔ PWA) به‌همراه پایش شش‌ساعته، و تمیزکردن صفحهٔ /report که با تضاد ۳.۳۰:۱ و ۸۴px سرریز افقی روی موبایل منتشر شده بود.
+        هیچ‌کدام از این‌ها «ادعا» نیست؛ دستور و خروجی‌اش پایین آمده. ۷۰.۶ همچنان
+        ۲۶.۴ واحد از ۹۷ فاصله دارد و بخش «چرا ۹۷ نیست» می‌گوید چرا.
       </div>
 
       <section>
         <h2>۱) جدول دوازده محور</h2>
-        <table>
+        <table tabindex="0">
           <thead>
             <tr><th>محور</th><th class="n">وزن</th><th class="n">امتیاز</th><th class="n">وزن‌دار</th><th>شاهد</th></tr>
           </thead>
@@ -98,11 +103,11 @@
             </tr>
             <tr>
               <td>عمق شاهد و استناد</td><td class="n">۱۲</td><td class="n warn">۴.۰</td><td class="n">۴.۸</td>
-              <td>۸ موضوع با ۱ تا ۳ شاهد (میانگین ۲.۱۳): یک تک‌شاهد، سه دو‌شاهدهٔ تک‌پلتفرم، یک سه‌شاهدهٔ تک‌پلتفرم، سه دو‌شاهدهٔ دو‌پلتفرم و یک سه‌شاهدهٔ دو‌پلتفرم که ۱۳ ایدهٔ <code>high</code> را ساخت. میانگین پلتفرم ۱.۵۰. صفر ایده با URL اختصاصی؛ لینک از سطح موضوع می‌آید و همهٔ شاهدهای موضوع روی کارت لینک است.</td>
+              <td>۸ موضوع با ۱ تا ۳ شاهد (میانگین ۲.۲۵): یک تک‌شاهد، یک دو‌شاهد تک‌پلتفرم، دو سه‌شاهد تک‌پلتفرم، سه دو‌شاهد دو‌پلتفرم و یک سه‌شاهد دو‌پلتفرم که ۱۴ ایدهٔ <code>high</code> را ساخت. میانگین پلتفرم ۱.۵۰. صفر ایده با URL اختصاصی؛ لینک از سطح موضوع می‌آید و همهٔ شاهدهای موضوع روی کارت لینک است.</td>
             </tr>
             <tr>
               <td>کیفیت محتوا</td><td class="n">۱۰</td><td class="n">۵.۵</td><td class="n">۵.۵</td>
-              <td>۱۰۹ ایده، ۱۲ فرمت و ۱۶ جفت پلتفرم×فرمت، صفر قلاب تکراری، صفر دلیل تکراری <b>درون هر موضوع</b> (۱۰ جمله بین دو موضوع مشترک: ۹۹ یکتا از ۱۰۹). ضعف: ۳۲ ایده از الگو (۵۳ از مدل، ۲۴ بدون مقدار <code>source</code> که منشأشان تأیید نشد)، هیچ بازخوردی به پرامپت برنمی‌گردد.</td>
+              <td>۱۰۹ ایده، ۱۳ فرمت و ۱۷ جفت پلتفرم×فرمت، صفر قلاب تکراری، ۱۰۹ دلیل یکتا. ضعف: این اسنپ‌شات ۸۵ ایده <code>llm</code> و صفر <code>template</code> دارد ولی ۲۴ ایده بدون <code>source</code> است و تولیدکننده هنوز fallback الگو دارد (اجرای قبلی همان روز ۳۲ ایدهٔ الگویی داد)؛ بازخورد خواننده هم به پرامپت برنمی‌گردد.</td>
             </tr>
             <tr>
               <td>مهندسی فرانت</td><td class="n">۹</td><td class="n">۷.۵</td><td class="n">۶.۷۵</td>
@@ -117,8 +122,8 @@
               <td>پروتکل ثابت: Lighthouse <b>۱۲.۸.۲</b>، موبایل، هدرلس، <code>--disable-gpu</code>، سرور محلی gzip، ۵ اجرا: ۶۷ · ۹۳ · ۸۷ · ۸۷ · ۹۴ → میانه <b>۸۷</b>. TBT میانه ۳۴۴ms، LCP ۲.۷۳۵s، FCP ۱.۶۷۹s، CLS ۰.۰۰۰۰۸. اجرای اول افت سرد است. دسترس‌پذیری/BP/SEO همه ۱۰۰.</td>
             </tr>
             <tr>
-              <td>دسترس‌پذیری</td><td class="n">۸</td><td class="n">۷.۵</td><td class="n">۶.۰</td>
-              <td>axe روی چهار مسیر و روی خود اسپلش: صفر تخلف؛ Lighthouse ۱۰۰. تضاد توکن‌ها در هر دو تم حساب شد: کمینهٔ روز <code>--faint</code> روی <code>--bg</code> = <b>۴.۷۰:۱</b>، کمینهٔ شب = <b>۶.۸۵:۱</b>؛ هر ۱۸ توکن متنی ≥۴.۵. لینک «پرش به محتوا» اضافه شد. ضعف: پیمایش دستی کیبورد و screen reader انجام نشد.</td>
+              <td>دسترس‌پذیری</td><td class="n">۸</td><td class="n">۸.۰</td><td class="n">۶.۴</td>
+              <td>axe روی چهار مسیر و روی خود اسپلش: صفر تخلف؛ Lighthouse ۱۰۰. صفحهٔ <code>/report</code> هم در مرورگر واقعی سنجیده شد: <code>--faint</code> با ۳.۳۰:۱ منتشر شده بود و به <b>۴.۸۹:۱</b> رسید؛ جدول‌های موبایل با <code>tabindex="0"</code> قابل‌فوکوس شدند و سرریز افقی ۸۴px به <b>صفر</b> رسید؛ axe صفر تخلف در ۳۶۰ و ۳۹۰px. تضاد برنامه در هر دو تم: کمینهٔ روز <b>۴.۷۰:۱</b> و شب <b>۶.۸۵:۱</b>؛ گیت <code>npm run contrast</code> حالا صفحهٔ گزارش را هم می‌سنجد. لینک «پرش به محتوا» اضافه شد. ضعف: پیمایش دستی کیبورد و screen reader انجام نشد.</td>
             </tr>
             <tr>
               <td>امنیت</td><td class="n">۶</td><td class="n ok">۸.۰</td><td class="n">۴.۸</td>
@@ -137,8 +142,8 @@
               <td><code>SCORECARD.md</code>، همین صفحه، <code>docs/SPLASH.md</code> با قرارداد و نقشهٔ تست، بخش «تأیید نشد». ضعف: پنج ادعای کارنامه‌های قبلی در تاریخچه مانده؛ عدد فقط با روش اندازه‌گیری معنا دارد.</td>
             </tr>
             <tr>
-              <td><b>جمع</b></td><td class="n"><b>۱۰۰</b></td><td class="n">—</td><td class="n"><b>۷۰.۲</b></td>
-              <td><b>۷۰.۲ از ۱۰۰</b></td>
+              <td><b>جمع</b></td><td class="n"><b>۱۰۰</b></td><td class="n">—</td><td class="n"><b>۷۰.۶</b></td>
+              <td><b>۷۰.۶ از ۱۰۰</b></td>
             </tr>
           </tbody>
         </table>
@@ -146,7 +151,7 @@
 
       <section>
         <h2>۲) اصلاحات این دور</h2>
-        <table>
+        <table tabindex="0">
           <thead><tr><th>اصلاح</th><th>شاهدش</th></tr></thead>
           <tbody>
             <tr><td>اسپلش Article Finder</td><td><code>Splash.tsx</code> از <code>SplashKit v1.1</code>، رنگ فقط از توکن‌های تم. زمان‌ها از mount حساب می‌شوند و تصویر/فونت کند نمی‌تواند لایه را نگه دارد. سنجش درون‌صفحه با Chrome: بازدید اول <b>۶۴۰۲ms</b>، بازدید دوم همان نشست <b>۳۳۴۷ms</b>، با <code>prefers-reduced-motion</code> <b>۶۹۵ms</b>، بستن دستی <b>۳۴۸ms</b>، دکمه <b>۴۴×۴۴</b>، بدون درصد/شمارنده/«رد کردن» و بدون <code>aria-valuenow</code>.</td></tr>
@@ -156,8 +161,9 @@
             <tr><td>پوستهٔ PWA گیت شد</td><td><code>scripts/check-pwa.mjs</code> ابعاد PNG را از خود فایل می‌خواند، نه از ادعای manifest؛ نسخهٔ کش به <code>tp-react-v4</code> رفت.</td></tr>
             <tr><td>پایش شش‌ساعته</td><td><code>uptime.yml</code> + <code>uptime_check.py</code>. امروز: <code>/</code> ۲۰۰، <code>/report</code> ۲۰۰، دیجست ۲۰۰ با <code>age_days 0</code>، CSP/HSTS/nosniff/XFO حاضر، <code>server: Vercel</code>. یک باگ خودِ کاوشگر (تایپ <code>entries</code>) با mypy پیدا و رفع شد.</td></tr>
             <tr><td>پرش به محتوا</td><td>لینک اولین فوکوس‌پذیر صفحه است، تا فوکوس دیده نمی‌شود، رنگ از توکن.</td></tr>
+            <tr><td>صفحهٔ /report روی موبایل تمیز شد</td><td>نسخهٔ منتشرشده <code>--faint</code> = ۳.۳۰:۱ و ۸۴px سرریز افقی در ۳۶۰px داشت. حالا ۴.۸۹:۱، جدول‌ها اسکرول مستقل با <code>tabindex="0"</code>، سرریز صفر و axe صفر تخلف در ۳۶۰ و ۳۹۰px. <code>scripts/layout-check.cjs</code>: پنج مسیر و <code>/report</code> در دو عرض، ۱۲ اندازه‌گیری، همه صفر.</td></tr>
             <tr><td>صفر آسیب‌پذیری ابزار</td><td><code>vite</code> 8.4.2، <code>vitest</code> 5.1.2، <code>@vitest/coverage-v8</code> 5.1.2، <code>@vitejs/plugin-react</code> 6.3.1، <code>jsdom</code> 31.0.1: <code>found 0 vulnerabilities</code> (قبلاً ۱۰).</td></tr>
-            <tr><td>دلیل تکراری روی ایده‌ها</td><td><code>diversifyWhy</code> جملهٔ فرمت را اضافه می‌کند: روی اسنپ‌شات ۱۸ آذر ۱۰ تکرار درون-موضوع به صفر رسید. امروز ۱۰۹ جمله، ۹۹ یکتا و صفر تکرار درون هر موضوع؛ ۱۰ جمله بین دو موضوع مشترک مانده و آن را «صفر مطلق» نمی‌نامم.</td></tr>
+            <tr><td>دلیل تکراری روی ایده‌ها</td><td><code>diversifyWhy</code> جملهٔ فرمت را اضافه می‌کند: روی اسنپ‌شات ۱۸ آذر ۱۰ تکرار درون-موضوع به صفر رسید. امروز دو مرحله بود: اسنپ‌شات اول ۹۹ یکتا از ۱۰۹ (۱۰ جمله بین موضوعات مشترک) و فایل منتشرشده ۱۰۹ یکتا. عدد را از فایل منتشرشده گرفتم، نه از یادداشت قبلی.</td></tr>
             <tr><td>شاهد از پلتفرم‌های مختلف اول می‌آید</td><td><code>_evidence</code> اول از هر پلتفرم یک شاهد برمی‌دارد. صادقانه: میانگین شاهد امروز ۲.۱۳ و پلتفرم ۱.۵؛ <b>بهبود اندازه‌گیری‌شده نیست</b>، فقط جلوی چیره‌شدن سه پست هم‌پلتفرم را می‌گیرد.</td></tr>
           </tbody>
         </table>
@@ -165,7 +171,7 @@
 
       <section>
         <h2>۳) پروتکل اندازه‌گیری کارایی</h2>
-        <table>
+        <table tabindex="0">
           <thead><tr><th>حالت اجرا</th><th class="n">امتیاز</th><th class="n">TBT</th><th>خوانش</th></tr></thead>
           <tbody>
             <tr><td>Lighthouse ۱۲.۸.۲ · موبایل · <code>--disable-gpu</code> · سرور محلی gzip · ۵ اجرا (امروز)</td><td class="n">۶۷ · ۹۳ · ۸۷ · ۸۷ · ۹۴</td><td class="n">۳۴۴ms (میانه)</td><td>عدد منتشرشده میانه است، نه بهترین اجرا.</td></tr>
@@ -181,14 +187,15 @@
 
       <section>
         <h2>۴) کیفیت کد و تست</h2>
-        <table>
+        <table tabindex="0">
           <thead><tr><th>سنجه</th><th class="n">نتیجه</th><th>شاهد</th></tr></thead>
           <tbody>
             <tr><td>تست</td><td class="n ok">۸۰ سبز</td><td><code>vitest run</code> · ۹ فایل · صفر شکست · ۲۳۰ تست پایتون هم سبز</td></tr>
             <tr><td>پوشش</td><td class="n">۶۵.۲ / ۵۲.۳ / ۶۶.۶</td><td>دستور / شاخه / تابع؛ خط ۶۸.۳ (آستانه‌های ۶۰/۵۰/۵۰/۶۰)</td></tr>
             <tr><td>lint</td><td class="n ok">پاک</td><td><code>eslint .</code></td></tr>
             <tr><td>type</td><td class="n ok">پاک</td><td><code>tsc --noEmit</code> · <code>mypy</code> روی ۳۶ فایل پایتون</td></tr>
-            <tr><td>دسترس‌پذیری</td><td class="n ok">صفر تخلف</td><td>axe روی امروز، زاویه‌ها، استودیو، تنظیمات و اسپلش</td></tr>
+            <tr><td>دسترس‌پذیری</td><td class="n ok">صفر تخلف</td><td>axe روی امروز، زاویه‌ها، استودیو، تنظیمات، اسپلش و صفحهٔ /report</td></tr>
+            <tr><td>سرریز افقی</td><td class="n ok">۰</td><td>۱۲ اندازه‌گیری در ۳۶۰ و ۳۹۰px: پنج مسیر برنامه و /report</td></tr>
             <tr><td>قرارداد اسپلش</td><td class="n ok">۱۰ / ۱۰</td><td>۶s · ۳s · ۶۰۰ms · محو ۳۲۰ms · دکمه ۴۴×۴۴ · Escape/Enter/Space/کلیک · بدون درصد و <code>aria-valuenow</code></td></tr>
           </tbody>
         </table>
@@ -196,7 +203,7 @@
 
       <section>
         <h2>۵) عملکرد و تحویل</h2>
-        <table>
+        <table tabindex="0">
           <thead><tr><th>سنجه</th><th class="n">نتیجه</th><th>نکته</th></tr></thead>
           <tbody>
             <tr><td>Lighthouse کارایی</td><td class="n">۶۷ · ۹۳ · ۸۷ · ۸۷ · ۹۴</td><td>میانه ۸۷؛ شبیه‌سازی موبایل، سرور محلی با gzip</td></tr>
@@ -213,7 +220,7 @@
 
       <section>
         <h2>۶) سرویس زنده</h2>
-        <table>
+        <table tabindex="0">
           <thead><tr><th>مسیر</th><th class="n">وضعیت</th><th>نکته</th></tr></thead>
           <tbody>
             <tr><td><code>/</code></td><td class="n ok">۲۰۰</td><td>۲۹۸۸ بایت HTML</td></tr>
@@ -231,23 +238,26 @@
 
       <section>
         <h2>۷) داده و محتوا</h2>
-        <table>
+        <table tabindex="0">
           <thead><tr><th>سنجه</th><th class="n">نتیجه</th><th>نکته</th></tr></thead>
           <tbody>
             <tr><td>ایده</td><td class="n">۱۰۹</td><td>۱۳ تا ۱۴ برای هر موضوع از ۸ موضوع</td></tr>
             <tr><td>قلاب تکراری</td><td class="n ok">۰</td><td>پس از ترمیم منبع؛ یک مورد در اجرای <code>48123391518</code> گرفتار شد</td></tr>
             <tr><td>لینک شاهد روی کارت</td><td class="n ok">همه</td><td>هر شاهد با نام پلتفرمش، تا ۳ مورد؛ داده هنوز URL اختصاصی برای هر ایده ندارد</td></tr>
-            <tr><td>اطمینان</td><td class="n">۸۲ medium · ۱۴ low · ۱۳ high</td><td>از تعداد و تنوع شاهد موضوع؛ فقط یک موضوع آستانهٔ ۳ شاهد از ۲ پلتفرم را دارد</td></tr>
-            <tr><td>فیلد <code>source</code></td><td class="n warn">۲۴ بدون مقدار</td><td>۵۳ <code>llm</code>، ۳۲ <code>template</code>، ۲۴ بدون مقدار؛ منشأ آن ۲۴ تأیید نشد و برچسب حدسی نگذاشتم</td></tr>
-            <tr><td>شاهد هر موضوع</td><td class="n warn">۱–۳</td><td>یک تک‌شاهد؛ سه موضوع دو شاهد تک‌پلتفرم؛ یک موضوع سه شاهد تک‌پلتفرم؛ سه موضوع دو شاهد دو‌پلتفرم؛ یک موضوع سه شاهد دو‌پلتفرم (میانگین ۲.۱۳ شاهد و ۱.۵۰ پلتفرم)</td></tr>
-            <tr><td>دلیل تکراری</td><td class="n warn">۰ درون‌موضوع · ۱۰ بین‌موضوع</td><td>۱۰۹ جمله، ۹۹ یکتا؛ الگوی «۲ پست از ۲ منبع» بین دو موضوع تکرار شده — «صفر مطلق» نیست</td></tr>
+            <tr><td>اطمینان</td><td class="n">۸۲ medium · ۱۳ low · ۱۴ high</td><td>از تعداد و تنوع شاهد موضوع؛ یک موضوع ۳ شاهد از ۲ پلتفرم دارد و ۱۴ ایده‌اش high شد</td></tr>
+            <tr><td>فیلد <code>source</code></td><td class="n warn">۲۴ بدون مقدار</td><td>۸۵ <code>llm</code>، صفر <code>template</code>، ۲۴ بدون مقدار؛ منشأ آن ۲۴ تأیید نشد و برچسب حدسی نگذاشتم</td></tr>
+            <tr><td>شاهد هر موضوع</td><td class="n warn">۱–۳</td><td>یک تک‌شاهد؛ یک موضوع دو شاهد تک‌پلتفرم؛ دو موضوع سه شاهد تک‌پلتفرم؛ سه موضوع دو شاهد دو‌پلتفرم؛ یک موضوع سه شاهد دو‌پلتفرم (میانگین ۲.۲۵ شاهد و ۱.۵۰ پلتفرم)</td></tr>
+            <tr><td>دلیل تکراری</td><td class="n ok">۰</td><td>۱۰۹ جمله، ۱۰۹ یکتا؛ اسنپ‌شات اول همان روز ۱۰ جملهٔ مشترک بین موضوعات داشت، فایل منتشرشده ندارد</td></tr>
           </tbody>
         </table>
+<p>
+          این اعداد از فایل <code>/data/digest.json</code> منتشرشده خوانده شده‌اند، نه از یادداشت قبلی. اجرای روزانه همان فایل را بازتولید می‌کند، پس هر بازدید فردا ممکن است عددهای این جدول را عوض کند؛ اسنپ‌شات اول همین روز ۹۹ دلیل یکتا و ۳۲ ایدهٔ الگویی داشت.
+        </p>
       </section>
 
       <section>
         <h2>۸) زنجیرهٔ انتشار</h2>
-        <table>
+        <table tabindex="0">
           <thead><tr><th>گام</th><th class="n">وضعیت</th><th>شاهد</th></tr></thead>
           <tbody>
             <tr><td>push → کیفیت</td><td class="n ok">سبز</td><td><code>web.yml</code>: lint، تضاد، type، تست با پوشش، بیلد، بودجه، PWA</td></tr>
@@ -275,7 +285,7 @@
 
       <section>
         <h2>۱۰) چرا ۹۷ نیست</h2>
-        <table>
+        <table tabindex="0">
           <thead><tr><th>شکاف</th><th class="n">وزن</th><th class="n">سقف امروز</th><th>چه چیزی لازم است</th></tr></thead>
           <tbody>
             <tr><td>عمق شاهد و استناد</td><td class="n">۱۲</td><td class="n">۴.۰</td><td>۳ شاهد از ۲+ پلتفرم برای هر موضوع و URL اختصاصی هر ایده؛ از کد ساختنش جعل است.</td></tr>
@@ -307,8 +317,8 @@
       </section>
 
       <footer>
-        سنجیده‌شده روی نسخهٔ منتشرشده و زنجیرهٔ انتشارش · کارنامهٔ قبلی ۶۵.۶ بود و امروز ۷۰.۲؛
-        +۴.۶ از اسپلش، تقسیم مسیرها، سه گیت تازه و پایش — همه با شاهد اجرایی، نه ادعا ·
+        سنجیده‌شده روی نسخهٔ منتشرشده و زنجیرهٔ انتشارش · کارنامهٔ قبلی ۶۵.۶ بود و امروز ۷۰.۶؛
+        +۵.۰ از اسپلش، تقسیم مسیرها، سه گیت تازه و پایش — همه با شاهد اجرایی، نه ادعا ·
         گزارش ۸۲.۰۲ مربوط به خط لولهٔ پایتون پیش از این اپ بود.
       </footer>
     </main>
