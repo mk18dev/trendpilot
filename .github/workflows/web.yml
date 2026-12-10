@@ -37,12 +37,18 @@ jobs:
         run: npm ci
       - name: Lint
         run: npm run lint
+      - name: Contrast tokens (both themes)
+        run: npm run contrast
       - name: Types
         run: npm run typecheck
       - name: Tests with coverage
         run: npm run test:coverage
       - name: Build
         run: npm run build
+      - name: Bundle budget
+        run: npm run budget
+      - name: PWA shell
+        run: npm run pwa
 
   deploy:
     needs: quality

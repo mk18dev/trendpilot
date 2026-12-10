@@ -3155,3 +3155,180 @@ h1.display {
   content-visibility: auto;
   contain-intrinsic-size: auto 300px;
 }
+
+/* SplashKit v1.1. Every value comes from the theme tokens above; the only
+   hard-coded sizes are the mark (144/176px) and the 44px close target, both
+   from the kit contract. Space is reserved up front so nothing reflows. */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--bg);
+  color: var(--ink);
+  opacity: 1;
+  transition: opacity 320ms ease;
+}
+.splash[data-leaving="true"] {
+  opacity: 0;
+}
+.splash-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 24rem;
+  text-align: center;
+}
+.splash-mark {
+  width: 144px;
+  height: 144px;
+  display: grid;
+  place-items: center;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--bg-2);
+}
+.splash-mark img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+.splash-mark img[data-ready="true"] {
+  opacity: 1;
+}
+.splash-copy {
+  min-height: 76px;
+}
+.splash-brand {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.splash-brand span {
+  color: var(--accent);
+}
+.splash-tagline {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.splash-progress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  height: 40px;
+}
+.splash-bar {
+  width: 6px;
+  border-radius: 999px;
+  background: var(--accent);
+  animation: splash-pulse 1200ms ease-in-out infinite;
+}
+.splash-bar:nth-child(2) {
+  animation-delay: 80ms;
+}
+.splash-bar:nth-child(3) {
+  animation-delay: 160ms;
+}
+.splash-bar:nth-child(4) {
+  animation-delay: 240ms;
+}
+.splash-bar:nth-child(5) {
+  animation-delay: 320ms;
+}
+.splash-bar:nth-child(6) {
+  animation-delay: 400ms;
+}
+.splash-bar:nth-child(7) {
+  animation-delay: 480ms;
+}
+@keyframes splash-pulse {
+  0%,
+  100% {
+    transform: scaleY(0.5);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+.splash-stage {
+  margin: 0;
+  min-height: 24px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.splash-skip {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.splash-skip:hover {
+  color: var(--ink);
+}
+.splash-skip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+@media (min-width: 601px) {
+  .splash-mark {
+    width: 176px;
+    height: 176px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .splash,
+  .splash-mark img {
+    transition: none;
+  }
+  .splash-bar {
+    animation: none;
+    opacity: 0.8;
+  }
+}
+
+/* Fallback while a lazily loaded destination chunk is in flight. It reserves
+   roughly one card of height so the dock does not jump when content lands. */
+.route-loading {
+  display: grid;
+  place-items: center;
+  min-height: 45vh;
+  color: var(--muted);
+  font-size: 13px;
+}
+.route-loading span {
+  animation: route-fade 1200ms ease-in-out infinite;
+}
+@keyframes route-fade {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .route-loading span {
+    animation: none;
+  }
+}

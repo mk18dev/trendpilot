@@ -1,16 +1,29 @@
-import { useEffect, useRef } from "react";
+import { lazy, Suspense, useEffect, useRef } from "react";
 import { AppProvider, useApp } from "./state/store";
 import { Dock } from "./components/Dock";
 import { Feeds, FeedView } from "./components/Feeds";
-import { Ideas } from "./components/Ideas";
-import { Settings } from "./components/Settings";
 import { SonarField } from "./components/SonarField";
 import { SourceSheet } from "./components/SourceSheet";
-import { Studio } from "./components/Studio";
 import { Today } from "./components/Today";
 import { digestAgeDays, lateDigest } from "./lib/data";
 import { fa } from "./lib/format";
 import { SOURCES } from "./lib/sources";
+
+// The three secondary destinations are split out: a visitor who only reads
+// today's digest should not download the angle cards, the composer or settings.
+const Ideas = lazy(() => import("./components/Ideas").then((mod) => ({ default: mod.Ideas })));
+const Studio = lazy(() => import("./components/Studio").then((mod) => ({ default: mod.Studio })));
+const Settings = lazy(() =>
+  import("./components/Settings").then((mod) => ({ default: mod.Settings }))
+);
+
+function RouteLoading() {
+  return (
+    <div className="route-loading" role="status" aria-live="polite">
+      <span>در حال آوردن این بخش…</span>
+    </div>
+  );
+}
 
 function Shell() {
   const { digest, route, theme, setTheme, offline, toastMessage } = useApp();
@@ -38,6 +51,9 @@ function Shell() {
 
   return (
     <>
+      <a className="skip-link" href="#view">
+        پرش به محتوا
+      </a>
       <div className="mesh" aria-hidden="true" />
       <div className="grain" aria-hidden="true" />
       <SonarField />
@@ -74,23 +90,25 @@ function Shell() {
       ) : null}
 
       <main id="view" className="view enter" key={key} aria-live="polite">
-        {route.feed ? (
-          SOURCES[route.feed] ? (
-            <FeedView feedKey={route.feed} />
-          ) : (
+        <Suspense fallback={<RouteLoading />}>
+          {route.feed ? (
+            SOURCES[route.feed] ? (
+              <FeedView feedKey={route.feed} />
+            ) : (
+              <Feeds />
+            )
+          ) : route.tab === "ideas" ? (
+            <Ideas />
+          ) : route.tab === "feeds" ? (
             <Feeds />
-          )
-        ) : route.tab === "ideas" ? (
-          <Ideas />
-        ) : route.tab === "feeds" ? (
-          <Feeds />
-        ) : route.tab === "studio" ? (
-          <Studio />
-        ) : route.tab === "settings" ? (
-          <Settings />
-        ) : (
-          <Today />
-        )}
+          ) : route.tab === "studio" ? (
+            <Studio />
+          ) : route.tab === "settings" ? (
+            <Settings />
+          ) : (
+            <Today />
+          )}
+        </Suspense>
       </main>
 
       <Dock />
