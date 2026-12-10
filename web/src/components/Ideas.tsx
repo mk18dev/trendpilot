@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { evidenceDepth, evidenceLinks, faTitle, topicByKey, CONFIDENCE_FA } from "../lib/data";
 import { fa } from "../lib/format";
 import { ratingOf, saveRating } from "../lib/api";
@@ -44,6 +44,9 @@ function tally(rows: Row[], pick: (row: Row) => string): Map<string, number> {
 
 const PLATFORM_ORDER = Object.keys(SOURCES);
 
+/** Cards mounted per group before the "more" button. */
+const CHUNK = 12;
+
 export function Ideas() {
   const { digest, content, openStudioFor, toast } = useApp();
   const [platform, setPlatform] = useState<string | null>(null);
@@ -54,6 +57,7 @@ export function Ideas() {
   const [group, setGroup] = useState<GroupBy>("platform");
   const [sort, setSort] = useState<SortBy>("score");
   const [query, setQuery] = useState("");
+  const [shown, setShown] = useState(CHUNK);
   const [, setVersion] = useState(0);
 
   const rows = useMemo<Row[]>(() => {
@@ -97,6 +101,14 @@ export function Ideas() {
     rows.reduce((sum, row) => (match(row, skip) && pick(row) ? sum + 1 : sum), 0);
 
   const filtered = rows.filter((row) => match(row));
+
+  // All 109 cards used to mount at once: 6,469 DOM nodes on a phone, where the
+  // first 48 cost 2,978. Twelve per group paints the view quicker and the rest
+  // is one tap away; the group heading still counts every idea.
+  const filterKey = [platform, family, goal, format, category, query, group, sort].join("|");
+  useEffect(() => {
+    setShown(CHUNK);
+  }, [filterKey]);
 
   const platformCounts = useMemo(() => tally(rows, (row) => row.idea.platform ?? ""), [rows]);
   const formatCounts = useMemo(() => tally(rows, (row) => row.idea.format ?? ""), [rows]);
@@ -431,6 +443,7 @@ export function Ideas() {
 
       {groups.map(([key, list]) => {
         const meta = groupMeta(key);
+        const visible = list.slice(0, shown);
         return (
           <section key={key} aria-label={`ایده‌های ${meta.fa}`}>
             <div className="group-head" style={vars({ "--hue": `var(${meta.hue})` })}>
@@ -442,16 +455,28 @@ export function Ideas() {
               <i />
             </div>
 
-            {list.map((row) => {
+            {visible.map((row) => {
               const { idea, topic, label, category: cat, family: fam, goal: why } = row;
               const rating = ratingOf<RatingRow>(idea);
               const steps = playbookFor(idea.format);
               const platformStep = PLATFORM_STEPS[idea.platform ?? ""];
               const catMeta = categoryMeta(cat);
               // Every claim here came from one topic; without these links a
-              // reader can see the hook but never check it. All evidence, not
-              // just the first item, so nothing hides behind one guess.
+              // reader can see the hook but never check it. The idea's own cited
+              // post comes first, then the topic's other evidence, so one card
+              // can be checked without opening the whole topic.
               const links = evidenceLinks(topic).slice(0, 3);
+              const own = idea.source_url
+                ? {
+                    url: idea.source_url,
+                    title: idea.source_title || "منبع این ایده",
+                    platform: idea.source_platform || "",
+                    label: "منبع این ایده",
+                  }
+                : null;
+              const cites = own
+                ? [own, ...links.filter((link) => link.url !== own.url)].slice(0, 4)
+                : links;
               const depth = evidenceDepth(topic);
               return (
                 <article
@@ -504,7 +529,7 @@ export function Ideas() {
                   </details>
 
                   <div className="angle-foot">
-                    {links.map((link) => (
+                    {cites.map((link) => (
                       <a
                         className="srclink"
                         key={link.url}
@@ -553,6 +578,15 @@ export function Ideas() {
                 </article>
               );
             })}
+            {list.length > visible.length ? (
+              <button
+                type="button"
+                className="btn more-cards"
+                onClick={() => setShown((count) => count + CHUNK)}
+              >
+                {fa(list.length - visible.length)} ایدهٔ دیگر
+              </button>
+            ) : null}
           </section>
         );
       })}

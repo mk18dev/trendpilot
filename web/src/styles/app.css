@@ -2745,7 +2745,10 @@ h1.display {
 .facet button .cnt {
   font-family: var(--mono);
   font-size: 11px;
-  opacity: 0.72;
+  /* These counts sat at 0.72 opacity: 11px text measured 3.15:1 on the card,
+     under AA, and only a browser audit caught it. Inherit the button's own
+     token at full strength instead of fading text. */
+  opacity: 1;
 }
 .facet button.on {
   background: var(--ink);
@@ -2753,7 +2756,7 @@ h1.display {
   color: var(--bg);
 }
 .facet button.on .cnt {
-  opacity: 0.85;
+  opacity: 1;
 }
 
 .resultline {
@@ -3331,4 +3334,12 @@ h1.display {
   .route-loading span {
     animation: none;
   }
+}
+
+/* The angles view mounts twelve cards per group and fetches the next twelve
+   on tap: all 109 at once is 6,469 DOM nodes, the first 48 is 2,978. */
+.more-cards {
+  display: block;
+  width: 100%;
+  margin: 10px 0 4px;
 }

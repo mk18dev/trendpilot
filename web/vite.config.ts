@@ -14,6 +14,15 @@ export default defineConfig({
     setupFiles: ["./src/test/setup.ts"],
     css: false,
     restoreMocks: true,
+    // The angles view is a lazy chunk that transforms and mounts 48 cards.
+    // Under parallel workers on a busy machine it occasionally outran the
+    // default 5s per-test timeout, so the suite failed on speed, not behaviour.
+    testTimeout: 30000,
+    // Nine worker processes (one per CPU) each hold a jsdom + React tree. On a
+    // 16GB laptop already running another stack, spawn itself timed out and
+    // whole files were skipped. Two workers keep the run deterministic; the
+    // suite is small enough that the wall time is still about half a minute.
+    maxWorkers: 2,
     coverage: {
       provider: "v8",
       reporter: ["text-summary"],
