@@ -3343,3 +3343,9 @@ h1.display {
   width: 100%;
   margin: 10px 0 4px;
 }
+
+/* The skip link moves focus to main; without a ring the jump is invisible. */
+#view:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}

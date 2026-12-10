@@ -49,6 +49,12 @@ jobs:
         run: npm run budget
       - name: PWA shell
         run: npm run pwa
+      # The browser gate: the tests above run in jsdom, which cannot prove the
+      # built artifact navigates, cites or passes axe. This one can.
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Browser tests
+        run: npm run e2e
 
   deploy:
     needs: quality
