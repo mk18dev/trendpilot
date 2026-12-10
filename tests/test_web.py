@@ -112,15 +112,36 @@ class ShellTests(unittest.TestCase):
 
 
 class ScorecardTests(unittest.TestCase):
-    def test_weights_sum_to_one_hundred(self):
+    # Only the weighted table is the score. Later sections also have a numeric
+    # column (the gap table, for one); summing every row in the file counted
+    # those weights too and failed the gate for the wrong reason.
+    def _weighted_table(self) -> tuple[str, list[tuple[str, str, str]]]:
         text = (ROOT / "SCORECARD.md").read_text(encoding="utf-8")
-        rows = re.findall(r"^\|\s*([^|]+?)\s*\|\s*([0-9۰-۹]+)\s*\|\s*([0-9۰-۹.]+)\s*\|", text, re.M)
+        start = text.index("## جدول وزنی")
+        end = text.index("\n## ", start + 1)
+        rows = re.findall(
+            r"^\|\s*([^|]+?)\s*\|\s*([0-9۰-۹]+)\s*\|\s*([0-9۰-۹.]+)\s*\|",
+            text[start:end],
+            re.M,
+        )
+        return text, rows
+
+    def _published(self) -> float:
+        text, _ = self._weighted_table()
+        match = re.search(r"نمرهٔ محصول:\s*([0-9۰-۹]+(?:[.][0-9۰-۹]+)?)\s*از\s*۱۰۰", text)
+        self.assertIsNotNone(match, "the headline score is missing")
+        assert match is not None
+        return _number(match.group(1))
+
+    def test_weights_sum_to_one_hundred(self):
+        _, rows = self._weighted_table()
         weights = [_number(row[1]) for row in rows]
         self.assertGreaterEqual(len(weights), 10)
         self.assertEqual(sum(weights), 100.0)
 
     def test_weighted_average_matches_the_published_number(self):
-        text = (ROOT / "SCORECARD.md").read_text(encoding="utf-8")
-        rows = re.findall(r"^\|\s*([^|]+?)\s*\|\s*([0-9۰-۹]+)\s*\|\s*([0-9۰-۹.]+)\s*\|", text, re.M)
+        _, rows = self._weighted_table()
         total = sum(_number(weight) * _number(score) for _, weight, score in rows)
-        self.assertLessEqual(total / 100, 100)
+        # Each axis is scored out of ten and the weights already sum to 100,
+        # so the weighted average is total / 10 on the published 0-100 scale.
+        self.assertAlmostEqual(total / 10, self._published(), delta=0.15)
