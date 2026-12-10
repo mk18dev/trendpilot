@@ -19,7 +19,10 @@ import path from "node:path";
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DATA = path.join(HERE, "..", "public", "data", "digest.json");
 
-const ENDPOINT = process.env.MODEL_URL || "https://text.pollinations.ai/v1/chat/completions";
+// `/v1/chat/completions` is a paid route now: it answered 402 from a clean
+// request, which made every cloud run fall back to templates. `/openai` is the
+// free OpenAI-compatible route and answers 200 with the same JSON shape.
+const ENDPOINT = process.env.MODEL_URL || "https://text.pollinations.ai/openai";
 const MODEL = process.env.MODEL_NAME || "openai";
 
 const SLOTS = [
