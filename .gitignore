@@ -33,3 +33,5 @@ deploy/tunnel/cloudflared.exe
 .coverage
 htmlcov/
 
+web/playwright-report/
+web/test-results/
