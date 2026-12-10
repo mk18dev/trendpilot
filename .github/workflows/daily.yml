@@ -176,10 +176,22 @@ jobs:
           git add web/public/data
           if git diff --cached --quiet; then
             echo "no data change"
-          else
-            git commit -m "data: publish $(date -u +%F) digest"
-            git push
+            exit 0
           fi
+          git commit -m "data: publish $(date -u +%F) digest"
+          # A human push during the run used to fail the whole job with
+          # "! [rejected] main -> main (fetch first)" and skip the deploy.
+          # Rebase onto whatever landed and retry before giving up.
+          for attempt in 1 2 3; do
+            if git push; then
+              exit 0
+            fi
+            git fetch origin main
+            git rebase origin/main
+            sleep $((attempt * 5))
+          done
+          echo "could not publish the snapshot after 3 attempts" >&2
+          exit 1
 
       - name: publish to vercel
         working-directory: web
