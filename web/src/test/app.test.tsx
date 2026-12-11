@@ -122,7 +122,12 @@ describe("app shell", () => {
     );
     for (const node of document.querySelectorAll<HTMLAnchorElement>(".idea-card a.srclink")) {
       expect(evidenceUrls.has(node.getAttribute("href") ?? "")).toBe(true);
+      // A citation is a real post, not a label: it needs its own title and an
+      // absolute URL. The old placeholder rendered text with no href at all,
+      // and a body-text search for its words false-failed on model copy that
+      // legitimately says "منبع خبر را با آژانس‌ها مقایسه کنید".
+      expect((node.getAttribute("title") ?? "").trim().length).toBeGreaterThan(0);
+      expect(node.getAttribute("href")).toMatch(/^https?:\/\//);
     }
-    expect(document.body.textContent).not.toContain("منبع خبر");
   });
 });
