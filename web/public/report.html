@@ -78,10 +78,12 @@
       </section>
 
       <div class="note">
-        <strong>چرا عدد عوض شد؟</strong> کارنامهٔ قبلی ۷۳.۷ بود و امروز ۷۵.۶ است (+۱.۹) و همه‌اش
+        <strong>چرا عدد عوض نشد؟</strong> کارنامهٔ قبلی ۷۳.۷ بود و امروز ۷۵.۶ است (+۱.۹) و همه‌اش
         اندازه‌گیری‌شده است: مسیر مدل در ابر که ۴۰۲ می‌داد، دو اسپک e2e برای رأی و آفلاین،
-        و دو گیت امنیتی وابستگی که یکی‌شان سه advisory واقعی پیدا کرد. تازگی حالا واقعاً امروز است:
-        دیجست 2026-12-11 با ۱۱۰ ایده و ۸۶ ایدهٔ مدل. هیچ‌کدام ادعا نیست؛ خروجی اجراها پایین آمده.
+        و دو گیت امنیتی وابستگی که یکی‌شان سه advisory واقعی پیدا کرد. در پایان همین روز مسیر مدل
+        به NVIDIA NIM با کلید در Secrets مخزن وصل شد و پیش از هر بیلد <code>--selftest</code>
+        باید جواب بدهد؛ <code>daily</code> 48674080406 با همان مسیر سبز شد. امتیاز بالا نرفت چون
+        خروجی همان ۱۱۰/۸۶/۰ بود و پایداری فقط با چند روز اجرای پیوسته اثبات می‌شود.
         ۷۵.۶ هنوز ۲۱.۴ واحد از ۹۷ فاصله دارد و بخش «چرا ۹۷ نیست» می‌گوید چرا.
       </div>
 
@@ -94,19 +96,19 @@
           <tbody>
             <tr>
 <td>زنجیرهٔ انتشار و CI</td><td class="n">۱۲</td><td class="n ok">۹.۵</td><td class="n">۱۱.۴</td>
-              <td><code>web</code> run <code>48658567815</code> و <code>ci</code> run <code>48658567846</code> روی <code>6e6c288</code> سبز؛ گام <b>Browser tests</b> با ۹ اسپک Playwright روی <code>dist</code> (داک، چانک، استناد، استودیو، تنظیمات، کیبورد، رأی، آفلاین، axe در ۳۶۰/۳۹۰) و <code>npm audit</code> سبز. <code>daily</code> run <code>48657365533</code> کامل سبز شد. ضعف: بدون rollback خودکار و گیت لبه.</td>
+              <td><code>web</code> run <code>48658567815</code> و <code>ci</code> run <code>48658567846</code> روی <code>6e6c288</code> سبز؛ گام <b>Browser tests</b> با ۹ اسپک Playwright روی <code>dist</code> (داک، چانک، استناد، استودیو، تنظیمات، کیبورد، رأی، آفلاین، axe در ۳۶۰/۳۹۰) و <code>npm audit</code> سبز. <code>daily</code> run <code>48674080406</code> کامل سبز شد و گام تازهٔ «the model route must answer» هم در همان اجرا پاس شد. ضعف: بدون rollback خودکار و گیت لبه.</td>
             </tr>
             <tr>
 <td>تازگی و پایداری داده</td><td class="n">۹</td><td class="n ok">۸.۵</td><td class="n">۷.۶۵</td>
-              <td>دیجست <code>2026-12-11</code> (امروز): ۸ موضوع، ۱۱۰ ایده، ۸۶ <code>llm</code>، ۲۴ <code>engine</code>، صفر <code>template</code>. <code>daily</code> 48657365533 همین امروز آن را ساخت. ریشهٔ شکست قبلی: <code>/v1/chat/completions</code> پاسخ ۴۰۲ می‌داد و هر اجرا به قالب می‌افتاد؛ <code>/openai</code> از IP دیتاسنتر ۲۰۰ داد. ضعف: تکرار چندروزه و cron «بهترین تلاش».</td>
+              <td>دیجست <code>2026-12-11</code> (امروز): ۸ موضوع، ۱۱۰ ایده، ۸۶ <code>llm</code>، ۲۴ <code>engine</code>، صفر <code>template</code>؛ <code>daily</code> 48674080406 همان را از ابر منتشر کرد. مسیر مدل یک host پولیِ OpenAI-compatible با کلید در Secrets است و پیش از هر بیلد <code>--selftest</code> باید جواب بدهد؛ لاگ رانر: <code>route=integrate.api.nvidia.com/v1/chat/completions model=nvidia/nemotron-3-ultra-550b-a55b key=set</code>. امتیاز عوض نشد: خروجی مثل مسیر رایگان بود و پایداری چندروزه اثبات نشده.</td>
             </tr>
             <tr>
 <td>عمق شاهد و استناد</td><td class="n">۱۲</td><td class="n ok">۵.۰</td><td class="n">۶.۰</td>
-              <td>۸ موضوع با ۱ تا ۳ شاهد (میانگین ۲.۱۳) و ۱ تا ۲ پلتفرم (میانگین ۱.۶۳). <b>۱۱۰ از ۱۱۰</b> ایده لینک منبع خودش را دارد (<code>source_url</code> از قوی‌ترین شاهد همان موضوع). ضعف: لینک‌ها سطح موضوع‌اند، یک موضوع تک‌شاهد و هیچ موضوعی ۴+ شاهد ندارد.</td>
+              <td>اسنپ‌شات امروز: ۸ موضوع با ۱ تا ۳ شاهد (میانگین ۱.۸۸) و ۱ تا ۳ پلتفرم (میانگین ۱.۸۸) — سه تک‌شاهد (یکی همان یک داستان را در سه پلتفرم دارد)، سه دوشاهد و دو سه‌شاهد. <b>۱۱۰ از ۱۱۰</b> ایده لینک منبع خودش را دارد. دیروز ۲.۱۳/۱.۶۳ بود؛ محور ثابت ماند چون بازهٔ ۱.۸–۲.۵ همان ۵.۰ است. ضعف: لینک‌ها سطح موضوع‌اند و هیچ موضوعی ۴+ شاهد ندارد.</td>
             </tr>
             <tr>
 <td>کیفیت محتوا</td><td class="n">۱۰</td><td class="n">۶.۰</td><td class="n">۶.۰</td>
-              <td>۱۱۰ ایده، ۱۳ فرمت، ۱۷ جفت پلتفرم×فرمت، صفر قلاب/دلیل تکراری، ۸۶ <code>llm</code> / ۲۴ <code>engine</code> / <b>۰ <code>template</code></b>. گیت بالای ۲۵٪ قالب را رد می‌کند و اجرای ابری با مسیر درست ۸۶ ایدهٔ مدل ساخت. ضعف: ۲۴ ایدهٔ <code>engine</code>، نبود بازخورد خواننده در پرامپت، بازبینی انسانی نشده.</td>
+              <td>۱۱۰ ایده، ۱۲ فرمت، ۱۵ جفت پلتفرم×فرمت، صفر قلاب/دلیل تکراری، ۸۶ <code>llm</code> / ۲۴ <code>engine</code> / <b>۰ <code>template</code></b>. گیت بالای ۲۵٪ قالب را رد می‌کند و کلید مدل هم اکنون در Secrets مخزن است. ضعف: ۲۴ ایدهٔ <code>engine</code> از مرحلهٔ build می‌آیند، بازخورد خواننده در پرامپت نیست و بازبینی انسانی نشده.</td>
             </tr>
             <tr>
               <td>مهندسی فرانت</td><td class="n">۹</td><td class="n">۷.۵</td><td class="n">۶.۷۵</td>
@@ -134,7 +136,7 @@
             </tr>
             <tr>
 <td>پایش و عملیات</td><td class="n">۵</td><td class="n ok">۶.۰</td><td class="n">۳.۰</td>
-              <td><code>uptime.yml</code> هر ۶ ساعت و <code>watchdog.yml</code> در ابر؛ <code>uptime_check.py</code> سه مسیر، تاریخ دیجست و چهار هدر را می‌سنجد. اجرای <code>48650157345</code> سبز و <code>ok: true</code>؛ <code>daily</code> 48657365533 job هشدار دارد. ضعف: تاریخچهٔ چندروزه و گزارش خطای زمان‌اجرا.</td>
+              <td><code>uptime.yml</code> هر ۶ ساعت و <code>watchdog.yml</code> در ابر؛ <code>uptime_check.py</code> سه مسیر، تاریخ دیجست و چهار هدر را می‌سنجد. اجرای <code>48650157345</code> سبز و <code>ok: true</code>؛ <code>daily</code> 48674080406 job هشدار دارد. ضعف: تاریخچهٔ چندروزه و گزارش خطای زمان‌اجرا.</td>
             </tr>
             <tr>
 <td>مستندات و شفافیت</td><td class="n">۴</td><td class="n">۷.۰</td><td class="n">۲.۸</td>
@@ -158,16 +160,17 @@
             <tr><td>بودجهٔ باندل به‌عنوان گیت</td><td><code>scripts/check-budget.mjs</code> در CI: ورودی ≤۷۵KB gzip، CSS ≤۱۲KB، هر چانک ≤۱۲KB، همهٔ JS ≤۱۱۰KB. امروز (zlib ۹): ۶۴.۰۱ / ۱۰.۸۵ / ۷۶.۱۸KB.</td></tr>
             <tr><td>تضاد رنگ دو تم</td><td><code>scripts/check-contrast.mjs</code> از خود <code>app.css</code> نسبت‌ها را حساب می‌کند و زیر ۴.۵:۱ شکست می‌دهد؛ ۱۸ توکن متنی در روز و شب قبول.</td></tr>
             <tr><td>پوستهٔ PWA گیت شد</td><td><code>scripts/check-pwa.mjs</code> ابعاد PNG را از خود فایل می‌خواند، نه از ادعای manifest؛ نسخهٔ کش به <code>tp-react-v4</code> رفت.</td></tr>
-            <tr><td>اجرای خودکار</td><td>تسک ویندوز <code>TrendPilot Daily</code> همچنان <code>Disabled</code> است و چیزی از این لپ‌تاپ اجرا نمی‌شود؛ <code>daily</code> (سه cron)، <code>uptime</code> و <code>watchdog</code> در GitHub Actions فعال‌اند و <code>daily</code> 48657365533 دیجست امروز را ساخت و منتشر کرد</td></tr>
+            <tr><td>اجرای خودکار</td><td>تسک ویندوز <code>TrendPilot Daily</code> همچنان <code>Disabled</code> است و چیزی از این لپ‌تاپ اجرا نمی‌شود؛ <code>daily</code> (سه cron)، <code>uptime</code> و <code>watchdog</code> در GitHub Actions فعال‌اند و <code>daily</code> 48674080406 دیجست امروز را ساخت، بیلد و منتشر کرد</td></tr>
             <tr><td>مسیر مدل در ابر</td><td><code>/v1/chat/completions</code> از هر IP پاسخ ۴۰۲ می‌داد، نه rate limit؛ با <code>/openai</code> همان اجرا ۲۰۰ گرفت و ۸۶ ایدهٔ مدل ساخت</td></tr>
+            <tr><td>مسیر مدل پولی</td><td><code>MODEL_URL</code>/<code>MODEL_NAME</code>/<code>MODEL_API_KEY</code> اضافه شد؛ کلید NVIDIA رمزنگاری‌شده در Secrets مخزن است. گام <code>--selftest</code> پیش از گسترش ایده‌ها همان فراخوانی تولید را یک‌بار می‌زند و با جواب خالی یا بی‌فارسی اجرا را قرمز می‌کند. از این ماشین Node/curl/python به NVIDIA پاسخ ۴۰۳ می‌گیرند، ولی رانر گیت‌هاب ۲۰۰ و متن فارسی گرفت</td></tr>
             <tr><td>رأی و آفلاین در CI</td><td>رأی بعد از reload می‌ماند و ضربهٔ دوم برمی‌دارد؛ پوسته و دیجست کش‌شده با <code>setOffline(true)</code> بالا می‌آیند</td></tr>
             <tr><td>پایش</td><td><code>uptime.yml</code> هر ۶ ساعت و <code>watchdog.yml</code> در ابر فعال‌اند؛ اجرای <code>48650157345</code> سبز و <code>ok: true</code>. <code>/</code> ۲۰۰، <code>/report</code> ۲۰۰، دیجست ۲۰۰، CSP/HSTS/nosniff/XFO حاضر، <code>server: Vercel</code>.</td></tr>
             <tr><td>پرش به محتوا</td><td>لینک اولین فوکوس‌پذیر صفحه است، تا فوکوس دیده نمی‌شود، رنگ از توکن.</td></tr>
             <tr><td>صفحهٔ /report روی موبایل تمیز شد</td><td>نسخهٔ منتشرشده <code>--faint</code> = ۳.۳۰:۱ و ۸۴px سرریز افقی در ۳۶۰px داشت. حالا ۴.۸۹:۱، جدول‌ها اسکرول مستقل با <code>tabindex="0"</code>، سرریز صفر و axe صفر تخلف در ۳۶۰ و ۳۹۰px. <code>scripts/layout-check.cjs</code>: پنج مسیر و <code>/report</code> در دو عرض، ۱۲ اندازه‌گیری، همه صفر.</td></tr>
             <tr><td>صفر آسیب‌پذیری ابزار</td><td><code>npm audit --omit=dev --audit-level=high</code>: صفر. <code>pip-audit</code>: صفر پس از ارتقای setuptools از 79.0.1 (سه advisory) به 84.1.0.</td></tr>
-            <tr><td>مدل ابری</td><td><code>/openai</code> از IP دیتاسنتر ۲۰۰؛ <code>daily</code> 48657365533 با ۸۶ ایدهٔ مدل و صفر قالب.</td></tr>
+            <tr><td>مدل ابری</td><td>NVIDIA NIM از رانر ۲۰۰ داد و ۸۶ ایدهٔ فارسی ساخت (<code>daily</code> 48674080406، صفر قالب)؛ مسیر رایگان <code>.../openai</code> هم ۲۰۰ می‌دهد و پیش‌فرض می‌ماند.</td></tr>
             <tr><td>دلیل تکراری روی ایده‌ها</td><td><code>diversifyWhy</code> جملهٔ فرمت را اضافه می‌کند: روی اسنپ‌شات ۱۸ آذر ۱۰ تکرار درون-موضوع به صفر رسید. دیروز دو مرحله بود: اسنپ‌شات اول ۹۹ یکتا از ۱۰۹ (۱۰ جمله بین موضوعات مشترک) و فایل منتشرشدهٔ امروز ۱۱۰ یکتا. عدد را از فایل منتشرشده گرفتم، نه از یادداشت قبلی.</td></tr>
-            <tr><td>شاهد از پلتفرم‌های مختلف اول می‌آید</td><td><code>_evidence</code> اول از هر پلتفرم یک شاهد برمی‌دارد. صادقانه: میانگین شاهد امروز ۲.۱۳ و پلتفرم ۱.۶۳؛ <b>بهبود اندازه‌گیری‌شده نیست</b>، فقط جلوی چیره‌شدن سه پست هم‌پلتفرم را می‌گیرد.</td></tr>
+            <tr><td>شاهد از پلتفرم‌های مختلف اول می‌آید</td><td><code>_evidence</code> اول از هر پلتفرم یک شاهد برمی‌دارد. صادقانه: میانگین شاهد امروز ۱.۸۸ و پلتفرم ۱.۸۸؛ <b>بهبود اندازه‌گیری‌شده نیست</b>، فقط جلوی چیره‌شدن سه پست هم‌پلتفرم را می‌گیرد.</td></tr>
           </tbody>
         </table>
       </section>
@@ -216,7 +219,7 @@
             <tr><td>باندل ورودی</td><td class="n ok">۱۹۶.۳۷KB JS · ۴۹.۴۱KB CSS</td><td>۶۴.۸۳KB و ۱۰.۹۷KB با gzip (بیلد <code>vite</code> 8)</td></tr>
             <tr><td>چانک‌های ثانویه</td><td class="n">۲۰.۴۹ · ۷.۴۳ · ۵.۰۱KB</td><td><code>Ideas</code> · <code>Studio</code> · <code>Settings</code></td></tr>
             <tr><td>فونت</td><td class="n ok">۹۹.۸KB</td><td>سه وزن زیرمجموعه‌شده (قبلاً ۱۴۹.۸KB)</td></tr>
-            <tr><td>دادهٔ اولیه</td><td class="n">۲۱۶.۸۷KB خام</td><td><code>digest.json</code> با ۱۱۰ ایده؛ روی شبکه با gzip و <code>max-age=300</code></td></tr>
+            <tr><td>دادهٔ اولیه</td><td class="n">۲۵۶.۲KB خام</td><td><code>digest.json</code> با ۱۱۰ ایده (۲۶۲٬۳۶۹ بایت، ۳۶.۷۹KB با gzip ۹)؛ <code>max-age=300</code></td></tr>
             <tr><td>دارایی روی لبه</td><td class="n ok">gzip + immutable</td><td><code>max-age=31536000, immutable</code> برای دارایی هش‌دار</td></tr>
           </tbody>
         </table>
@@ -228,7 +231,7 @@
           <thead><tr><th>مسیر</th><th class="n">وضعیت</th><th>نکته</th></tr></thead>
           <tbody>
             <tr><td><code>/</code></td><td class="n ok">۲۰۰</td><td>۲۹۸۸ بایت HTML</td></tr>
-            <tr><td><code>/data/digest.json</code></td><td class="n ok">۲۰۰</td><td>۱۱۰ ایده، ۸ موضوع، تاریخ ۲۰ آذر، <code>age_days 0</code></td></tr>
+            <tr><td><code>/data/digest.json</code></td><td class="n ok">۲۰۰</td><td>۱۱۰ ایده، ۸ موضوع، تاریخ ۲۰ آذر، <code>age_days 0</code>؛ محتوا با مخزن یکسان است و بایت‌ها هنگام استقرار مینیفای می‌شوند</td></tr>
             <tr><td><code>/report</code></td><td class="n ok">۲۰۰</td><td>همین صفحه</td></tr>
             <tr><td><code>/robots.txt</code> · <code>/sitemap.xml</code> · <code>/sw.js</code></td><td class="n ok">۲۰۰</td><td>سرویس‌ورکر نسخهٔ <code>tp-react-v4</code></td></tr>
           </tbody>
@@ -248,14 +251,14 @@
             <tr><td>ایده</td><td class="n">۱۱۰</td><td>۱۳ تا ۱۴ برای هر موضوع از ۸ موضوع</td></tr>
             <tr><td>قلاب تکراری</td><td class="n ok">۰</td><td>پس از ترمیم منبع؛ یک مورد در اجرای <code>48123391518</code> گرفتار شد</td></tr>
             <tr><td>لینک شاهد روی کارت</td><td class="n ok">۱۱۰ / ۱۱۰</td><td>هر ایده لینک منبع خودش را اول نشان می‌دهد؛ منبع از شاهدهای واقعی همان موضوع انتخاب شده</td></tr>
-            <tr><td>اطمینان</td><td class="n">۸۲ medium · ۱۴ low · ۱۴ high</td><td>از تعداد و تنوع شاهد موضوع؛ یک موضوع ۳ شاهد از ۲ پلتفرم دارد و ۱۴ ایده‌اش high شد</td></tr>
+            <tr><td>اطمینان</td><td class="n">۵۴ medium · ۴۲ low · ۱۴ high</td><td>از تعداد و تنوع شاهد موضوع؛ فقط یک موضوع ۳ شاهد از ۲+ پلتفرم دارد و همان ۱۴ ایده high شد</td></tr>
             <tr><td>فیلد <code>source</code></td><td class="n ok">۰ بدون مقدار</td><td>۸۶ <code>llm</code>، ۲۴ <code>engine</code>، صفر <code>template</code>؛ ۲۴ ایدهٔ <code>engine</code> برچسب گرفتند، ولی شاهدشان شاهد موضوع است</td></tr>
-            <tr><td>شاهد هر موضوع</td><td class="n warn">۱–۳</td><td>یک تک‌شاهد؛ دو دوشاهد تک‌پلتفرم؛ سه دوشاهد دو‌پلتفرم؛ یک سه‌شاهد تک‌پلتفرم؛ یک سه‌شاهد دو‌پلتفرم (میانگین ۲.۱۳ شاهد و ۱.۶۳ پلتفرم)</td></tr>
+            <tr><td>شاهد هر موضوع</td><td class="n warn">۱–۳</td><td>سه تک‌شاهد (یکی همان یک داستان را در سه پلتفرم دارد)؛ سه دوشاهد؛ دو سه‌شاهد (یکی تک‌پلتفرم) — میانگین ۱.۸۸ شاهد و ۱.۸۸ پلتفرم</td></tr>
             <tr><td>دلیل تکراری</td><td class="n ok">۰</td><td>۱۱۰ جمله، ۱۱۰ یکتا؛ اسنپ‌شات اول همان روز ۱۰ جملهٔ مشترک بین موضوعات داشت، فایل منتشرشده ندارد</td></tr>
           </tbody>
         </table>
 <p>
-          این اعداد از فایل <code>/data/digest.json</code> منتشرشده امروز خوانده شده‌اند، نه از یادداشت قبلی. اجرای ابری امروز با مسیر درست مدل ۸۶ ایدهٔ <code>llm</code> و ۲۴ ایدهٔ <code>engine</code> ساخت؛ اسنپ‌شات قبلی که ۳۳ قالب داشت برگشت داده شد و گیت کیفیت جلوی انتشار دوبارهٔ آن را می‌گیرد.
+          این اعداد از فایل <code>/data/digest.json</code> خوانده شده‌اند که اجرای <code>48674080406</code> ساعت ۲۳:۴۰ UTC روز ۱۰ دسامبر ساخت (۲۶۲٬۳۶۹ بایت، ۱۱۰ ایده)، نه از یادداشت قبلی. اجرای ابری امروز با مسیر کلیددار NVIDIA ۸۶ ایدهٔ <code>llm</code> و ۲۴ ایدهٔ <code>engine</code> ساخت؛ ۲۴ ایدهٔ <code>engine</code> از مرحلهٔ build می‌آیند و بازنویسی مدل نشده‌اند. اسنپ‌شات قبلی که ۳۳ قالب داشت برگشت داده شد و گیت کیفیت جلوی انتشار دوبارهٔ آن را می‌گیرد.
         </p>
       </section>
 
@@ -283,7 +286,7 @@
           <li>نصب PWA روی دستگاه واقعی و iOS Safari؛ آفلاین فقط در Chromium با شبکهٔ قطع تأیید شد.</li>
           <li>ممیزی انسانی screen reader؛ پیمایش کیبورد خودکار (skip-link و فوکوس) تست شد.</li>
           <li>تکرارپذیری چندروزهٔ زمان‌بند ابری و تاریخچهٔ uptime؛ دو اجرای سبز دیده شد (uptime و daily)، نه هفت روز پیوسته.</li>
-          <li>منشأ واقعی ۲۴ ایدهٔ <code>engine</code>: برچسب گرفتند، ولی شاهدشان شاهد موضوع است، نه پست خودشان.</li>
+          <li>منشأ ۲۴ ایدهٔ <code>engine</code>: از مرحلهٔ build می‌آیند (سه در هر موضوع)، ولی شاهدشان شاهد موضوع است، نه پست خودشان.</li>
           <li>کیفیت قلاب‌های مدل: فقط ساختار و یکتایی تست شده، بازبینی انسانی نشده.</li>
         </ul>
       </section>
@@ -297,10 +300,10 @@
             <tr><td>کیفیت محتوا</td><td class="n">۱۰</td><td class="n">۶.۰</td><td>بازخورد خواننده به پرامپت، ویرایش انسانی، حذف کامل fallback الگو و شاهد اختصاصی برای هر ایده.</td></tr>
             <tr><td>کارایی</td><td class="n">۱۱</td><td class="n">۸.۷</td><td>اندازه‌گیری روی لبه و دستگاه واقعی.</td></tr>
             <tr><td>تست و پوشش</td><td class="n">۸</td><td class="n">۷.۵</td><td>پوشش شاخه بالای ۷۰٪ و e2e برای مسیرهای باقی‌مانده.</td></tr>
-            <tr><td>دسترس‌پذیری</td><td class="n">۸</td><td class="n">۷.۵</td><td>یک جلسهٔ واقعی کیبورد و screen reader؛ عدد خودکار جای آن را نمی‌گیرد.</td></tr>
+            <tr><td>دسترس‌پذیری</td><td class="n">۸</td><td class="n">۸.۵</td><td>یک جلسهٔ واقعی کیبورد و screen reader؛ عدد خودکار جای آن را نمی‌گیرد.</td></tr>
             <tr><td>پایش و عملیات</td><td class="n">۵</td><td class="n">۶.۰</td><td>تاریخچهٔ چندروزه، گزارش خطای زمان‌اجرا و هشدار به کانال.</td></tr>
             <tr><td>PWA</td><td class="n">۶</td><td class="n">۷.۵</td><td>نصب روی iOS/Android واقعی؛ آفلاین در Chromium تأیید شد.</td></tr>
-            <tr><td>زمان‌بند</td><td class="n">۹</td><td class="n">۸.۰</td><td>روشن است، ولی schedule گیت‌هاب «بهترین تلاش» است؛ Vercel Cron یا تریگر بیرونی لازم است.</td></tr>
+            <tr><td>تازگی و زمان‌بند</td><td class="n">۹</td><td class="n">۸.۵</td><td>روشن است و مسیر مدل کلیددار شده، ولی schedule گیت‌هاب «بهترین تلاش» است؛ چند روز اجرای پیوسته ثبت نشده.</td></tr>
           </tbody>
         </table>
         <p>
@@ -324,6 +327,7 @@
       <footer>
         سنجیده‌شده روی نسخهٔ منتشرشده و زنجیرهٔ انتشارش · کارنامهٔ قبلی ۷۳.۷ بود و امروز ۷۵.۶؛
         +۱.۹ از مسیر درست مدل، دو اسپک رأی/آفلاین و دو گیت امنیتی وابستگی در CI ·
+        مسیر کلیددار NVIDIA و گیت <code>--selftest</code> در همین روز اضافه شد و عمداً امتیاز نگرفت ·
         گزارش ۸۲.۰۲ مربوط به خط لولهٔ پایتون پیش از این اپ بود.
       </footer>
     </main>
