@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ago, avatar, count, fa, metricText, num } from "../lib/format";
+import { ago, avatar, count, fa, metricText, num, publishedLabel } from "../lib/format";
 
 describe("persian number formatting", () => {
   it("converts latin digits and separators", () => {
@@ -26,6 +26,15 @@ describe("time labels", () => {
     expect(ago(3.4)).toBe("۳ ساعت پیش");
     expect(ago(24)).toBe("دیروز");
     expect(ago(72)).toBe("۳ روز پیش");
+  });
+
+  it("renders a citation date, or nothing at all", () => {
+    const label = publishedLabel("2026-12-11T06:30:00+00:00");
+    expect(label).not.toBe("");
+    expect(label).not.toBe("Invalid Date");
+    expect(publishedLabel("")).toBe("");
+    expect(publishedLabel("not-a-date")).toBe("");
+    expect(publishedLabel(undefined)).toBe("");
   });
 });
 

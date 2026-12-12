@@ -89,7 +89,7 @@ def _signature(text: str) -> set[str]:
 def _evidence(
     candidates: list[tuple[float, dict[str, Any]]],
     now: int,
-    limit: int = 3,
+    limit: int = 4,
     *,
     rare_stems: set[str] | None = None,
     require: set[str] | None = None,
@@ -158,6 +158,8 @@ def _evidence(
                 title=truncate(item.get("text", ""), 110),
                 engagement=velocity,
                 age_hours=max(0.0, (now - int(item.get("created_at") or now)) / 3600.0),
+                excerpt=truncate(item.get("text", ""), 320),
+                created_at=int(item.get("created_at") or 0),
             )
         )
     return chosen

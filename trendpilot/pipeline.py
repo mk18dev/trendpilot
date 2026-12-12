@@ -317,8 +317,26 @@ def analyze(cfg: Config, conn, day: str | None = None, log: Logger = _noop) -> d
             database.save_translation(conn, key, label, "ideas")
 
     idea_payloads = [idea.as_dict() for idea in ideas]
+    primary = {topic.key: (topic.evidence[0] if topic.evidence else None) for topic in topics}
+    cites = {key: row.as_dict() for key, row in primary.items() if row is not None}
+    cited = quoted = dated = 0
     for payload in idea_payloads:
         payload["topic_fa"] = titles.get(payload["topic_key"], "")
+        # Every idea stands on the same strongest post of its topic, because
+        # that is the exact sample the idea (model or template) was written
+        # from. A second, prettier URL from the same cluster would be a citation
+        # the idea never saw, so it is not offered as the idea's own source.
+        row = cites.get(payload["topic_key"])
+        if row is None:
+            continue
+        payload["source_url"] = row["url"]
+        payload["source_platform"] = row["platform"]
+        payload["source_title"] = row["title"]
+        payload["source_quote"] = row["excerpt"]
+        payload["source_published_at"] = row["published_at"]
+        cited += bool(row["url"].startswith("http"))
+        quoted += len(row["excerpt"]) >= 40
+        dated += bool(row["published_at"])
     run_id = short_hash(f"{day}:{now}")
     for payload, idea_id in zip(
         idea_payloads, database.insert_ideas(conn, run_id, idea_payloads), strict=True
@@ -406,6 +424,13 @@ def analyze(cfg: Config, conn, day: str | None = None, log: Logger = _noop) -> d
             "clusters": len(clusters),
             "topics": len(topics),
             "ideas": len(ideas),
+            "citations": {
+                "ideas": len(idea_payloads),
+                "with_url": cited,
+                "with_quote": quoted,
+                "with_date": dated,
+                "topics_multi_platform": sum(1 for t in topics if len(t.platforms) >= 2),
+            },
         },
         "sources": database.source_health(conn),
         "freshness": database.freshness_summary(conn),

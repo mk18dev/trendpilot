@@ -838,6 +838,38 @@ h1.display {
   color: var(--accent);
   font-weight: 600;
 }
+.citation {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-inline-start: 3px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius: 10px;
+  background: var(--surface-2, color-mix(in srgb, var(--ink) 4%, transparent));
+}
+.citation blockquote {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.9;
+  color: var(--ink-2);
+}
+.citation figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--ink-2);
+}
+.citation figcaption a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.citation figcaption a:hover,
+.citation figcaption a:focus-visible {
+  text-decoration: underline;
+}
+
 .angle-foot {
   display: flex;
   align-items: center;

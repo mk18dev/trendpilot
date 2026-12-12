@@ -392,6 +392,19 @@ class IdeaTests(unittest.TestCase):
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_evidence_keeps_the_source_sentence_and_its_date(self):
+        """A title finds the post; the sentence and timestamp let a reader check it."""
+        now = int(time.time())
+        text = "Gemini now edits an image in place instead of regenerating the whole scene."
+        evidence = trend_mod._evidence(
+            [(10.0, make_item(external_id="q1", platform="x", text=text, created_at=now - 7200))],
+            now,
+        )
+        data = evidence[0].as_dict()
+        self.assertEqual(data["excerpt"], text)
+        self.assertTrue(data["published_at"].endswith("+00:00"), data["published_at"])
+        self.assertAlmostEqual(data["age_hours"], 2.0, places=1)
+
     def test_same_story_from_many_outlets_is_one_evidence_row(self):
         """Six outlets covering one launch are one story, not six citations."""
         now = int(time.time())

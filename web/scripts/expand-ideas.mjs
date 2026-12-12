@@ -416,6 +416,7 @@ function publish(digest) {
   }
   backfillCitations(digest);
   assertQuality(digest);
+  assertCitations(digest);
 }
 
 /**
@@ -466,23 +467,88 @@ function backfillCitations(digest) {
   }
   let labelled = 0;
   let linked = 0;
+  let quoted = 0;
+  let dated = 0;
   for (const idea of digest.ideas ?? []) {
     if (!idea.source) {
       idea.source = "engine";
       labelled += 1;
     }
+    const row = best.get(idea.topic_key);
+    if (!row) continue;
     if (!idea.source_url) {
-      const row = best.get(idea.topic_key);
-      if (row) {
-        idea.source_url = row.url;
-        idea.source_platform = row.platform;
-        idea.source_title = norm(row.title).slice(0, 160);
-        linked += 1;
+      idea.source_url = row.url;
+      idea.source_platform = row.platform;
+      idea.source_title = norm(row.title).slice(0, 160);
+      linked += 1;
+    }
+    // The excerpt is the post's own sentence, never its headline: a title is
+    // already in `source_title`, and calling it a quote would overstate what
+    // the collector kept.
+    if (!idea.source_quote) {
+      const excerpt = norm(row.excerpt || "");
+      if (excerpt) {
+        idea.source_quote = excerpt.slice(0, 240);
+        quoted += 1;
       }
+    }
+    if (!idea.source_published_at && row.published_at) {
+      idea.source_published_at = row.published_at;
+      dated += 1;
     }
   }
   if (labelled) console.log(`· labelled ${labelled} idea(s) with their origin`);
   if (linked) console.log(`· cited ${linked} idea(s) with a source post`);
+  if (quoted) console.log(`· quoted ${quoted} idea(s) from the source text`);
+  if (dated) console.log(`· dated ${dated} idea(s) from the source timestamp`);
+  digest.stats = digest.stats ?? {};
+  digest.stats.citations = {
+    ideas: (digest.ideas ?? []).length,
+    with_url: (digest.ideas ?? []).filter((idea) => /^https?:\/\//.test(idea.source_url || "")).length,
+    with_quote: (digest.ideas ?? []).filter((idea) => (idea.source_quote || "").trim().length >= 40)
+      .length,
+    with_date: (digest.ideas ?? []).filter((idea) => Boolean(idea.source_published_at)).length,
+    topics_multi_platform: (digest.topics ?? []).filter(
+      (topic) => new Set((topic.evidence ?? []).map((row) => row.platform).filter(Boolean)).size >= 2
+    ).length,
+  };
+}
+
+/**
+ * A citation that only names a post is not checkable; the reader still has to
+ * guess which sentence the idea came from and when it was written. This gate
+ * keeps a run from replacing a fully quoted digest with bare titles, the same
+ * way assertQuality keeps templates out. It only judges ideas whose topic has
+ * an excerpt and a timestamp to give: old data must not fail forever.
+ */
+function assertCitations(digest) {
+  const ideas = digest.ideas ?? [];
+  if (ideas.length < 20) return;
+  const byTopic = new Map((digest.topics ?? []).map((topic) => [topic.key, topic]));
+  const possible = ideas.filter((idea) => {
+    const row = (byTopic.get(idea.topic_key)?.evidence ?? [])[0];
+    return row && norm(row.excerpt || "").length >= 40 && row.url;
+  }).length;
+  // Older snapshots have no excerpts at all; a gate cannot demand text the
+  // source never carried. It applies once the pipeline itself supplies quotes.
+  if (possible < ideas.length * 0.8) {
+    console.log(`· citation gate skipped: only ${possible}/${ideas.length} ideas have quotable evidence`);
+    return;
+  }
+  const stats = digest.stats?.citations ?? {};
+  const missing = ideas.filter((idea) => !/^https?:\/\//.test(idea.source_url || ""));
+  if (missing.length > Math.max(2, Math.round(ideas.length * 0.05))) {
+    throw new Error(
+      `refusing to publish: ${missing.length}/${ideas.length} ideas have no absolute source URL`
+    );
+  }
+  const noQuote = ideas.filter((idea) => (idea.source_quote || "").trim().length < 40);
+  if (noQuote.length > Math.max(2, Math.round(ideas.length * 0.1))) {
+    throw new Error(
+      `refusing to publish: ${noQuote.length}/${ideas.length} ideas cite no source excerpt ` +
+        `(stats ${JSON.stringify(stats)})`
+    );
+  }
 }
 
 

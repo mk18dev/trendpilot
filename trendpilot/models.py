@@ -4,7 +4,15 @@ from __future__ import annotations
 
 import time
 from dataclasses import dataclass, field
+from datetime import datetime, timezone
 from typing import Any
+
+
+def _iso(epoch: int) -> str:
+    """UTC timestamp the browser can parse; 0 means the source gave no date."""
+    if not epoch:
+        return ""
+    return datetime.fromtimestamp(int(epoch), tz=timezone.utc).isoformat(timespec="seconds")
 
 
 @dataclass
@@ -50,6 +58,11 @@ class Evidence:
     title: str
     engagement: float
     age_hours: float
+    # The post's own words, not a paraphrase: a reader must be able to check the
+    # claim against the sentence it came from. Empty when the collector only
+    # stored a headline.
+    excerpt: str = ""
+    created_at: int = 0
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -59,6 +72,8 @@ class Evidence:
             "title": self.title,
             "engagement": round(self.engagement, 1),
             "age_hours": round(self.age_hours, 1),
+            "excerpt": " ".join((self.excerpt or "").split())[:240],
+            "published_at": _iso(self.created_at),
         }
 
 

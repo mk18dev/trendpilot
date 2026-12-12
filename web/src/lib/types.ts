@@ -30,6 +30,10 @@ export interface Evidence {
   title?: string;
   engagement?: number;
   age_hours?: number;
+  /** The post's own sentence, as collected. */
+  excerpt?: string;
+  /** ISO timestamp of the post, empty when the source gave no date. */
+  published_at?: string;
 }
 
 export interface Idea {
@@ -51,6 +55,9 @@ export interface Idea {
   source_url?: string;
   source_platform?: string;
   source_title?: string;
+  /** The source post's own sentence and its publication date. */
+  source_quote?: string;
+  source_published_at?: string;
 }
 
 export interface Topic {
