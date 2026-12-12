@@ -24,48 +24,62 @@ export const CATEGORY: Record<string, CategoryMeta> = {
   other: { fa: "متفرقه", en: "OTHER", icon: "radar.svg", hue: "--p-x" },
 };
 
-const RULES: [string, RegExp][] = [
-  [
-    "sport",
-    /\b(spurs|arsenal|football|soccer|match|league|nba|fifa|olympic|tennis|f1)\b|فوتبال|ورزش|لیگ|بازی/iu,
-  ],
-  [
-    "ai",
-    /\b(ai|a\.i\.|llm|agent|agentic|model|inference|gpu|prompt|rag|transformer|openai|anthropic|chatbot|chatgpt|gemini|claude|deepseek|machine learning|neural|diffusion)\b|هوش مصنوعی|مدل زبانی|چت‌بات/iu,
-  ],
-  [
-    "hardware",
-    /\b(rtx|gtx|gpu|cpu|chip|nvidia|amd|intel|arm|tsmc|ram|ssd|silicon|wafer)\b|سخت‌افزار|پردازنده|کارت گرافیک/iu,
-  ],
-  [
-    "science",
-    /\b(spacex|satellite|orbit|nasa|rocket|space|physics|quantum|biology|paper|research|study)\b|فضا|ماهواره|علمی|پژوهش/iu,
-  ],
-  [
-    "policy",
-    /\b(regulation|regulate|law|lawsuit|court|ban|policy|protest|government|senate|congress|california|eu|privacy|antitrust)\b|قانون|دولت|تنظیم‌گری|اعتراض|حریم خصوصی|دادگاه/iu,
-  ],
-  [
-    "business",
-    /\b(market|price|pricing|revenue|funding|investor|ipo|stock|acquisition|startup|layoff|economy|inflation|sales|boom)\b|بازار|قیمت|سرمایه|استارتاپ|فروش|اقتصاد/iu,
-  ],
-  [
-    "product",
-    /\b(app|platform|launch|feature|update|release|etsy|amazon|apple|google|meta|microsoft|shopify|product|service|subscription)\b|محصول|اپلیکیشن|پلتفرم|نسخه|به‌روزرسانی/iu,
-  ],
-  [
-    "dev",
-    /\b(github|nodejs|node\.js|react|typescript|javascript|python|api|sdk|open source|open-source|devops|docker|kubernetes|compiler|database|sql)\b|توسعه|برنامه‌نویسی|کد باز|ریپازیتوری/iu,
-  ],
-];
+/**
+ * Every category counts its own hits and the strongest one wins. The table used
+ * to stop at the first match, so one broad word ("ai") took every story that
+ * merely mentioned a model: on the 2026-12-12 digest five of eight topics fell
+ * into "other" and the category filter offered almost nothing. Counting makes
+ * "AI is about to bestow income inequality" business (income and inequality
+ * beat AI) and "Global Passport, Visa and Immigration Systems" policy, while a
+ * plain model story still goes to AI.
+ *
+ * Order is the tie-break: the more specific subject wins when the counts are
+ * equal, so "TRACE Act" (policy + AI) reads as policy.
+ */
+const ORDER = ["sport", "policy", "business", "ai", "hardware", "science", "product", "dev"] as const;
+
+type RuleKey = (typeof ORDER)[number];
+
+const RULES: Record<RuleKey, RegExp> = {
+  sport: /\b(spurs|arsenal|football|soccer|nba|fifa|olympic|tennis|formula 1|f1|league|playoff|world cup)\b|فوتبال|ورزش|لیگ|قهرمانی|مسابقه/giu,
+  policy:
+    /\b(laws?|bill|act|legislation|regulat\w*|senate|congress|parliament|court|lawsuit|antitrust|privacy|immigration|visa|passport|deport|government|department|agency|policy|ban|protest|sanction|cdc|measles|outbreak|vaccin\w*|epidemi\w*|public health)\b|قانون|دولت|تنظیم‌گری|اعتراض|حریم خصوصی|دادگاه|وزارت|مهاجرت|سلامت عمومی/giu,
+  business:
+    /\b(market\w*|pric\w+|revenue|funding|investor\w*|ipo|stock|acquisition|startup\w*|layoff\w*|economy|inflation|income|inequality|wage\w*|jobs?|sales?|profit\w*|valuation)\b|بازار|قیمت|سرمایه|استارتاپ|فروش|اقتصاد|درآمد|اشتغال/giu,
+  ai: /\b(ai|a\.i\.|llms?|agents?|agentic|models?|inference|prompt\w*|rag|transformer|openai|anthropic|chatbot|chatgpt|gemini|claude|deepseek|machine learning|neural|diffusion|generative|image generation|algorithm\w*)\b|هوش مصنوعی|مدل زبانی|چت‌بات|الگوریتم/giu,
+  hardware:
+    /\b(rtx|gtx|gpu\w*|cpu\w*|chip\w*|nvidia|amd|intel|tsmc|arm|silicon|wafer\w*|ssd|ram)\b|سخت‌افزار|پردازنده|کارت گرافیک/giu,
+  science:
+    /\b(spacex|satellite|orbit|nasa|rocket|space|physics|quantum|biolog\w*|research\w*|stud(y|ies)|paper\w*|climate|fusion|telescope)\b|فضا|ماهواره|علمی|پژوهش/giu,
+  product:
+    /\b(apps?|platform|launch|feature|update\w*|release\w*|etsy|amazon|apple|google|meta|microsoft|shopify|product\w*|service\w*|subscription|browser|android|ios|windows)\b|محصول|اپلیکیشن|پلتفرم|نسخه|به‌روزرسانی/giu,
+  dev: /\b(github|nodejs|node\.js|react|typescript|javascript|python|api|sdk|open source|open-source|devops|docker|kubernetes|compiler|database|sql|repo\w*|codebase)\b|توسعه|برنامه‌نویسی|کد باز|ریپازیتوری/giu,
+};
+
+/** How many times each category's vocabulary appears in a topic. */
+export function categoryScores(topic: Topic | null | undefined): Record<RuleKey, number> {
+  const haystack = topic
+    ? [topic.label, topic.fa, ...(topic.keywords ?? [])].filter(Boolean).join(" ")
+    : "";
+  const scores = {} as Record<RuleKey, number>;
+  for (const key of ORDER) {
+    scores[key] = haystack ? (haystack.match(RULES[key]) ?? []).length : 0;
+  }
+  return scores;
+}
 
 export function categoryOf(topic: Topic | null | undefined): string {
   if (!topic) return "other";
-  const haystack = [topic.label, topic.fa, ...(topic.keywords ?? [])].filter(Boolean).join(" ");
-  for (const [key, rule] of RULES) {
-    if (rule.test(haystack)) return key;
+  const scores = categoryScores(topic);
+  let best = "other";
+  let bestScore = 0;
+  for (const key of ORDER) {
+    if (scores[key] > bestScore) {
+      best = key;
+      bestScore = scores[key];
+    }
   }
-  return "other";
+  return best;
 }
 
 export function categoryMeta(key: string): CategoryMeta {

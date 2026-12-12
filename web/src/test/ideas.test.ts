@@ -77,9 +77,16 @@ describe("citations", () => {
 });
 
 describe("facet taxonomy", () => {
-  it("classifies the snapshot topics into more than one category", () => {
-    const keys = new Set((snapshot.topics ?? []).map((topic) => categoryOf(topic)));
-    expect(keys.size).toBeGreaterThanOrEqual(3);
+  // The digest is an AI radar: some days every topic mentions a model. A count
+  // of three categories in today's snapshot can't be the gate, it fails on a
+  // legitimate day of news. What must hold is that the table actually sorts:
+  // more than one bucket, and the misc bucket stays small.
+  it("sorts the snapshot topics instead of dumping them somewhere", () => {
+    const topics = snapshot.topics ?? [];
+    const keys = new Set(topics.map((topic) => categoryOf(topic)));
+    expect(keys.size).toBeGreaterThanOrEqual(2);
+    const misc = topics.filter((topic) => categoryOf(topic) === "other").length;
+    expect(misc).toBeLessThanOrEqual(Math.ceil(topics.length / 2));
   });
 
   it("separates an AI story from a sports story", () => {
@@ -87,6 +94,23 @@ describe("facet taxonomy", () => {
     const sport: Topic = { key: "b", label: "spurs vs arsenal", keywords: ["spurs"] };
     expect(categoryOf(ai)).toBe("ai");
     expect(categoryOf(sport)).toBe("sport");
+  });
+
+  // Every one of these is an AI story by topic, so the old first-match table
+  // called all of them "ai" or "other". The strongest subject must win.
+  it("gives the stronger subject the last word", () => {
+    const cases: [Topic, string][] = [
+      [{ key: "p", label: "Senate passes a bill that forces visa screening", keywords: ["immigration"] }, "policy"],
+      [{ key: "b", label: "AI will widen income inequality, economists warn", keywords: ["wages"] }, "business"],
+      [{ key: "d", label: "GitHub ships an open-source model SDK", keywords: ["typescript"] }, "dev"],
+      [{ key: "h", label: "Nvidia's new GPU chip is a silicon bet", keywords: ["wafer"] }, "hardware"],
+      [{ key: "s", label: "SpaceX rocket reaches orbit with a new satellite", keywords: ["nasa"] }, "science"],
+      [{ key: "o", label: "hermes-agent", keywords: ["ai-agents"] }, "ai"],
+    ];
+    for (const [topic, expected] of cases) {
+      expect(categoryOf(topic), topic.label).toBe(expected);
+    }
+    expect(categoryOf(null)).toBe("other");
   });
 
   it("maps every covered format to a family and a goal", () => {

@@ -72,7 +72,7 @@
 
       <section class="cards">
         <div class="card"><b>۷۸.۰</b><span>محصول از ۱۰۰</span></div>
-        <div class="card"><b>۸۲ / ۲۳۴</b><span>تست وب · تست پایتون</span></div>
+        <div class="card"><b>۸۳ / ۲۳۴</b><span>تست وب · تست پایتون</span></div>
         <div class="card"><b>۶۵.۵٪</b><span>پوشش دستور · ۵۲.۴٪ شاخه</span></div>
         <div class="card"><b>۹۲</b><span>میانهٔ کارایی موبایل</span></div>
       </section>
@@ -116,7 +116,7 @@
             </tr>
             <tr>
               <td>تست و پوشش</td><td class="n">۸</td><td class="n ok">۷.۸</td><td class="n">۶.۲</td>
-              <td><b>۸۲ تست وب در ۹ فایل</b> + <b>۲۳۴ تست پایتون</b> + <b>۱۰ اسپک e2e در CI</b>: ناوبری، ۴۸ کارت اول و ۴ دکمهٔ بیشتر، لینک‌های http، نقل‌قول+تاریخ روی کارت، استودیو، تنظیمات، کیبورد، رأی پایدار، آفلاین، axe در ۳۶۰/۳۹۰. پوشش ۶۵.۴۹ / ۵۲.۴۳ / ۶۶.۴۹ / ۶۸.۵۴. ضعف: شاخه هنوز زیر ۷۰٪.</td>
+              <td><b>۸۳ تست وب در ۹ فایل</b> + <b>۲۳۴ تست پایتون</b> + <b>۱۰ اسپک e2e در CI</b>: ناوبری، ۴۸ کارت اول و ۴ دکمهٔ بیشتر، لینک‌های http، نقل‌قول+تاریخ روی کارت، استودیو، تنظیمات، کیبورد، رأی پایدار، آفلاین، axe در ۳۶۰/۳۹۰. پوشش ۶۵.۷۸ / ۵۲.۷۹ / ۶۶.۵۷ / ۶۸.۸۰. ضعف: شاخه هنوز زیر ۷۰٪.</td>
             </tr>
             <tr>
               <td>کارایی</td><td class="n">۱۱</td><td class="n">۸.۷</td><td class="n">۹.۵۷</td>
@@ -164,6 +164,7 @@
             <tr><td>اجرای خودکار</td><td>تسک ویندوز <code>TrendPilot Daily</code> همچنان <code>Disabled</code> است و چیزی از این لپ‌تاپ اجرا نمی‌شود؛ <code>daily</code> (سه cron)، <code>uptime</code> و <code>watchdog</code> در GitHub Actions فعال‌اند و <code>daily</code> ۴۵ دیجست امروز را ساخت، بیلد و منتشر کرد.</td></tr>
             <tr><td>گیت تضاد و PWA و بودجه</td><td><code>check-contrast.mjs</code> ۱۸ توکن متنی در دو تم را می‌سنجد (کمینه ۴.۶۵ و ۶.۸۵)، <code>check-pwa.mjs</code> ابعاد PNG را از هدر IHDR می‌خواند و <code>check-budget.mjs</code> با ۶۴.۱۰ / ۱۰.۹۸ / ۷۶.۵۵KB سبز است.</td></tr>
             <tr><td>صفر آسیب‌پذیری ابزار</td><td><code>npm audit --omit=dev --audit-level=high</code>: صفر. <code>pip-audit</code>: صفر پس از ارتقای setuptools از 79.0.1 (سه advisory) به 84.1.0.</td></tr>
+            <tr><td>دسته‌بندی موضوع‌ها</td><td><code>taxonomy.ts</code> اولین قاعدهٔ منطبق را برمی‌گرداند، پس واژهٔ «ai» هر خبری را می‌بلعید و روی دیجست ۱۲-۱۲ <b>۵ از ۸ موضوع</b> در «متفرقه» افتاده بود. حالا هر دسته امتیاز می‌گیرد و قوی‌ترین برنده است: <b>۴ ai · ۳ policy · ۱ business · صفر متفرقه</b>. تست هم دیگر تعداد دستهٔ یک روز خبری را شرط نمی‌کند؛ شش نمونهٔ ثابت و سقفِ نصف برای «متفرقه» را می‌سنجد.</td></tr>
           </tbody>
         </table>
       </section>
@@ -189,8 +190,8 @@
         <table tabindex="0">
           <thead><tr><th>سنجه</th><th class="n">نتیجه</th><th>شاهد</th></tr></thead>
           <tbody>
-            <tr><td>تست</td><td class="n ok">۸۲ سبز</td><td><code>vitest run</code> · ۹ فایل · صفر شکست · ۲۳۴ تست پایتون هم سبز</td></tr>
-            <tr><td>پوشش</td><td class="n">۶۵.۴۹ / ۵۲.۴۳ / ۶۶.۴۹</td><td>دستور / شاخه / تابع؛ خط ۶۸.۵۴ (آستانه‌های ۶۰/۵۰/۵۰/۶۰)</td></tr>
+            <tr><td>تست</td><td class="n ok">۸۳ سبز</td><td><code>vitest run</code> · ۹ فایل · صفر شکست · ۲۳۴ تست پایتون هم سبز</td></tr>
+            <tr><td>پوشش</td><td class="n">۶۵.۷۸ / ۵۲.۷۹ / ۶۶.۵۷</td><td>دستور / شاخه / تابع؛ خط ۶۸.۸۰ (آستانه‌های ۶۰/۵۰/۵۰/۶۰)</td></tr>
             <tr><td>lint</td><td class="n ok">پاک</td><td><code>eslint .</code></td></tr>
             <tr><td>type</td><td class="n ok">پاک</td><td><code>tsc --noEmit</code> · <code>mypy trendpilot</code> روی ۳۵ فایل پایتون</td></tr>
             <tr><td>دسترس‌پذیری</td><td class="n ok">صفر تخلف</td><td>axe روی امروز، زاویه‌ها، استودیو، تنظیمات، اسپلش و صفحهٔ /report</td></tr>
