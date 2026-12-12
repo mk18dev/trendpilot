@@ -193,13 +193,20 @@ jobs:
           git commit -m "data: publish $(date -u +%F) digest"
           # A human push during the run used to fail the whole job with
           # "! [rejected] main -> main (fetch first)" and skip the deploy.
-          # Rebase onto whatever landed and retry before giving up.
+          # A rebase then stopped on the JSON conflict and left the tree
+          # mid-rebase, so every retry failed too. Merge instead: -X ours keeps
+          # the snapshot this run just built and verified while code that landed
+          # meanwhile still comes in. The commit only touches web/public/data.
           for attempt in 1 2 3; do
             if git push; then
               exit 0
             fi
             git fetch origin main
-            git rebase origin/main
+            if ! git merge -X ours --no-edit origin/main; then
+              git merge --abort || true
+              echo "could not merge origin/main" >&2
+              exit 1
+            fi
             sleep $((attempt * 5))
           done
           echo "could not publish the snapshot after 3 attempts" >&2
