@@ -500,7 +500,7 @@ export function Ideas() {
 
                   {idea.source_quote && idea.source_url ? (
                     <figure className="citation">
-                      <blockquote>{idea.source_quote}</blockquote>
+                      <blockquote dir="auto">{idea.source_quote}</blockquote>
                       <figcaption>
                         <a
                           href={idea.source_url}
