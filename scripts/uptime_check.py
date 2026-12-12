@@ -30,6 +30,8 @@ REQUIRED_HEADERS = {
     "strict-transport-security": "HSTS",
     "x-content-type-options": "nosniff",
     "x-frame-options": "X-Frame-Options",
+    "cross-origin-opener-policy": "COOP",
+    "cross-origin-resource-policy": "CORP",
 }
 
 
@@ -87,6 +89,14 @@ def probe(base: str) -> tuple[dict[str, object], list[str]]:
                 digest = {}
             stamp = str(digest.get("date") or "")
             entries["digest_date"] = stamp
+            ideas = digest.get("ideas") or []
+            citations = (digest.get("stats") or {}).get("citations") or {}
+            entries["ideas"] = len(ideas)
+            if ideas:
+                linked = int(citations.get("with_url") or 0)
+                entries["cited"] = linked
+                if citations and linked < len(ideas):
+                    problems.append(f"{path}: {len(ideas) - linked} idea(s) have no source URL")
             try:
                 published = date.fromisoformat(stamp)
                 age = (datetime.now(TEHRAN).date() - published).days

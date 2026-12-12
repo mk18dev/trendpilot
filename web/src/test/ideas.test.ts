@@ -45,6 +45,37 @@ describe("expanded idea set", () => {
   });
 });
 
+describe("citations", () => {
+  it("lets a reader check each idea from the card itself", () => {
+    const stats = (snapshot.stats as { citations?: Record<string, number> } | undefined)?.citations;
+    if (!stats) return; // older snapshot, before the citation schema
+    const evidence = new Map(
+      (snapshot.topics ?? []).map((topic) => [
+        topic.key,
+        (topic.evidence ?? []).map((row) => String(row.excerpt ?? "").trim()).filter(Boolean),
+      ])
+    );
+    const dates = new Map(
+      (snapshot.topics ?? []).map((topic) => [
+        topic.key,
+        (topic.evidence ?? []).some((row) => Boolean(row.published_at)),
+      ])
+    );
+    for (const idea of snapshot.ideas ?? []) {
+      expect(idea.source_url, `${idea.id}`).toMatch(/^https?:\/\//);
+      if (dates.get(idea.topic_key ?? "")) {
+        expect(idea.source_published_at, `${idea.id}`).toBeTruthy();
+      }
+      const quote = String(idea.source_quote ?? "").trim();
+      if (quote) {
+        expect(quote.length).toBeGreaterThanOrEqual(40);
+        const pool = (evidence.get(idea.topic_key ?? "") ?? []).join(" ");
+        expect(pool).toContain(quote.slice(0, 60));
+      }
+    }
+  });
+});
+
 describe("facet taxonomy", () => {
   it("classifies the snapshot topics into more than one category", () => {
     const keys = new Set((snapshot.topics ?? []).map((topic) => categoryOf(topic)));

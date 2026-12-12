@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { evidenceDepth, evidenceLinks, faTitle, topicByKey, CONFIDENCE_FA } from "../lib/data";
-import { fa } from "../lib/format";
+import { fa, publishedLabel } from "../lib/format";
 import { ratingOf, saveRating } from "../lib/api";
 import {
   FAMILY,
@@ -497,6 +497,27 @@ export function Ideas() {
                   <p className="whyline">
                     <b>چرا الان؟</b> {idea.why}
                   </p>
+
+                  {idea.source_quote && idea.source_url ? (
+                    <figure className="citation">
+                      <blockquote>{idea.source_quote}</blockquote>
+                      <figcaption>
+                        <a
+                          href={idea.source_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {idea.source_title || "منبع این ایده"}
+                        </a>
+                        <span>
+                          {SOURCES[idea.source_platform ?? ""]?.fa ?? idea.source_platform}
+                          {publishedLabel(idea.source_published_at)
+                            ? ` · ${publishedLabel(idea.source_published_at)}`
+                            : ""}
+                        </span>
+                      </figcaption>
+                    </figure>
+                  ) : null}
 
                   <div className="badges">
                     <span className="chip">

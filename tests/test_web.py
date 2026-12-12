@@ -182,3 +182,49 @@ class DigestCitationTests(unittest.TestCase):
                 allowed.get(idea.get("topic_key", ""), set()),
                 f"idea {idea.get('id')} cites {url}, which its topic never published",
             )
+
+    def test_each_idea_can_be_checked_without_leaving_the_card(self):
+        """URL only locates the post; the quote proves what it said.
+
+        The gate is data-aware: a source whose post is shorter than a sentence
+        cannot supply an excerpt, and the publisher allows the same 10% slack as
+        scripts/expand-ideas.mjs. Every provided quote must appear in the
+        evidence of the idea's own topic, so a model cannot paraphrase a quote.
+        """
+        import json
+
+        digest = self._digest()
+        stats = (digest.get("stats") or {}).get("citations") or {}
+        if not stats:
+            self.skipTest("published snapshot predates the citation schema")
+        ideas = digest.get("ideas") or []
+        excerpts: dict[str, list[str]] = {}
+        dates: dict[str, bool] = {}
+        for topic in digest.get("topics") or []:
+            rows = topic.get("evidence") or []
+            excerpts[topic.get("key", "")] = [
+                " ".join((row.get("excerpt") or "").split()) for row in rows
+            ]
+            dates[topic.get("key", "")] = any(row.get("published_at") for row in rows)
+        # Only an idea whose own topic carries a citable sentence can be asked
+        # for one; a stale cache is not the idea's fault.
+        quotable = [i for i in ideas if any(len(x) >= 40 for x in excerpts.get(i.get("topic_key", ""), []))]
+        without_quote = [
+            idea.get("id")
+            for idea in quotable
+            if len((idea.get("source_quote") or "").strip()) < 40
+        ]
+        self.assertLessEqual(len(without_quote), max(2, round(len(ideas) * 0.1)))
+        dated = [idea for idea in ideas if dates.get(idea.get("topic_key", ""))]
+        without_date = [idea.get("id") for idea in dated if not idea.get("source_published_at")]
+        self.assertEqual(without_date, [], f"{len(without_date)} idea(s) cite no timestamp")
+        for idea in ideas:
+            quote = " ".join((idea.get("source_quote") or "").split())
+            if not quote:
+                continue
+            pool = " ".join(excerpts.get(idea.get("topic_key", ""), []))
+            self.assertIn(
+                quote[:80],
+                pool,
+                f"idea {idea.get('id')} quotes text its topic never published",
+            )

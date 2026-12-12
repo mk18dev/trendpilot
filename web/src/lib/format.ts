@@ -80,6 +80,22 @@ export function ageLabel(hours: number | null | undefined): string {
   return `${fa(Math.round(hours / 24))} روز`;
 }
 
+/**
+ * A citation is only checkable if it says when it was published. The source
+ * gives UTC; the reader reads Persian. An invalid or empty value returns ""
+ * instead of "Invalid Date" on the card.
+ */
+export function publishedLabel(iso: string | null | undefined): string {
+  if (!iso) return "";
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return "";
+  try {
+    return new Intl.DateTimeFormat("fa-IR", { dateStyle: "medium" }).format(date);
+  } catch {
+    return date.toISOString().slice(0, 10);
+  }
+}
+
 export function shouldReduceMotion(): boolean {
   return Boolean(
     typeof window !== "undefined" &&

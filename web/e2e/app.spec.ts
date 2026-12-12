@@ -70,6 +70,22 @@ test("the angle view mounts a chunk and every card cites a real post", async ({ 
   expect(overflow).toBe(0);
 });
 
+test("a card carries the quoted sentence and date of its source", async ({ page }) => {
+  await open(page, "#ideas");
+  const quote = page.locator(".citation blockquote").first();
+  await quote.scrollIntoViewIfNeeded();
+  await expect(quote).toBeVisible();
+  // textContent, not innerText: cards use content-visibility:auto, so an
+  // off-screen card has no rendered text until it scrolls in.
+  const sentence = ((await quote.textContent()) || "").trim();
+  expect(sentence.length).toBeGreaterThan(30);
+
+  const figure = page.locator(".citation").first();
+  await expect(figure.locator("figcaption a")).toHaveAttribute("href", /^https?:\/\/\S+$/);
+  const stamp = ((await figure.locator("figcaption span").textContent()) || "").trim();
+  expect(stamp.length).toBeGreaterThan(0);
+});
+
 test("studio opens with a composed draft", async ({ page }) => {
   await open(page, "#studio");
   const draft = page.locator("textarea.outtext");
