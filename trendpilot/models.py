@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import time
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 
@@ -12,7 +12,7 @@ def _iso(epoch: int) -> str:
     """UTC timestamp the browser can parse; 0 means the source gave no date."""
     if not epoch:
         return ""
-    return datetime.fromtimestamp(int(epoch), tz=timezone.utc).isoformat(timespec="seconds")
+    return datetime.fromtimestamp(int(epoch), tz=UTC).isoformat(timespec="seconds")
 
 
 @dataclass
