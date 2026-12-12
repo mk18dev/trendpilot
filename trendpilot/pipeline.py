@@ -18,7 +18,7 @@ from .engine import ideas as ideas_mod
 from .engine import llm as llm_mod
 from .engine import ranker as ranker_mod
 from .engine import trend as trend_mod
-from .util import short_hash, to_fa_digits
+from .util import short_hash
 
 Logger = Callable[[str], None]
 
@@ -292,13 +292,14 @@ def analyze(cfg: Config, conn, day: str | None = None, log: Logger = _noop) -> d
         label = _label(idea)
         if label:
             titles[idea.topic_key] = label
-    # Last resort: when nothing on a topic produced a Persian line (offline
-    # demo, or a model that answered in English only) the topic still needs a
-    # heading a Persian reader can scan. An empty <h2> is worse than an honest
-    # placeholder, and this label must never be frozen into the cache.
+    # Last resort: nothing on this topic produced a Persian line (offline demo,
+    # or a model that answered in English only). The old fallback invented
+    # "موضوع داغ امروز · N", and that fake name then reached the site as if it
+    # were the story's title. The real headline is a worse font but a truer
+    # label, and it must never be frozen into the cache.
     placeholder_keys: set[str] = set()
-    for n, topic in enumerate((t for t in topics if not titles.get(t.key)), 1):
-        titles[topic.key] = f"موضوع داغ امروز · {to_fa_digits(n)}"
+    for topic in (t for t in topics if not titles.get(t.key)):
+        titles[topic.key] = _clean_label(topic.label) or topic.key
         placeholder_keys.add(topic.key)
     for topic in topics:
         label = titles.get(topic.key, "")

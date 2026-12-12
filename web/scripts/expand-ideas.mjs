@@ -314,17 +314,40 @@ async function expandTopic(topic, existingIdeas, signal) {
     `Evidence headlines:\n${evidence.map((title) => `- ${title}`).join("\n") || "- " + topic.label}\n\n` +
     `Slots:\n${lines}`;
 
+  // One bad answer used to turn the whole topic into template cards: the
+  // 2026-12-12 run shipped 10 of 108 that way after a single unusable reply.
+  // A second, firmer ask costs one call and usually recovers a refusal or an
+  // English answer before the fallback is used.
+  const reminder =
+    "\n\nThis is a retry: the previous answer had no usable Persian hook. " +
+    "Describe the subject itself, never the headline. Do not name private people. " +
+    "Every hook is Persian, at least 18 characters, and reads like a post, not a summary.";
+
   let rows = [];
-  try {
-    const raw = await chat([
-      { role: "system", content: "Reply with a single JSON object. No markdown, no prose." },
-      { role: "user", content: prompt },
-    ]);
-    const parsed = firstJson(raw);
-    rows = Array.isArray(parsed?.ideas) ? parsed.ideas : [];
-    if (!rows.length) console.warn(`  ! unparsable answer: ${raw.slice(0, 120)}`);
-  } catch (error) {
-    console.warn(`  ! model failed (${error.message}); using templates`);
+  let best = 0;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const raw = await chat([
+        { role: "system", content: "Reply with a single JSON object. No markdown, no prose." },
+        { role: "user", content: attempt ? prompt + reminder : prompt },
+      ]);
+      const parsed = firstJson(raw);
+      const next = Array.isArray(parsed?.ideas) ? parsed.ideas : [];
+      const usable = next.filter((row) => usableHook(row?.hook)).length;
+      if (usable > best) {
+        best = usable;
+        rows = next;
+      }
+      if (best >= missing.length) break;
+      console.warn(
+        `  ! ${usable}/${missing.length} usable hooks for "${topic.label}"` +
+          (attempt ? "; falling back to templates" : "; asking again")
+      );
+    } catch (error) {
+      console.warn(
+        `  ! model failed (${error.message})` + (attempt ? "; using templates" : "; asking again")
+      );
+    }
   }
 
   const out = [];
@@ -369,6 +392,10 @@ async function expandTopic(topic, existingIdeas, signal) {
       language: "fa",
       sources: topic.platforms ?? [],
     });
+  }
+  const templates = out.filter((idea) => idea.source === "template").length;
+  if (templates) {
+    console.warn(`  ! ${templates}/${out.length} ideas for "${topic.label}" are templates`);
   }
   return out;
 }
