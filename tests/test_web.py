@@ -191,7 +191,6 @@ class DigestCitationTests(unittest.TestCase):
         scripts/expand-ideas.mjs. Every provided quote must appear in the
         evidence of the idea's own topic, so a model cannot paraphrase a quote.
         """
-        import json
 
         digest = self._digest()
         stats = (digest.get("stats") or {}).get("citations") or {}
@@ -208,7 +207,9 @@ class DigestCitationTests(unittest.TestCase):
             dates[topic.get("key", "")] = any(row.get("published_at") for row in rows)
         # Only an idea whose own topic carries a citable sentence can be asked
         # for one; a stale cache is not the idea's fault.
-        quotable = [i for i in ideas if any(len(x) >= 40 for x in excerpts.get(i.get("topic_key", ""), []))]
+        quotable = [
+            i for i in ideas if any(len(x) >= 40 for x in excerpts.get(i.get("topic_key", ""), []))
+        ]
         without_quote = [
             idea.get("id")
             for idea in quotable
