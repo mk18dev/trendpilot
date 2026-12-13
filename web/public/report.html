@@ -111,11 +111,11 @@
             </tr>
             <tr>
               <td>مهندسی فرانت</td><td class="n">۹</td><td class="n">۷.۶</td><td class="n">۶.۸</td>
-              <td>سه مقصد ثانویه با <code>React.lazy</code> جدا شده‌اند: ورودی <b>۱۹۶.۶۰KB</b> (۶۴.۱۱ gzip)، CSS <b>۵۰.۱۴KB</b> (۱۰.۹۸ gzip)، <code>Ideas</code> ۲۲.۰۵KB. <code>strict</code>، <code>noUncheckedIndexedAccess</code>، صفر <code>any</code>، lint/tsc پاک، مرز خطا، fallback مسیر. <code>Ideas</code> ۱۲ کارت در هر گروه می‌سازد (۴۸ کارت اول، دکمهٔ «بیشتر»). ضعف: CSS هنوز بزرگ است.</td>
+              <td>سه مقصد ثانویه با <code>React.lazy</code> جدا شده‌اند: ورودی <b>۱۹۶.۶۰KB</b> (۶۴.۱۱ gzip)، CSS <b>۵۰.۱۴KB</b> (۱۰.۹۸ gzip)، <code>Ideas</code> ۲۲.۰۵KB. <code>strict</code>، <code>noUncheckedIndexedAccess</code>، صفر <code>any</code>، lint/tsc پاک، مرز خطا، fallback مسیر. <code>Ideas</code> ۱۲ کارت در هر گروه می‌سازد (دکمهٔ «بیشتر» هر گروه) و e2e این عدد را از <code>digest.json</code> می‌خواند. ضعف: CSS هنوز بزرگ است.</td>
             </tr>
             <tr>
               <td>تست و پوشش</td><td class="n">۸</td><td class="n ok">۷.۹</td><td class="n">۶.۳</td>
-              <td><b>۸۳ تست وب در ۹ فایل</b> + <b>۲۴۱ تست پایتون</b> + <b>۱۰ اسپک e2e در CI</b>: ناوبری، ۴۸ کارت اول و ۴ دکمهٔ بیشتر، لینک‌های http، نقل‌قول+تاریخ روی کارت، استودیو، تنظیمات، کیبورد، رأی پایدار، آفلاین، axe در ۳۶۰/۳۹۰. پوشش وب ۶۵.۷۸ / ۵۲.۸۶ / ۶۶.۵۷ / ۶۸.۸۰؛ پوشش پایتون ۸۲.۹ دستور / ۷۰.۱ شاخه. ضعف: پوشش وب هنوز پایین است و شاخهٔ وب زیر ۷۰٪.</td>
+              <td><b>۸۳ تست وب در ۹ فایل</b> + <b>۲۴۱ تست پایتون</b> + <b>۱۰ اسپک e2e در CI</b>: ناوبری، تعداد کارت و دکمهٔ «بیشتر» از <code>digest.json</code>، لینک‌های http، نقل‌قول+تاریخ روی کارت، استودیو، تنظیمات، کیبورد، رأی پایدار، آفلاین، axe در ۳۶۰/۳۹۰. پوشش وب ۶۵.۷۸ / ۵۲.۸۶ / ۶۶.۵۷ / ۶۸.۸۰؛ پوشش پایتون ۸۲.۹ دستور / ۷۰.۱ شاخه. ضعف: پوشش وب هنوز پایین است و شاخهٔ وب زیر ۷۰٪.</td>
             </tr>
             <tr>
               <td>کارایی</td><td class="n">۱۱</td><td class="n">۸.۷</td><td class="n">۹.۵۷</td>
@@ -156,7 +156,7 @@
           <tbody>
             <tr><td>کارت بی‌نقل‌قول: «gio lopez»</td><td>۱۳ کارت دیجست ۱۲-۱۳ متن ۹ نویسه‌ای یک ردیف Google Trends را نقل‌قول نشان می‌دادند. <code>pipeline.py</code> بی‌قید <code>evidence[0]</code> را استناد می‌کرد و <code>expand-ideas.mjs</code> هر excerpt غیرخالی را می‌نوشت. حالا یک آستانهٔ مشترک ۴۰ نویسه پست را انتخاب می‌کند، نقل‌قول را پر می‌کند و کارت را قضاوت می‌کند؛ snapshot پاک شد. ۳ تست پایتون تازه + تست snapshot سخت‌تر.</td></tr>
             <tr><td>گیت انتشار استناد</td><td>گیت پیش‌تر فقط موضوع‌های «متن‌دار» را قضاوت می‌کرد، پس موضوع ترند از قضاوت بیرون می‌ماند؛ حالا نقل‌قول زیر ۴۰ نویسه را کلاً رد می‌کند و با دادهٔ کهنه بی‌دلیل قرمز نمی‌شود: اگر کمتر از ۸۰٪ ایده‌ها شاهد نقل‌پذیر داشته باشند گیت skip می‌شود و دلیلش چاپ می‌شود.</td></tr>
-            <tr><td>استناد واقعی هر ایده (دور قبل)</td><td><code>Evidence</code> حالا <code>excerpt</code> و <code>created_at</code>/<code>published_at</code> دارد؛ <code>pipeline.analyze</code> برای هر ایده URL، پلتفرم، عنوان، نقل‌قول و تاریخ می‌نویسد و <code>stats.citations</code> می‌سازد. نتیجه: ۱۲-۱۲ روی <b>۱۰۸/۱۰۸/۱۰۸</b>، ۱۲-۱۳ روی <b>۹۳/۸۰/۹۳</b>.</td></tr>
+            <tr><td>استناد واقعی هر ایده (دور قبل)</td><td><code>Evidence</code> حالا <code>excerpt</code> و <code>created_at</code>/<code>published_at</code> دارد؛ <code>pipeline.analyze</code> برای هر ایده URL، پلتفرم، عنوان، نقل‌قول و تاریخ می‌نویسد و <code>stats.citations</code> می‌سازد. نتیجه: ۱۲-۱۲ روی <b>۱۰۸/۱۰۸/۱۰۸</b>؛ اسنپ‌شات نهایی ۱۲-۱۳ روی <b>۸۰/۸۰/۸۰</b> (صبح همان روز ۹۳/۸۰/۹۳ بود).</td></tr>
             <tr><td>کارت استناد در UI</td><td><code>Ideas.tsx</code> یک <code>figure.citation</code> با <code>blockquote dir="auto"</code>، لینک منبع و تاریخ رندر می‌کند؛ <code>format.ts</code> تابع <code>publishedLabel</code> دارد؛ e2e متن، تاریخ و <code>href</code> را می‌سنجد.</td></tr>
             <tr><td>هدرهای امنیتی تازه</td><td><code>vercel.json</code> سه هدر COOP/CORP/X-Permitted را اضافه کرد و با <code>HEAD</code> روی پاسخ زنده تأیید شد؛ <code>uptime_check.py</code> هم همان‌ها را می‌خواهد.</td></tr>
             <tr><td>رقابت انتشار snapshot</td><td>سه اجرای ۴۳/۴۴/۴۵ نشان دادند rebase روی snapshot JSON می‌شکند و merge روی تاریخ بازنویسی‌شده هم می‌میرد. حالا snapshot در <code>RUNNER_TEMP</code> کنار گذاشته می‌شود، <code>git reset --hard origin/main</code> انجام می‌شود و همان بایت‌ها دوباره کامیت می‌شوند؛ <code>daily</code> #۵۶ با همین مسیر سبز شد.</td></tr>
@@ -249,7 +249,7 @@
             <tr><td>اطمینان</td><td class="n">۴۱ medium · ۵۲ low · ۰ high</td><td>از تعداد و تنوع شاهد موضوع؛ هیچ موضوعی شاهد چندپلتفرمیِ کافی ندارد</td></tr>
             <tr><td>فیلد <code>source</code></td><td class="n ok">۰ بدون مقدار</td><td>۷۱ <code>llm</code>، ۲۱ <code>engine</code>، ۱ <code>template</code>؛ ۲۱ ایدهٔ <code>engine</code> برچسب گرفتند، ولی شاهدشان شاهد موضوع است</td></tr>
             <tr><td>شاهد هر موضوع</td><td class="n warn">۱–۳</td><td>چهار تک‌شاهد، دو دوشاهد، یک سه‌شاهد — میانگین ۱.۵۷ شاهد و ۱.۱۴ پلتفرم</td></tr>
-            <tr><td>دلیل تکراری</td><td class="n ok">۰</td><td>۹۳ جمله، ۹۳ یکتا؛ عدد از فایل منتشرشده خوانده شد، نه از یادداشت قبلی</td></tr>
+            <tr><td>دلیل تکراری</td><td class="n ok">۰</td><td>۸۰ جمله، ۸۰ یکتا؛ عدد از فایل منتشرشده خوانده شد، نه از یادداشت قبلی</td></tr>
           </tbody>
         </table>
         <p>
