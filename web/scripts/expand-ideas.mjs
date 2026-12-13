@@ -484,13 +484,26 @@ function assertQuality(digest) {
  * the Python engine wrote, since it no longer records llm vs template), and
  * `source_url` points at the strongest cited post of the idea's own topic.
  */
+/**
+ * The single post a topic's cards are cited from.
+ *
+ * Reach picks the order, but a citation is the sentence an idea was written
+ * from, so the strongest post that actually carries one wins: a high-engagement
+ * post is sometimes a bare link, and quoting its empty excerpt made 13 cards
+ * fail the citation gate on 2026-12-13. The gate below judges by this same
+ * function, so the two can no longer disagree about which row is the source.
+ */
+function strongestEvidence(topic) {
+  const items = (topic?.evidence ?? []).filter((row) => row && row.url);
+  const byReach = items.sort((a, b) => (Number(b.engagement) || 0) - (Number(a.engagement) || 0));
+  return byReach.find((row) => norm(row.excerpt || "").length >= 40) ?? byReach[0] ?? null;
+}
+
 function backfillCitations(digest) {
   const best = new Map();
   for (const topic of digest.topics ?? []) {
-    const items = (topic.evidence ?? [])
-      .filter((row) => row && row.url)
-      .sort((a, b) => (Number(b.engagement) || 0) - (Number(a.engagement) || 0));
-    if (items.length) best.set(topic.key, items[0]);
+    const row = strongestEvidence(topic);
+    if (row) best.set(topic.key, row);
   }
   let labelled = 0;
   let linked = 0;
@@ -552,8 +565,10 @@ function assertCitations(digest) {
   const ideas = digest.ideas ?? [];
   if (ideas.length < 20) return;
   const byTopic = new Map((digest.topics ?? []).map((topic) => [topic.key, topic]));
+  // The row is chosen by the same function that fills the citation, so an idea
+  // cannot be quoted from one post and judged against another.
   const possible = ideas.filter((idea) => {
-    const row = (byTopic.get(idea.topic_key)?.evidence ?? [])[0];
+    const row = strongestEvidence(byTopic.get(idea.topic_key));
     return row && norm(row.excerpt || "").length >= 40 && row.url;
   }).length;
   // Older snapshots have no excerpts at all; a gate cannot demand text the
@@ -569,11 +584,20 @@ function assertCitations(digest) {
       `refusing to publish: ${missing.length}/${ideas.length} ideas have no absolute source URL`
     );
   }
-  const noQuote = ideas.filter((idea) => (idea.source_quote || "").trim().length < 40);
-  if (noQuote.length > Math.max(2, Math.round(ideas.length * 0.1))) {
+  // Only a card whose own topic carries text can be blamed for missing it. On
+  // 2026-12-13 one topic had a single bare-link post, so its 13 cards could not
+  // quote anything and the gate went red over text the source never had.
+  const quotable = new Set(
+    (digest.topics ?? [])
+      .filter((topic) => norm(strongestEvidence(topic)?.excerpt || "").length >= 40)
+      .map((topic) => topic.key)
+  );
+  const judged = ideas.filter((idea) => quotable.has(idea.topic_key));
+  const noQuote = judged.filter((idea) => (idea.source_quote || "").trim().length < 40);
+  if (noQuote.length > Math.max(2, Math.round(judged.length * 0.1))) {
     throw new Error(
-      `refusing to publish: ${noQuote.length}/${ideas.length} ideas cite no source excerpt ` +
-        `(stats ${JSON.stringify(stats)})`
+      `refusing to publish: ${noQuote.length}/${judged.length} quoted-capable ideas cite no ` +
+        `source excerpt (stats ${JSON.stringify(stats)})`
     );
   }
 }
