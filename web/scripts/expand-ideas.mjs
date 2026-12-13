@@ -669,7 +669,20 @@ async function main() {
   }
   const limitArg = process.argv.indexOf("--limit");
   const limit = limitArg > 0 ? Number(process.argv[limitArg + 1]) : 0;
-  const topics = (digest.topics ?? []).slice(0, limit || undefined);
+  const citable = (topic) => norm(strongestEvidence(topic)?.excerpt || "").length >= 40;
+  let topics = (digest.topics ?? []).slice(0, limit || undefined);
+  // A Google Trends row is a search term, not a post, so no card on such a
+  // topic can be cited: thirteen of them shipped with an empty citation block
+  // on 2026-12-13. Drop the topic and its ideas, unless that would leave a
+  // demo too thin to render.
+  const unwanted = topics.filter((topic) => !citable(topic));
+  if (unwanted.length && topics.length - unwanted.length >= 5) {
+    const keys = new Set(unwanted.map((topic) => topic.key));
+    digest.topics = (digest.topics ?? []).filter((topic) => !keys.has(topic.key));
+    digest.ideas = (digest.ideas ?? []).filter((idea) => !keys.has(idea.topic_key));
+    topics = topics.filter((topic) => !keys.has(topic.key));
+    console.log(`· dropped ${keys.size} topic(s) with no quotable post: ${[...keys].join(", ")}`);
+  }
   let nextId = Math.max(0, ...(digest.ideas ?? []).map((idea) => Number(idea.id) || 0)) + 1;
   const added = [];
 

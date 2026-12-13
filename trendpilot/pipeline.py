@@ -237,6 +237,28 @@ def split_unnamed(
     )
 
 
+def split_uncitable(topics: list[Any], ideas: list[Any]) -> tuple[list[Any], list[Any], set[str]]:
+    """Keep only the topics that have a post worth quoting.
+
+    A Google Trends row is a keyword, not a story: its ``excerpt`` is the search
+    term itself, so thirteen cards on that topic shipped with no citation at all
+    (2026-12-13). Drop such a topic and its ideas, but only while at least
+    MIN_TOPICS citable topics remain, because a thin offline demo still renders.
+    """
+    bad = {
+        topic.key
+        for topic in topics
+        if len(" ".join((getattr(_citation_row(topic), "excerpt", "") or "").split())) < MIN_QUOTE
+    }
+    if not bad or len(topics) - len(bad) < MIN_TOPICS:
+        return topics, ideas, set()
+    return (
+        [topic for topic in topics if topic.key not in bad],
+        [idea for idea in ideas if idea.topic_key not in bad],
+        bad,
+    )
+
+
 def _citation_row(topic: Any) -> Any:
     """The post a topic's cards are cited from.
 
@@ -362,6 +384,15 @@ def analyze(cfg: Config, conn, day: str | None = None, log: Logger = _noop) -> d
     else:
         for n, topic in enumerate(unnamed, 1):
             titles[topic.key] = f"موضوع داغ امروز · {to_fa_digits(n)}"
+    # A topic whose only evidence is a trend row cannot be cited: the row is a
+    # search term, not a sentence. Such cards shipped with an empty citation
+    # block, so the topic goes with them instead of padding the page.
+    topics, ideas, uncited = split_uncitable(topics, ideas)
+    if uncited:
+        print(
+            f"dropped {len(uncited)} topic(s) with no quotable post: {sorted(uncited)}",
+            file=sys.stderr,
+        )
     for topic in topics:
         label = titles.get(topic.key, "")
         key = cache_key.get(topic.key, "")

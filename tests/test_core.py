@@ -1461,6 +1461,41 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(dropped, set())
         self.assertEqual(len(kept_topics), MIN_TOPICS - 1)
 
+    def test_drops_only_the_topic_whose_only_evidence_is_a_trend_row(self):
+        from types import SimpleNamespace
+
+        from trendpilot.pipeline import MIN_TOPICS, split_uncitable
+
+        post = SimpleNamespace(
+            url="https://example.com/post",
+            engagement=5,
+            excerpt="A full sentence from the post that the idea was written from, long enough.",
+        )
+        trend = SimpleNamespace(
+            url="https://trends.google.com/trends/explore?q=gio", engagement=900, excerpt=""
+        )
+        topics = [SimpleNamespace(key=f"t{i}", evidence=[post]) for i in range(MIN_TOPICS)] + [
+            SimpleNamespace(key="trend", evidence=[trend])
+        ]
+        ideas = [SimpleNamespace(topic_key="t0"), SimpleNamespace(topic_key="trend")]
+        kept, kept_ideas, dropped = split_uncitable(topics, ideas)
+        self.assertEqual(dropped, {"trend"})
+        self.assertNotIn("trend", [t.key for t in kept])
+        self.assertEqual([i.topic_key for i in kept_ideas], ["t0"])
+
+    def test_keeps_an_uncitable_topic_when_dropping_it_would_leave_too_few(self):
+        from types import SimpleNamespace
+
+        from trendpilot.pipeline import MIN_TOPICS, split_uncitable
+
+        trend = SimpleNamespace(
+            url="https://trends.google.com/x", engagement=1, excerpt="gio lopez"
+        )
+        topics = [SimpleNamespace(key=f"t{i}", evidence=[trend]) for i in range(MIN_TOPICS - 1)]
+        kept, _, dropped = split_uncitable(topics, [])
+        self.assertEqual(dropped, set())
+        self.assertEqual(len(kept), MIN_TOPICS - 1)
+
     def test_analyze_produces_ranked_topics_with_ideas(self):
         from trendpilot import pipeline
         from trendpilot.models import RawItem
