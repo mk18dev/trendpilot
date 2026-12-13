@@ -1437,6 +1437,29 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(source_status(["bridge: timed out"]), "degraded")
         self.assertEqual(source_status(["instagram: connection refused"]), "blocked")
 
+    def test_drops_only_the_topic_it_cannot_name_in_persian(self):
+        from types import SimpleNamespace
+
+        from trendpilot.pipeline import MIN_TOPICS, split_unnamed
+
+        topics = [SimpleNamespace(key=f"t{i}") for i in range(MIN_TOPICS + 1)]
+        titles = {f"t{i}": "عنوان فارسی روشن" for i in range(MIN_TOPICS)}
+        ideas = [SimpleNamespace(topic_key="t0"), SimpleNamespace(topic_key=f"t{MIN_TOPICS}")]
+        kept_topics, kept_ideas, dropped = split_unnamed(topics, ideas, titles)
+        self.assertEqual(dropped, {f"t{MIN_TOPICS}"})
+        self.assertEqual([t.key for t in kept_topics], [f"t{i}" for i in range(MIN_TOPICS)])
+        self.assertEqual([i.topic_key for i in kept_ideas], ["t0"])
+
+    def test_keeps_numbered_headings_when_the_run_is_too_thin(self):
+        from types import SimpleNamespace
+
+        from trendpilot.pipeline import MIN_TOPICS, split_unnamed
+
+        topics = [SimpleNamespace(key=f"t{i}") for i in range(MIN_TOPICS - 1)]
+        kept_topics, _, dropped = split_unnamed(topics, [], {})
+        self.assertEqual(dropped, set())
+        self.assertEqual(len(kept_topics), MIN_TOPICS - 1)
+
     def test_analyze_produces_ranked_topics_with_ideas(self):
         from trendpilot import pipeline
         from trendpilot.models import RawItem

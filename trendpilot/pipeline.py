@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 import time
 from collections.abc import Callable
 from datetime import datetime
@@ -18,9 +19,13 @@ from .engine import ideas as ideas_mod
 from .engine import llm as llm_mod
 from .engine import ranker as ranker_mod
 from .engine import trend as trend_mod
-from .util import short_hash
+from .util import short_hash, to_fa_digits
 
 Logger = Callable[[str], None]
+
+# A digest needs five named topics to be worth publishing; keep in step with
+# scripts/check_digest.py, which refuses anything thinner.
+MIN_TOPICS = 5
 
 
 def _noop(_: str) -> None:
@@ -204,6 +209,27 @@ def collect(cfg: Config, conn, log: Logger = _noop) -> dict[str, Any]:
     return stats
 
 
+def split_unnamed(topics: list[Any], ideas: list[Any], titles: dict[str, str]) -> tuple[
+    list[Any], list[Any], set[str]
+]:
+    """Keep only the topics the digest can name in Persian.
+
+    A topic with no Persian heading has no Persian text at all, and the old
+    fallback (``موضوع داغ امروز · N``) put an invented name on the page. Drop
+    such a topic and its ideas, but only while at least MIN_TOPICS named topics
+    remain: a thin offline demo keeps numbered headings so it still renders.
+    """
+    unnamed = [topic.key for topic in topics if not titles.get(topic.key)]
+    if not unnamed or len(topics) - len(unnamed) < MIN_TOPICS:
+        return topics, ideas, set()
+    keys = set(unnamed)
+    return (
+        [topic for topic in topics if topic.key not in keys],
+        [idea for idea in ideas if idea.topic_key not in keys],
+        keys,
+    )
+
+
 def analyze(cfg: Config, conn, day: str | None = None, log: Logger = _noop) -> dict[str, Any]:
     now = int(time.time())
     day = day or datetime.now(ZoneInfo(str(cfg.get("app.timezone", "Asia/Tehran")))).strftime(
@@ -292,25 +318,33 @@ def analyze(cfg: Config, conn, day: str | None = None, log: Logger = _noop) -> d
         label = _label(idea)
         if label:
             titles[idea.topic_key] = label
-    # Last resort: nothing on this topic produced a Persian line (offline demo,
-    # or a model that answered in English only). The old fallback invented
-    # "موضوع داغ امروز · N", and that fake name then reached the site as if it
-    # were the story's title. The real headline is a worse font but a truer
-    # label, and it must never be frozen into the cache.
-    placeholder_keys: set[str] = set()
-    for topic in (t for t in topics if not titles.get(t.key)):
-        titles[topic.key] = _clean_label(topic.label) or topic.key
-        placeholder_keys.add(topic.key)
+    # A topic with no Persian heading has no Persian text at all: every card on
+    # it is a template wrapping an English headline, which persian_headline will
+    # not turn into a title. The old code invented "موضوع داغ امروز · N" here
+    # and that fake name reached the page. A Latin heading now fails the digest
+    # gate, so publish without the topic instead of naming it: no reader can act
+    # on a story the digest cannot name. The numbered heading survives only when
+    # the run is already too thin to publish (offline demo), where an empty page
+    # would be worse.
+    unnamed = [topic for topic in topics if not titles.get(topic.key)]
+    topics, ideas, dropped = split_unnamed(topics, ideas, titles)
+    if dropped:
+        print(
+            f"dropped {len(dropped)} topic(s) with no Persian heading: {sorted(dropped)}",
+            file=sys.stderr,
+        )
+    else:
+        for n, topic in enumerate(unnamed, 1):
+            titles[topic.key] = f"موضوع داغ امروز · {to_fa_digits(n)}"
     for topic in topics:
         label = titles.get(topic.key, "")
         key = cache_key.get(topic.key, "")
-        # Only a heading the model actually wrote in Persian is worth keeping:
+        # Only a heading the model actually wrote in Persian is worth keeping;
         # the quoted-English fallback must not be frozen into the cache, or one
         # rate-limited run would own that topic's name for good.
         if (
             label
             and key
-            and topic.key not in placeholder_keys
             and "«" not in label
             and _persian(label)
             and label != cached.get(key)
