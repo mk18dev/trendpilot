@@ -475,6 +475,15 @@ function assertQuality(digest) {
 }
 
 /**
+ * A quote has to be a sentence a reader can weigh. A trend row's whole text can
+ * be nine characters ("gio lopez"), and writing that into `source_quote` made
+ * 13 cards on 2026-12-13 look cited while citing nothing; the app's own
+ * citation test then failed on the snapshot the run had just published. One
+ * bar for choosing the row, filling the quote and judging the card.
+ */
+const MIN_QUOTE = 40;
+
+/**
  * Every idea must be able to say where it comes from.
  *
  * The engine writes ideas without a provenance label, so 24 of 109 shipped with
@@ -496,7 +505,7 @@ function assertQuality(digest) {
 function strongestEvidence(topic) {
   const items = (topic?.evidence ?? []).filter((row) => row && row.url);
   const byReach = items.sort((a, b) => (Number(b.engagement) || 0) - (Number(a.engagement) || 0));
-  return byReach.find((row) => norm(row.excerpt || "").length >= 40) ?? byReach[0] ?? null;
+  return byReach.find((row) => norm(row.excerpt || "").length >= MIN_QUOTE) ?? byReach[0] ?? null;
 }
 
 function backfillCitations(digest) {
@@ -525,11 +534,15 @@ function backfillCitations(digest) {
     // The excerpt is the post's own sentence, never its headline: a title is
     // already in `source_title`, and calling it a quote would overstate what
     // the collector kept.
-    if (!idea.source_quote) {
-      const excerpt = norm(row.excerpt || "");
-      if (excerpt) {
+    const excerpt = norm(row.excerpt || "");
+    if (norm(idea.source_quote).length < MIN_QUOTE) {
+      if (excerpt.length >= MIN_QUOTE) {
         idea.source_quote = excerpt.slice(0, 240);
         quoted += 1;
+      } else {
+        // Shorter than a sentence: the honest card names the post and shows
+        // its text, but claims no quote at all.
+        delete idea.source_quote;
       }
     }
     if (!idea.source_published_at && row.published_at) {
@@ -545,8 +558,9 @@ function backfillCitations(digest) {
   digest.stats.citations = {
     ideas: (digest.ideas ?? []).length,
     with_url: (digest.ideas ?? []).filter((idea) => /^https?:\/\//.test(idea.source_url || "")).length,
-    with_quote: (digest.ideas ?? []).filter((idea) => (idea.source_quote || "").trim().length >= 40)
-      .length,
+    with_quote: (digest.ideas ?? []).filter(
+      (idea) => (idea.source_quote || "").trim().length >= MIN_QUOTE
+    ).length,
     with_date: (digest.ideas ?? []).filter((idea) => Boolean(idea.source_published_at)).length,
     topics_multi_platform: (digest.topics ?? []).filter(
       (topic) => new Set((topic.evidence ?? []).map((row) => row.platform).filter(Boolean)).size >= 2
@@ -569,7 +583,7 @@ function assertCitations(digest) {
   // cannot be quoted from one post and judged against another.
   const possible = ideas.filter((idea) => {
     const row = strongestEvidence(byTopic.get(idea.topic_key));
-    return row && norm(row.excerpt || "").length >= 40 && row.url;
+    return row && norm(row.excerpt || "").length >= MIN_QUOTE && row.url;
   }).length;
   // Older snapshots have no excerpts at all; a gate cannot demand text the
   // source never carried. It applies once the pipeline itself supplies quotes.
@@ -589,15 +603,28 @@ function assertCitations(digest) {
   // quote anything and the gate went red over text the source never had.
   const quotable = new Set(
     (digest.topics ?? [])
-      .filter((topic) => norm(strongestEvidence(topic)?.excerpt || "").length >= 40)
+      .filter((topic) => norm(strongestEvidence(topic)?.excerpt || "").length >= MIN_QUOTE)
       .map((topic) => topic.key)
   );
   const judged = ideas.filter((idea) => quotable.has(idea.topic_key));
-  const noQuote = judged.filter((idea) => (idea.source_quote || "").trim().length < 40);
+  const noQuote = judged.filter((idea) => (idea.source_quote || "").trim().length < MIN_QUOTE);
   if (noQuote.length > Math.max(2, Math.round(judged.length * 0.1))) {
     throw new Error(
       `refusing to publish: ${noQuote.length}/${judged.length} quoted-capable ideas cite no ` +
         `source excerpt (stats ${JSON.stringify(stats)})`
+    );
+  }
+  // A half-quote is worse than none: it looks checkable and says nothing. The
+  // app's citation test reads the snapshot the same way, and this is where a
+  // run must stop instead of handing that test a red card.
+  const shallow = ideas.filter((idea) => {
+    const quote = norm(idea.source_quote);
+    return quote.length > 0 && quote.length < MIN_QUOTE;
+  });
+  if (shallow.length) {
+    throw new Error(
+      `refusing to publish: ${shallow.length}/${ideas.length} ideas quote less than ` +
+        `${MIN_QUOTE} characters (${shallow.map((idea) => idea.id).slice(0, 5).join(", ")})`
     );
   }
 }

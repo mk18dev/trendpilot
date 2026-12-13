@@ -14,6 +14,7 @@ from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 
 from trendpilot import db as database
+from trendpilot import pipeline
 from trendpilot.config import Config, load
 from trendpilot.delivery import digest as renderer
 from trendpilot.delivery.telegram import chunks
@@ -1814,6 +1815,42 @@ class LlmTests(unittest.TestCase):
         self.assertEqual(ideas[0].platform, "x")
         self.assertEqual(ideas[0].format, "post")
         self.assertEqual(ideas[0].topic_key, "k")
+
+
+class CitationRowTests(unittest.TestCase):
+    """A card's cited post must be one that actually carries a sentence."""
+
+    @staticmethod
+    def _row(url, excerpt, engagement=0.0):
+        return SimpleNamespace(url=url, excerpt=excerpt, engagement=engagement, platform="x")
+
+    def test_skips_a_trend_row_whose_whole_text_is_a_name(self):
+        # 2026-12-13: evidence[0] was a Google Trends row reading "gio lopez",
+        # so 13 cards published a nine-character "quote" that said nothing.
+        topic = SimpleNamespace(
+            evidence=[
+                self._row("https://trends.example/gio", "gio lopez", 999.0),
+                self._row(
+                    "https://x.com/someone/1",
+                    "The model shipped without a public benchmark, so claims stay unverified.",
+                    12.0,
+                ),
+            ]
+        )
+        self.assertEqual(pipeline._citation_row(topic).url, "https://x.com/someone/1")
+
+    def test_falls_back_to_the_cited_row_when_no_post_has_text(self):
+        topic = SimpleNamespace(
+            evidence=[
+                self._row("https://trends.example/a", "gio lopez", 1.0),
+                self._row("https://trends.example/b", "evo 2", 50.0),
+            ]
+        )
+        self.assertEqual(pipeline._citation_row(topic).url, "https://trends.example/b")
+
+    def test_no_evidence_is_no_citation(self):
+        self.assertIsNone(pipeline._citation_row(SimpleNamespace(evidence=[])))
+        self.assertIsNone(pipeline._citation_row(SimpleNamespace(evidence=None)))
 
 
 if __name__ == "__main__":

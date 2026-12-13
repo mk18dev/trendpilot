@@ -223,6 +223,14 @@ class DigestCitationTests(unittest.TestCase):
             quote = " ".join((idea.get("source_quote") or "").split())
             if not quote:
                 continue
+            # A half-quote looks checkable and says nothing. The app's citation
+            # test and the publish gate read the same 40-character bar; letting
+            # "gio lopez" through here let 13 cards ship as cited.
+            self.assertGreaterEqual(
+                len(quote),
+                40,
+                f"idea {idea.get('id')} quotes {len(quote)} characters, which is not a sentence",
+            )
             pool = " ".join(excerpts.get(idea.get("topic_key", ""), []))
             self.assertIn(
                 quote[:80],

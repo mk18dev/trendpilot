@@ -27,6 +27,13 @@ Logger = Callable[[str], None]
 # scripts/check_digest.py, which refuses anything thinner.
 MIN_TOPICS = 5
 
+# A quote has to be a sentence a reader can weigh. A Google Trends row's whole
+# text can be nine characters ("gio lopez"); citing one made 13 cards on
+# 2026-12-13 claim a quote that said nothing. Keep this bar in step with
+# MIN_QUOTE in web/scripts/expand-ideas.mjs, which fills and judges the same
+# field.
+MIN_QUOTE = 40
+
 
 def _noop(_: str) -> None:
     pass
@@ -230,6 +237,25 @@ def split_unnamed(
     )
 
 
+def _citation_row(topic: Any) -> Any:
+    """The post a topic's cards are cited from.
+
+    Reach picks the order, but a citation is the sentence an idea was written
+    from, so the strongest post that carries one wins. ``evidence[0]`` is
+    sometimes a bare trend row whose whole text is a nine-character name, and
+    quoting it made 13 cards on 2026-12-13 cite nothing at all. The JS side
+    (``strongestEvidence`` in web/scripts/expand-ideas.mjs) and both publish
+    gates use the same rule, so a card cannot be quoted from one post and
+    judged against another.
+    """
+    rows = [row for row in (getattr(topic, "evidence", None) or []) if getattr(row, "url", "")]
+    rows.sort(key=lambda row: getattr(row, "engagement", 0) or 0, reverse=True)
+    for row in rows:
+        if len(" ".join((getattr(row, "excerpt", "") or "").split())) >= MIN_QUOTE:
+            return row
+    return rows[0] if rows else None
+
+
 def analyze(cfg: Config, conn, day: str | None = None, log: Logger = _noop) -> dict[str, Any]:
     now = int(time.time())
     day = day or datetime.now(ZoneInfo(str(cfg.get("app.timezone", "Asia/Tehran")))).strftime(
@@ -346,7 +372,7 @@ def analyze(cfg: Config, conn, day: str | None = None, log: Logger = _noop) -> d
             database.save_translation(conn, key, label, "ideas")
 
     idea_payloads = [idea.as_dict() for idea in ideas]
-    primary = {topic.key: (topic.evidence[0] if topic.evidence else None) for topic in topics}
+    primary = {topic.key: _citation_row(topic) for topic in topics}
     cites = {key: row.as_dict() for key, row in primary.items() if row is not None}
     cited = quoted = dated = 0
     for payload in idea_payloads:
@@ -361,10 +387,14 @@ def analyze(cfg: Config, conn, day: str | None = None, log: Logger = _noop) -> d
         payload["source_url"] = row["url"]
         payload["source_platform"] = row["platform"]
         payload["source_title"] = row["title"]
-        payload["source_quote"] = row["excerpt"]
+        # Only text long enough to be a sentence is published as a quote; the
+        # card still links the post. A nine-character trend row would otherwise
+        # ship as a citation that says nothing.
+        excerpt = row["excerpt"] or ""
+        payload["source_quote"] = excerpt if len(excerpt) >= MIN_QUOTE else ""
         payload["source_published_at"] = row["published_at"]
         cited += bool(row["url"].startswith("http"))
-        quoted += len(row["excerpt"]) >= 40
+        quoted += len(excerpt) >= MIN_QUOTE
         dated += bool(row["published_at"])
     run_id = short_hash(f"{day}:{now}")
     for payload, idea_id in zip(
