@@ -209,9 +209,9 @@ def collect(cfg: Config, conn, log: Logger = _noop) -> dict[str, Any]:
     return stats
 
 
-def split_unnamed(topics: list[Any], ideas: list[Any], titles: dict[str, str]) -> tuple[
-    list[Any], list[Any], set[str]
-]:
+def split_unnamed(
+    topics: list[Any], ideas: list[Any], titles: dict[str, str]
+) -> tuple[list[Any], list[Any], set[str]]:
     """Keep only the topics the digest can name in Persian.
 
     A topic with no Persian heading has no Persian text at all, and the old
@@ -342,13 +342,7 @@ def analyze(cfg: Config, conn, day: str | None = None, log: Logger = _noop) -> d
         # Only a heading the model actually wrote in Persian is worth keeping;
         # the quoted-English fallback must not be frozen into the cache, or one
         # rate-limited run would own that topic's name for good.
-        if (
-            label
-            and key
-            and "«" not in label
-            and _persian(label)
-            and label != cached.get(key)
-        ):
+        if label and key and "«" not in label and _persian(label) and label != cached.get(key):
             database.save_translation(conn, key, label, "ideas")
 
     idea_payloads = [idea.as_dict() for idea in ideas]
