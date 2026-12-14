@@ -261,7 +261,16 @@ jobs:
   # serves today's date, so success here is the guarantee the issue asked for.
   resolve:
     needs: [build, deploy, smoke, web]
-    if: success() && github.event_name != 'pull_request'
+    # A later run on the same day is a no-op: the gate marks every job skipped
+    # because a green run already published today. That is exactly the run that
+    # should close the outage, so `always()` with explicit result checks, not
+    # `success()` (which is false when a needed job was skipped).
+    if: >-
+      always() && github.event_name != 'pull_request'
+      && needs.build.result == 'success'
+      && needs.deploy.result != 'failure'
+      && needs.smoke.result != 'failure'
+      && needs.web.result != 'failure'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
