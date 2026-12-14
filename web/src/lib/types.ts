@@ -157,9 +157,12 @@ export interface Content {
 }
 
 export interface LlmConfig {
+  // The published health file no longer describes the backend: it only says
+  // whether the studio is on. An old snapshot that still carries base_url is
+  // honoured, because the browser needs one endpoint to call.
   base_url?: string;
   model?: string;
-  allow_anonymous?: boolean;
+  studio?: boolean;
 }
 
 export interface Health {

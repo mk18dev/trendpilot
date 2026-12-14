@@ -1483,6 +1483,28 @@ class PipelineTests(unittest.TestCase):
         self.assertNotIn("trend", [t.key for t in kept])
         self.assertEqual([i.topic_key for i in kept_ideas], ["t0"])
 
+    def test_rejects_a_repository_description_as_a_quote(self):
+        from trendpilot.pipeline import is_prose
+
+        tag_list = (
+            "NousResearch/hermes-agent: The agent that grows with you ai ai-agent "
+            "ai-agents anthropic chatgpt claude claude-code codex hermes hermes-agent llm"
+        )
+        self.assertFalse(is_prose(tag_list))
+        self.assertFalse(is_prose("owner/repo: Fair-code workflow automation platform."))
+        self.assertTrue(is_prose("A full sentence from the post that the idea was written from."))
+
+    def test_splits_a_post_into_the_sentences_it_can_cite(self):
+        from trendpilot.pipeline import quote_sentences
+
+        text = (
+            "House pulls 2019's Untitled Goose Game from Xbox store, donates revenue to BDS movement. "
+            "The studio said the decision followed a review."
+        )
+        sentences = quote_sentences(text)
+        self.assertEqual(len(sentences), 2)
+        self.assertTrue(all(len(sentence) >= 40 for sentence in sentences))
+
     def test_keeps_an_uncitable_topic_when_dropping_it_would_leave_too_few(self):
         from types import SimpleNamespace
 

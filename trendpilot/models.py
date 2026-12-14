@@ -72,7 +72,12 @@ class Evidence:
             "title": self.title,
             "engagement": round(self.engagement, 1),
             "age_hours": round(self.age_hours, 1),
-            "excerpt": " ".join((self.excerpt or "").split())[:240],
+            # 240 characters usually held a single sentence, so a topic's
+            # thirteen cards could only quote one or two distinct sentences
+            # between them (94 cards shipped with 7 quotes on 2026-12-14). The
+            # card still shows one sentence; the longer excerpt is what gives
+            # each card its own.
+            "excerpt": " ".join((self.excerpt or "").split())[:600],
             "published_at": _iso(self.created_at),
         }
 

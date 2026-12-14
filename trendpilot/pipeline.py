@@ -34,6 +34,76 @@ MIN_TOPICS = 5
 # field.
 MIN_QUOTE = 40
 
+# A length bar alone still lets a repository description through: "owner/repo:
+# Fair-code ... ai ai-agent anthropic claude ..." is 166 characters of tags and
+# cites nothing a reader can weigh. Prose is measured by stop words instead, and
+# a repo header is refused outright. Keep in step with isProse in
+# web/scripts/expand-ideas.mjs.
+QUOTE_STOP = frozenset(
+    """the a an of to and in is are for that this with on as it its you your we our i my
+    not but or by from at be was were has have had will would can could about after
+    before more than when what which who how why if then they their he she them us been
+    do does did so up out all just one no now new only also get got into over because
+    while where there here these those his her him me said says""".split()  # noqa: SIM905
+)
+_SENTENCE_END = re.compile(r"(?<=[.!?…])\s+")
+_REPO_HEADER = re.compile(r"^[\w.-]+/[\w.-]+:")
+
+
+def is_prose(text: str) -> bool:
+    """True when the text is a sentence worth quoting, not a list of tags."""
+    text = " ".join((text or "").split())
+    if len(text) < MIN_QUOTE or _REPO_HEADER.match(text):
+        return False
+    words = re.findall(r"[A-Za-z][A-Za-z0-9'’_\-]*", text)
+    if len(words) < 6:
+        return False
+    stop = sum(word.lower() in QUOTE_STOP for word in words) / len(words)
+    # Long and stop-word-poor is a keyword list; short titles are fine without
+    # one, so the length test only applies once the list is clearly a list.
+    return not (len(words) > 18 and stop < 0.12)
+
+
+def quote_sentences(text: str) -> list[str]:
+    """Split a post into sentences that pass the prose bar."""
+    sentences = [part.strip() for part in _SENTENCE_END.split(text or "")]
+    return [sentence for sentence in sentences if is_prose(sentence)]
+
+
+def _row_dict(row: Any) -> dict[str, Any]:
+    """Evidence as a dict, whether the collector kept an object or a mapping."""
+    if isinstance(row, dict):
+        return row
+    to_dict = getattr(row, "as_dict", None)
+    if callable(to_dict):
+        return to_dict()
+    return {
+        "url": getattr(row, "url", ""),
+        "platform": getattr(row, "platform", ""),
+        "title": getattr(row, "title", ""),
+        "excerpt": getattr(row, "excerpt", ""),
+        "published_at": getattr(row, "published_at", None) or getattr(row, "created_at", None),
+        "engagement": getattr(row, "engagement", 0),
+    }
+
+
+def _quote_pool(topic: Any) -> list[tuple[dict[str, Any], str]]:
+    """Every (post, sentence) pair a topic can cite, strongest post first."""
+    rows = [row for row in (getattr(topic, "evidence", None) or []) if getattr(row, "url", "")]
+    rows.sort(key=lambda row: getattr(row, "engagement", 0) or 0, reverse=True)
+    pool: list[tuple[dict[str, Any], str]] = []
+    seen: set[str] = set()
+    for row in rows:
+        for sentence in quote_sentences(getattr(row, "excerpt", "") or ""):
+            # Two posts can republish the same sentence; a card must not claim
+            # a distinct quote that is the identical string.
+            key = " ".join(sentence.lower().split())
+            if key in seen:
+                continue
+            seen.add(key)
+            pool.append((_row_dict(row), sentence))
+    return pool
+
 
 def _noop(_: str) -> None:
     pass
@@ -245,11 +315,7 @@ def split_uncitable(topics: list[Any], ideas: list[Any]) -> tuple[list[Any], lis
     (2026-12-13). Drop such a topic and its ideas, but only while at least
     MIN_TOPICS citable topics remain, because a thin offline demo still renders.
     """
-    bad = {
-        topic.key
-        for topic in topics
-        if len(" ".join((getattr(_citation_row(topic), "excerpt", "") or "").split())) < MIN_QUOTE
-    }
+    bad = {topic.key for topic in topics if not _quote_pool(topic)}
     if not bad or len(topics) - len(bad) < MIN_TOPICS:
         return topics, ideas, set()
     return (
@@ -273,7 +339,7 @@ def _citation_row(topic: Any) -> Any:
     rows = [row for row in (getattr(topic, "evidence", None) or []) if getattr(row, "url", "")]
     rows.sort(key=lambda row: getattr(row, "engagement", 0) or 0, reverse=True)
     for row in rows:
-        if len(" ".join((getattr(row, "excerpt", "") or "").split())) >= MIN_QUOTE:
+        if quote_sentences(getattr(row, "excerpt", "") or ""):
             return row
     return rows[0] if rows else None
 
@@ -403,30 +469,30 @@ def analyze(cfg: Config, conn, day: str | None = None, log: Logger = _noop) -> d
             database.save_translation(conn, key, label, "ideas")
 
     idea_payloads = [idea.as_dict() for idea in ideas]
-    primary = {topic.key: _citation_row(topic) for topic in topics}
-    cites = {key: row.as_dict() for key, row in primary.items() if row is not None}
+    # A topic's cards used to quote one sentence between them: 94 cards shipped
+    # on 2026-12-14 with seven distinct quotes, so "every card is cited" meant
+    # "every topic is cited". Each card now takes the next sentence from its
+    # topic's pool, together with the post that sentence came from, and a card
+    # only repeats a sentence after the pool is exhausted.
+    pools = {topic.key: _quote_pool(topic) for topic in topics}
+    taken: dict[str, int] = {}
     cited = quoted = dated = 0
     for payload in idea_payloads:
         payload["topic_fa"] = titles.get(payload["topic_key"], "")
-        # Every idea stands on the same strongest post of its topic, because
-        # that is the exact sample the idea (model or template) was written
-        # from. A second, prettier URL from the same cluster would be a citation
-        # the idea never saw, so it is not offered as the idea's own source.
-        row = cites.get(payload["topic_key"])
-        if row is None:
+        cite_pool: list[tuple[dict[str, Any], str]] = pools.get(payload["topic_key"]) or []
+        if not cite_pool:
             continue
-        payload["source_url"] = row["url"]
-        payload["source_platform"] = row["platform"]
-        payload["source_title"] = row["title"]
-        # Only text long enough to be a sentence is published as a quote; the
-        # card still links the post. A nine-character trend row would otherwise
-        # ship as a citation that says nothing.
-        excerpt = row["excerpt"] or ""
-        payload["source_quote"] = excerpt if len(excerpt) >= MIN_QUOTE else ""
-        payload["source_published_at"] = row["published_at"]
-        cited += bool(row["url"].startswith("http"))
-        quoted += len(excerpt) >= MIN_QUOTE
-        dated += bool(row["published_at"])
+        index = taken.get(payload["topic_key"], 0)
+        taken[payload["topic_key"]] = index + 1
+        cite, sentence = cite_pool[index % len(cite_pool)]
+        payload["source_url"] = cite["url"]
+        payload["source_platform"] = cite["platform"]
+        payload["source_title"] = cite["title"]
+        payload["source_quote"] = sentence
+        payload["source_published_at"] = cite["published_at"]
+        cited += bool(cite["url"].startswith("http"))
+        quoted += bool(sentence)
+        dated += bool(cite["published_at"])
     run_id = short_hash(f"{day}:{now}")
     for payload, idea_id in zip(
         idea_payloads, database.insert_ideas(conn, run_id, idea_payloads), strict=True
@@ -519,6 +585,9 @@ def analyze(cfg: Config, conn, day: str | None = None, log: Logger = _noop) -> d
                 "with_url": cited,
                 "with_quote": quoted,
                 "with_date": dated,
+                "distinct_quotes": len(
+                    {p.get("source_quote") for p in idea_payloads if p.get("source_quote")}
+                ),
                 "topics_multi_platform": sum(1 for t in topics if len(t.platforms) >= 2),
             },
         },

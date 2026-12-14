@@ -158,7 +158,7 @@ def _evidence(
                 title=truncate(item.get("text", ""), 110),
                 engagement=velocity,
                 age_hours=max(0.0, (now - int(item.get("created_at") or now)) / 3600.0),
-                excerpt=truncate(item.get("text", ""), 320),
+                excerpt=truncate(item.get("text", ""), 700),
                 created_at=int(item.get("created_at") or 0),
             )
         )

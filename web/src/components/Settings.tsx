@@ -88,6 +88,18 @@ export function Settings() {
             باز کردن
           </a>
         </div>
+        <div className="kv" style={{ border: 0 }}>
+          <span>حریم خصوصی</span>
+          <a href="./privacy">خواندن</a>
+        </div>
+        <div className="kv" style={{ border: 0 }}>
+          <span>شرایط استفاده</span>
+          <a href="./terms">خواندن</a>
+        </div>
+        <div className="kv" style={{ border: 0 }}>
+          <span>تماس و حذف نقل‌قول</span>
+          <a href="./contact">نوشتن</a>
+        </div>
       </div>
 
       <div className="panel">

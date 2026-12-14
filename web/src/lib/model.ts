@@ -7,14 +7,20 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 /**
  * Keyless public endpoint: it rate-limits, and a busy anonymous queue can
  * answer 402/429. One bounded attempt, two slow retries, then the draft.
+ *
+ * The endpoint is a public constant in the bundle, not a secret; the published
+ * health file stopped enumerating backend config, so the client falls back to
+ * this when the snapshot does not carry one.
  */
+const PUBLIC_ENDPOINT = "https://text.pollinations.ai/v1";
+
 export async function askModel(
   messages: { role: string; content: string }[],
   health: Health | null
 ): Promise<string> {
   const conf = health?.llm_config ?? {};
-  if (!conf.base_url) throw new Error("no model endpoint");
-  const url = `${String(conf.base_url).replace(/\/$/, "")}/chat/completions`;
+  const base = String(conf.base_url || PUBLIC_ENDPOINT).replace(/\/$/, "");
+  const url = `${base}/chat/completions`;
   const payload = JSON.stringify({
     model: conf.model || "openai",
     messages,

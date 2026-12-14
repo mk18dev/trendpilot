@@ -8,6 +8,21 @@
   <url>
     <loc>https://trendpilot-eight.vercel.app/report</loc>
     <changefreq>weekly</changefreq>
-    <priority>0.4</priority>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://trendpilot-eight.vercel.app/privacy</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://trendpilot-eight.vercel.app/terms</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://trendpilot-eight.vercel.app/contact</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
   </url>
 </urlset>

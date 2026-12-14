@@ -483,6 +483,59 @@ function assertQuality(digest) {
  */
 const MIN_QUOTE = 40;
 
+// A length bar alone still lets a repository description through: "owner/repo:
+// Fair-code ... ai ai-agent anthropic claude ..." is 166 characters of tags and
+// cites nothing a reader can weigh. Prose is measured by stop words instead, and
+// a repo header is refused outright. Keep in step with is_prose in
+// trendpilot/pipeline.py.
+const QUOTE_STOP = new Set(
+  `the a an of to and in is are for that this with on as it its you your we our i my
+   not but or by from at be was were has have had will would can could about after
+   before more than when what which who how why if then they their he she them us been
+   do does did so up out all just one no now new only also get got into over because
+   while where there here these those his her him me said says`.split(/\s+/)
+);
+const REPO_HEADER = /^[\w.-]+\/[\w.-]+:/;
+const SENTENCE_END = /(?<=[.!?…])\s+/;
+
+function isProse(text) {
+  const value = norm(text);
+  if (value.length < MIN_QUOTE || REPO_HEADER.test(value)) return false;
+  const words = value.match(/[A-Za-z][A-Za-z0-9'’_-]*/g) ?? [];
+  if (words.length < 6) return false;
+  const stop = words.filter((word) => QUOTE_STOP.has(word.toLowerCase())).length / words.length;
+  // Long and stop-word-poor is a keyword list; short titles are fine without
+  // one, so the length test only applies once the list is clearly a list.
+  return !(words.length > 18 && stop < 0.12);
+}
+
+function quoteSentences(text) {
+  return norm(text)
+    .split(SENTENCE_END)
+    .map((sentence) => sentence.trim())
+    .filter((sentence) => isProse(sentence));
+}
+
+/** Every (post, sentence) pair a topic can cite, strongest post first. */
+function quotePool(topic) {
+  const rows = (topic?.evidence ?? [])
+    .filter((row) => row && row.url)
+    .sort((a, b) => (Number(b.engagement) || 0) - (Number(a.engagement) || 0));
+  const pool = [];
+  const seen = new Set();
+  for (const row of rows) {
+    for (const sentence of quoteSentences(row.excerpt || "")) {
+      // Two posts can republish the same sentence; a card must not claim a
+      // distinct quote that is the identical string.
+      const key = sentence.toLowerCase().replace(/\s+/g, " ").trim();
+      if (seen.has(key)) continue;
+      seen.add(key);
+      pool.push({ row, sentence });
+    }
+  }
+  return pool;
+}
+
 /**
  * Every idea must be able to say where it comes from.
  *
@@ -505,15 +558,17 @@ const MIN_QUOTE = 40;
 function strongestEvidence(topic) {
   const items = (topic?.evidence ?? []).filter((row) => row && row.url);
   const byReach = items.sort((a, b) => (Number(b.engagement) || 0) - (Number(a.engagement) || 0));
-  return byReach.find((row) => norm(row.excerpt || "").length >= MIN_QUOTE) ?? byReach[0] ?? null;
+  return byReach.find((row) => quoteSentences(row.excerpt || "").length > 0) ?? byReach[0] ?? null;
 }
 
 function backfillCitations(digest) {
-  const best = new Map();
-  for (const topic of digest.topics ?? []) {
-    const row = strongestEvidence(topic);
-    if (row) best.set(topic.key, row);
-  }
+  // One sentence per topic is not a citation per card: 94 cards on 2026-12-14
+  // carried seven distinct quotes, so every card of a topic pointed at the same
+  // sentence and the same post. Cards now draw from the topic's pool in order,
+  // and a card only repeats a sentence after the pool runs out (`taken`).
+  const pools = new Map();
+  for (const topic of digest.topics ?? []) pools.set(topic.key, quotePool(topic));
+  const taken = new Map();
   let labelled = 0;
   let linked = 0;
   let quoted = 0;
@@ -523,29 +578,21 @@ function backfillCitations(digest) {
       idea.source = "engine";
       labelled += 1;
     }
-    const row = best.get(idea.topic_key);
-    if (!row) continue;
-    if (!idea.source_url) {
+    const pool = pools.get(idea.topic_key) ?? [];
+    if (!pool.length) continue;
+    const index = taken.get(idea.topic_key) ?? 0;
+    taken.set(idea.topic_key, index + 1);
+    const pick = pool[index % pool.length];
+    const row = pick.row;
+    if (idea.source_url !== row.url) {
       idea.source_url = row.url;
-      idea.source_platform = row.platform;
-      idea.source_title = norm(row.title).slice(0, 160);
       linked += 1;
     }
-    // The excerpt is the post's own sentence, never its headline: a title is
-    // already in `source_title`, and calling it a quote would overstate what
-    // the collector kept.
-    const excerpt = norm(row.excerpt || "");
-    if (norm(idea.source_quote).length < MIN_QUOTE) {
-      if (excerpt.length >= MIN_QUOTE) {
-        idea.source_quote = excerpt.slice(0, 240);
-        quoted += 1;
-      } else {
-        // Shorter than a sentence: the honest card names the post and shows
-        // its text, but claims no quote at all.
-        delete idea.source_quote;
-      }
-    }
-    if (!idea.source_published_at && row.published_at) {
+    idea.source_platform = row.platform;
+    idea.source_title = norm(row.title).slice(0, 160);
+    if (norm(idea.source_quote) !== pick.sentence) quoted += 1;
+    idea.source_quote = pick.sentence;
+    if (row.published_at) {
       idea.source_published_at = row.published_at;
       dated += 1;
     }
@@ -558,10 +605,12 @@ function backfillCitations(digest) {
   digest.stats.citations = {
     ideas: (digest.ideas ?? []).length,
     with_url: (digest.ideas ?? []).filter((idea) => /^https?:\/\//.test(idea.source_url || "")).length,
-    with_quote: (digest.ideas ?? []).filter(
-      (idea) => (idea.source_quote || "").trim().length >= MIN_QUOTE
-    ).length,
+    with_quote: (digest.ideas ?? []).filter((idea) => isProse(idea.source_quote)).length,
     with_date: (digest.ideas ?? []).filter((idea) => Boolean(idea.source_published_at)).length,
+    distinct_quotes: new Set(
+      (digest.ideas ?? []).map((idea) => norm(idea.source_quote)).filter(Boolean)
+    ).size,
+    distinct_urls: new Set((digest.ideas ?? []).map((idea) => idea.source_url).filter(Boolean)).size,
     topics_multi_platform: (digest.topics ?? []).filter(
       (topic) => new Set((topic.evidence ?? []).map((row) => row.platform).filter(Boolean)).size >= 2
     ).length,
@@ -583,7 +632,7 @@ function assertCitations(digest) {
   // cannot be quoted from one post and judged against another.
   const possible = ideas.filter((idea) => {
     const row = strongestEvidence(byTopic.get(idea.topic_key));
-    return row && norm(row.excerpt || "").length >= MIN_QUOTE && row.url;
+    return row && quoteSentences(row.excerpt || "").length > 0 && row.url;
   }).length;
   // Older snapshots have no excerpts at all; a gate cannot demand text the
   // source never carried. It applies once the pipeline itself supplies quotes.
@@ -602,12 +651,10 @@ function assertCitations(digest) {
   // 2026-12-13 one topic had a single bare-link post, so its 13 cards could not
   // quote anything and the gate went red over text the source never had.
   const quotable = new Set(
-    (digest.topics ?? [])
-      .filter((topic) => norm(strongestEvidence(topic)?.excerpt || "").length >= MIN_QUOTE)
-      .map((topic) => topic.key)
+    (digest.topics ?? []).filter((topic) => quotePool(topic).length > 0).map((topic) => topic.key)
   );
   const judged = ideas.filter((idea) => quotable.has(idea.topic_key));
-  const noQuote = judged.filter((idea) => (idea.source_quote || "").trim().length < MIN_QUOTE);
+  const noQuote = judged.filter((idea) => !isProse(idea.source_quote));
   if (noQuote.length > Math.max(2, Math.round(judged.length * 0.1))) {
     throw new Error(
       `refusing to publish: ${noQuote.length}/${judged.length} quoted-capable ideas cite no ` +
@@ -669,7 +716,7 @@ async function main() {
   }
   const limitArg = process.argv.indexOf("--limit");
   const limit = limitArg > 0 ? Number(process.argv[limitArg + 1]) : 0;
-  const citable = (topic) => norm(strongestEvidence(topic)?.excerpt || "").length >= 40;
+  const citable = (topic) => quotePool(topic).length > 0;
   let topics = (digest.topics ?? []).slice(0, limit || undefined);
   // A Google Trends row is a search term, not a post, so no card on such a
   // topic can be cited: thirteen of them shipped with an empty citation block

@@ -37,11 +37,14 @@ def _dump(path: Path, payload: Any) -> None:
 
 
 def _llm_config(cfg: config.Config) -> dict[str, Any]:
-    return {
-        "base_url": str(cfg.get("llm.base_url", "") or "").rstrip("/"),
-        "model": str(cfg.get("llm.model", "") or ""),
-        "allow_anonymous": bool(cfg.get("llm.allow_anonymous", False)),
-    }
+    """What the public site is allowed to know about the model.
+
+    This used to publish the upstream base URL and whether anonymous access was
+    allowed — neither is a credential, but both advertised backend wiring on a
+    URL anyone can fetch. The browser studio carries its own public endpoint, so
+    the health file now only says whether the studio is switched on.
+    """
+    return {"studio": bool(cfg.get("llm.enabled", False))}
 
 
 def _content_for(digest_date: str) -> dict[str, Any]:

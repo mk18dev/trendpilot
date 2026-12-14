@@ -265,6 +265,17 @@ class StaticSiteBuildTests(unittest.TestCase):
                 health = json.loads((out / "api/health").read_text(encoding="utf-8"))
                 self.assertTrue(health["run"]["static"])
                 self.assertIn("ratings", health["counts"])
+                # The health file is public: it must not enumerate backend
+                # wiring (upstream URL, anonymous-access flag). The studio
+                # endpoint belongs in the bundle, not in a fetched JSON.
+                self.assertNotIn("base_url", health["llm_config"])
+                self.assertNotIn("allow_anonymous", health["llm_config"])
+                self.assertIn("studio", health["llm_config"])
+                for page_name in ("privacy.html", "terms.html", "contact.html"):
+                    # The live site is the Vite build of web/, not this bundle;
+                    # assert the file the deployed app serves is on disk.
+                    site = Path(__file__).resolve().parents[1] / "web" / "public"
+                    self.assertTrue((site / page_name).exists(), page_name)
                 page = (out / "index.html").read_text(encoding="utf-8")
                 self.assertIn("Content-Security-Policy", page)
             finally:
