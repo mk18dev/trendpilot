@@ -157,7 +157,7 @@
             </tr>
             <tr>
               <td>سئو و قابل‌کشف‌بودن</td><td class="n">۶</td><td class="n ok">۸.۸</td><td class="n">۵.۲۸</td>
-              <td><code>/today</code> ایستا از همان snapshot (۱۴.۹KB) با ۶ موضوع و ۳۲ کارت، JSON-LD در <code>/</code> و <code>/today</code>، sitemap با ۶ آدرس، meta description و آیکون در همهٔ صفحات، <b>Lighthouse SEO = ۱۰۰</b> روی هر سه صفحه. ضعف: کارت‌ها آدرس مستقل ندارند، دامنهٔ اختصاصی و بک‌لینک صفر است.</td>
+              <td><code>/today</code> ایستا از همان snapshot (۱۸.۲KB) با ۶ موضوع و ۳۲ کارت، JSON-LD در <code>/</code> و <code>/today</code>، sitemap با ۶ آدرس، meta description و آیکون در همهٔ صفحات، <b>Lighthouse SEO = ۱۰۰</b> روی هر سه صفحه. ضعف: کارت‌ها آدرس مستقل ندارند، دامنهٔ اختصاصی و بک‌لینک صفر است.</td>
             </tr>
             <tr>
               <td>محصول و کشش بازار</td><td class="n">۱۰</td><td class="n warn">۱.۰</td><td class="n">۱.۰</td>
@@ -186,6 +186,7 @@
             <tr><td>افشای پیکربندی</td><td><code>health.json</code> شامل <code>base_url</code> و <code>allow_anonymous</code> بود → فقط <code>{"studio": true}</code>.</td></tr>
             <tr><td>سئوی واقعی</td><td>۲ آدرس در sitemap و صفر JSON-LD → ۶ آدرس، JSON-LD در دو صفحه، <code>/today</code> ایستا، SEO ۱۰۰ روی هر سه صفحه.</td></tr>
             <tr><td>تضاد در همین صفحه</td><td><code>footer &gt; code</code> تخلف serious در axe بود → <code>--faint: #57534a</code> و حذف پس‌زمینهٔ کد.</td></tr>
+            <tr><td><code>/today</code> ناقص</td><td>صفحه خودش را «۳۲ ایده» می‌خواند ولی <code>slice(0, 4)</code> در هر موضوع فقط <b>۱۹ کارت</b> می‌گذاشت؛ حالا <b>۳۲ از ۳۲</b> کارت و ۱۸.۶KB.</td></tr>
             <tr><td>باندل داده</td><td>متن بلندتر، <code>digest.json</code> را به ۲۴۸KB برده بود → <b>۱۱۲KB</b> (۲۲.۴ gzip) با کارت‌های کمتر.</td></tr>
           </tbody>
         </table>

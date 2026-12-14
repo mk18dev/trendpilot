@@ -52,7 +52,9 @@ const date = digest.date_label ?? digest.date ?? "";
 const stats = digest.stats?.citations ?? {};
 const sections = topics
   .map((topic) => {
-    const cards = (perTopic.get(topic.key) ?? []).slice(0, 4);
+    // Every card, not the first four: the page describes itself as "N ideas"
+    // and a crawler that only sees 19 of 32 would be told the wrong number.
+    const cards = perTopic.get(topic.key) ?? [];
     const items = cards
       .map((idea) => {
         const quote = idea.source_quote ? `<blockquote>${esc(idea.source_quote)}</blockquote>` : "";
