@@ -303,8 +303,17 @@ def score_clusters(
 
         # Twelve candidates, not eight: dedupe and the one-per-platform pass can
         # spend several of them on the same story, and three real sources is the
-        # bar for calling evidence confident.
-        evidence = _evidence(velocities[:12], now, rare_stems=rare_stems, require=set(terms[:3]))
+        # bar for calling evidence confident. Six are kept rather than four
+        # because the digest quotes a different sentence on every card: a topic
+        # with four kept rows had three sentences to cite and could not fill its
+        # angle set without repeating one of them.
+        evidence = _evidence(
+            velocities[:16],
+            now,
+            limit=int(cfg.get("digest.evidence_per_topic", 6)),
+            rare_stems=rare_stems,
+            require=set(terms[:3]),
+        )
         label_terms = terms[:3] or tokenize(sample_text)[:3] or ["topic"]
         label = _headline_label(evidence) or " · ".join(label_terms)
         topics.append(

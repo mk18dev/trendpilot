@@ -105,6 +105,31 @@ def _quote_pool(topic: Any) -> list[tuple[dict[str, Any], str]]:
     return pool
 
 
+def cap_to_quotes(
+    payloads: list[dict[str, Any]], pools: dict[str, list[tuple[dict[str, Any], str]]]
+) -> list[dict[str, Any]]:
+    """One card per sentence: a topic cannot publish more cards than it can cite.
+
+    The gate that gives every card a citation still let a topic with one
+    quotable sentence carry thirteen cards: the pool was consumed in order and
+    then wrapped, so thirteen cards quoted the same sentence. The page said
+    "80 cards, 80 citations" while only 23 sentences were behind them. A card
+    that would have to repeat a sentence another card already claims is dropped
+    instead of being padded with someone else's words. Order is preserved, so
+    the cards that survive are the highest-ranked ones.
+    """
+    kept: list[dict[str, Any]] = []
+    used: dict[str, int] = {}
+    for payload in payloads:
+        key = str(payload.get("topic_key") or "")
+        limit = len(pools.get(key) or [])
+        if limit and used.get(key, 0) >= limit:
+            continue
+        used[key] = used.get(key, 0) + 1
+        kept.append(payload)
+    return kept
+
+
 def _noop(_: str) -> None:
     pass
 
@@ -472,9 +497,10 @@ def analyze(cfg: Config, conn, day: str | None = None, log: Logger = _noop) -> d
     # A topic's cards used to quote one sentence between them: 94 cards shipped
     # on 2026-12-14 with seven distinct quotes, so "every card is cited" meant
     # "every topic is cited". Each card now takes the next sentence from its
-    # topic's pool, together with the post that sentence came from, and a card
-    # only repeats a sentence after the pool is exhausted.
+    # topic's pool, and a topic never publishes more cards than it has sentences:
+    # a repeated quote is padding, not depth.
     pools = {topic.key: _quote_pool(topic) for topic in topics}
+    idea_payloads = cap_to_quotes(idea_payloads, pools)
     taken: dict[str, int] = {}
     cited = quoted = dated = 0
     for payload in idea_payloads:
@@ -579,7 +605,7 @@ def analyze(cfg: Config, conn, day: str | None = None, log: Logger = _noop) -> d
             "items_window": len(items),
             "clusters": len(clusters),
             "topics": len(topics),
-            "ideas": len(ideas),
+            "ideas": len(idea_payloads),
             "citations": {
                 "ideas": len(idea_payloads),
                 "with_url": cited,
@@ -604,7 +630,7 @@ def analyze(cfg: Config, conn, day: str | None = None, log: Logger = _noop) -> d
             "ratings": ratings,
         },
     }
-    log(f"analyze: {len(topics)} topics, {len(ideas)} ideas")
+    log(f"analyze: {len(topics)} topics, {len(idea_payloads)} ideas")
     return digest
 
 

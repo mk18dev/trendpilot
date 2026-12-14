@@ -9,11 +9,14 @@ import type { Digest, Topic } from "../lib/types";
 const snapshot = digest as Digest;
 
 describe("expanded idea set", () => {
-  it("carries far more than three ideas per topic", () => {
-    expect((snapshot.ideas ?? []).length).toBeGreaterThan(60);
+  it("cites a sentence on every card", () => {
+    const ideas = snapshot.ideas ?? [];
+    expect(ideas.length).toBeGreaterThanOrEqual(20);
+    for (const idea of ideas) {
+      expect(String(idea.source_quote ?? "").trim().length).toBeGreaterThanOrEqual(40);
+    }
     for (const topic of snapshot.topics ?? []) {
-      const mine = (snapshot.ideas ?? []).filter((idea) => idea.topic_key === topic.key);
-      expect(mine.length).toBeGreaterThanOrEqual(8);
+      expect(ideas.filter((idea) => idea.topic_key === topic.key).length).toBeGreaterThanOrEqual(1);
     }
   });
 

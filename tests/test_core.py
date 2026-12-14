@@ -1505,6 +1505,24 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(len(sentences), 2)
         self.assertTrue(all(len(sentence) >= 40 for sentence in sentences))
 
+    def test_a_topic_cannot_publish_more_cards_than_it_has_sentences(self):
+        from trendpilot.pipeline import cap_to_quotes
+
+        pool = [({"url": "https://x/1"}, "one"), ({"url": "https://x/2"}, "two")]
+        payloads = [{"topic_key": "a", "hook": str(n)} for n in range(13)]
+        payloads += [{"topic_key": "b", "hook": "x"}]
+        kept = cap_to_quotes(payloads, {"a": pool, "b": pool})
+        self.assertEqual([p["hook"] for p in kept if p["topic_key"] == "a"], ["0", "1"])
+        self.assertEqual(len([p for p in kept if p["topic_key"] == "b"]), 1)
+        # Order is the ranking: the surviving cards are the highest-ranked ones.
+        self.assertEqual(kept[0]["hook"], "0")
+
+    def test_a_topic_without_a_pool_is_left_to_the_uncitable_gate(self):
+        from trendpilot.pipeline import cap_to_quotes
+
+        payloads = [{"topic_key": "a", "hook": str(n)} for n in range(3)]
+        self.assertEqual(len(cap_to_quotes(payloads, {"a": []})), 3)
+
     def test_keeps_an_uncitable_topic_when_dropping_it_would_leave_too_few(self):
         from types import SimpleNamespace
 

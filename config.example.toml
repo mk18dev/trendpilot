@@ -42,6 +42,9 @@ topics = 8
 # The app promises three angles per topic (analytical / practical / personal).
 # Two ideas left the third tab empty or repeated the first.
 ideas_per_topic = 3
+# Posts kept per topic. Every card quotes its own sentence from this pool, so a
+# short pool means fewer angles rather than the same sentence repeated.
+evidence_per_topic = 6
 picks = 3
 # How many off-niche topics may take a slot in the daily digest.
 exploration_slots = 1

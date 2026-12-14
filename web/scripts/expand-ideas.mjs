@@ -21,6 +21,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { capToQuotes } from "./citations.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DATA = path.join(HERE, "..", "public", "data", "digest.json");
@@ -284,7 +285,15 @@ function dedupeHooks(digest) {
 async function expandTopic(topic, existingIdeas, signal) {
   const existing = (existingIdeas ?? []).filter((idea) => idea.hook);
   const taken = new Set(existing.map((idea) => `${idea.platform}|${idea.format}`));
-  const missing = SLOTS.filter(([platform, format]) => !taken.has(`${platform}|${format}`));
+  // A topic cannot publish more cards than it has sentences to cite, so the
+  // model is asked only for the slots the pool can support. Asking for thirteen
+  // angles on a one-sentence post produced ten cards that had to quote the same
+  // sentence -- paid for, then dropped.
+  const budget = Math.min(SLOTS.length, Math.max(1, quotePool(topic).length));
+  const missing = SLOTS.filter(([platform, format]) => !taken.has(`${platform}|${format}`)).slice(
+    0,
+    Math.max(0, budget - existing.length)
+  );
   if (!missing.length) return [];
 
   const evidence = (topic.evidence ?? []).slice(0, 4).map((row) => norm(row.title).slice(0, 180));
@@ -435,8 +444,25 @@ function rescoreConfidence(digest) {
   return changed;
 }
 
+/**
+ * Apply `capToQuotes` to a digest, reading each topic's sentence pool.
+ *
+ * Kept out of `citations.mjs` so the rule can be unit-tested without a running
+ * script: the module is pure, the pool reader needs the digest shape.
+ */
+function capDigestToQuotes(digest) {
+  const pools = new Map(
+    (digest.topics ?? []).map((topic) => [topic.key, quotePool(topic).length])
+  );
+  const before = (digest.ideas ?? []).length;
+  digest.ideas = capToQuotes(digest.ideas, pools);
+  return before - digest.ideas.length;
+}
+
 function publish(digest) {
   digest.ideas = digest.ideas ?? [];
+  const capped = capDigestToQuotes(digest);
+  if (capped) console.log(`· dropped ${capped} idea(s) that would repeat a quoted sentence`);
   digest.stats = { ...(digest.stats ?? {}), ideas: digest.ideas.length };
   for (const topic of digest.topics ?? []) {
     topic.ideas = digest.ideas.filter((idea) => idea.topic_key === topic.key);
@@ -462,8 +488,10 @@ function assertQuality(digest) {
   const origin = { llm: count("llm"), engine: count("engine"), template: count("template") };
   digest.stats.idea_source = origin;
   const total = ideas.length;
-  if (total < 20) return;
-  const share = origin.template / total;
+  // The gate is about a published digest, not about volume: a six-topic digest
+  // with three cards each is still a digest that must not ship templates.
+  if ((digest.topics ?? []).length < 5) return;
+  const share = origin.template / Math.max(1, total);
   if (share > 0.25) {
     throw new Error(
       `refusing to publish: ${origin.template}/${total} ideas are templates ` +
@@ -564,8 +592,8 @@ function strongestEvidence(topic) {
 function backfillCitations(digest) {
   // One sentence per topic is not a citation per card: 94 cards on 2026-12-14
   // carried seven distinct quotes, so every card of a topic pointed at the same
-  // sentence and the same post. Cards now draw from the topic's pool in order,
-  // and a card only repeats a sentence after the pool runs out (`taken`).
+  // sentence and the same post. `capToQuotes` keeps the card count within the
+  // pool, and each card draws the next sentence, so no sentence is claimed twice.
   const pools = new Map();
   for (const topic of digest.topics ?? []) pools.set(topic.key, quotePool(topic));
   const taken = new Map();
@@ -626,7 +654,7 @@ function backfillCitations(digest) {
  */
 function assertCitations(digest) {
   const ideas = digest.ideas ?? [];
-  if (ideas.length < 20) return;
+  if ((digest.topics ?? []).length < 5) return;
   const byTopic = new Map((digest.topics ?? []).map((topic) => [topic.key, topic]));
   // The row is chosen by the same function that fills the citation, so an idea
   // cannot be quoted from one post and judged against another.
