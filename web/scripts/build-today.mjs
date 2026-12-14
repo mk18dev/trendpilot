@@ -99,6 +99,10 @@ const page = `<!doctype html>
       ideas.length
     } ایده، هر کارت با جملهٔ نقل‌شده و لینک پست اصلی." />
     <link rel="canonical" href="https://trendpilot-eight.vercel.app/today" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="موضوع‌های امروز | رادار ترند" />
+    <meta property="og:locale" content="fa_IR" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
     <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
     <style>
       :root { --bg: #f6f4ef; --card: #fffdf8; --ink: #1b1a17; --muted: #5d5a52; --faint: #57534a; --line: #ded9cd; --accent: #a83c26; }
