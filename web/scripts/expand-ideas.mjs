@@ -359,8 +359,13 @@ async function expandTopic(topic, existingIdeas, signal) {
   const byId = new Map(existing.map((idea) => [idea.id, idea]));
   // Only model-written hooks are off limits: an engine hook is being replaced,
   // so the model reusing its words is not a duplicate, it is the same card.
+  // A card without `source` came from the engine too: the published digest only
+  // labels it later. Reading a missing label as "model-written" kept every
+  // engine hook in `used`, so the model's own answer looked like a duplicate.
   const used = new Set(
-    existing.filter((idea) => idea.source !== "engine").map((idea) => norm(idea.hook).toLowerCase())
+    existing
+      .filter((idea) => (idea.source ?? "engine") !== "engine")
+      .map((idea) => norm(idea.hook).toLowerCase())
   );
   for (let index = 0; index < wanted.length; index++) {
     const { platform, format, previousId } = wanted[index];
@@ -732,7 +737,10 @@ async function main() {
         { role: "user", content: 'Return only: {"ok":true,"word":"آماده"}' },
       ],
       0,
-      0
+      // A 502 from the provider is transient; one bare attempt killed the whole
+      // 2026-12-15 publish (the digest has already shipped to Pages and Vercel
+      // stayed a day behind). Three tries still fail a dead route.
+      3
     );
     const persian = (reply.match(/[\u0600-\u06FF]/g) || []).length;
     console.log(

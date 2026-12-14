@@ -38,6 +38,21 @@ describe("which slots the model must write", () => {
     expect(targets).toHaveLength(1);
   });
 
+  it("counts a card without a source as engine, because the digest does", () => {
+    // The published engine digest has no `source` on its cards; backfillCitations
+    // labels them engine afterwards. The first version of this helper read that
+    // as "already model-written" and rewritten nothing.
+    const bare = { id: 9, platform: "x", format: "thread", hook: "قلاب نه" };
+    const targets = rewriteTargets(SLOTS, [bare], 4);
+    expect(targets[0]).toEqual({ platform: "x", format: "thread", previousId: 9 });
+  });
+
+  it("rewrites an engine slot the canonical list does not know", () => {
+    const odd = card("linkedin", "contrarian", "engine", 4);
+    const targets = rewriteTargets(SLOTS, [odd], 4);
+    expect(targets[0]).toEqual({ platform: "linkedin", format: "contrarian", previousId: 4 });
+  });
+
   it("leaves room for the model cards already kept", () => {
     const kept = [card("x", "thread", "llm", 1), card("linkedin", "analysis", "llm", 2)];
     const targets = rewriteTargets(SLOTS, kept, 3);
