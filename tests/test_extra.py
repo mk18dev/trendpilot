@@ -371,9 +371,7 @@ class NeedsRunTests(unittest.TestCase):
         now = int(time.time())
         with TemporaryDirectory() as tmp:
             path = Path(tmp) / "digest.json"
-            path.write_text(
-                json.dumps(self._payload("2026-12-05", now)), encoding="utf-8"
-            )
+            path.write_text(json.dumps(self._payload("2026-12-05", now)), encoding="utf-8")
             payload = module.snapshot_payload(path)
         self.assertIsNotNone(payload)
         skip, reason = module.decide(payload, "2026-12-05", now)
