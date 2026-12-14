@@ -253,3 +253,29 @@ jobs:
               --title "daily run failed ($(date -u +%F))" \
               --body "The scheduled digest did not publish. Check the failed run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. Close this issue after the next green run publishes a digest for today."
           fi
+
+  # The issue text promises "close this after the next green run publishes a
+  # digest for today", but nothing ever closed it: #3 stayed open through every
+  # green run from 2026-12-12 to 2026-12-14. A green run now closes the outage
+  # it answered, and points at itself as proof. `smoke` already asserts the site
+  # serves today's date, so success here is the guarantee the issue asked for.
+  resolve:
+    needs: [build, deploy, smoke, web]
+    if: success() && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: close the outage this run answered
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          open=$(gh issue list --repo "$GITHUB_REPOSITORY" --label digest-failure --state open --json number --jq 'length')
+          if [ "$open" = "0" ]; then
+            echo "no open outage issue"
+            exit 0
+          fi
+          gh issue list --repo "$GITHUB_REPOSITORY" --label digest-failure --state open --json number --jq '.[].number' \
+            | while read -r number; do
+                gh issue close "$number" --repo "$GITHUB_REPOSITORY" \
+                  --comment "Green run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} published and served the $(date -u +%F) digest."
+              done
