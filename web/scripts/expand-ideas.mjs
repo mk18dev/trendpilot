@@ -22,6 +22,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { capToQuotes } from "./citations.mjs";
+import { rewriteTargets } from "./slots.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DATA = path.join(HERE, "..", "public", "data", "digest.json");
@@ -284,22 +285,17 @@ function dedupeHooks(digest) {
 
 async function expandTopic(topic, existingIdeas, signal) {
   const existing = (existingIdeas ?? []).filter((idea) => idea.hook);
-  const taken = new Set(existing.map((idea) => `${idea.platform}|${idea.format}`));
-  // A topic cannot publish more cards than it has sentences to cite, so the
-  // model is asked only for the slots the pool can support. Asking for thirteen
-  // angles on a one-sentence post produced ten cards that had to quote the same
-  // sentence -- paid for, then dropped.
-  const budget = Math.min(SLOTS.length, Math.max(1, quotePool(topic).length));
-  const missing = SLOTS.filter(([platform, format]) => !taken.has(`${platform}|${format}`)).slice(
-    0,
-    Math.max(0, budget - existing.length)
-  );
-  if (!missing.length) return [];
+  // The pool decides how many cards a topic may publish, and an engine card is
+  // not a finished slot: its hook is a structural template that never read the
+  // evidence. So the model is asked for engine slots too (see slots.mjs), and
+  // the answers replace those cards in place instead of adding new ones.
+  const wanted = rewriteTargets(SLOTS, existing, quotePool(topic).length);
+  if (!wanted.length) return [];
 
   const evidence = (topic.evidence ?? []).slice(0, 4).map((row) => norm(row.title).slice(0, 180));
-  const lines = missing
+  const lines = wanted
     .map(
-      ([platform, format], index) =>
+      ({ platform, format }, index) =>
         `${index + 1}. platform=${platform} format=${format} — ${SLOT_FA[format] ?? format}`
     )
     .join("\n");
@@ -347,9 +343,9 @@ async function expandTopic(topic, existingIdeas, signal) {
         best = usable;
         rows = next;
       }
-      if (best >= missing.length) break;
+      if (best >= wanted.length) break;
       console.warn(
-        `  ! ${usable}/${missing.length} usable hooks for "${topic.label}"` +
+        `  ! ${usable}/${wanted.length} usable hooks for "${topic.label}"` +
           (attempt ? "; falling back to templates" : "; asking again")
       );
     } catch (error) {
@@ -360,9 +356,15 @@ async function expandTopic(topic, existingIdeas, signal) {
   }
 
   const out = [];
-  const used = new Set(existing.map((idea) => norm(idea.hook).toLowerCase()));
-  for (let index = 0; index < missing.length; index++) {
-    const [platform, format] = missing[index];
+  const byId = new Map(existing.map((idea) => [idea.id, idea]));
+  // Only model-written hooks are off limits: an engine hook is being replaced,
+  // so the model reusing its words is not a duplicate, it is the same card.
+  const used = new Set(
+    existing.filter((idea) => idea.source !== "engine").map((idea) => norm(idea.hook).toLowerCase())
+  );
+  for (let index = 0; index < wanted.length; index++) {
+    const { platform, format, previousId } = wanted[index];
+    const previous = previousId === null ? null : byId.get(previousId);
     const row =
       rows.find((item) => Number(item?.slot) === index + 1) ??
       rows[index] ??
@@ -370,12 +372,24 @@ async function expandTopic(topic, existingIdeas, signal) {
     const made = fallbackIdea(topic, platform, format, signal);
     let hook = norm(row.hook);
     let template = false;
+    let engine = false;
     if (!usableHook(hook) || used.has(hook.toLowerCase())) {
-      hook = made.hook;
-      template = true;
+      // The model did not answer for this slot. Keeping the engine hook beats
+      // shipping a template, and it is still labelled as engine.
+      if (previous && norm(previous.hook) && !used.has(norm(previous.hook).toLowerCase())) {
+        hook = norm(previous.hook);
+        engine = true;
+      } else {
+        hook = made.hook;
+        template = true;
+      }
     }
-    const angle = usableHook(row.angle) ? norm(row.angle) : made.angle;
-    const why = norm(row.why) || made.why;
+    const angle = usableHook(row.angle)
+      ? norm(row.angle)
+      : previous && previous.angle
+        ? norm(previous.angle)
+        : made.angle;
+    const why = norm(row.why) || (previous && previous.why) || made.why;
     // A template can still land on a hook the topic already uses (the model may
     // have written it first). Close it with a platform line rather than shipping
     // two identical cards.
@@ -397,7 +411,8 @@ async function expandTopic(topic, existingIdeas, signal) {
       why,
       title: norm(row.title) || "",
       confidence: template ? "low" : "medium",
-      source: template ? "template" : "llm",
+      source: template ? "template" : engine ? "engine" : "llm",
+      rewriteId: previous && !template && !engine ? previous.id : null,
       language: "fa",
       sources: topic.platforms ?? [],
     });
@@ -777,8 +792,24 @@ async function main() {
     1
   );
 
+  let rewritten = 0;
   for (const { topic, rows } of results) {
     for (const row of rows) {
+      // An engine card is replaced in place: the slot already exists, the model
+      // only wrote a hook that actually read the evidence.
+      if (row.rewriteId) {
+        const target = (digest.ideas ?? []).find((idea) => idea.id === row.rewriteId);
+        if (target) {
+          target.hook = row.hook;
+          target.angle = row.angle;
+          target.why = row.why;
+          target.source = "llm";
+          target.confidence = row.confidence;
+          if (row.title) target.title = row.title;
+          rewritten += 1;
+          continue;
+        }
+      }
       const idea = {
         topic_key: topic.key,
         topic_fa: topic.fa || topic.label,
@@ -800,6 +831,7 @@ async function main() {
     }
   }
 
+  if (rewritten) console.log(`· rewrote ${rewritten} engine card(s) with the model`);
   const ideas = [...(digest.ideas ?? [])];
   const seen = new Set(ideas.map((idea) => `${idea.topic_key}|${idea.platform}|${idea.format}`));
   for (const idea of added) {

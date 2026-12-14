@@ -364,6 +364,26 @@ class NeedsRunTests(unittest.TestCase):
         old = now - 30 * 3600
         self.assertFalse(module.decide(self._payload("2026-12-05", old), "2026-12-05", now)[0])
 
+    def test_the_snapshot_is_read_when_the_database_is_empty(self):
+        # The CI database is fresh every run, so `latest_digest` is always None
+        # there and the gate used to answer "run" three times a day.
+        module = _load_script("needs_run")
+        now = int(time.time())
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "digest.json"
+            path.write_text(
+                json.dumps(self._payload("2026-12-05", now)), encoding="utf-8"
+            )
+            payload = module.snapshot_payload(path)
+        self.assertIsNotNone(payload)
+        skip, reason = module.decide(payload, "2026-12-05", now)
+        self.assertTrue(skip, reason)
+
+    def test_a_missing_snapshot_means_run(self):
+        module = _load_script("needs_run")
+        with TemporaryDirectory() as tmp:
+            self.assertIsNone(module.snapshot_payload(Path(tmp) / "nope.json"))
+
 
 class RateEndpointTests(unittest.TestCase):
     def _start(self, tmp: str):

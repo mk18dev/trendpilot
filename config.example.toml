@@ -45,6 +45,11 @@ ideas_per_topic = 3
 # Posts kept per topic. Every card quotes its own sentence from this pool, so a
 # short pool means fewer angles rather than the same sentence repeated.
 evidence_per_topic = 6
+# RSS and Reddit rows carry a headline, not a story: one sentence means one card.
+# The cloud run fetches the linked article for thin rows so a topic has real
+# sentences to cite. It reads only pages the publisher already serves, and a
+# blocked host is skipped silently.
+enrich_bodies = true
 picks = 3
 # How many off-niche topics may take a slot in the daily digest.
 exploration_slots = 1

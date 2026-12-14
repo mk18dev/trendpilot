@@ -72,10 +72,13 @@ jobs:
           # fall back to the structural draft instead of sleeping 50s per idea.
           sed -i 's/^retry_after = 50/retry_after = 10/' config.toml
 
-      # Only a scheduled run may skip: a push must rebuild and republish.
+      # A scheduled attempt, and a manual dispatch that is not an explicit
+      # rebuild, both skip when today's digest is already published. A push must
+      # rebuild and republish. On 2026-12-14 two manual dispatches republished
+      # the same day three times because this gate only ran on `schedule`.
       - name: is today's digest already published?
         id: gate
-        if: github.event_name == 'schedule'
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.reason != 'force')
         run: python scripts/needs_run.py >> "$GITHUB_OUTPUT"
 
       - name: collect

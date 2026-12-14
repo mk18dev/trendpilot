@@ -394,6 +394,18 @@ def analyze(cfg: Config, conn, day: str | None = None, log: Logger = _noop) -> d
             break
     topics = picked
 
+    # A topic whose evidence is a headline has exactly one quotable sentence and
+    # publishes exactly one card; the lead story of 2026-12-14 shipped that way.
+    # Fetching the linked article gives the topic its real sentences. Off by
+    # default so tests and offline runs never touch the network, on in the cloud
+    # config, and it only reads pages the publisher already serves.
+    if bool(cfg.get("digest.enrich_bodies", False)):
+        from . import enrich as enrich_mod
+
+        filled = enrich_mod.enrich(topics)
+        if filled:
+            print(f"enriched {filled} evidence row(s) with article text", file=sys.stderr)
+
     feedback_count = conn.execute("SELECT COUNT(*) AS n FROM feedback").fetchone()["n"]
     per_topic = int(cfg.get("digest.ideas_per_topic", 3))
     generated = llm_mod.llm_ideas(topics, cfg, day, per_topic)
