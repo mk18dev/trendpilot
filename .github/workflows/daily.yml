@@ -218,6 +218,16 @@ jobs:
           echo "could not publish the snapshot after 3 attempts" >&2
           exit 1
 
+      # The checkout is the commit this run started from; a push that landed
+      # while it was working means the tree has since moved. Deploying the dist
+      # built from the older tree overwrote a newer commit's deployment and took
+      # /today offline (2026-12-14, b8b246c deployed then replaced by bae75a8).
+      # Rebuild from the tree that was just pushed, so the alias always points
+      # at code as new as the data it serves.
+      - name: rebuild from the tree that was pushed
+        working-directory: web
+        run: npm run build
+
       - name: publish to vercel
         working-directory: web
         env:
