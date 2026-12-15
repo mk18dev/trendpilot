@@ -22,6 +22,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { capToQuotes } from "./citations.mjs";
+import { mergeRow, missingSlots, pickRow, usableHook } from "./rescue.mjs";
 import { rewriteTargets } from "./slots.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -114,18 +115,6 @@ const norm = (value) =>
   String(value ?? "")
     .replace(/\s+/g, " ")
     .trim();
-
-const arabic = (text) => (String(text).match(/[\u0600-\u06FF]/g) || []).length;
-const latin = (text) => (String(text).match(/[A-Za-z]/g) || []).length;
-
-function usableHook(hook) {
-  const text = norm(hook);
-  if (text.length < 18 || text.length > 240) return false;
-  if (arabic(text) < 8) return false;
-  if (latin(text) > arabic(text) * 0.8) return false;
-  if (/[{}]|\bnull\b|\[object/i.test(text)) return false;
-  return true;
-}
 
 async function chat(messages, attempt = 0, retries = 4) {
   const controller = new AbortController();
@@ -300,7 +289,7 @@ async function expandTopic(topic, existingIdeas, signal) {
     )
     .join("\n");
 
-  const prompt =
+  const promptFor = (slotLines) =>
     "You are a senior Persian social-media strategist. Output language: Persian (Farsi) only.\n" +
     "Write exactly one post idea for each numbered slot below. One row per slot, same order.\n" +
     "Every slot must be genuinely different: different opening, different argument, no recycled sentence.\n" +
@@ -317,7 +306,8 @@ async function expandTopic(topic, existingIdeas, signal) {
     `Keywords: ${(topic.keywords ?? []).join(", ")}\n` +
     `Sources: ${(topic.platforms ?? []).join(", ")} · posts: ${topic.post_count}\n` +
     `Evidence headlines:\n${evidence.map((title) => `- ${title}`).join("\n") || "- " + topic.label}\n\n` +
-    `Slots:\n${lines}`;
+    `Slots:\n${slotLines}`;
+  const prompt = promptFor(lines);
 
   // One bad answer used to turn the whole topic into template cards: the
   // 2026-12-12 run shipped 10 of 108 that way after a single unusable reply.
@@ -346,12 +336,40 @@ async function expandTopic(topic, existingIdeas, signal) {
       if (best >= wanted.length) break;
       console.warn(
         `  ! ${usable}/${wanted.length} usable hooks for "${topic.label}"` +
-          (attempt ? "; falling back to templates" : "; asking again")
+          (attempt ? "; asking one slot at a time" : "; asking again")
       );
     } catch (error) {
       console.warn(
-        `  ! model failed (${error.message})` + (attempt ? "; using templates" : "; asking again")
+        `  ! model failed (${error.message})` +
+          (attempt ? "; asking one slot at a time" : "; asking again")
       );
+    }
+  }
+
+  // Two whole-topic answers can both come back unusable: on 2026-12-15 the
+  // "hermes-agent" topic did, and the digest shipped three engine cards and one
+  // template from it while every other topic was model-written. One small ask
+  // per slot cannot be truncated or answered in the wrong shape, so it recovers
+  // what the batch request lost. A slot that still fails keeps its engine hook.
+  if (!best) {
+    for (const index of missingSlots(wanted, rows)) {
+      const { platform, format } = wanted[index];
+      const slotLines = `${index + 1}. platform=${platform} format=${format} — ${SLOT_FA[format] ?? format}`;
+      try {
+        const raw = await chat([
+          { role: "system", content: "Reply with a single JSON object. No markdown, no prose." },
+          { role: "user", content: promptFor(slotLines) },
+        ]);
+        const parsed = firstJson(raw);
+        const row = Array.isArray(parsed?.ideas) ? parsed.ideas[0] : parsed;
+        if (usableHook(row?.hook)) {
+          rows = mergeRow(rows, index, row);
+          best += 1;
+          console.log(`  + rescued slot ${index + 1} of "${topic.label}" one card at a time`);
+        }
+      } catch (error) {
+        console.warn(`  ! rescue failed for "${topic.label}" slot ${index + 1}: ${error.message}`);
+      }
     }
   }
 
@@ -370,10 +388,7 @@ async function expandTopic(topic, existingIdeas, signal) {
   for (let index = 0; index < wanted.length; index++) {
     const { platform, format, previousId } = wanted[index];
     const previous = previousId === null ? null : byId.get(previousId);
-    const row =
-      rows.find((item) => Number(item?.slot) === index + 1) ??
-      rows[index] ??
-      {};
+    const row = pickRow(rows, index);
     const made = fallbackIdea(topic, platform, format, signal);
     let hook = norm(row.hook);
     let template = false;
