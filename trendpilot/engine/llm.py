@@ -216,7 +216,10 @@ def _usable_title(title: str, evidence: str) -> bool:
         return False
     if len(ARABIC_SCRIPT.findall(title)) < 8:
         return False
-    if len(LATIN_SCRIPT.findall(title)) > 2:
+    # A heading may name a product ("Hojo-TTS-Light V2") but must not become the
+    # English headline it is replacing.
+    latin_letters = len(LATIN_SCRIPT.findall(title))
+    if latin_letters > 20 or latin_letters > len(ARABIC_SCRIPT.findall(title)):
         return False
     if any(bad in title for bad in ("{", "}", "\u00ab", "\u00bb", "[object")):
         return False

@@ -44,7 +44,10 @@ export function usableTitle(title, evidence = []) {
   if (text.length < 8 || text.length > 80) return false;
   if (LABEL_ONLY.has(text)) return false;
   if (arabic(text) < 8) return false;
-  if (latin(text) > 2) return false;
+  // A heading may name a product ("Hojo-TTS-Light V2") but must not become the
+  // English headline it is replacing: two of seven topics kept their placeholder
+  // on 2026-12-16 because the name only failed this check.
+  if (latin(text) > 20 || latin(text) > arabic(text)) return false;
   if (/[{}]|\bnull\b|\[object/i.test(text)) return false;
   if (/[«»]/.test(text)) return false;
   return unsourcedNumbers(text, evidence).length === 0;

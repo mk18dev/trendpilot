@@ -71,6 +71,22 @@ class PersianTitleTest(unittest.TestCase):
         self._answer({"title": "Korean woman beats insurer without a lawyer"})
         self.assertEqual(llm_mod.persian_title(make_topic(), self._cfg()), "")
 
+    def test_accepts_a_heading_that_names_a_product_in_latin(self) -> None:
+        topic = make_topic(
+            [
+                Evidence(
+                    platform="x",
+                    author="someone",
+                    url="https://example.com/3",
+                    title="HojoAI/Hojo-TTS-Light-V2 · Hugging Face # Hojo-TTS-Light V2",
+                    engagement=4.0,
+                    age_hours=1.0,
+                )
+            ]
+        )
+        self._answer({"title": "Hojo-TTS-Light V2 صدا را در لحظه می‌سازد"})
+        self.assertTrue(llm_mod.persian_title(topic, self._cfg()))
+
     def test_rejects_a_heading_with_an_unsourced_number(self) -> None:
         self._answer({"title": "بیمه ۹۲ درصد خسارت را پرداخت کرد"})
         self.assertEqual(llm_mod.persian_title(make_topic(), self._cfg()), "")

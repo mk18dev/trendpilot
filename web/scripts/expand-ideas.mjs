@@ -25,7 +25,7 @@ import { capToQuotes } from "./citations.mjs";
 import { mergeRow, missingSlots, pickRow, usableHook } from "./rescue.mjs";
 import { unsourcedNumbers } from "./facts.mjs";
 import { applyTopicName, needsName, usableTitle } from "./titles.mjs";
-import { rewriteTargets } from "./slots.mjs";
+import { dropLeftoverEngine, rewriteTargets } from "./slots.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DATA = path.join(HERE, "..", "public", "data", "digest.json");
@@ -674,6 +674,10 @@ function publish(digest) {
   digest.ideas = digest.ideas ?? [];
   const capped = capDigestToQuotes(digest);
   if (capped) console.log(`· dropped ${capped} idea(s) that would repeat a quoted sentence`);
+  // A structural card that no model answer ever replaced still names the topic
+  // and can carry a number no source contains.
+  const leftover = dropLeftoverEngine(digest);
+  if (leftover) console.log(`· dropped ${leftover} engine card(s) that never reached a source`);
   digest.stats = { ...(digest.stats ?? {}), ideas: digest.ideas.length };
   for (const topic of digest.topics ?? []) {
     topic.ideas = digest.ideas.filter((idea) => idea.topic_key === topic.key);

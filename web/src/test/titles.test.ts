@@ -12,6 +12,10 @@ describe("usableTitle", () => {
     expect(usableTitle("Jensen Huang's classified testimony")).toBe(false);
   });
 
+  it("accepts a Persian heading that names a product in Latin letters", () => {
+    expect(usableTitle("مدل Hojo-TTS-Light صدا را در لحظه می‌سازد")).toBe(true);
+  });
+
   it("rejects a heading that is only a format label", () => {
     expect(usableTitle("تحلیل کوتاه")).toBe(false);
   });

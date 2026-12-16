@@ -44,3 +44,33 @@ export function rewriteTargets(slots, existing, poolSize) {
       previousId: bySlot.get(`${platform}|${format}`)?.id ?? null,
     }));
 }
+
+/**
+ * An engine card that survived expansion is a structural line, not a post.
+ *
+ * Its hook is built from the topic label, never from the sources, so it can
+ * carry a number no source contains: the 2026-12-16 digest published "۵ چیزی که
+ * درباره «Jensen Huang…» یاد گرفتم" on a story whose evidence never said five.
+ * When the topic already has a model-written card the engine card adds nothing a
+ * reader can use, so it goes; a topic with only engine cards keeps them, because
+ * an empty topic is worse than a thin one. The floor is the smoke gate's own
+ * twenty-four cards, so a clean-up can never be what makes a digest unpublishable.
+ */
+export function dropLeftoverEngine(digest, floor = 24) {
+  const ideas = digest.ideas ?? [];
+  const written = new Set(
+    ideas.filter((idea) => idea.source && idea.source !== "engine").map((idea) => idea.topic_key)
+  );
+  const kept = [];
+  let dropped = 0;
+  for (const idea of ideas) {
+    const leftover = !idea.source || idea.source === "engine";
+    if (leftover && written.has(idea.topic_key) && ideas.length - dropped > floor) {
+      dropped += 1;
+      continue;
+    }
+    kept.push(idea);
+  }
+  digest.ideas = kept;
+  return dropped;
+}

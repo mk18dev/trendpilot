@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { rewriteTargets } from "../../scripts/slots.mjs";
+import { dropLeftoverEngine, rewriteTargets } from "../../scripts/slots.mjs";
 
 const SLOTS: Array<[string, string]> = [
   ["x", "thread"],
@@ -57,5 +57,43 @@ describe("which slots the model must write", () => {
     const kept = [card("x", "thread", "llm", 1), card("linkedin", "analysis", "llm", 2)];
     const targets = rewriteTargets(SLOTS, kept, 3);
     expect(targets).toHaveLength(1);
+  });
+});
+
+describe("dropLeftoverEngine", () => {
+  const idea = (topic: string, source: string) => ({ topic_key: topic, source, hook: "یک قلاب فارسی که به اندازه کافی بلند است" });
+
+  it("drops an engine card when its topic has a model-written one", () => {
+    const digest = { ideas: [idea("a", "llm"), idea("a", "engine"), idea("b", "llm")] };
+    expect(dropLeftoverEngine(digest, 1)).toBe(1);
+    expect(digest.ideas.map((item) => item.source)).toEqual(["llm", "llm"]);
+  });
+
+  it("treats a card with no source as engine", () => {
+    const digest = { ideas: [idea("a", "llm"), { topic_key: "a", hook: "یک قلاب فارسی که کافی بلند است" }] };
+    expect(dropLeftoverEngine(digest, 1)).toBe(1);
+    expect(digest.ideas).toHaveLength(1);
+  });
+
+  it("keeps engine cards on a topic that has nothing else", () => {
+    const digest = { ideas: [idea("a", "llm"), idea("b", "engine")] };
+    expect(dropLeftoverEngine(digest, 1)).toBe(0);
+    expect(digest.ideas).toHaveLength(2);
+  });
+
+  it("never drops below the floor", () => {
+    const digest = {
+      ideas: [...Array.from({ length: 19 }, () => idea("a", "llm")), idea("a", "engine")],
+    };
+    expect(dropLeftoverEngine(digest, 20)).toBe(0);
+    expect(digest.ideas).toHaveLength(20);
+  });
+
+  it("counts the floor against the whole digest, not one topic", () => {
+    const digest = {
+      ideas: [...Array.from({ length: 21 }, () => idea("a", "llm")), idea("a", "engine"), idea("a", "engine")],
+    };
+    expect(dropLeftoverEngine(digest, 20)).toBe(2);
+    expect(digest.ideas).toHaveLength(21);
   });
 });
