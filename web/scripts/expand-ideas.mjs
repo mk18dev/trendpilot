@@ -272,6 +272,29 @@ function dedupeHooks(digest) {
   return fixed;
 }
 
+/** The single prompt both the batch ask and the one-slot asks use. */
+function briefFor(topic, evidence, slotLines) {
+  return (
+    "You are a senior Persian social-media strategist. Output language: Persian (Farsi) only.\n" +
+  "Write exactly one post idea for each numbered slot below. One row per slot, same order.\n" +
+  "Every slot must be genuinely different: different opening, different argument, no recycled sentence.\n" +
+  "Write like the creator publishing the post, never like someone describing the article: " +
+  "never write 'در تیتر', 'این تیتر', 'تیتر خبر' or talk about the headline itself. " +
+  "The reader must get a claim, a tension or a useful question about the subject in the hook.\n" +
+  "Hard rules: never invent a number, date, quote or claim. Use only the topic and evidence titles given. " +
+  "Every field must be written in Persian (Farsi); an English hook is invalid and will be thrown away. " +
+  "No cliché openers such as 'در دنیای امروز'. Each hook is the first line of the post, max 18 words. " +
+  "angle is one imperative Persian sentence naming the concrete move. why is one short Persian sentence about timing, not a summary of the title.\n" +
+  'Return only: {"ideas":[{"slot":1,"hook":"...","angle":"...","why":"..."}]}\n\n' +
+  `Topic: ${topic.label}\n` +
+  `Persian label: ${topic.fa || ""}\n` +
+  `Keywords: ${(topic.keywords ?? []).join(", ")}\n` +
+  `Sources: ${(topic.platforms ?? []).join(", ")} · posts: ${topic.post_count}\n` +
+  `Evidence headlines:\n${evidence.map((title) => `- ${title}`).join("\n") || "- " + topic.label}\n\n` +
+    `Slots:\n${slotLines}`
+  );
+}
+
 async function expandTopic(topic, existingIdeas, signal) {
   const existing = (existingIdeas ?? []).filter((idea) => idea.hook);
   // The pool decides how many cards a topic may publish, and an engine card is
@@ -289,25 +312,7 @@ async function expandTopic(topic, existingIdeas, signal) {
     )
     .join("\n");
 
-  const promptFor = (slotLines) =>
-    "You are a senior Persian social-media strategist. Output language: Persian (Farsi) only.\n" +
-    "Write exactly one post idea for each numbered slot below. One row per slot, same order.\n" +
-    "Every slot must be genuinely different: different opening, different argument, no recycled sentence.\n" +
-    "Write like the creator publishing the post, never like someone describing the article: " +
-    "never write 'در تیتر', 'این تیتر', 'تیتر خبر' or talk about the headline itself. " +
-    "The reader must get a claim, a tension or a useful question about the subject in the hook.\n" +
-    "Hard rules: never invent a number, date, quote or claim. Use only the topic and evidence titles given. " +
-    "Every field must be written in Persian (Farsi); an English hook is invalid and will be thrown away. " +
-    "No cliché openers such as 'در دنیای امروز'. Each hook is the first line of the post, max 18 words. " +
-    "angle is one imperative Persian sentence naming the concrete move. why is one short Persian sentence about timing, not a summary of the title.\n" +
-    'Return only: {"ideas":[{"slot":1,"hook":"...","angle":"...","why":"..."}]}\n\n' +
-    `Topic: ${topic.label}\n` +
-    `Persian label: ${topic.fa || ""}\n` +
-    `Keywords: ${(topic.keywords ?? []).join(", ")}\n` +
-    `Sources: ${(topic.platforms ?? []).join(", ")} · posts: ${topic.post_count}\n` +
-    `Evidence headlines:\n${evidence.map((title) => `- ${title}`).join("\n") || "- " + topic.label}\n\n` +
-    `Slots:\n${slotLines}`;
-  const prompt = promptFor(lines);
+  const prompt = briefFor(topic, evidence, lines);
 
   // One bad answer used to turn the whole topic into template cards: the
   // 2026-12-12 run shipped 10 of 108 that way after a single unusable reply.
@@ -358,7 +363,7 @@ async function expandTopic(topic, existingIdeas, signal) {
       try {
         const raw = await chat([
           { role: "system", content: "Reply with a single JSON object. No markdown, no prose." },
-          { role: "user", content: promptFor(slotLines) },
+          { role: "user", content: briefFor(topic, evidence, slotLines) },
         ]);
         const parsed = firstJson(raw);
         const row = Array.isArray(parsed?.ideas) ? parsed.ideas[0] : parsed;
@@ -440,6 +445,76 @@ async function expandTopic(topic, existingIdeas, signal) {
   const templates = out.filter((idea) => idea.source === "template").length;
   if (templates) {
     console.warn(`  ! ${templates}/${out.length} ideas for "${topic.label}" are templates`);
+  }
+  return out;
+}
+
+const REQUIRED_PLATFORMS = ["x", "linkedin", "instagram", "telegram"];
+
+/**
+ * Every channel must have a card, or /today promises four and shows three.
+ *
+ * The engine writes x, linkedin and instagram per topic; Telegram only ever
+ * appeared when a spare slot in a large topic happened to reach the end of the
+ * canonical list, so it starved on 2026-12-15 and the app's own platform test
+ * failed on the published digest. One targeted card, on the topic with the most
+ * room left in its quote pool, is cheaper than reordering every topic's slots.
+ */
+async function coverPlatforms(topics, ideas) {
+  const covered = new Set(ideas.map((idea) => idea.platform));
+  const out = [];
+  for (const platform of REQUIRED_PLATFORMS) {
+    if (covered.has(platform)) continue;
+    const formats = SLOTS.filter(([name]) => name === platform).map(([, format]) => format);
+    let chosen = null;
+    for (const topic of topics) {
+      const mine = ideas.filter((idea) => idea.topic_key === topic.key);
+      const room = quotePool(topic).length - mine.length;
+      const free = formats.filter((format) => !mine.some((idea) => idea.format === format));
+      if (room > 0 && free.length && (!chosen || room > chosen.room)) {
+        chosen = { topic, format: free[0], room, mine };
+      }
+    }
+    if (!chosen) {
+      console.warn(`  ! no topic has room for a ${platform} card`);
+      continue;
+    }
+    const evidence = (chosen.topic.evidence ?? [])
+      .slice(0, 4)
+      .map((row) => norm(row.title).slice(0, 180));
+    const slotLines = `1. platform=${platform} format=${chosen.format} — ${SLOT_FA[chosen.format] ?? chosen.format}`;
+    try {
+      const raw = await chat([
+        { role: "system", content: "Reply with a single JSON object. No markdown, no prose." },
+        { role: "user", content: briefFor(chosen.topic, evidence, slotLines) },
+      ]);
+      const parsed = firstJson(raw);
+      const row = Array.isArray(parsed?.ideas) ? parsed.ideas[0] : parsed;
+      const hook = norm(row?.hook);
+      const repeated = chosen.mine.some((idea) => norm(idea.hook).toLowerCase() === hook.toLowerCase());
+      if (!usableHook(hook) || repeated) {
+        console.warn(`  ! no usable ${platform} card for "${chosen.topic.label}"`);
+        continue;
+      }
+      out.push({
+        topic_key: chosen.topic.key,
+        topic_fa: chosen.topic.fa || chosen.topic.label,
+        topic: chosen.topic.label,
+        platform,
+        format: chosen.format,
+        hook,
+        angle: norm(row?.angle) || `${SLOT_FA[chosen.format] ?? chosen.format}`,
+        why: norm(row?.why) || "",
+        title: norm(row?.title) || "",
+        score: chosen.topic.score,
+        confidence: "medium",
+        source: "llm",
+      });
+      covered.add(platform);
+      console.log(`  + added ${platform}/${chosen.format} to "${chosen.topic.label}" so every channel has a card`);
+    } catch (error) {
+      console.warn(`  ! ${platform} coverage failed: ${error.message}`);
+    }
   }
   return out;
 }
@@ -862,6 +937,14 @@ async function main() {
     if (seen.has(key)) continue;
     seen.add(key);
     ideas.push(idea);
+  }
+  // A digest missing a channel is a hole the reader sees, not a detail: fill it
+  // with one model-written card on a topic that still has room in its pool.
+  for (const idea of await coverPlatforms(topics, ideas)) {
+    const key = `${idea.topic_key}|${idea.platform}|${idea.format}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    ideas.push({ ...idea, id: nextId++ });
   }
 
   digest.ideas = ideas;
