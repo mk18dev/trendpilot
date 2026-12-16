@@ -220,9 +220,7 @@ def _usable_title(title: str, evidence: str) -> bool:
         return False
     if any(bad in title for bad in ("{", "}", "\u00ab", "\u00bb", "[object")):
         return False
-    if _numbers(title) - _numbers(evidence):
-        return False
-    return True
+    return not (_numbers(title) - _numbers(evidence))
 
 
 def persian_title(topic: Topic, cfg: Config) -> str:
