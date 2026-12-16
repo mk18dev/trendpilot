@@ -1,1 +1,1 @@
-{"ok":true,"version":"0.2.0","digest_date":"2026-12-16","built_at":1797440478,"built_at_iso":"2026-12-16T17:01:18+00:00","run_id":"49852796377","run_attempt":"1","sha":"b5eeee653872a061f265f3d0fc1ce2b4b4db397d","event":"workflow_dispatch","source":"site_build"}
+{"ok":true,"version":"0.2.0","digest_date":"2026-12-16","built_at":1797442970,"built_at_iso":"2026-12-16T17:42:50+00:00","run_id":"49861006101","run_attempt":"1","sha":"38ebdbcdcce4feb14459d4273e47f8c7439d2a0b","event":"push","source":"site_build"}
