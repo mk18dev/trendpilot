@@ -351,9 +351,10 @@ async function expandTopic(topic, existingIdeas, signal) {
   // Cards are bounded by the quote pool and by how many places the story comes
   // from. A single tweet can carry eleven sentences once its thread is fetched,
   // and on 2026-12-16 one such tweet published eleven cards: that is depth the
-  // source does not have. Three cards per source, at least three.
+  // source does not have. Five cards for a single-source story, one more per
+  // extra source.
   const sources = Math.max(1, (topic.platforms ?? []).length);
-  const budget = Math.min(quotePool(topic).length, Math.max(3, sources * 3));
+  const budget = Math.min(quotePool(topic).length, Math.max(5, sources * 4));
   const wanted = rewriteTargets(SLOTS, existing, budget);
   if (!wanted.length) return [];
 
