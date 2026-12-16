@@ -24,6 +24,16 @@ describe("usableHook", () => {
     expect(usableHook('{"hook":"عامل هوش مصنوعی که واقعاً با شما رشد می‌کند"}')).toBe(false);
     expect(usableHook("مقدار نامعتبر [object Object] برای این کارت")).toBe(false);
   });
+
+  it("rejects a hook that talks about a placeholder heading", () => {
+    expect(
+      usableHook("اگر می‌خواهی از موج «موضوع داغ امروز · ۴» استفاده کنی، این کار را بکن")
+    ).toBe(false);
+  });
+
+  it("rejects a hook that talks about its own headline", () => {
+    expect(usableHook("در تیتر خبر آمده بود که مدل‌ها ارزان‌تر می‌شوند")).toBe(false);
+  });
 });
 
 describe("pickRow", () => {

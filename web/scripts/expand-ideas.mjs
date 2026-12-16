@@ -971,6 +971,10 @@ async function main() {
     topics = topics.filter((topic) => !keys.has(topic.key));
     console.log(`· dropped ${keys.size} topic(s) with no quotable post: ${[...keys].join(", ")}`);
   }
+  // Name the unnamed topics before any card is written: a prompt that still
+  // carries «موضوع داغ امروز · ۴» produced a hook quoting that placeholder.
+  const named = await nameTopics(digest);
+  if (named) console.log(`· named ${named} topic(s) with the model`);
   let nextId = Math.max(0, ...(digest.ideas ?? []).map((idea) => Number(idea.id) || 0)) + 1;
   const added = [];
 
@@ -1065,8 +1069,6 @@ async function main() {
   // The fresh rows still carry the placeholder label from expandTopic.
   rescoreConfidence(digest);
   diversifyWhy(digest);
-  const titled = await nameTopics(digest);
-  if (titled) console.log(`· named ${titled} topic(s) with the model`);
   publish(digest);
   await writeFile(DATA, JSON.stringify(digest, null, 1) + "\n", "utf8");
   console.log(`\nWrote ${ideas.length} ideas (${added.length} new) to ${DATA}`);

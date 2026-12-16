@@ -23,6 +23,10 @@ export function usableHook(hook) {
   if (arabic(text) < 8) return false;
   if (latin(text) > arabic(text) * 0.8) return false;
   if (/[{}]|\bnull\b|\[object/i.test(text)) return false;
+  // A card that talks about its own heading is not a post: the 2026-12-16
+  // digest shipped "از موج «موضوع داغ امروز · ۴»" because the heading was still a
+  // placeholder when the prompt was built.
+  if (/موضوع داغ|تیتر خبر|این تیتر|در تیتر/.test(text)) return false;
   return true;
 }
 
