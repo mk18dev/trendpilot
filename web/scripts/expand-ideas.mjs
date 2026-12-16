@@ -23,6 +23,8 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { capToQuotes } from "./citations.mjs";
 import { mergeRow, missingSlots, pickRow, usableHook } from "./rescue.mjs";
+import { unsourcedNumbers } from "./facts.mjs";
+import { applyTopicName, needsName, usableTitle } from "./titles.mjs";
 import { rewriteTargets } from "./slots.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -282,6 +284,7 @@ function briefFor(topic, evidence, slotLines) {
   "never write 'در تیتر', 'این تیتر', 'تیتر خبر' or talk about the headline itself. " +
   "The reader must get a claim, a tension or a useful question about the subject in the hook.\n" +
   "Hard rules: never invent a number, date, quote or claim. Use only the topic and evidence titles given. " +
+  "A number (percent, multiplier, seconds, price, version) is allowed only when it appears in the evidence headlines; a hook with any other number is thrown away. " +
   "Every field must be written in Persian (Farsi); an English hook is invalid and will be thrown away. " +
   "No cliché openers such as 'در دنیای امروز'. Each hook is the first line of the post, max 18 words. " +
   "angle is one imperative Persian sentence naming the concrete move. why is one short Persian sentence about timing, not a summary of the title.\n" +
@@ -295,16 +298,71 @@ function briefFor(topic, evidence, slotLines) {
   );
 }
 
+/**
+ * Give a placeholder topic a real Persian heading, written from its evidence.
+ *
+ * The heading names the story, so it comes from the model and is checked by
+ * usableTitle: Persian, short, no English, and no number the evidence lacks.
+ * A failed attempt leaves the placeholder rather than inventing a name.
+ */
+async function nameTopics(digest) {
+  let named = 0;
+  for (const topic of digest.topics ?? []) {
+    if (!needsName(topic)) continue;
+    const evidence = (topic.evidence ?? []).slice(0, 4).map((row) => norm(row.title).slice(0, 180));
+    const sourceText = (topic.evidence ?? [])
+      .map((row) => `${row.title ?? ""} ${row.excerpt ?? ""}`)
+      .join(" ");
+    const prompt =
+      "You are a Persian news editor. Give one headline for this story, in Persian (Farsi) only.\n" +
+      "It is a heading, not a sentence: at most 9 words, no quotes, no English word, no colon.\n" +
+      "Never invent a number: use one only if it appears in the evidence headlines.\n" +
+      'Return only: {"title":"..."}\n\n' +
+      `Working label: ${topic.label}\n` +
+      `Evidence headlines:\n${evidence.map((title) => `- ${title}`).join("\n") || "- " + topic.label}`;
+    try {
+      const raw = await chat([
+        { role: "system", content: "Reply with a single JSON object. No markdown, no prose." },
+        { role: "user", content: prompt },
+      ]);
+      const parsed = firstJson(raw);
+      const title = norm(parsed?.title);
+      if (!usableTitle(title, [sourceText])) {
+        console.warn(`  ! the model gave no usable Persian heading for "${topic.label}"`);
+        continue;
+      }
+      if (applyTopicName(digest, topic.key, title)) {
+        named += 1;
+        console.log(`  \u00b7 named "${topic.label.slice(0, 40)}" as "${title}"`);
+      }
+    } catch (error) {
+      console.warn(`  ! naming failed for "${topic.label}": ${error.message}`);
+    }
+  }
+  return named;
+}
+
 async function expandTopic(topic, existingIdeas, signal) {
   const existing = (existingIdeas ?? []).filter((idea) => idea.hook);
   // The pool decides how many cards a topic may publish, and an engine card is
   // not a finished slot: its hook is a structural template that never read the
   // evidence. So the model is asked for engine slots too (see slots.mjs), and
   // the answers replace those cards in place instead of adding new ones.
-  const wanted = rewriteTargets(SLOTS, existing, quotePool(topic).length);
+  // Cards are bounded by the quote pool and by how many places the story comes
+  // from. A single tweet can carry eleven sentences once its thread is fetched,
+  // and on 2026-12-16 one such tweet published eleven cards: that is depth the
+  // source does not have. Three cards per source, at least three.
+  const sources = Math.max(1, (topic.platforms ?? []).length);
+  const budget = Math.min(quotePool(topic).length, Math.max(3, sources * 3));
+  const wanted = rewriteTargets(SLOTS, existing, budget);
   if (!wanted.length) return [];
 
   const evidence = (topic.evidence ?? []).slice(0, 4).map((row) => norm(row.title).slice(0, 180));
+  const sourceText = (topic.evidence ?? [])
+    .map((row) => `${row.title ?? ""} ${row.excerpt ?? ""}`)
+    .join(" ");
+  // A hook may only use a number its own evidence contains.
+  const grounded = (value) => usableHook(value) && unsourcedNumbers(value, [sourceText]).length === 0;
   const lines = wanted
     .map(
       ({ platform, format }, index) =>
@@ -333,7 +391,7 @@ async function expandTopic(topic, existingIdeas, signal) {
       ]);
       const parsed = firstJson(raw);
       const next = Array.isArray(parsed?.ideas) ? parsed.ideas : [];
-      const usable = next.filter((row) => usableHook(row?.hook)).length;
+      const usable = next.filter((row) => grounded(row?.hook)).length;
       if (usable > best) {
         best = usable;
         rows = next;
@@ -351,12 +409,13 @@ async function expandTopic(topic, existingIdeas, signal) {
     }
   }
 
-  // Two whole-topic answers can both come back unusable: on 2026-12-15 the
-  // "hermes-agent" topic did, and the digest shipped three engine cards and one
-  // template from it while every other topic was model-written. One small ask
-  // per slot cannot be truncated or answered in the wrong shape, so it recovers
-  // what the batch request lost. A slot that still fails keeps its engine hook.
-  if (!best) {
+  // A whole-topic answer can come back unusable, or partly usable: on 2026-12-15
+  // one topic returned zero hooks twice and the digest shipped three engine cards
+  // and one template from it; on 2026-12-16 another returned one of three and
+  // left one engine card behind. One small ask per missing slot cannot be
+  // truncated or answered in the wrong shape. A slot that still fails keeps its
+  // engine hook, so this never invents text.
+  if (missingSlots(wanted, rows).length) {
     for (const index of missingSlots(wanted, rows)) {
       const { platform, format } = wanted[index];
       const slotLines = `${index + 1}. platform=${platform} format=${format} — ${SLOT_FA[format] ?? format}`;
@@ -367,7 +426,7 @@ async function expandTopic(topic, existingIdeas, signal) {
         ]);
         const parsed = firstJson(raw);
         const row = Array.isArray(parsed?.ideas) ? parsed.ideas[0] : parsed;
-        if (usableHook(row?.hook)) {
+        if (grounded(row?.hook)) {
           rows = mergeRow(rows, index, row);
           best += 1;
           console.log(`  + rescued slot ${index + 1} of "${topic.label}" one card at a time`);
@@ -398,7 +457,7 @@ async function expandTopic(topic, existingIdeas, signal) {
     let hook = norm(row.hook);
     let template = false;
     let engine = false;
-    if (!usableHook(hook) || used.has(hook.toLowerCase())) {
+    if (!grounded(hook) || used.has(hook.toLowerCase())) {
       // The model did not answer for this slot. Keeping the engine hook beats
       // shipping a template, and it is still labelled as engine.
       if (previous && norm(previous.hook) && !used.has(norm(previous.hook).toLowerCase())) {
@@ -454,69 +513,110 @@ const REQUIRED_PLATFORMS = ["x", "linkedin", "instagram", "telegram"];
 /**
  * Every channel must have a card, or /today promises four and shows three.
  *
- * The engine writes x, linkedin and instagram per topic; Telegram only ever
- * appeared when a spare slot in a large topic happened to reach the end of the
- * canonical list, so it starved on 2026-12-15 and the app's own platform test
- * failed on the published digest. One targeted card, on the topic with the most
- * room left in its quote pool, is cheaper than reordering every topic's slots.
+ * The engine writes a per-topic slot set that follows the sources, so a digest
+ * can come out with no Instagram card at all: on 2026-12-16 it did, and the
+ * app's own platform test failed on the published data.
+ *
+ * Two ways to fill a channel, in order:
+ *   1. a topic with room left in its quote pool gets one more model card;
+ *   2. when every pool is full, one card on the busiest platform is rewritten
+ *      for the missing channel. The card count still equals the pool size, so
+ *      no quote is reused and no card is dropped; only its slot changes.
  */
 async function coverPlatforms(topics, ideas) {
   const covered = new Set(ideas.map((idea) => idea.platform));
-  const out = [];
+  const adds = [];
+  const replaces = [];
   for (const platform of REQUIRED_PLATFORMS) {
     if (covered.has(platform)) continue;
     const formats = SLOTS.filter(([name]) => name === platform).map(([, format]) => format);
-    let chosen = null;
+    const roomy = [];
     for (const topic of topics) {
       const mine = ideas.filter((idea) => idea.topic_key === topic.key);
       const room = quotePool(topic).length - mine.length;
       const free = formats.filter((format) => !mine.some((idea) => idea.format === format));
-      if (room > 0 && free.length && (!chosen || room > chosen.room)) {
-        chosen = { topic, format: free[0], room, mine };
+      if (room > 0 && free.length) roomy.push({ topic, format: free[0], room, mine });
+    }
+    const chosen = roomy.sort((a, b) => b.room - a.room)[0] ?? null;
+
+    // Full pools: rewrite one existing card onto the missing channel instead of
+    // publishing a card whose quote is already used.
+    let victim = null;
+    if (!chosen) {
+      const counts = new Map();
+      for (const idea of ideas) counts.set(idea.platform, (counts.get(idea.platform) ?? 0) + 1);
+      const busiest = [...counts.entries()].sort((a, b) => b[1] - a[1])[0];
+      if (busiest && busiest[1] >= 3) {
+        for (const idea of ideas.filter((item) => item.platform === busiest[0]).reverse()) {
+          const topic = topics.find((item) => item.key === idea.topic_key);
+          if (!topic) continue;
+          const used = new Set(
+            ideas.filter((item) => item.topic_key === idea.topic_key).map((item) => item.format)
+          );
+          const free = formats.filter((format) => !used.has(format));
+          if (free.length) {
+            victim = { topic, format: free[0], idea };
+            break;
+          }
+        }
       }
     }
-    if (!chosen) {
-      console.warn(`  ! no topic has room for a ${platform} card`);
+    const target = chosen ?? victim;
+    if (!target) {
+      console.warn(`  ! no topic can carry a ${platform} card`);
       continue;
     }
-    const evidence = (chosen.topic.evidence ?? [])
+    const evidence = (target.topic.evidence ?? [])
       .slice(0, 4)
       .map((row) => norm(row.title).slice(0, 180));
-    const slotLines = `1. platform=${platform} format=${chosen.format} — ${SLOT_FA[chosen.format] ?? chosen.format}`;
+    const sourceText = (target.topic.evidence ?? [])
+      .map((row) => `${row.title ?? ""} ${row.excerpt ?? ""}`)
+      .join(" ");
+    const slotLines = `1. platform=${platform} format=${target.format} — ${SLOT_FA[target.format] ?? target.format}`;
     try {
       const raw = await chat([
         { role: "system", content: "Reply with a single JSON object. No markdown, no prose." },
-        { role: "user", content: briefFor(chosen.topic, evidence, slotLines) },
+        { role: "user", content: briefFor(target.topic, evidence, slotLines) },
       ]);
       const parsed = firstJson(raw);
       const row = Array.isArray(parsed?.ideas) ? parsed.ideas[0] : parsed;
       const hook = norm(row?.hook);
-      const repeated = chosen.mine.some((idea) => norm(idea.hook).toLowerCase() === hook.toLowerCase());
-      if (!usableHook(hook) || repeated) {
-        console.warn(`  ! no usable ${platform} card for "${chosen.topic.label}"`);
+      const twins = ideas.filter((item) => item.topic_key === target.topic.key);
+      const repeated = twins.some((item) => norm(item.hook).toLowerCase() === hook.toLowerCase());
+      const grounded = unsourcedNumbers(hook, [sourceText]).length === 0;
+      if (!usableHook(hook) || !grounded || repeated) {
+        console.warn(`  ! no usable ${platform} card for "${target.topic.label}"`);
         continue;
       }
-      out.push({
-        topic_key: chosen.topic.key,
-        topic_fa: chosen.topic.fa || chosen.topic.label,
-        topic: chosen.topic.label,
-        platform,
-        format: chosen.format,
+      const card = {
         hook,
-        angle: norm(row?.angle) || `${SLOT_FA[chosen.format] ?? chosen.format}`,
+        angle: norm(row?.angle) || `${SLOT_FA[target.format] ?? target.format}`,
         why: norm(row?.why) || "",
-        title: norm(row?.title) || "",
-        score: chosen.topic.score,
-        confidence: "medium",
-        source: "llm",
-      });
+      };
+      if (victim) {
+        replaces.push({ ...card, id: victim.idea.id, platform, format: target.format });
+        console.log(`  ~ moved card ${victim.idea.id} to ${platform}/${target.format} so every channel has one`);
+      } else {
+        adds.push({
+          ...card,
+          topic_key: target.topic.key,
+          topic_fa: target.topic.fa || target.topic.label,
+          topic: target.topic.label,
+          platform,
+          format: target.format,
+          title: norm(row?.title) || "",
+          score: target.topic.score,
+          confidence: "medium",
+          source: "llm",
+        });
+        console.log(`  + added ${platform}/${target.format} to "${target.topic.label}" so every channel has a card`);
+      }
       covered.add(platform);
-      console.log(`  + added ${platform}/${chosen.format} to "${chosen.topic.label}" so every channel has a card`);
     } catch (error) {
       console.warn(`  ! ${platform} coverage failed: ${error.message}`);
     }
   }
-  return out;
+  return { adds, replaces };
 }
 
 async function pool(items, worker, size = 3) {
@@ -939,8 +1039,20 @@ async function main() {
     ideas.push(idea);
   }
   // A digest missing a channel is a hole the reader sees, not a detail: fill it
-  // with one model-written card on a topic that still has room in its pool.
-  for (const idea of await coverPlatforms(topics, ideas)) {
+  // with a model-written card, or rewrite one card onto that channel when every
+  // quote pool is already spent.
+  const cover = await coverPlatforms(topics, ideas);
+  for (const card of cover.replaces) {
+    const target = ideas.find((idea) => idea.id === card.id);
+    if (!target) continue;
+    target.platform = card.platform;
+    target.format = card.format;
+    target.hook = card.hook;
+    target.angle = card.angle;
+    target.why = card.why;
+    target.source = "llm";
+  }
+  for (const idea of cover.adds) {
     const key = `${idea.topic_key}|${idea.platform}|${idea.format}`;
     if (seen.has(key)) continue;
     seen.add(key);
@@ -953,6 +1065,8 @@ async function main() {
   // The fresh rows still carry the placeholder label from expandTopic.
   rescoreConfidence(digest);
   diversifyWhy(digest);
+  const titled = await nameTopics(digest);
+  if (titled) console.log(`· named ${titled} topic(s) with the model`);
   publish(digest);
   await writeFile(DATA, JSON.stringify(digest, null, 1) + "\n", "utf8");
   console.log(`\nWrote ${ideas.length} ideas (${added.length} new) to ${DATA}`);

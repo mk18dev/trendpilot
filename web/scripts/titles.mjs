@@ -1,0 +1,69 @@
+/**
+ * Naming a topic the pipeline could not name in Persian.
+ *
+ * The pipeline drops a topic it cannot name, but only while at least MIN_TOPICS
+ * named ones remain; below that it falls back to "موضوع داغ امروز · N" so an
+ * offline demo still renders. On 2026-12-16 only two of eight topics had a
+ * Persian heading before expansion, so six published with the placeholder while
+ * every card on them was model-written Persian.
+ *
+ * A heading is a claim about the story, so it is written by the model from the
+ * evidence and checked here: Persian, short, no quotes, no English, no digits
+ * that the evidence does not contain. Deriving it mechanically from a card hook
+ * was tried and produced "تشریح واقعی" and "تحلیل کوتاه" -- a format label, not
+ * a name -- so a failed title leaves the honest placeholder in place.
+ */
+import { unsourcedNumbers } from "./facts.mjs";
+
+const norm = (value) =>
+  String(value ?? "")
+    .replace(/\s+/g, " ")
+    .trim();
+
+const arabic = (text) => (String(text).match(/[\u0600-\u06FF]/g) || []).length;
+const latin = (text) => (String(text).match(/[A-Za-z]/g) || []).length;
+
+export const PLACEHOLDER_TITLE = /^موضوع داغ امروز/;
+
+// A heading that is only a format label names nothing: mechanical repair
+// produced exactly these on 2026-12-16 ("تشریح واقعی", "تحلیل کوتاه").
+const LABEL_ONLY = new Set([
+  "تحلیل",
+  "تحلیل کوتاه",
+  "تشریح واقعی",
+  "رشته",
+  "رشته‌ی توییتری",
+  "چک‌لیست",
+  "خلاف جریان",
+  "جمع‌بندی",
+  "مطالعه موردی",
+]);
+
+export function usableTitle(title, evidence = []) {
+  const text = norm(title).replace(/^["'«]+|["'»]+$/g, "");
+  if (text.length < 8 || text.length > 80) return false;
+  if (LABEL_ONLY.has(text)) return false;
+  if (arabic(text) < 8) return false;
+  if (latin(text) > 2) return false;
+  if (/[{}]|\bnull\b|\[object/i.test(text)) return false;
+  if (/[«»]/.test(text)) return false;
+  return unsourcedNumbers(text, evidence).length === 0;
+}
+
+export function needsName(topic) {
+  const label = norm(topic?.fa);
+  return !label || PLACEHOLDER_TITLE.test(label);
+}
+
+/** Write one accepted title onto the topic and every card that carries it. */
+export function applyTopicName(digest, key, title) {
+  const topic = (digest.topics ?? []).find((item) => item.key === key);
+  if (!topic) return false;
+  const text = norm(title);
+  if (!text) return false;
+  topic.fa = text;
+  for (const idea of digest.ideas ?? []) {
+    if (idea.topic_key === key) idea.topic_fa = text;
+  }
+  return true;
+}
