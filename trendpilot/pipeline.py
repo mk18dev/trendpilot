@@ -469,6 +469,21 @@ def analyze(cfg: Config, conn, day: str | None = None, log: Logger = _noop) -> d
         label = _label(idea)
         if label:
             titles[idea.topic_key] = label
+    # The idea layer can answer a whole topic in English, and then the topic has
+    # no Persian heading at all: every card on it is a template wrapping an
+    # English headline, which persian_headline will not turn into a title. The
+    # story and its sources are still real -- on 2026-12-16 three of eight were
+    # dropped this way and the page lost a third of its topics -- so the heading
+    # is asked for directly, and checked like any other claim.
+    named_by_model = 0
+    for topic in topics:
+        if titles.get(topic.key):
+            continue
+        title = llm_mod.persian_title(topic, cfg)
+        if title:
+            titles[topic.key] = title
+            named_by_model += 1
+
     # A topic with no Persian heading has no Persian text at all: every card on
     # it is a template wrapping an English headline, which persian_headline will
     # not turn into a title. The old code invented "موضوع داغ امروز · N" here
@@ -617,6 +632,7 @@ def analyze(cfg: Config, conn, day: str | None = None, log: Logger = _noop) -> d
             "items_window": len(items),
             "clusters": len(clusters),
             "topics": len(topics),
+            "titles_from_model": named_by_model,
             "ideas": len(idea_payloads),
             "citations": {
                 "ideas": len(idea_payloads),

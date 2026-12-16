@@ -188,6 +188,84 @@ def _first_object(raw: str) -> Any:
     return None
 
 
+ARABIC_SCRIPT = re.compile(r"[\u0600-\u06FF]")
+LATIN_SCRIPT = re.compile(r"[A-Za-z]")
+FA_DIGITS = "\u06f0\u06f1\u06f2\u06f3\u06f4\u06f5\u06f6\u06f7\u06f8\u06f9"
+AR_DIGITS = "\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669"
+
+
+def _latin_digits(text: str) -> str:
+    out = []
+    for char in text:
+        if char in FA_DIGITS:
+            out.append(str(FA_DIGITS.index(char)))
+        elif char in AR_DIGITS:
+            out.append(str(AR_DIGITS.index(char)))
+        else:
+            out.append(char)
+    return "".join(out)
+
+
+def _numbers(text: str) -> set[str]:
+    return set(re.findall(r"\d+(?:[.,]\d+)?", _latin_digits(text or "")))
+
+
+def _usable_title(title: str, evidence: str) -> bool:
+    """A heading names a story: Persian, short, and no number the sources lack."""
+    if not 8 <= len(title) <= 80:
+        return False
+    if len(ARABIC_SCRIPT.findall(title)) < 8:
+        return False
+    if len(LATIN_SCRIPT.findall(title)) > 2:
+        return False
+    if any(bad in title for bad in ("{", "}", "\u00ab", "\u00bb", "[object")):
+        return False
+    if _numbers(title) - _numbers(evidence):
+        return False
+    return True
+
+
+def persian_title(topic: Topic, cfg: Config) -> str:
+    """One Persian heading for a topic the idea layer could not name.
+
+    A topic whose every card came back in English gets dropped by the pipeline,
+    which on 2026-12-16 removed three of eight stories before the digest was
+    built. The story is real and its sources are real; only the heading was
+    missing, so it is asked for directly and checked like any other claim.
+    """
+    if not available(cfg):
+        return ""
+    headlines = [row.title for row in (topic.evidence or [])[:4] if row.title]
+    evidence_text = " ".join(
+        f"{row.title or ''} {getattr(row, 'excerpt', '') or ''}" for row in (topic.evidence or [])[:4]
+    )
+    prompt = (
+        "You are a Persian news editor. Give ONE headline for this story, in Persian only.\n"
+        "It is a heading, not a sentence: at most 9 words, no quotes, no English word, no colon.\n"
+        "Never invent a number: use one only if it appears in the evidence headlines.\n"
+        'Return one JSON object: {"title":"..."}\n'
+        f"Working label: {topic.label}\n"
+        "Evidence headlines:\n"
+        + "\n".join(f"- {title}" for title in headlines)
+    )
+    try:
+        raw = _chat(
+            cfg,
+            [
+                {"role": "system", "content": "Reply with a single JSON object. No markdown."},
+                {"role": "user", "content": prompt},
+            ],
+        )
+    except Exception as exc:
+        _fail(f"title call failed: {type(exc).__name__}: {exc}")
+        return ""
+    parsed = _first_object(raw)
+    if not isinstance(parsed, dict):
+        return ""
+    title = _clean(str(parsed.get("title") or ""))
+    return title if _usable_title(title, evidence_text) else ""
+
+
 def llm_ideas(topics: list[Topic], cfg: Config, day: str, per_topic: int = 2) -> list[Idea]:
     """One model request per topic.
 
