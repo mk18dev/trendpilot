@@ -10,49 +10,51 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: probe NVIDIA models
+      - name: probe healthy NVIDIA chat models
         env:
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
         run: |
           python - <<'PY'
-          import json, os, urllib.request, urllib.error
+          import json, os, time, urllib.request, urllib.error
           key = os.environ.get("NVIDIA_API_KEY", "")
-          def call(label, url, method="GET", body=None, headers=None, limit=300):
-              h = {"User-Agent": "openbot-diag"}
-              h.update(headers or {})
-              data = None
-              if body is not None:
-                  data = json.dumps(body).encode()
-                  h["Content-Type"] = "application/json"
-              req = urllib.request.Request(url, data=data, headers=h, method=method)
-              try:
-                  with urllib.request.urlopen(req, timeout=90) as r:
-                      text = r.read().decode("utf-8", "replace")
-                  print(label, "OK", r.status, text[:limit].replace("\n", " "))
-                  return text
-              except urllib.error.HTTPError as e:
-                  text = e.read().decode("utf-8", "replace")
-                  print(label, "HTTP", e.code, text[:limit].replace("\n", " "))
-                  return ""
-              except Exception as e:
-                  print(label, "ERR", type(e).__name__, str(e)[:200])
-                  return ""
-          models = call("nvidia-models", "https://integrate.api.nvidia.com/v1/models", headers={"Authorization": f"Bearer {key}"}, limit=50)
-          try:
-              ids = [m.get("id") for m in json.loads(models).get("data", [])]
-              print("ALL_IDS", json.dumps(ids))
-          except Exception as e:
-              print("parse failed", e)
-              ids = []
-          skip = ("embed", "guard", "pii", "starcoder", "retriev", "rerank", "parse", "ocr", "vision", "vl")
-          candidates = [i for i in ids if i and not any(s in i.lower() for s in skip)][:10]
-          for model in candidates:
-              call(
-                  f"chat::{model}",
+          def call(label, model, extra=None, timeout=45):
+              body = {
+                  "model": model,
+                  "messages": [
+                      {"role": "system", "content": "Reply with a single JSON object. No markdown, no prose."},
+                      {"role": "user", "content": "Return only JSON with one Persian post hook for: Gemini Helium is faster and cheaper for high-volume workloads."},
+                  ],
+                  "max_tokens": 250,
+                  "temperature": 0.3,
+                  "stream": False,
+              }
+              if extra:
+                  body.update(extra)
+              req = urllib.request.Request(
                   "https://integrate.api.nvidia.com/v1/chat/completions",
-                  method="POST",
-                  body={"model": model, "messages": [{"role": "user", "content": "Reply with only JSON: {\"ok\":true,\"word\":\"آماده\"}"}], "max_tokens": 60, "temperature": 0.1, "stream": False},
-                  headers={"Authorization": f"Bearer {key}"},
-                  limit=200,
+                  data=json.dumps(body).encode(),
+                  headers={"User-Agent": "openbot-diag", "Content-Type": "application/json", "Authorization": f"Bearer {key}"},
               )
+              t0 = time.time()
+              try:
+                  with urllib.request.urlopen(req, timeout=timeout) as r:
+                      data = json.load(r)
+                  content = data.get("choices", [{}])[0].get("message", {}).get("content", "")
+                  print(f"{label} OK {round(time.time()-t0,1)}s {content[:220]!r}")
+              except urllib.error.HTTPError as e:
+                  print(f"{label} HTTP {e.code} {round(time.time()-t0,1)}s {e.read().decode('utf-8','replace')[:220]}")
+              except Exception as e:
+                  print(f"{label} ERR {type(e).__name__} {round(time.time()-t0,1)}s {str(e)[:120]}")
+          models = [
+              "qwen/qwen4-35b-a3b",
+              "z-ai/glm-5.3-flash",
+              "nvidia/nemotron-3.5-lightning-30b-a3b",
+              "stepfun-ai/step-5-preview",
+              "thinkingmachines/inkling-2-mini",
+              "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+          ]
+          for model in models:
+              call("chat::" + model, model, extra={"chat_template_kwargs": {"enable_thinking": False}})
+          call("json-mode::nvidia/nemotron-3-nano-omni-30b-a3b-reasoning", "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning", extra={"response_format": {"type": "json_object"}}, timeout=60)
+          call("json-mode::qwen/qwen4-35b-a3b", "qwen/qwen4-35b-a3b", extra={"response_format": {"type": "json_object"}}, timeout=60)
           PY
