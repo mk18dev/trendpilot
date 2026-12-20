@@ -57,7 +57,7 @@ def problems(
     payload: dict[str, Any] | None,
     expected_day: str,
     *,
-    min_topics: int = 5,
+    min_topics: int = 4,
     min_items: int = 50,
     min_fresh_sources: int = 3,
     max_age_hours: float = 12.0,

@@ -60,7 +60,7 @@ export function rewriteTargets(slots, existing, poolSize) {
  * an empty topic is worse than a thin one. The floor is the smoke gate's own
  * twenty-four cards, so a clean-up can never be what makes a digest unpublishable.
  */
-export function dropLeftoverEngine(digest, floor = 24) {
+export function dropLeftoverEngine(digest, floor = 10) {
   const ideas = digest.ideas ?? [];
   const written = new Set(
     ideas.filter((idea) => idea.source === "llm").map((idea) => idea.topic_key)
@@ -87,7 +87,7 @@ export function dropLeftoverEngine(digest, floor = 24) {
  * `isValid` receives (idea, topic) so the caller can judge a hook against the
  * evidence of its own topic.
  */
-export function dropInvalidCards(digest, isValid, floor = 24) {
+export function dropInvalidCards(digest, isValid, floor = 10) {
   const ideas = digest.ideas ?? [];
   const byKey = new Map((digest.topics ?? []).map((topic) => [topic.key, topic]));
   const groups = new Map();
@@ -115,3 +115,4 @@ export function dropInvalidCards(digest, isValid, floor = 24) {
   digest.ideas = kept;
   return dropped;
 }
+

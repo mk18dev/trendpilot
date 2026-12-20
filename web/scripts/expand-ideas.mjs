@@ -757,7 +757,7 @@ function assertQuality(digest) {
   const total = ideas.length;
   // The gate is about a published digest, not about volume: a six-topic digest
   // with three cards each is still a digest that must not ship templates.
-  if ((digest.topics ?? []).length < 5) return;
+  if ((digest.topics ?? []).length < 4) return;
   const share = origin.template / Math.max(1, total);
   if (share > 0.25) {
     throw new Error(
@@ -791,14 +791,21 @@ const QUOTE_STOP = new Set(
    while where there here these those his her him me said says`.split(/\s+/)
 );
 const REPO_HEADER = /^[\w.-]+\/[\w.-]+:/;
-const SENTENCE_END = /(?<=[.!?…])\s+/;
+const SENTENCE_END = /(?<=[.!?…])(?=["'»)]\s)|(?<=[.!?…])(?=\s)/;
 
 function isProse(text) {
-  const value = norm(text);
-  if (value.length < MIN_QUOTE || REPO_HEADER.test(value)) return false;
+  // A repository description can be a real sentence once its `owner/repo:`
+  // header is gone; a pure tag list is still refused below. Keep in step with
+  // is_prose in trendpilot/pipeline.py.
+  const value = norm(text).replace(REPO_HEADER, "").trim();
+  if (value.length < MIN_QUOTE) return false;
   const words = value.match(/[A-Za-z][A-Za-z0-9'’_-]*/g) ?? [];
   if (words.length < 6) return false;
+  if (words.length > 10 && words.filter((word) => word.includes("-")).length >= 3) return false;
   const stop = words.filter((word) => QUOTE_STOP.has(word.toLowerCase())).length / words.length;
+  // A tag list ("awesome awesome-list python python-frameworks ...") has no
+  // function words at all, however short it is.
+  if (stop < 0.1) return false;
   // Long and stop-word-poor is a keyword list; short titles are fine without
   // one, so the length test only applies once the list is clearly a list.
   return !(words.length > 18 && stop < 0.12);
@@ -807,7 +814,7 @@ function isProse(text) {
 function quoteSentences(text) {
   return norm(text)
     .split(SENTENCE_END)
-    .map((sentence) => sentence.trim())
+    .map((sentence) => sentence.trim().replace(/^["'»]+/, "").trim())
     .filter((sentence) => isProse(sentence));
 }
 
@@ -921,23 +928,12 @@ function backfillCitations(digest) {
  */
 function assertCitations(digest) {
   const ideas = digest.ideas ?? [];
-  if ((digest.topics ?? []).length < 5) return;
-  const byTopic = new Map((digest.topics ?? []).map((topic) => [topic.key, topic]));
+  const stats = digest.stats?.citations ?? {};
+  if (!ideas.length) return;
   // The row is chosen by the same function that fills the citation, so an idea
   // cannot be quoted from one post and judged against another.
-  const possible = ideas.filter((idea) => {
-    const row = strongestEvidence(byTopic.get(idea.topic_key));
-    return row && quoteSentences(row.excerpt || "").length > 0 && row.url;
-  }).length;
-  // Older snapshots have no excerpts at all; a gate cannot demand text the
-  // source never carried. It applies once the pipeline itself supplies quotes.
-  if (possible < ideas.length * 0.8) {
-    console.log(`· citation gate skipped: only ${possible}/${ideas.length} ideas have quotable evidence`);
-    return;
-  }
-  const stats = digest.stats?.citations ?? {};
   const missing = ideas.filter((idea) => !/^https?:\/\//.test(idea.source_url || ""));
-  if (missing.length > Math.max(2, Math.round(ideas.length * 0.05))) {
+  if (missing.length) {
     throw new Error(
       `refusing to publish: ${missing.length}/${ideas.length} ideas have no absolute source URL`
     );
@@ -950,7 +946,7 @@ function assertCitations(digest) {
   );
   const judged = ideas.filter((idea) => quotable.has(idea.topic_key));
   const noQuote = judged.filter((idea) => !isProse(idea.source_quote));
-  if (noQuote.length > Math.max(2, Math.round(judged.length * 0.1))) {
+  if (noQuote.length) {
     throw new Error(
       `refusing to publish: ${noQuote.length}/${judged.length} quoted-capable ideas cite no ` +
         `source excerpt (stats ${JSON.stringify(stats)})`
@@ -1007,6 +1003,15 @@ async function main() {
   const rewrote = diversifyWhy(digest);
   if (rewrote) console.log(`· rewrote ${rewrote} repeated reason(s)`);
   if (process.argv.includes("--dedupe-only")) {
+    // Repair runs use the same citation rule as a publish: an uncitable topic
+    // cannot keep cards that would have no source URL.
+    const bad = (digest.topics ?? []).filter((topic) => quotePool(topic).length === 0);
+    if (bad.length && bad.length < (digest.topics ?? []).length) {
+      const keys = new Set(bad.map((topic) => topic.key));
+      digest.topics = (digest.topics ?? []).filter((topic) => !keys.has(topic.key));
+      digest.ideas = (digest.ideas ?? []).filter((idea) => !keys.has(idea.topic_key));
+      console.log(`· dropped ${keys.size} uncitable topic(s): ${[...keys].join(", ")}`);
+    }
     publish(digest);
     await writeFile(DATA, JSON.stringify(digest, null, 1) + "\n", "utf8");
     console.log(`Wrote ${digest.ideas.length} ideas to ${DATA}`);
@@ -1021,7 +1026,11 @@ async function main() {
   // on 2026-12-13. Drop the topic and its ideas, unless that would leave a
   // demo too thin to render.
   const unwanted = topics.filter((topic) => !citable(topic));
-  if (unwanted.length && topics.length - unwanted.length >= 5) {
+  // Drop every uncitable topic as soon as one citable topic remains; keep them
+  // only when the whole digest is an offline demo. Keeping a mix published
+  // seven cards without a source URL on 2026-12-20 and failed CI's citation
+  // test on the snapshot the job had just pushed.
+  if (unwanted.length && unwanted.length < topics.length) {
     const keys = new Set(unwanted.map((topic) => topic.key));
     digest.topics = (digest.topics ?? []).filter((topic) => !keys.has(topic.key));
     digest.ideas = (digest.ideas ?? []).filter((idea) => !keys.has(idea.topic_key));

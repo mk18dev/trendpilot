@@ -118,7 +118,7 @@ def check(base: str, tz: str, allow_days: int) -> dict:
     failures: list[str] = []
     if age > allow_days:
         failures.append(f"digest is {age} day(s) old ({date} vs {today})")
-    if len(topics) < 5:
+    if len(topics) < 4:
         failures.append(f"only {len(topics)} topics")
     if len(picks) < 3:
         failures.append(f"only {len(picks)} picks")

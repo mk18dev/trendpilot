@@ -23,9 +23,11 @@ from .util import short_hash, to_fa_digits
 
 Logger = Callable[[str], None]
 
-# A digest needs five named topics to be worth publishing; keep in step with
-# scripts/check_digest.py, which refuses anything thinner.
-MIN_TOPICS = 5
+# A digest needs four named, citable topics to be worth publishing; keep in step
+# with scripts/check_digest.py and the smoke gates. 2026-12-20 was a Sunday with
+# only four stories that carried a quotable sentence; three padded topics were
+# worse than a thin honest digest.
+MIN_TOPICS = 4
 
 # A quote has to be a sentence a reader can weigh. A Google Trends row's whole
 # text can be nine characters ("gio lopez"); citing one made 13 cards on
@@ -46,19 +48,33 @@ QUOTE_STOP = frozenset(
     do does did so up out all just one no now new only also get got into over because
     while where there here these those his her him me said says""".split()  # noqa: SIM905
 )
-_SENTENCE_END = re.compile(r"(?<=[.!?…])\s+")
+# Split after sentence punctuation, including a closing quote before the space:
+# `...should I use?" awesome ...` is two parts (sentence, then tag list), not one.
+_SENTENCE_END = re.compile(r'(?<=[.!?…])(?=["\'»)]\s)|(?<=[.!?…])(?=\s)')
 _REPO_HEADER = re.compile(r"^[\w.-]+/[\w.-]+:")
 
 
 def is_prose(text: str) -> bool:
     """True when the text is a sentence worth quoting, not a list of tags."""
     text = " ".join((text or "").split())
-    if len(text) < MIN_QUOTE or _REPO_HEADER.match(text):
+    # A repository description after its `owner/repo:` header can be a real
+    # sentence ("The definitive list that answers..."). Strip the header and
+    # judge the description; a pure tag list is still refused below.
+    text = _REPO_HEADER.sub("", text).strip()
+    if len(text) < MIN_QUOTE:
         return False
-    words = re.findall(r"[A-Za-z][A-Za-z0-9'’_\-]*", text)
+    words = re.findall(r"[A-Za-z][A-Za-z0-9''_\-]*", text)
     if len(words) < 6:
         return False
+    # Three hyphenated tokens in a row is a GitHub topic list ("ai-agents
+    # claude-code hermes-agent"), not prose.
+    if len(words) > 10 and sum("-" in word for word in words) >= 3:
+        return False
     stop = sum(word.lower() in QUOTE_STOP for word in words) / len(words)
+    # A tag list ("awesome awesome-list python python-frameworks ...") has no
+    # function words at all, however short it is.
+    if stop < 0.1:
+        return False
     # Long and stop-word-poor is a keyword list; short titles are fine without
     # one, so the length test only applies once the list is clearly a list.
     return not (len(words) > 18 and stop < 0.12)
@@ -66,7 +82,7 @@ def is_prose(text: str) -> bool:
 
 def quote_sentences(text: str) -> list[str]:
     """Split a post into sentences that pass the prose bar."""
-    sentences = [part.strip() for part in _SENTENCE_END.split(text or "")]
+    sentences = [part.strip().lstrip("\"'»").strip() for part in _SENTENCE_END.split(text or "")]
     return [sentence for sentence in sentences if is_prose(sentence)]
 
 
@@ -322,7 +338,9 @@ def split_unnamed(
     remain: a thin offline demo keeps numbered headings so it still renders.
     """
     unnamed = [topic.key for topic in topics if not titles.get(topic.key)]
-    if not unnamed or len(topics) - len(unnamed) < MIN_TOPICS:
+    # Drop an unnamed topic as soon as anything named survives; keep numbered
+    # headings only when the run is entirely unnamed (offline demo).
+    if not unnamed or len(unnamed) == len(topics):
         return topics, ideas, set()
     keys = set(unnamed)
     return (
@@ -341,7 +359,10 @@ def split_uncitable(topics: list[Any], ideas: list[Any]) -> tuple[list[Any], lis
     MIN_TOPICS citable topics remain, because a thin offline demo still renders.
     """
     bad = {topic.key for topic in topics if not _quote_pool(topic)}
-    if not bad or len(topics) - len(bad) < MIN_TOPICS:
+    # Drop every uncitable topic as soon as one citable topic remains; keep
+    # them only for an entirely uncitable offline demo. Publishing a mix put
+    # seven cards without a source URL on the site on 2026-12-20.
+    if not bad or len(bad) == len(topics):
         return topics, ideas, set()
     return (
         [topic for topic in topics if topic.key not in bad],
