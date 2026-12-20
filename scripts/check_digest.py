@@ -39,6 +39,11 @@ def label_problems(label: str, key: str) -> list[str]:
     found: list[str] = []
     if len(PERSIAN.findall(label)) < 2:
         return [f"topic {key} label is not Persian: {label[:40]!r}"]
+    # The pipeline's offline fallback ("موضوع داغ امروز · ۱") is a scaffold for
+    # an empty demo, not a publishable heading: on 2026-12-20 five of them went
+    # live when the model was down and every topic was unnamed.
+    if label.startswith("موضوع داغ امروز"):
+        found.append(f"topic {key} label is a placeholder: {label[:40]!r}")
     if label.count("«") != label.count("»") or label.count("(") != label.count(")"):
         found.append(f"topic {key} label has unbalanced quotes: {label[:40]!r}")
     letters = LETTER.findall(label)

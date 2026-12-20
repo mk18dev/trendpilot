@@ -322,6 +322,14 @@ class PublishGuardTests(unittest.TestCase):
         found = module.problems(payload, "2026-12-05")
         self.assertTrue(any("mostly Latin" in item for item in found), found)
 
+    def test_a_placeholder_label_blocks_the_publish(self):
+        module = _load_script("check_digest")
+        now = int(time.time())
+        payload = self._payload("2026-12-05", now)
+        payload["topics"][0]["fa"] = "موضوع داغ امروز · ۱"
+        found = module.problems(payload, "2026-12-05")
+        self.assertTrue(any("placeholder" in item for item in found), found)
+
     def test_a_topic_without_a_witness_blocks_the_publish(self):
         module = _load_script("check_digest")
         now = int(time.time())

@@ -150,11 +150,28 @@ async function chat(messages, attempt = 0, retries = 4) {
           : { referrer: "https://trendpilot-eight.vercel.app" }),
       }),
     });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
+    const text = await res.text().catch(() => "");
+    if (!res.ok) {
+      // Keep the provider's own reason: "HTTP 400" alone sent me hunting
+      // through every request field when NVIDIA had retired the model id.
+      const reason = text.replace(/\s+/g, " ").trim().slice(0, 400);
+      const error = new Error(`HTTP ${res.status}${reason ? `: ${reason}` : ""}`);
+      error.status = res.status;
+      throw error;
+    }
+    let data;
+    try {
+      data = JSON.parse(text);
+    } catch {
+      throw new Error(`HTTP ${res.status}: response is not JSON`);
+    }
     return String(data?.choices?.[0]?.message?.content ?? "");
   } catch (error) {
-    if (attempt < retries) {
+    // A 400/401/403/404 will not heal in three seconds; report it on the first
+    // try. Rate limits and 5xx deserve the retry.
+    const status = Number(error?.status) || 0;
+    const permanent = status >= 400 && status < 500 && ![402, 408, 409, 425, 429].includes(status);
+    if (attempt < retries && !permanent) {
       const wait = error?.message?.includes("402") ? 12000 * (attempt + 1) : 3000 * (attempt + 1);
       await new Promise((resolve) => setTimeout(resolve, wait));
       return chat(messages, attempt + 1, retries);

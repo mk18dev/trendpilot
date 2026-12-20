@@ -37,8 +37,37 @@ def _key(cfg: Config | None = None) -> str:
     if cfg is not None:
         from_cfg = str(cfg.get("llm.api_key", "") or "")
     return (
-        from_cfg or os.environ.get("OPENAI_API_KEY") or os.environ.get("OPENROUTER_API_KEY") or ""
+        from_cfg
+        or os.environ.get("LLM_API_KEY")
+        or os.environ.get("OPENAI_API_KEY")
+        or os.environ.get("OPENROUTER_API_KEY")
+        or ""
     )
+
+
+def _base_url(cfg: Config) -> str:
+    return str(
+        os.environ.get("LLM_BASE_URL") or cfg.get("llm.base_url", "https://api.openai.com/v1")
+    ).rstrip("/")
+
+
+def _model_name(cfg: Config) -> str:
+    return str(os.environ.get("LLM_MODEL") or cfg.get("llm.model", "gpt-4o-mini"))
+
+
+def _payload(cfg: Config, messages: list[dict[str, str]]) -> dict[str, Any]:
+    body: dict[str, Any] = {
+        "model": _model_name(cfg),
+        "messages": messages,
+        "temperature": 0.7,
+    }
+    # NVIDIA NIM answers 200 with a null message when response_format is sent
+    # (tested on 2026-12-20 against two of its models), while both endpoints
+    # already follow the system prompt's "JSON object only" instruction. Keep
+    # JSON mode for OpenAI-compatible hosts that honour it.
+    if "nvidia" not in _base_url(cfg).lower():
+        body["response_format"] = {"type": "json_object"}
+    return body
 
 
 def anonymous(cfg: Config) -> bool:
@@ -51,15 +80,8 @@ def available(cfg: Config) -> bool:
 
 
 def _chat(cfg: Config, messages: list[dict[str, str]], attempts: int = 3) -> str:
-    base = cfg.get("llm.base_url", "https://api.openai.com/v1").rstrip("/")
-    body = json.dumps(
-        {
-            "model": cfg.get("llm.model", "gpt-4o-mini"),
-            "messages": messages,
-            "temperature": 0.7,
-            "response_format": {"type": "json_object"},
-        }
-    ).encode("utf-8")
+    base = _base_url(cfg)
+    body = json.dumps(_payload(cfg, messages)).encode("utf-8")
     last: Exception | None = None
     for attempt in range(attempts):
         headers = {"Content-Type": "application/json"}

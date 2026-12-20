@@ -1866,6 +1866,39 @@ class LlmTests(unittest.TestCase):
         self.assertNotIn("authorization", seen["headers"])
         self.assertEqual(seen["url"], "https://example.test/v1/chat/completions")
 
+    def test_env_overrides_point_the_python_layer_at_nvidia(self):
+        saved = {
+            name: os.environ.get(name) for name in ("LLM_BASE_URL", "LLM_MODEL", "LLM_API_KEY")
+        }
+        try:
+            os.environ["LLM_BASE_URL"] = "https://integrate.api.nvidia.com/v1"
+            os.environ["LLM_MODEL"] = "nvidia/nemotron-3.5-lightning-30b-a3b"
+            os.environ["LLM_API_KEY"] = "test-key"
+            cfg = self._cfg(allow_anonymous=False, base_url="https://text.pollinations.ai/v1")
+            self.assertEqual(llm_mod._base_url(cfg), "https://integrate.api.nvidia.com/v1")
+            self.assertEqual(llm_mod._model_name(cfg), "nvidia/nemotron-3.5-lightning-30b-a3b")
+            self.assertEqual(llm_mod._key(cfg), "test-key")
+            body = llm_mod._payload(cfg, [{"role": "user", "content": "x"}])
+            self.assertEqual(body["model"], "nvidia/nemotron-3.5-lightning-30b-a3b")
+            self.assertNotIn("response_format", body)
+        finally:
+            for name, value in saved.items():
+                if value is None:
+                    os.environ.pop(name, None)
+                else:
+                    os.environ[name] = value
+
+    def test_non_nvidia_endpoint_keeps_json_mode(self):
+        saved = os.environ.pop("LLM_BASE_URL", None)
+        try:
+            body = llm_mod._payload(
+                self._cfg(base_url="https://example.test/v1"), [{"role": "user", "content": "x"}]
+            )
+            self.assertEqual(body["response_format"], {"type": "json_object"})
+        finally:
+            if saved is not None:
+                os.environ["LLM_BASE_URL"] = saved
+
     def test_first_object_survives_a_preamble(self):
         raw = 'We need produce Persian. Here: {"ideas":[{"id":1,"hook":"x"}]} thanks'
         parsed = llm_mod._first_object(raw)
