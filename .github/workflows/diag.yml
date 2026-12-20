@@ -1,5 +1,8 @@
 name: diag
 on:
+  push:
+    paths:
+      - ".github/workflows/diag.yml"
   workflow_dispatch:
 
 jobs:
