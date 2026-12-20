@@ -9,6 +9,8 @@
  * slot at a time is what recovers it.
  */
 
+import { hasForeignScript } from "./facts.mjs";
+
 const norm = (value) =>
   String(value ?? "")
     .replace(/\s+/g, " ")
@@ -21,12 +23,16 @@ export function usableHook(hook) {
   const text = norm(hook);
   if (text.length < 18 || text.length > 240) return false;
   if (arabic(text) < 8) return false;
+  if (hasForeignScript(text)) return false;
   if (latin(text) > arabic(text) * 0.8) return false;
   if (/[{}]|\bnull\b|\[object/i.test(text)) return false;
   // A card that talks about its own heading is not a post: the 2026-12-16
   // digest shipped "از موج «موضوع داغ امروز · ۴»" because the heading was still a
   // placeholder when the prompt was built.
   if (/موضوع داغ|تیتر خبر|این تیتر|در تیتر/.test(text)) return false;
+  // Template scaffolding is never a hook: "اگر می‌خواهی از موج … این ۵ کار را
+  // به ترتیب انجام بده" tells the reader about the template, not the story.
+  if (/می‌خواهی از موج|کار را به ترتیب انجام بده|کار را انجام بده/.test(text)) return false;
   return true;
 }
 

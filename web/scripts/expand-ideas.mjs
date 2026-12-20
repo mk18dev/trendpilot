@@ -23,9 +23,15 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { capToQuotes } from "./citations.mjs";
 import { mergeRow, missingSlots, pickRow, usableHook } from "./rescue.mjs";
-import { unsourcedNumbers } from "./facts.mjs";
-import { applyTopicName, needsName, usableTitle } from "./titles.mjs";
-import { dropLeftoverEngine, rewriteTargets } from "./slots.mjs";
+import { hasForeignScript, unsourcedLatin, unsourcedNumbers } from "./facts.mjs";
+import {
+  applyTopicName,
+  backfillTitles,
+  cardTitle,
+  needsName,
+  usableTitle,
+} from "./titles.mjs";
+import { dropInvalidCards, dropLeftoverEngine, rewriteTargets } from "./slots.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DATA = path.join(HERE, "..", "public", "data", "digest.json");
@@ -286,6 +292,8 @@ function briefFor(topic, evidence, slotLines) {
   "Hard rules: never invent a number, date, quote or claim. Use only the topic and evidence titles given. " +
   "A number (percent, multiplier, seconds, price, version) is allowed only when it appears in the evidence headlines; a hook with any other number is thrown away. " +
   "Every field must be written in Persian (Farsi); an English hook is invalid and will be thrown away. " +
+  "Use natural Persian words (e.g. «بحث» not «debat», «عامل هوشمند» not «Agent»); keep Latin only for a product name or acronym that appears in the evidence. " +
+  "Do not claim how many hours or days ago something happened, or how many points a source made, unless the evidence states it. " +
   "No cliché openers such as 'در دنیای امروز'. Each hook is the first line of the post, max 18 words. " +
   "angle is one imperative Persian sentence naming the concrete move. why is one short Persian sentence about timing, not a summary of the title.\n" +
   'Return only: {"ideas":[{"slot":1,"hook":"...","angle":"...","why":"..."}]}\n\n' +
@@ -362,8 +370,15 @@ async function expandTopic(topic, existingIdeas, signal) {
   const sourceText = (topic.evidence ?? [])
     .map((row) => `${row.title ?? ""} ${row.excerpt ?? ""}`)
     .join(" ");
-  // A hook may only use a number its own evidence contains.
-  const grounded = (value) => usableHook(value) && unsourcedNumbers(value, [sourceText]).length === 0;
+  // A hook may only use a number its own evidence contains, may only name a
+  // Latin product or acronym its evidence mentions, and may not leak another
+  // script. The model produced "تا سال depan", "حمله‌های debat" and
+  // "رده‌ی安全性" on 2026-12-19; those are thrown away like any other bad hook.
+  const grounded = (value) =>
+    usableHook(value) &&
+    !hasForeignScript(value) &&
+    unsourcedLatin(value, [sourceText, topic.label, topic.fa ?? ""]).length === 0 &&
+    unsourcedNumbers(value, [sourceText]).length === 0;
   const lines = wanted
     .map(
       ({ platform, format }, index) =>
@@ -584,7 +599,9 @@ async function coverPlatforms(topics, ideas) {
       const hook = norm(row?.hook);
       const twins = ideas.filter((item) => item.topic_key === target.topic.key);
       const repeated = twins.some((item) => norm(item.hook).toLowerCase() === hook.toLowerCase());
-      const grounded = unsourcedNumbers(hook, [sourceText]).length === 0;
+      const grounded =
+        unsourcedNumbers(hook, [sourceText]).length === 0 &&
+        unsourcedLatin(hook, [sourceText, target.topic.label, target.topic.fa ?? ""]).length === 0;
       if (!usableHook(hook) || !grounded || repeated) {
         console.warn(`  ! no usable ${platform} card for "${target.topic.label}"`);
         continue;
@@ -605,7 +622,7 @@ async function coverPlatforms(topics, ideas) {
           topic: target.topic.label,
           platform,
           format: target.format,
-          title: norm(row?.title) || "",
+          title: norm(row?.title) || target.topic.fa || target.topic.label || "",
           score: target.topic.score,
           confidence: "medium",
           source: "llm",
@@ -677,7 +694,25 @@ function publish(digest) {
   // A structural card that no model answer ever replaced still names the topic
   // and can carry a number no source contains.
   const leftover = dropLeftoverEngine(digest);
-  if (leftover) console.log(`· dropped ${leftover} engine card(s) that never reached a source`);
+  if (leftover) console.log(`· dropped ${leftover} engine/template card(s) that never reached a source`);
+  // A card whose hook leaks another script or names a Latin word the evidence
+  // never used is not publishable, even when the model returned it.
+  const topicsByKey = new Map((digest.topics ?? []).map((topic) => [topic.key, topic]));
+  const invalid = dropInvalidCards(digest, (idea) => {
+    const topic = topicsByKey.get(idea.topic_key);
+    const sourceText = [
+      topic?.label ?? "",
+      topic?.fa ?? "",
+      ...(topic?.evidence ?? []).map((row) => `${row.title ?? ""} ${row.excerpt ?? ""}`),
+    ].join(" ");
+    return (
+      !hasForeignScript(idea.hook) &&
+      unsourcedLatin(idea.hook, [sourceText]).length === 0
+    );
+  });
+  if (invalid) console.log(`· dropped ${invalid} card(s) with ungrounded Latin or foreign-script text`);
+  const filled = backfillTitles(digest);
+  if (filled) console.log(`· filled ${filled} empty card title(s) from their topic`);
   digest.stats = { ...(digest.stats ?? {}), ideas: digest.ideas.length };
   for (const topic of digest.topics ?? []) {
     topic.ideas = digest.ideas.filter((idea) => idea.topic_key === topic.key);
@@ -1026,7 +1061,7 @@ async function main() {
         hook: row.hook,
         angle: row.angle,
         why: row.why,
-        title: row.title || faNames.get(topic.key),
+        title: row.title || cardTitle(row, topic) || faNames.get(topic.key),
         score: topic.score,
         confidence: row.confidence,
         source: row.source,

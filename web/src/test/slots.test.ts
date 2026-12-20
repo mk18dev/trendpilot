@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dropLeftoverEngine, rewriteTargets } from "../../scripts/slots.mjs";
+import { dropInvalidCards, dropLeftoverEngine, rewriteTargets } from "../../scripts/slots.mjs";
 
 const SLOTS: Array<[string, string]> = [
   ["x", "thread"],
@@ -95,5 +95,59 @@ describe("dropLeftoverEngine", () => {
     };
     expect(dropLeftoverEngine(digest, 20)).toBe(2);
     expect(digest.ideas).toHaveLength(21);
+  });
+
+  it("drops a template card when its topic already has a model-written card", () => {
+    // 2026-12-19 still shipped one template: "اگر می‌خواهی از موج … این ۵ کار…".
+    const digest = { ideas: [idea("a", "llm"), idea("a", "template"), idea("b", "llm")] };
+    expect(dropLeftoverEngine(digest, 1)).toBe(1);
+    expect(digest.ideas.map((item) => item.source)).toEqual(["llm", "llm"]);
+  });
+
+  it("keeps a template card on a topic that has nothing else", () => {
+    const digest = { ideas: [idea("a", "llm"), idea("b", "template")] };
+    expect(dropLeftoverEngine(digest, 1)).toBe(0);
+    expect(digest.ideas).toHaveLength(2);
+  });
+
+  it("asks the model to rewrite a template slot too", () => {
+    const targets = rewriteTargets(SLOTS, [card("x", "thread", "template", 4)], 4);
+    expect(targets[0]).toEqual({ platform: "x", format: "thread", previousId: 4 });
+  });
+});
+
+describe("dropInvalidCards", () => {
+  const idea = (topic: string, id: number, hook: string) => ({ id, topic_key: topic, hook, source: "llm" });
+  const topic = { key: "a", fa: "موضوع" };
+
+  it("drops an invalid card while the topic keeps a valid one", () => {
+    const digest = {
+      topics: [topic],
+      ideas: [
+        idea("a", 1, "یک قلاب فارسی سالم برای این موضوع"),
+        idea("a", 2, "قلاب خراب debat با واژه‌ی بی‌منبع"),
+        idea("b", 3, "قلاب سالم دوم برای موضوع دیگر"),
+      ],
+    };
+    expect(dropInvalidCards(digest, (item) => !item.hook.includes("debat"), 1)).toBe(1);
+    expect(digest.ideas.map((item) => item.id)).toEqual([1, 3]);
+  });
+
+  it("keeps invalid cards when they are the only cards on their topic", () => {
+    const digest = {
+      topics: [topic],
+      ideas: [idea("a", 2, "قلاب خراب debat با واژه‌ی بی‌منبع")],
+    };
+    expect(dropInvalidCards(digest, () => false, 1)).toBe(0);
+    expect(digest.ideas).toHaveLength(1);
+  });
+
+  it("never drops below the floor", () => {
+    const digest = {
+      topics: [topic],
+      ideas: [idea("a", 1, "سالم"), idea("a", 2, "خراب")],
+    };
+    expect(dropInvalidCards(digest, (item) => item.id === 1, 2)).toBe(0);
+    expect(digest.ideas).toHaveLength(2);
   });
 });

@@ -540,6 +540,86 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(len(evidence), 1)
         self.assertIn("Anthropic", evidence[0].title)
 
+    def test_evidence_must_share_two_terms_not_one_loose_word(self):
+        """2026-12-19: a Paul Graham tweet and an arXiv tabletop paper shared "tidy"."""
+        now = int(time.time())
+        candidates = [
+            (
+                20.0,
+                make_item(
+                    external_id="tweet",
+                    platform="x",
+                    text="When I was a teenager I thought my father was weak for needing his office to be tidy",
+                    created_at=now - 600,
+                ),
+            ),
+            (
+                5.0,
+                make_item(
+                    external_id="paper",
+                    platform="rss",
+                    text="OrganizeIt: Compiling Generated Images into Tidy Tabletop Arrangements",
+                    created_at=now - 600,
+                ),
+            ),
+        ]
+        evidence = trend_mod._evidence(
+            candidates, now, rare_stems={"tidy"}, require={"tidy", "father", "office"}
+        )
+        self.assertEqual([row.title for row in evidence], [candidates[0][1]["text"]])
+
+    def test_evidence_ignores_two_generic_ai_tags_shared_by_different_repos(self):
+        """Two repos sharing only "ai-agents" and "claude-code" are not one story."""
+        now = int(time.time())
+        candidates = [
+            (
+                20.0,
+                make_item(
+                    external_id="hermes",
+                    platform="github",
+                    text="NousResearch/hermes-agent: The agent that grows with you ai ai-agent ai-agents claude claude-code",
+                    created_at=now - 600,
+                ),
+            ),
+            (
+                10.0,
+                make_item(
+                    external_id="ecc",
+                    platform="github",
+                    text="affaan-m/ECC: skills memory security ai-agents claude-code",
+                    created_at=now - 600,
+                ),
+            ),
+        ]
+        evidence = trend_mod._evidence(candidates, now, require={"ai-agents", "claude-code"})
+        self.assertEqual(len(evidence), 1)
+        self.assertIn("hermes-agent", evidence[0].title)
+
+    def test_evidence_keeps_two_posts_that_share_specific_terms(self):
+        now = int(time.time())
+        candidates = [
+            (
+                20.0,
+                make_item(
+                    external_id="x1",
+                    platform="x",
+                    text="Gemini Titanium rolls out to Fairwind security partners today",
+                    created_at=now - 600,
+                ),
+            ),
+            (
+                10.0,
+                make_item(
+                    external_id="x2",
+                    platform="x",
+                    text="Titanium is available through Fairwind Beacon for approved teams",
+                    created_at=now - 600,
+                ),
+            ),
+        ]
+        evidence = trend_mod._evidence(candidates, now, require={"titanium", "fairwind"})
+        self.assertEqual(len(evidence), 2)
+
 
 class RankerTests(unittest.TestCase):
     def _idea(self, platform="x", fmt="thread"):

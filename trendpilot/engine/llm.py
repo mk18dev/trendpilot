@@ -238,7 +238,8 @@ def persian_title(topic: Topic, cfg: Config) -> str:
         return ""
     headlines = [row.title for row in (topic.evidence or [])[:4] if row.title]
     evidence_text = " ".join(
-        f"{row.title or ''} {getattr(row, 'excerpt', '') or ''}" for row in (topic.evidence or [])[:4]
+        f"{row.title or ''} {getattr(row, 'excerpt', '') or ''}"
+        for row in (topic.evidence or [])[:4]
     )
     prompt = (
         "You are a Persian news editor. Give ONE headline for this story, in Persian only.\n"
@@ -246,8 +247,7 @@ def persian_title(topic: Topic, cfg: Config) -> str:
         "Never invent a number: use one only if it appears in the evidence headlines.\n"
         'Return one JSON object: {"title":"..."}\n'
         f"Working label: {topic.label}\n"
-        "Evidence headlines:\n"
-        + "\n".join(f"- {title}" for title in headlines)
+        "Evidence headlines:\n" + "\n".join(f"- {title}" for title in headlines)
     )
     try:
         raw = _chat(

@@ -32,3 +32,40 @@ export function unsourcedNumbers(hook, sources) {
   }
   return numbersIn(hook).filter((number) => !known.has(number));
 }
+
+/**
+ * Scripts a Persian hook must never contain: a hook that mixes Chinese,
+ * Cyrillic or Japanese characters is a model leak, not a Persian post.
+ */
+const FOREIGN_SCRIPT = /[\u0400-\u04ff\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af]/;
+
+export function hasForeignScript(text) {
+  return FOREIGN_SCRIPT.test(String(text ?? ""));
+}
+
+const LATIN_TOKEN = /[A-Za-z][A-Za-z0-9+_.-]*/g;
+
+function escapeRegExp(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+/**
+ * Latin words in a Persian hook that the evidence never used.
+ *
+ * The model leaked "debat" (instead of Persian "بحث"), "depan" (Indonesian),
+ * "Agent", "oracle" and copied brand names into hooks. A real product name
+ * from the evidence ("Gemini", "Swarmholler", "LLM") is fine; an English word
+ * the sources never mention is not. Matching is case-insensitive and whole
+ * token, so "debat" cannot hide inside "debate".
+ */
+export function unsourcedLatin(hook, sources) {
+  const known = (sources ?? []).map((source) => String(source ?? "").toLowerCase()).join(" ");
+  const missing = [];
+  for (const raw of String(hook ?? "").match(LATIN_TOKEN) ?? []) {
+    const token = raw.toLowerCase().replace(/[._-]+$/g, "");
+    if (token.length < 2) continue;
+    const probe = new RegExp(`(^|[^a-z0-9])${escapeRegExp(token)}([^a-z0-9]|$)`);
+    if (!probe.test(known) && !missing.includes(raw)) missing.push(raw);
+  }
+  return missing;
+}

@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { applyTopicName, needsName, usableTitle } from "../../scripts/titles.mjs";
+import {
+  applyTopicName,
+  backfillTitles,
+  cardTitle,
+  needsName,
+  usableTitle,
+} from "../../scripts/titles.mjs";
 
 describe("usableTitle", () => {
   const evidence = ["Qwen4 35B runs 4-way HC on a 5090", "the agent memory paper"];
@@ -74,5 +80,25 @@ describe("applyTopicName", () => {
 
   it("does nothing for an unknown topic", () => {
     expect(applyTopicName(digest(), "missing", "نام")).toBe(false);
+  });
+});
+
+describe("cardTitle / backfillTitles", () => {
+  it("fills empty card titles from the topic heading, not the English label", () => {
+    const d = {
+      topics: [{ key: "a", fa: "جمینای هلیوم سریع‌تر شد", label: "Gemini Helium ships" }],
+      ideas: [
+        { id: 1, topic_key: "a", title: "", topic_fa: "جمینای هلیوم سریع‌تر شد" },
+        { id: 2, topic_key: "a", title: "عنوان اختصاصی کارت" },
+      ],
+    };
+    expect(cardTitle(d.ideas[0], d.topics[0])).toBe("جمینای هلیوم سریع‌تر شد");
+    expect(backfillTitles(d)).toBe(1);
+    expect(d.ideas[0]?.title).toBe("جمینای هلیوم سریع‌تر شد");
+    expect(d.ideas[1]?.title).toBe("عنوان اختصاصی کارت");
+  });
+
+  it("falls back to the topic label, never to an empty string when a title exists", () => {
+    expect(cardTitle({}, { label: "Swarmholler" })).toBe("Swarmholler");
   });
 });

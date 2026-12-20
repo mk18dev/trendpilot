@@ -34,6 +34,17 @@ describe("usableHook", () => {
   it("rejects a hook that talks about its own headline", () => {
     expect(usableHook("در تیتر خبر آمده بود که مدل‌ها ارزان‌تر می‌شوند")).toBe(false);
   });
+
+  it("rejects a hook that leaks another script", () => {
+    expect(usableHook("تیم رده‌ی安全性 گوگل چک‌چرکر خود را شکست داد")).toBe(false);
+    expect(usableHook("модель обещает быстрый ответ на همه پرسش‌ها")).toBe(false);
+  });
+
+  it("rejects template scaffolding even when it is Persian", () => {
+    expect(
+      usableHook("اگر می‌خواهی از موج «جنسن هوانگ» استفاده کنی، این ۵ کار را به ترتیب انجام بده:")
+    ).toBe(false);
+  });
 });
 
 describe("pickRow", () => {

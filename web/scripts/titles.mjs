@@ -70,3 +70,34 @@ export function applyTopicName(digest, key, title) {
   }
   return true;
 }
+
+/** The heading a card carries when it has no headline of its own. */
+export function cardTitle(idea, topic) {
+  return (
+    norm(idea?.title) ||
+    norm(idea?.topic_fa) ||
+    norm(topic?.fa) ||
+    norm(topic?.label) ||
+    norm(idea?.topic)
+  );
+}
+
+/**
+ * Fill an empty card title from its own topic.
+ *
+ * `/today` writes `<h3>idea.title</h3>`, so 23 of 40 cards shipped on
+ * 2026-12-19 with an empty heading: the expansion step set `title: ""` for
+ * every model-written card while only engine fallbacks carried the topic name.
+ */
+export function backfillTitles(digest) {
+  const byKey = new Map((digest?.topics ?? []).map((topic) => [topic.key, topic]));
+  let fixed = 0;
+  for (const idea of digest?.ideas ?? []) {
+    if (norm(idea.title)) continue;
+    const title = cardTitle(idea, byKey.get(idea.topic_key));
+    if (!title) continue;
+    idea.title = title;
+    fixed += 1;
+  }
+  return fixed;
+}

@@ -17,6 +17,33 @@ from .topics import document_frequency, tokenize
 
 AGE_FLOOR_HOURS = 1.0
 
+# Words that two different AI repos or posts almost always share. They keep a
+# cluster together only when paired with a specific term: on 2026-12-19 two
+# unrelated GitHub repos ("hermes-agent" and "affaan-m/ECC") formed one topic
+# because both tag lists carried "ai-agents" and "claude-code", and the cards
+# about Hermes quoted ECC.
+GENERIC_MATCH = {
+    "ai",
+    "agent",
+    "agents",
+    "ai-agent",
+    "ai-agents",
+    "anthropic",
+    "chatgpt",
+    "claude",
+    "claude-code",
+    "codex",
+    "developer-tools",
+    "gemini",
+    "llm",
+    "llms",
+    "mcp",
+    "openai",
+    "productivity",
+    "tool",
+    "tools",
+}
+
 
 def item_velocity(item: dict[str, Any], now: int) -> float:
     """Engagement per hour, floored so a fresh post cannot divide by ~zero."""
@@ -103,14 +130,21 @@ def _evidence(
     sabotaging" without merging unrelated Anthropic coverage.
     """
     if require:
-        scored = [
-            (len(set(tokenize(pair[1].get("text", ""))) & require), pair) for pair in candidates
-        ]
-        best = max((score for score, _ in scored), default=0)
-        if best >= 2:
-            candidates = [pair for score, pair in scored if score >= 2]
-        elif best == 1:
-            candidates = [pair for score, pair in scored if score == 1]
+        # Evidence must share at least two content terms with the topic and at
+        # least one of them must be specific, not a generic AI tag. The old
+        # fallback accepted a single shared word ("tidy") and attached an
+        # unrelated arXiv paper to a Paul Graham tweet on 2026-12-19; another
+        # topic took a Qwen benchmark review as evidence for Swarmholler.
+        scored: list[tuple[tuple[int, int], tuple[float, dict[str, Any]]]] = []
+        for pair in candidates:
+            tokens = set(tokenize(pair[1].get("text", "")))
+            shared = tokens & require
+            scored.append(((len(shared), len(shared - GENERIC_MATCH)), pair))
+        kept = [pair for (total, specific), pair in scored if total >= 2 and specific >= 1]
+        if kept:
+            candidates = kept
+        elif scored:
+            candidates = [max(scored, key=lambda item: item[0])[1]]
     rare_stems = rare_stems or set()
     seen: list[set[str]] = []
     unique: list[tuple[float, dict[str, Any]]] = []
