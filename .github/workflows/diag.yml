@@ -1,0 +1,53 @@
+name: diag
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: probe NVIDIA and Pollinations
+        env:
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+        run: |
+          python - <<'PY'
+          import json, os, urllib.request, urllib.error
+          key = os.environ.get("NVIDIA_API_KEY", "")
+          print("nvidia key present:", bool(key), "len:", len(key))
+          def call(label, url, method="GET", body=None, headers=None):
+              h = {"User-Agent": "openbot-diag"}
+              h.update(headers or {})
+              data = None
+              if body is not None:
+                  data = json.dumps(body).encode()
+                  h["Content-Type"] = "application/json"
+              req = urllib.request.Request(url, data=data, headers=h, method=method)
+              try:
+                  with urllib.request.urlopen(req, timeout=60) as r:
+                      text = r.read().decode("utf-8", "replace")
+                  print(label, "OK", r.status, text[:500].replace("\n", " "))
+                  return text
+              except urllib.error.HTTPError as e:
+                  text = e.read().decode("utf-8", "replace")
+                  print(label, "HTTP", e.code, text[:500].replace("\n", " "))
+                  return ""
+              except Exception as e:
+                  print(label, "ERR", type(e).__name__, str(e)[:200])
+                  return ""
+          models = call("nvidia-models", "https://integrate.api.nvidia.com/v1/models", headers={"Authorization": f"Bearer {key}"})
+          try:
+              ids = [m.get("id") for m in json.loads(models).get("data", [])]
+              print("model count:", len(ids))
+              print("nemotron ids:", [i for i in ids if "nemotron" in str(i).lower()][:40])
+              print("ultra ids:", [i for i in ids if "ultra" in str(i).lower() or "550" in str(i).lower()][:20])
+          except Exception as e:
+              print("parse models failed", e)
+          for model in ["nvidia/nemotron-3-ultra-550b-a55b", "nvidia/nemotron-3-super-120b-a12b"]:
+              call(f"chat-{model}", "https://integrate.api.nvidia.com/v1/chat/completions", method="POST",
+                   body={"model": model, "messages": [{"role": "user", "content": "Reply only JSON: {\"ok\":true}"}], "max_tokens": 40, "stream": False},
+                   headers={"Authorization": f"Bearer {key}"})
+          call("pollinations-chat", "https://text.pollinations.ai/openai", method="POST",
+               body={"model": "openai-fast", "messages": [{"role": "user", "content": "Reply only JSON: {\"ok\":true}"}], "max_tokens": 40},
+               headers={"User-Agent": "curl/8.0"})
+          PY
