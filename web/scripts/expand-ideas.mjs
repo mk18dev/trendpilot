@@ -648,7 +648,43 @@ async function coverPlatforms(topics, ideas) {
       }
       covered.add(platform);
     } catch (error) {
-      console.warn(`  ! ${platform} coverage failed: ${error.message}`);
+      // The provider being down must not leave a channel empty: move an
+      // existing card on the busiest platform onto the missing channel, with
+      // a format that topic does not use yet. Its hook and citation are real.
+      let moved = victim;
+      if (!moved) {
+        const counts = new Map();
+        for (const idea of ideas) counts.set(idea.platform, (counts.get(idea.platform) ?? 0) + 1);
+        const busiest = [...counts.entries()].sort((a, b) => b[1] - a[1])[0];
+        if (busiest && busiest[1] >= 2) {
+          for (const idea of [...ideas].filter((item) => item.platform === busiest[0]).reverse()) {
+            const topic = topics.find((item) => item.key === idea.topic_key);
+            if (!topic) continue;
+            const used = new Set(
+              ideas.filter((item) => item.topic_key === idea.topic_key).map((item) => item.format)
+            );
+            const free = formats.filter((format) => !used.has(format));
+            if (free.length) {
+              moved = { topic, format: free[0], idea };
+              break;
+            }
+          }
+        }
+      }
+      if (moved) {
+        replaces.push({
+          hook: moved.idea.hook,
+          angle: moved.idea.angle,
+          why: moved.idea.why,
+          id: moved.idea.id,
+          platform,
+          format: moved.format,
+        });
+        covered.add(platform);
+        console.log(`  ~ moved card ${moved.idea.id} to ${platform}/${moved.format} after model error: ${error.message}`);
+      } else {
+        console.warn(`  ! ${platform} coverage failed: ${error.message}`);
+      }
     }
   }
   return { adds, replaces };

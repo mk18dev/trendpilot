@@ -90,7 +90,7 @@ jobs:
         if: steps.gate.outputs.skip != 'true'
         env:
           LLM_BASE_URL: https://integrate.api.nvidia.com/v1
-          LLM_MODEL: nvidia/nemotron-3.5-lightning-30b-a3b
+          LLM_MODEL: qwen/qwen4-35b-a3b
           LLM_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
         run: python -m trendpilot digest
 
@@ -173,7 +173,7 @@ jobs:
         env:
           MODEL_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
           MODEL_URL: https://integrate.api.nvidia.com/v1/chat/completions
-          MODEL_NAME: nvidia/nemotron-3.5-lightning-30b-a3b
+          MODEL_NAME: qwen/qwen4-35b-a3b
         run: node scripts/expand-ideas.mjs --selftest
 
       - name: expand every topic to a full angle set
@@ -181,7 +181,7 @@ jobs:
         env:
           MODEL_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
           MODEL_URL: https://integrate.api.nvidia.com/v1/chat/completions
-          MODEL_NAME: nvidia/nemotron-3.5-lightning-30b-a3b
+          MODEL_NAME: qwen/qwen4-35b-a3b
         run: node scripts/expand-ideas.mjs
 
       - name: build the app
@@ -305,4 +305,5 @@ jobs:
                 gh issue close "$number" --repo "$GITHUB_REPOSITORY" \
                   --comment "Green run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} published and served the $(date -u +%F) digest."
               done
+
 

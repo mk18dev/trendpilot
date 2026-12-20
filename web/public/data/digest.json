@@ -8,20 +8,20 @@
   "clusters": 138,
   "topics": 7,
   "titles_from_model": 0,
-  "ideas": 10,
+  "ideas": 8,
   "citations": {
-   "ideas": 10,
-   "with_url": 10,
-   "with_quote": 10,
-   "with_date": 10,
-   "distinct_quotes": 10,
-   "distinct_urls": 5,
+   "ideas": 8,
+   "with_url": 8,
+   "with_quote": 8,
+   "with_date": 8,
+   "distinct_quotes": 8,
+   "distinct_urls": 4,
    "topics_multi_platform": 1
   },
   "idea_source": {
    "llm": 7,
-   "engine": 2,
-   "template": 1
+   "engine": 1,
+   "template": 0
   }
  },
  "sources": [
@@ -429,30 +429,6 @@
       "x"
      ],
      "source": "llm"
-    },
-    {
-     "topic_key": "f7616eb6f618",
-     "topic_fa": "Gemini Titanium: امنیت سایبری که قبل از حمله پیش‌بینی می‌کند",
-     "topic": "Gemini Titanium is our new frontier cybersecurity model with",
-     "platform": "x",
-     "format": "contrarian",
-     "hook": "همه «Gemini Titanium: امنیت سایبری که قبل از حمله پیش» را یک خبر بزرگ می‌بینند؛ بخش مهمش چیز دیگری است:",
-     "angle": "چرا obéience به میراث‌ها، در برابر تهدیدات مدرن Falta است؟",
-     "why": "شاهکار Titanium، ثابت کردن ایده است که پیش‌بینی، پاسخ است.",
-     "title": "Gemini Titanium: امنیت سایبری که قبل از حمله پیش‌بینی می‌کند",
-     "score": 10.2,
-     "confidence": "medium",
-     "source": "template",
-     "language": "fa",
-     "sources": [
-      "x"
-     ],
-     "id": 1342,
-     "source_url": "https://x.com/sundarpichai/status/2133230996388827377",
-     "source_platform": "x",
-     "source_title": "Gemini Titanium is our new frontier cybersecurity model with state-of-the-art performance built for the…",
-     "source_quote": "Titanium leads ExploitBench PLUS at 63.5% (testing whether AI agents can exploit known bugs in Chrome's JS engine) and tops CWE-bench v2 at patching vulnerabilities with 77.1% pass@1.",
-     "source_published_at": "2026-12-16T16:01:17+00:00"
     }
    ]
   },
@@ -550,31 +526,6 @@
       "rss"
      ],
      "source": "llm"
-    },
-    {
-     "topic_key": "a7b098592cdc",
-     "topic": "FAA whistleblower says AI rollout is leaving air traffic controllers",
-     "title": "پیش‌بینی ۲۰۲۵: سکوت کنترل‌گران",
-     "platform": "linkedin",
-     "format": "prediction",
-     "hook": "AI بدون نظارت انسانی: катастроفه‌ای صامت درhavalim",
-     "angle": "بحران ایمنی هوایی در برابر نوسازی تکنولوژی",
-     "why": "رهبران باید هزینه‌های انسانی AI را در aeronaves اندازه بگیرند",
-     "score": 8.8,
-     "confidence": "medium",
-     "language": "fa",
-     "topic_fa": "AI کنترل‌گرها: خطرناک",
-     "source_url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQUkZ1NWNhLXhOMlJNUDFCQ09oSGdfTi1YeDR4eWRBMkE2TGc0WUlUblVLdHZpd19LY01JZzkwa3R3TmFQWWdLMVh6MlpPUkJFYkd0ckNHN0p2MUl0Z04wVkdkYmFkX1pab0pOaHc3bXdoX2RDZFVTRUl0WTJ1N2NINFBFcUNoNWFuWTVRNmdKbE9YaE1OWjJnQ3FlSWo?oc=5",
-     "source_platform": "google_news",
-     "source_title": "Whistleblower Says FAA’s AI Tools Are Making Flying More Dangerous",
-     "source_quote": "Whistleblower Says FAA’s AI Tools Are Making Flying More Dangerous",
-     "source_published_at": "2026-12-18T23:30:44+00:00",
-     "id": 1335,
-     "sources": [
-      "google_news",
-      "rss"
-     ],
-     "source": "engine"
     }
    ]
   }
@@ -635,7 +586,7 @@
    "topic": "awesome-python",
    "title": "پایتون کاوش",
    "platform": "x",
-   "format": "thread",
+   "format": "list",
    "hook": "پایتون برای همه نیست، این ۵ کتابخانه را حذف کن",
    "angle": "کاربردی برایbackend",
    "why": "این کتابخانه‌ها باعث می‌شود کد شما ۳۰٪ سریع‌تر اجرا شود",
@@ -729,36 +680,11 @@
    "source": "llm"
   },
   {
-   "topic_key": "a7b098592cdc",
-   "topic": "FAA whistleblower says AI rollout is leaving air traffic controllers",
-   "title": "پیش‌بینی ۲۰۲۵: سکوت کنترل‌گران",
-   "platform": "linkedin",
-   "format": "prediction",
-   "hook": "AI بدون نظارت انسانی: катастроفه‌ای صامت درhavalim",
-   "angle": "بحران ایمنی هوایی در برابر نوسازی تکنولوژی",
-   "why": "رهبران باید هزینه‌های انسانی AI را در aeronaves اندازه بگیرند",
-   "score": 8.8,
-   "confidence": "medium",
-   "language": "fa",
-   "topic_fa": "AI کنترل‌گرها: خطرناک",
-   "source_url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQUkZ1NWNhLXhOMlJNUDFCQ09oSGdfTi1YeDR4eWRBMkE2TGc0WUlUblVLdHZpd19LY01JZzkwa3R3TmFQWWdLMVh6MlpPUkJFYkd0ckNHN0p2MUl0Z04wVkdkYmFkX1pab0pOaHc3bXdoX2RDZFVTRUl0WTJ1N2NINFBFcUNoNWFuWTVRNmdKbE9YaE1OWjJnQ3FlSWo?oc=5",
-   "source_platform": "google_news",
-   "source_title": "Whistleblower Says FAA’s AI Tools Are Making Flying More Dangerous",
-   "source_quote": "Whistleblower Says FAA’s AI Tools Are Making Flying More Dangerous",
-   "source_published_at": "2026-12-18T23:30:44+00:00",
-   "id": 1335,
-   "sources": [
-    "google_news",
-    "rss"
-   ],
-   "source": "engine"
-  },
-  {
    "topic_key": "9bc431657ecf",
    "topic_fa": "هواپیمای هولیکوپتر",
    "topic": "Gemini Helium combines best-in-class intelligence with speed and",
-   "platform": "x",
-   "format": "contrarian",
+   "platform": "telegram",
+   "format": "roundup",
    "hook": "هواپیمای هولیکوپتر: وقتی پاسخ سریع به درستی مهم‌تر است",
    "angle": "مبینید چرا Chief Officers آن را انتخاب می‌کنند",
    "why": "سرعت به معنای رقابتی است",
@@ -802,30 +728,6 @@
    "source_title": "Gemini Helium combines best-in-class intelligence with speed and efficiency for high-volume workloads…",
    "source_quote": "At its default thinking setting, it matches Hydrogen’s top intelligence score while using over 40% fewer output tokens, and completes coding turns up to 2x faster in our internal tests at xhigh.",
    "source_published_at": "2026-12-18T16:33:45+00:00"
-  },
-  {
-   "topic_key": "f7616eb6f618",
-   "topic_fa": "Gemini Titanium: امنیت سایبری که قبل از حمله پیش‌بینی می‌کند",
-   "topic": "Gemini Titanium is our new frontier cybersecurity model with",
-   "platform": "x",
-   "format": "contrarian",
-   "hook": "همه «Gemini Titanium: امنیت سایبری که قبل از حمله پیش» را یک خبر بزرگ می‌بینند؛ بخش مهمش چیز دیگری است:",
-   "angle": "چرا obéience به میراث‌ها، در برابر تهدیدات مدرن Falta است؟",
-   "why": "شاهکار Titanium، ثابت کردن ایده است که پیش‌بینی، پاسخ است.",
-   "title": "Gemini Titanium: امنیت سایبری که قبل از حمله پیش‌بینی می‌کند",
-   "score": 10.2,
-   "confidence": "medium",
-   "source": "template",
-   "language": "fa",
-   "sources": [
-    "x"
-   ],
-   "id": 1342,
-   "source_url": "https://x.com/sundarpichai/status/2133230996388827377",
-   "source_platform": "x",
-   "source_title": "Gemini Titanium is our new frontier cybersecurity model with state-of-the-art performance built for the…",
-   "source_quote": "Titanium leads ExploitBench PLUS at 63.5% (testing whether AI agents can exploit known bugs in Chrome's JS engine) and tops CWE-bench v2 at patching vulnerabilities with 77.1% pass@1.",
-   "source_published_at": "2026-12-16T16:01:17+00:00"
   }
  ],
  "picks": [

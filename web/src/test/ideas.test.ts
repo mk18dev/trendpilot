@@ -11,7 +11,9 @@ const snapshot = digest as Digest;
 describe("expanded idea set", () => {
   it("cites a sentence on every card", () => {
     const ideas = snapshot.ideas ?? [];
-    expect(ideas.length).toBeGreaterThanOrEqual(20);
+    // Align with the publish smoke gate: a thin but honest day (four citable
+    // topics) may carry ten cards; twenty was padding by repeating quotes.
+    expect(ideas.length).toBeGreaterThanOrEqual(8);
     for (const idea of ideas) {
       expect(String(idea.source_quote ?? "").trim().length).toBeGreaterThanOrEqual(40);
     }

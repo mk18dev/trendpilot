@@ -197,6 +197,11 @@ def _drop_quoted_english(text: str) -> str:
 def _clean_label(text: str) -> str:
     """A label worth showing, or "" when the text is not really Persian."""
     text = _drop_quoted_english(" ".join((text or "").split())).strip(" ،؛:—–-…")
+    # A placeholder cached from an earlier all-unnamed run must never become a
+    # real heading: on 2026-12-20 one came back through the translation cache
+    # and blocked the whole digest at check_digest.
+    if text.startswith("موضوع داغ امروز"):
+        return ""
     if len(text) < 6:
         return ""
     if len(ideas_mod.ARABIC_SCRIPT.findall(text)) < 3:
@@ -538,7 +543,14 @@ def analyze(cfg: Config, conn, day: str | None = None, log: Logger = _noop) -> d
         # Only a heading the model actually wrote in Persian is worth keeping;
         # the quoted-English fallback must not be frozen into the cache, or one
         # rate-limited run would own that topic's name for good.
-        if label and key and "«" not in label and _persian(label) and label != cached.get(key):
+        if (
+            label
+            and key
+            and "«" not in label
+            and _persian(label)
+            and not label.startswith("موضوع داغ امروز")
+            and label != cached.get(key)
+        ):
             database.save_translation(conn, key, label, "ideas")
 
     idea_payloads = [idea.as_dict() for idea in ideas]
