@@ -16,15 +16,32 @@ async function dismissSplash(page: Page) {
 
 async function axeViolations(page: Page) {
   await page.addScriptTag({ url: "/axe.min.js" });
+  // Let reveal animations finish: axe reads computed opacity, and a card caught
+  // mid-fade has a blended background that reports a false color-contrast hit.
+  await page.waitForTimeout(700);
   return page.evaluate(async () => {
     const result = await (
       window as unknown as {
-        axe: { run: (ctx: Document, opts: unknown) => Promise<{ violations: { id: string }[] }> };
+        axe: {
+          run: (ctx: Document, opts: unknown) => Promise<{
+            violations: {
+              id: string;
+              nodes: { target: unknown[]; html: string; failureSummary?: string }[];
+            }[];
+          }>;
+        };
       }
     ).axe.run(document, {
       runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
     });
-    return result.violations.map((violation) => violation.id);
+    return result.violations.map((violation) => ({
+      id: violation.id,
+      nodes: violation.nodes.map((node) => ({
+        target: node.target,
+        html: node.html.slice(0, 180),
+        summary: (node.failureSummary ?? "").slice(0, 240),
+      })),
+    }));
   });
 }
 
