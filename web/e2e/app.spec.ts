@@ -86,8 +86,13 @@ test("the angle view mounts a chunk and every card cites a real post", async ({ 
     expect(own).toBeGreaterThan(0);
   }
 
-  await page.locator("button.more-cards").first().click();
-  await expect.poll(async () => cards.count()).toBeGreaterThan(first);
+  if (expectedMore > 0) {
+    await page.locator("button.more-cards").first().click();
+    await expect.poll(async () => cards.count()).toBeGreaterThan(first);
+  } else {
+    // A thin day may have eight cards, none in a group above twelve.
+    await expect(page.locator("button.more-cards")).toHaveCount(0);
+  }
 
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth
