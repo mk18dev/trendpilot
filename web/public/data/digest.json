@@ -8,20 +8,20 @@
   "clusters": 139,
   "topics": 8,
   "titles_from_model": 0,
-  "ideas": 40,
+  "ideas": 33,
   "citations": {
-   "ideas": 40,
-   "with_url": 40,
-   "with_quote": 40,
-   "with_date": 40,
-   "distinct_quotes": 40,
-   "distinct_urls": 14,
+   "ideas": 33,
+   "with_url": 33,
+   "with_quote": 33,
+   "with_date": 33,
+   "distinct_quotes": 33,
+   "distinct_urls": 12,
    "topics_multi_platform": 4
   },
   "idea_source": {
-   "llm": 39,
+   "llm": 33,
    "engine": 0,
-   "template": 1
+   "template": 0
   }
  },
  "sources": [
@@ -205,7 +205,7 @@
     {
      "topic_key": "9bc431657ecf",
      "topic": "Gemini Helium combines best-in-class intelligence with speed and",
-     "title": "",
+     "title": "جمینای هلیوم هوشمند و سریع برای بارهای سنگین",
      "platform": "x",
      "format": "prediction",
      "hook": "جمینای هلیوم استاندارد جدید سرعت و هوش را برای بارهای سنگین تعریف می‌کند.",
@@ -230,7 +230,7 @@
     {
      "topic_key": "9bc431657ecf",
      "topic": "Gemini Helium combines best-in-class intelligence with speed and",
-     "title": "",
+     "title": "جمینای هلیوم هوشمند و سریع برای بارهای سنگین",
      "platform": "linkedin",
      "format": "list",
      "hook": "سه ویژگی کلیدی که جمینای هلیوم را برای مقیاس‌های انبوه متمایز می‌سازد.",
@@ -255,7 +255,7 @@
     {
      "topic_key": "9bc431657ecf",
      "topic": "Gemini Helium combines best-in-class intelligence with speed and",
-     "title": "",
+     "title": "جمینای هلیوم هوشمند و سریع برای بارهای سنگین",
      "platform": "telegram",
      "format": "roundup",
      "hook": "هفته گذشته سه حرکت بزرگ در لایه مدل‌های سریع و هوشمند رخ داد.",
@@ -375,7 +375,7 @@
     {
      "topic_key": "00cc1f0538a1",
      "topic": "hermes-agent",
-     "title": "",
+     "title": "عامل هوشمندی که رشد می‌کند؟",
      "platform": "x",
      "format": "teardown",
      "hook": "هرمس‌اجنت در مخزن گیت‌هاب به عنوان عاملی معرفی شده که با تو بزرگ می‌شود.",
@@ -399,7 +399,7 @@
     {
      "topic_key": "00cc1f0538a1",
      "topic": "hermes-agent",
-     "title": "",
+     "title": "عامل هوشمندی که رشد می‌کند؟",
      "platform": "linkedin",
      "format": "casestudy",
      "hook": "عامل هرمس، مهارت‌های تازه را بدون بازنویسی کد به حافظه‌ی بلندمدت تبدیل کرد.",
@@ -471,7 +471,7 @@
     {
      "topic_key": "7bb4b9f8e5b0",
      "topic": "Recommended paper from Cambridge and Google. (bookmark it) There is",
-     "title": "",
+     "title": "مقاله پیشنهادی کمبریج و گوگل درباره بحث‌های مخرب",
      "platform": "telegram",
      "format": "analysis",
      "hook": "مقاله کمبریج و گوگل: بحث‌های چندعامله می‌تواند چک‌کردن واقعیت LLM را مسموم کند",
@@ -495,106 +495,6 @@
     },
     {
      "topic_key": "7bb4b9f8e5b0",
-     "topic": "Recommended paper from Cambridge and Google. (bookmark it) There is",
-     "title": "",
-     "platform": "x",
-     "format": "prediction",
-     "hook": "پیش‌بینی: تا سال depan تمام خط‌های دفاع خودکار در برابر هالوسینیشن با حملات debat فاسد می‌شکنند",
-     "angle": "سناریوی حمله را برای بورد امنیتی بنویسید و معیار تست جدید تعریف کنید",
-     "why": "مقاله نسخه v2 با اثبات رسمی انتشار یافته و مهلت Патچ کردن کوتاه است",
-     "score": 28.8,
-     "confidence": "medium",
-     "language": "fa",
-     "topic_fa": "مقاله پیشنهادی کمبریج و گوگل درباره بحث‌های مخرب",
-     "source_url": "https://x.com/omarsar0/status/2133944381535387959",
-     "source_platform": "x",
-     "source_title": "Recommended paper from Cambridge and Google. (bookmark it) There is still a huge debate about whether to use…",
-     "source_quote": "(bookmark it) There is still a huge debate about whether to use a single-agent vs.",
-     "source_published_at": "2026-12-18T15:16:01+00:00",
-     "id": 1259,
-     "sources": [
-      "rss",
-      "x"
-     ],
-     "source": "llm"
-    },
-    {
-     "topic_key": "7bb4b9f8e5b0",
-     "topic": "Recommended paper from Cambridge and Google. (bookmark it) There is",
-     "title": "",
-     "platform": "linkedin",
-     "format": "casestudy",
-     "hook": "تیم رده‌ی安全性 گوگل با شبیه‌سازی debat چندعامله چک‌چرکر خود را در تست قرمز شکست داد",
-     "angle": "مراحل قبل از حمله، پیکربندی-Agent و نتایج کاهش دقت را به عنوان کايس‌استادی مستند کنید",
-     "why": "گزارش رسمی كامبريدج-گوگل اکنون در دسترس است و الگو برای دیگر لبه‌ها شده",
-     "score": 28.8,
-     "confidence": "medium",
-     "language": "fa",
-     "topic_fa": "مقاله پیشنهادی کمبریج و گوگل درباره بحث‌های مخرب",
-     "source_url": "https://x.com/omarsar0/status/2133944381535387959",
-     "source_platform": "x",
-     "source_title": "Recommended paper from Cambridge and Google. (bookmark it) There is still a huge debate about whether to use…",
-     "source_quote": "This is a fascinating research question.",
-     "source_published_at": "2026-12-18T15:16:01+00:00",
-     "id": 1260,
-     "sources": [
-      "rss",
-      "x"
-     ],
-     "source": "llm"
-    },
-    {
-     "topic_key": "7bb4b9f8e5b0",
-     "topic_fa": "مقاله پیشنهادی کمبریج و گوگل درباره بحث‌های مخرب",
-     "topic": "Recommended paper from Cambridge and Google. (bookmark it) There is",
-     "platform": "x",
-     "format": "thread",
-     "hook": "رشته: چگونه یک debat دو عامله‌ی مخرب، مدل را به تأیید واقعه‌ی دروغین وادار می‌کند؟ 🧵",
-     "angle": "۷ توییت بنویسید: مکانیسم تسمیم، نقش ناخالصی‌های بازی‌نظری، و دفاع پیشنهادی مقاله",
-     "why": "نسخه v2 arXiv امروز آپدیت شده و جامعه تحقیق در حال تحلیل نتایج جدید است",
-     "title": "مقاله پیشنهادی کمبریج و گوگل درباره بحث‌های مخرب",
-     "score": 26.1,
-     "confidence": "medium",
-     "source": "llm",
-     "language": "fa",
-     "sources": [
-      "rss",
-      "x"
-     ],
-     "id": 1278,
-     "source_url": "https://x.com/omarsar0/status/2133944381535387959",
-     "source_platform": "x",
-     "source_title": "Recommended paper from Cambridge and Google. (bookmark it) There is still a huge debate about whether to use…",
-     "source_quote": "This work finds that with equal test-time compute on Sonnet 5 and Gemini 3.8 Flash, an optimized single agent matched or beat every multi-agent system they tested, at up to 3x lower cost.",
-     "source_published_at": "2026-12-18T15:16:01+00:00"
-    },
-    {
-     "topic_key": "7bb4b9f8e5b0",
-     "topic_fa": "مقاله پیشنهادی کمبریج و گوگل درباره بحث‌های مخرب",
-     "topic": "Recommended paper from Cambridge and Google. (bookmark it) There is",
-     "platform": "x",
-     "format": "contrarian",
-     "hook": "برخلاف نظر رایج، افزایش تعداد Agent‌ها در debat امنیت را کاهش می‌دهد نه افزایش",
-     "angle": "شاهد arXiv:2611.08756v2 را استخراج کنید و استدلال مخالف را در یک پاراگراف बंद کنید",
-     "why": "مقاله تازه منتشر شده و پیش‌فرض «بیشتر Agent بهتر» را تجربی رد می‌کند",
-     "title": "مقاله پیشنهادی کمبریج و گوگل درباره بحث‌های مخرب",
-     "score": 26.1,
-     "confidence": "medium",
-     "source": "llm",
-     "language": "fa",
-     "sources": [
-      "rss",
-      "x"
-     ],
-     "id": 1279,
-     "source_url": "https://x.com/omarsar0/status/2133944381535387959",
-     "source_platform": "x",
-     "source_title": "Recommended paper from Cambridge and Google. (bookmark it) There is still a huge debate about whether to use…",
-     "source_quote": "They optimized both designs across reasoning, business automation, document research, and software engineering tasks.",
-     "source_published_at": "2026-12-18T15:16:01+00:00"
-    },
-    {
-     "topic_key": "7bb4b9f8e5b0",
      "topic_fa": "مقاله پیشنهادی کمبریج و گوگل درباره بحث‌های مخرب",
      "topic": "Recommended paper from Cambridge and Google. (bookmark it) There is",
      "platform": "x",
@@ -615,58 +515,8 @@
      "source_url": "https://x.com/omarsar0/status/2133944381535387959",
      "source_platform": "x",
      "source_title": "Recommended paper from Cambridge and Google. (bookmark it) There is still a huge debate about whether to use…",
-     "source_quote": "When the optimizer could build either design, it explored both and usually returned a single agent.",
+     "source_quote": "(bookmark it) There is still a huge debate about whether to use a single-agent vs.",
      "source_published_at": "2026-12-18T15:16:01+00:00"
-    },
-    {
-     "topic_key": "7bb4b9f8e5b0",
-     "topic_fa": "مقاله پیشنهادی کمبریج و گوگل درباره بحث‌های مخرب",
-     "topic": "Recommended paper from Cambridge and Google. (bookmark it) There is",
-     "platform": "x",
-     "format": "checklist",
-     "hook": "چک‌لیست ۵ مرحله برای امروز: احراز هویت Agent، نظارت بر تعادل نش، سنجش انتروپی debat، محدودیت عمق، لاگ کامل",
-     "angle": "هر مرحله را با یک دستور CLI قابل اجرا در محیط توسعه پیاده کنید",
-     "why": "ارائه نسخه v2 arXiv یعنی برداری آسیب‌پذیری فعال است و مهلت اطمینان کوتاه است",
-     "title": "مقاله پیشنهادی کمبریج و گوگل درباره بحث‌های مخرب",
-     "score": 26.1,
-     "confidence": "medium",
-     "source": "llm",
-     "language": "fa",
-     "sources": [
-      "rss",
-      "x"
-     ],
-     "id": 1281,
-     "source_url": "https://arxiv.org/abs/2611.08756",
-     "source_platform": "rss",
-     "source_title": "Debate to Deceive: Poisoning LLM's Fact-Checking via Game-Theoretic Multi-Agent Debate arXiv:2611.08756v2…",
-     "source_quote": "Debate to Deceive: Poisoning LLM's Fact-Checking via Game-Theoretic Multi-Agent Debate arXiv:2611.08756v2 Announce Type: replace Abstract: Knowledge attacks on Large Language Models, such as manipulating fact-checking judgments, pose significant risks to AI reliability.",
-     "source_published_at": "2026-12-16T05:00:00+00:00"
-    },
-    {
-     "topic_key": "7bb4b9f8e5b0",
-     "topic_fa": "مقاله پیشنهادی کمبریج و گوگل درباره بحث‌های مخرب",
-     "topic": "Recommended paper from Cambridge and Google. (bookmark it) There is",
-     "platform": "linkedin",
-     "format": "analysis",
-     "hook": "تحلیل کوتاه: تعادل نش ناهمگام در debat چندعامله چک‌چرکر را به oracle دروغین تبدیل می‌کند",
-     "angle": "شواهد ریاضی مقاله را خلاصه کنید و نتیجه‌گیری عملیاتی برای معماری RAG بنویسید",
-     "why": "نتایج نسخه v2 تازه پذیرفته شده و تیم‌های محصول باید اثر را در Sprint جاری بسنجند",
-     "title": "مقاله پیشنهادی کمبریج و گوگل درباره بحث‌های مخرب",
-     "score": 26.1,
-     "confidence": "medium",
-     "source": "llm",
-     "language": "fa",
-     "sources": [
-      "rss",
-      "x"
-     ],
-     "id": 1282,
-     "source_url": "https://arxiv.org/abs/2611.08756",
-     "source_platform": "rss",
-     "source_title": "Debate to Deceive: Poisoning LLM's Fact-Checking via Game-Theoretic Multi-Agent Debate arXiv:2611.08756v2…",
-     "source_quote": "Existing approaches -- adversarial suffix/template injection and single-agent self-reflection -- lack robustness across diverse defenses and are prone to confirmation bias and costly trial-and-error, respectively.",
-     "source_published_at": "2026-12-16T05:00:00+00:00"
     },
     {
      "hook": "چرا بحث‌های هوش‌مصنوعی هنوز فکت‌چک را مسموم می‌کنند؟",
@@ -677,16 +527,16 @@
      "topic": "Recommended paper from Cambridge and Google. (bookmark it) There is",
      "platform": "instagram",
      "format": "carousel",
-     "title": "",
+     "title": "مقاله پیشنهادی کمبریج و گوگل درباره بحث‌های مخرب",
      "score": 26.1,
      "confidence": "medium",
      "source": "llm",
      "id": 1294,
-     "source_url": "https://arxiv.org/abs/2611.08756",
-     "source_platform": "rss",
-     "source_title": "Debate to Deceive: Poisoning LLM's Fact-Checking via Game-Theoretic Multi-Agent Debate arXiv:2611.08756v2…",
-     "source_quote": "We propose Debate-to-Deceive (D2D), a multi-agent debate framework grounded in human debate structure and rhetorica",
-     "source_published_at": "2026-12-16T05:00:00+00:00"
+     "source_url": "https://x.com/omarsar0/status/2133944381535387959",
+     "source_platform": "x",
+     "source_title": "Recommended paper from Cambridge and Google. (bookmark it) There is still a huge debate about whether to use…",
+     "source_quote": "This is a fascinating research question.",
+     "source_published_at": "2026-12-18T15:16:01+00:00"
     }
    ]
   },
@@ -738,7 +588,7 @@
     {
      "topic_key": "700f284719d1",
      "topic": "Swarmholler: Search Anna's Archive and other book and paper catalogs",
-     "title": "",
+     "title": "جستجوی آفلاین در آرشیو آنا و کاتالوگ‌های کتاب و مقاله",
      "platform": "x",
      "format": "contrarian",
      "hook": "جستجوی کتاب آفلاین یعنی حریم‌خصوصیِ واقعی، نه فقط شعار.",
@@ -763,7 +613,7 @@
     {
      "topic_key": "700f284719d1",
      "topic": "Swarmholler: Search Anna's Archive and other book and paper catalogs",
-     "title": "",
+     "title": "جستجوی آفلاین در آرشیو آنا و کاتالوگ‌های کتاب و مقاله",
      "platform": "linkedin",
      "format": "myth",
      "hook": "باور رایج: بدون اینترنت نمی‌توان در میلیون‌ها کتاب جستجو کرد.",
@@ -788,7 +638,7 @@
     {
      "topic_key": "700f284719d1",
      "topic": "Swarmholler: Search Anna's Archive and other book and paper catalogs",
-     "title": "",
+     "title": "جستجوی آفلاین در آرشیو آنا و کاتالوگ‌های کتاب و مقاله",
      "platform": "telegram",
      "format": "analysis",
      "hook": "Swarmholler ایندکس‌های فشرده را روی دیسک محلی جستجو می‌کند.",
@@ -908,7 +758,7 @@
     {
      "topic_key": "3ac797281526",
      "topic": "Gemini Titanium is our new frontier cybersecurity model with",
-     "title": "",
+     "title": "جمینی تیتانیوم مدل جدید سایبری گوگل",
      "platform": "x",
      "format": "prediction",
      "hook": "تیتانیوم لایه‌ی جدید دفاع گوگل می‌شود.",
@@ -932,7 +782,7 @@
     {
      "topic_key": "3ac797281526",
      "topic": "Gemini Titanium is our new frontier cybersecurity model with",
-     "title": "",
+     "title": "جمینی تیتانیوم مدل جدید سایبری گوگل",
      "platform": "linkedin",
      "format": "casestudy",
      "hook": "تیم‌های داخلی گوگل قبلاً بدون تیتانیوم بودند.",
@@ -956,7 +806,7 @@
     {
      "topic_key": "3ac797281526",
      "topic": "Gemini Titanium is our new frontier cybersecurity model with",
-     "title": "",
+     "title": "جمینی تیتانیوم مدل جدید سایبری گوگل",
      "platform": "telegram",
      "format": "roundup",
      "hook": "سه سیگنال مهم: تیتانیوم، فیروند بیکن، و تیم‌های قرمز.",
@@ -1053,7 +903,7 @@
     {
      "topic_key": "4ac17bf55b4f",
      "topic": "When I was a teenager I used to think my father was weak for needing",
-     "title": "",
+     "title": "داستان نوجوانی من با پدرم و نظم دفاتر",
      "platform": "telegram",
      "format": "roundup",
      "hook": "پدرم ضعیف نبود؛ نظم دفاترش قدرتِ خاموش بود.",
@@ -1078,7 +928,7 @@
     {
      "topic_key": "4ac17bf55b4f",
      "topic": "When I was a teenager I used to think my father was weak for needing",
-     "title": "",
+     "title": "داستان نوجوانی من با پدرم و نظم دفاتر",
      "platform": "linkedin",
      "format": "myth",
      "hook": "باور: آشفتگی نشانه‌ی خلاقیت است؛ واقعیت: نظم، بسترِ ایده است.",
@@ -1236,7 +1086,7 @@
     {
      "topic_key": "f5c0cc4e79c6",
      "topic": "Jensen Huang admits to at least two more extramarital affairs with",
-     "title": "",
+     "title": "جنسن هوانگ رابطه نامشروع با زن‌های خارجی داشت",
      "platform": "linkedin",
      "format": "list",
      "hook": "جنسن هوانگ رابطه‌های نامشروع جدید با شهروندان خارجی را تایید کرد.",
@@ -1262,7 +1112,7 @@
     {
      "topic_key": "f5c0cc4e79c6",
      "topic": "Jensen Huang admits to at least two more extramarital affairs with",
-     "title": "",
+     "title": "جنسن هوانگ رابطه نامشروع با زن‌های خارجی داشت",
      "platform": "x",
      "format": "contrarian",
      "hook": "فرض بر این است که اسکاندال هوانگ قیمت سهام انویدیا را فرو می‌ریزد.",
@@ -1288,7 +1138,7 @@
     {
      "topic_key": "f5c0cc4e79c6",
      "topic": "Jensen Huang admits to at least two more extramarital affairs with",
-     "title": "",
+     "title": "جنسن هوانگ رابطه نامشروع با زن‌های خارجی داشت",
      "platform": "telegram",
      "format": "roundup",
      "hook": "سه نکته کلیدی از تایم‌لاین جنجالی جنسن هوانگ که باید بدانید.",
@@ -1362,32 +1212,6 @@
      "source_title": "The unfolding Jensen Huang scandal: a timeline Our updated timeline of what's occurred since Nvidia…",
      "source_quote": "officials believe that one of Huang’s affair partners, Megaspeed executive Alice Huang, is who has been feeding information back t",
      "source_published_at": "2026-12-16T20:40:00+00:00"
-    },
-    {
-     "topic_key": "f5c0cc4e79c6",
-     "topic_fa": "جنسن هوانگ رابطه نامشروع با زن‌های خارجی داشت",
-     "topic": "Jensen Huang admits to at least two more extramarital affairs with",
-     "platform": "x",
-     "format": "checklist",
-     "hook": "اگر می‌خواهی از موج «جنسن هوانگ رابطه نامشروع با زن‌های خارجی داشت» استفاده کنی، این ۵ کار را به ترتیب انجام بده:",
-     "angle": "مراحل نظارت بر رسانه، ارتباط با سهامداران، مشورت حقوقی، بررسی انطباق، و برنامه پیامد را فهرست کنید.",
-     "why": "خبر تازه است و تیم‌های связи و حقوقی باید بلافاصله درگیر شوند.",
-     "title": "جنسن هوانگ رابطه نامشروع با زن‌های خارجی داشت",
-     "score": 15.3,
-     "confidence": "high",
-     "source": "template",
-     "language": "fa",
-     "sources": [
-      "google_news",
-      "reddit",
-      "rss"
-     ],
-     "id": 1292,
-     "source_url": "https://www.reddit.com/r/technology/comments/1yme664/jensen_huang_told_lawmakers_he_had_sex_with/",
-     "source_platform": "reddit",
-     "source_title": "Jensen Huang told lawmakers he had sex with additional foreign women, sources say",
-     "source_quote": "Jensen Huang told lawmakers he had sex with additional foreign women, sources say",
-     "source_published_at": "2026-12-16T16:43:53+00:00"
     }
    ]
   },
@@ -1428,7 +1252,7 @@
     {
      "topic_key": "3b60c5424448",
      "topic": "Some more major upgrades with two new live models out today: Gemini",
-     "title": "",
+     "title": "موتورهای جدید جمینای لایو منتشر شدند",
      "platform": "linkedin",
      "format": "casestudy",
      "hook": "جمینای لایو داپلکس ۱ و لایو ۱ امروز رونمایی شدند و قابلیت گفتگوی هم‌زمان را فعال می‌کنند",
@@ -1452,7 +1276,7 @@
     {
      "topic_key": "3b60c5424448",
      "topic": "Some more major upgrades with two new live models out today: Gemini",
-     "title": "",
+     "title": "موتورهای جدید جمینای لایو منتشر شدند",
      "platform": "x",
      "format": "teardown",
      "hook": "گوشی می‌شنود و هم‌زمان جواب می‌دهد؛ داپلکس ۱ حالت دوطرفه واقعی را به جمینای لایو می‌آورد",
@@ -1476,7 +1300,7 @@
     {
      "topic_key": "3b60c5424448",
      "topic": "Some more major upgrades with two new live models out today: Gemini",
-     "title": "",
+     "title": "موتورهای جدید جمینای لایو منتشر شدند",
      "platform": "telegram",
      "format": "analysis",
      "hook": "شش ساعت پیش دو مدل لایو جدید جایگزین نسخه‌های آزمایشی شدند و پایپ‌لاین تولید را تغییر دادند",
@@ -1528,7 +1352,7 @@
   {
    "topic_key": "9bc431657ecf",
    "topic": "Gemini Helium combines best-in-class intelligence with speed and",
-   "title": "",
+   "title": "جمینای هلیوم هوشمند و سریع برای بارهای سنگین",
    "platform": "x",
    "format": "prediction",
    "hook": "جمینای هلیوم استاندارد جدید سرعت و هوش را برای بارهای سنگین تعریف می‌کند.",
@@ -1553,7 +1377,7 @@
   {
    "topic_key": "9bc431657ecf",
    "topic": "Gemini Helium combines best-in-class intelligence with speed and",
-   "title": "",
+   "title": "جمینای هلیوم هوشمند و سریع برای بارهای سنگین",
    "platform": "linkedin",
    "format": "list",
    "hook": "سه ویژگی کلیدی که جمینای هلیوم را برای مقیاس‌های انبوه متمایز می‌سازد.",
@@ -1578,7 +1402,7 @@
   {
    "topic_key": "9bc431657ecf",
    "topic": "Gemini Helium combines best-in-class intelligence with speed and",
-   "title": "",
+   "title": "جمینای هلیوم هوشمند و سریع برای بارهای سنگین",
    "platform": "telegram",
    "format": "roundup",
    "hook": "هفته گذشته سه حرکت بزرگ در لایه مدل‌های سریع و هوشمند رخ داد.",
@@ -1603,7 +1427,7 @@
   {
    "topic_key": "00cc1f0538a1",
    "topic": "hermes-agent",
-   "title": "",
+   "title": "عامل هوشمندی که رشد می‌کند؟",
    "platform": "x",
    "format": "teardown",
    "hook": "هرمس‌اجنت در مخزن گیت‌هاب به عنوان عاملی معرفی شده که با تو بزرگ می‌شود.",
@@ -1627,7 +1451,7 @@
   {
    "topic_key": "00cc1f0538a1",
    "topic": "hermes-agent",
-   "title": "",
+   "title": "عامل هوشمندی که رشد می‌کند؟",
    "platform": "linkedin",
    "format": "casestudy",
    "hook": "عامل هرمس، مهارت‌های تازه را بدون بازنویسی کد به حافظه‌ی بلندمدت تبدیل کرد.",
@@ -1651,7 +1475,7 @@
   {
    "topic_key": "7bb4b9f8e5b0",
    "topic": "Recommended paper from Cambridge and Google. (bookmark it) There is",
-   "title": "",
+   "title": "مقاله پیشنهادی کمبریج و گوگل درباره بحث‌های مخرب",
    "platform": "telegram",
    "format": "analysis",
    "hook": "مقاله کمبریج و گوگل: بحث‌های چندعامله می‌تواند چک‌کردن واقعیت LLM را مسموم کند",
@@ -1674,59 +1498,9 @@
    "source": "llm"
   },
   {
-   "topic_key": "7bb4b9f8e5b0",
-   "topic": "Recommended paper from Cambridge and Google. (bookmark it) There is",
-   "title": "",
-   "platform": "x",
-   "format": "prediction",
-   "hook": "پیش‌بینی: تا سال depan تمام خط‌های دفاع خودکار در برابر هالوسینیشن با حملات debat فاسد می‌شکنند",
-   "angle": "سناریوی حمله را برای بورد امنیتی بنویسید و معیار تست جدید تعریف کنید",
-   "why": "مقاله نسخه v2 با اثبات رسمی انتشار یافته و مهلت Патچ کردن کوتاه است",
-   "score": 28.8,
-   "confidence": "medium",
-   "language": "fa",
-   "topic_fa": "مقاله پیشنهادی کمبریج و گوگل درباره بحث‌های مخرب",
-   "source_url": "https://x.com/omarsar0/status/2133944381535387959",
-   "source_platform": "x",
-   "source_title": "Recommended paper from Cambridge and Google. (bookmark it) There is still a huge debate about whether to use…",
-   "source_quote": "(bookmark it) There is still a huge debate about whether to use a single-agent vs.",
-   "source_published_at": "2026-12-18T15:16:01+00:00",
-   "id": 1259,
-   "sources": [
-    "rss",
-    "x"
-   ],
-   "source": "llm"
-  },
-  {
-   "topic_key": "7bb4b9f8e5b0",
-   "topic": "Recommended paper from Cambridge and Google. (bookmark it) There is",
-   "title": "",
-   "platform": "linkedin",
-   "format": "casestudy",
-   "hook": "تیم رده‌ی安全性 گوگل با شبیه‌سازی debat چندعامله چک‌چرکر خود را در تست قرمز شکست داد",
-   "angle": "مراحل قبل از حمله، پیکربندی-Agent و نتایج کاهش دقت را به عنوان کايس‌استادی مستند کنید",
-   "why": "گزارش رسمی كامبريدج-گوگل اکنون در دسترس است و الگو برای دیگر لبه‌ها شده",
-   "score": 28.8,
-   "confidence": "medium",
-   "language": "fa",
-   "topic_fa": "مقاله پیشنهادی کمبریج و گوگل درباره بحث‌های مخرب",
-   "source_url": "https://x.com/omarsar0/status/2133944381535387959",
-   "source_platform": "x",
-   "source_title": "Recommended paper from Cambridge and Google. (bookmark it) There is still a huge debate about whether to use…",
-   "source_quote": "This is a fascinating research question.",
-   "source_published_at": "2026-12-18T15:16:01+00:00",
-   "id": 1260,
-   "sources": [
-    "rss",
-    "x"
-   ],
-   "source": "llm"
-  },
-  {
    "topic_key": "700f284719d1",
    "topic": "Swarmholler: Search Anna's Archive and other book and paper catalogs",
-   "title": "",
+   "title": "جستجوی آفلاین در آرشیو آنا و کاتالوگ‌های کتاب و مقاله",
    "platform": "x",
    "format": "contrarian",
    "hook": "جستجوی کتاب آفلاین یعنی حریم‌خصوصیِ واقعی، نه فقط شعار.",
@@ -1751,7 +1525,7 @@
   {
    "topic_key": "700f284719d1",
    "topic": "Swarmholler: Search Anna's Archive and other book and paper catalogs",
-   "title": "",
+   "title": "جستجوی آفلاین در آرشیو آنا و کاتالوگ‌های کتاب و مقاله",
    "platform": "linkedin",
    "format": "myth",
    "hook": "باور رایج: بدون اینترنت نمی‌توان در میلیون‌ها کتاب جستجو کرد.",
@@ -1776,7 +1550,7 @@
   {
    "topic_key": "700f284719d1",
    "topic": "Swarmholler: Search Anna's Archive and other book and paper catalogs",
-   "title": "",
+   "title": "جستجوی آفلاین در آرشیو آنا و کاتالوگ‌های کتاب و مقاله",
    "platform": "telegram",
    "format": "analysis",
    "hook": "Swarmholler ایندکس‌های فشرده را روی دیسک محلی جستجو می‌کند.",
@@ -1801,7 +1575,7 @@
   {
    "topic_key": "3ac797281526",
    "topic": "Gemini Titanium is our new frontier cybersecurity model with",
-   "title": "",
+   "title": "جمینی تیتانیوم مدل جدید سایبری گوگل",
    "platform": "x",
    "format": "prediction",
    "hook": "تیتانیوم لایه‌ی جدید دفاع گوگل می‌شود.",
@@ -1825,7 +1599,7 @@
   {
    "topic_key": "3ac797281526",
    "topic": "Gemini Titanium is our new frontier cybersecurity model with",
-   "title": "",
+   "title": "جمینی تیتانیوم مدل جدید سایبری گوگل",
    "platform": "linkedin",
    "format": "casestudy",
    "hook": "تیم‌های داخلی گوگل قبلاً بدون تیتانیوم بودند.",
@@ -1849,7 +1623,7 @@
   {
    "topic_key": "3ac797281526",
    "topic": "Gemini Titanium is our new frontier cybersecurity model with",
-   "title": "",
+   "title": "جمینی تیتانیوم مدل جدید سایبری گوگل",
    "platform": "telegram",
    "format": "roundup",
    "hook": "سه سیگنال مهم: تیتانیوم، فیروند بیکن، و تیم‌های قرمز.",
@@ -1873,7 +1647,7 @@
   {
    "topic_key": "f5c0cc4e79c6",
    "topic": "Jensen Huang admits to at least two more extramarital affairs with",
-   "title": "",
+   "title": "جنسن هوانگ رابطه نامشروع با زن‌های خارجی داشت",
    "platform": "linkedin",
    "format": "list",
    "hook": "جنسن هوانگ رابطه‌های نامشروع جدید با شهروندان خارجی را تایید کرد.",
@@ -1899,7 +1673,7 @@
   {
    "topic_key": "f5c0cc4e79c6",
    "topic": "Jensen Huang admits to at least two more extramarital affairs with",
-   "title": "",
+   "title": "جنسن هوانگ رابطه نامشروع با زن‌های خارجی داشت",
    "platform": "x",
    "format": "contrarian",
    "hook": "فرض بر این است که اسکاندال هوانگ قیمت سهام انویدیا را فرو می‌ریزد.",
@@ -1925,7 +1699,7 @@
   {
    "topic_key": "f5c0cc4e79c6",
    "topic": "Jensen Huang admits to at least two more extramarital affairs with",
-   "title": "",
+   "title": "جنسن هوانگ رابطه نامشروع با زن‌های خارجی داشت",
    "platform": "telegram",
    "format": "roundup",
    "hook": "سه نکته کلیدی از تایم‌لاین جنجالی جنسن هوانگ که باید بدانید.",
@@ -1951,7 +1725,7 @@
   {
    "topic_key": "4ac17bf55b4f",
    "topic": "When I was a teenager I used to think my father was weak for needing",
-   "title": "",
+   "title": "داستان نوجوانی من با پدرم و نظم دفاتر",
    "platform": "telegram",
    "format": "roundup",
    "hook": "پدرم ضعیف نبود؛ نظم دفاترش قدرتِ خاموش بود.",
@@ -1976,7 +1750,7 @@
   {
    "topic_key": "4ac17bf55b4f",
    "topic": "When I was a teenager I used to think my father was weak for needing",
-   "title": "",
+   "title": "داستان نوجوانی من با پدرم و نظم دفاتر",
    "platform": "linkedin",
    "format": "myth",
    "hook": "باور: آشفتگی نشانه‌ی خلاقیت است؛ واقعیت: نظم، بسترِ ایده است.",
@@ -2001,7 +1775,7 @@
   {
    "topic_key": "3b60c5424448",
    "topic": "Some more major upgrades with two new live models out today: Gemini",
-   "title": "",
+   "title": "موتورهای جدید جمینای لایو منتشر شدند",
    "platform": "linkedin",
    "format": "casestudy",
    "hook": "جمینای لایو داپلکس ۱ و لایو ۱ امروز رونمایی شدند و قابلیت گفتگوی هم‌زمان را فعال می‌کنند",
@@ -2025,7 +1799,7 @@
   {
    "topic_key": "3b60c5424448",
    "topic": "Some more major upgrades with two new live models out today: Gemini",
-   "title": "",
+   "title": "موتورهای جدید جمینای لایو منتشر شدند",
    "platform": "x",
    "format": "teardown",
    "hook": "گوشی می‌شنود و هم‌زمان جواب می‌دهد؛ داپلکس ۱ حالت دوطرفه واقعی را به جمینای لایو می‌آورد",
@@ -2049,7 +1823,7 @@
   {
    "topic_key": "3b60c5424448",
    "topic": "Some more major upgrades with two new live models out today: Gemini",
-   "title": "",
+   "title": "موتورهای جدید جمینای لایو منتشر شدند",
    "platform": "telegram",
    "format": "analysis",
    "hook": "شش ساعت پیش دو مدل لایو جدید جایگزین نسخه‌های آزمایشی شدند و پایپ‌لاین تولید را تغییر دادند",
@@ -2125,56 +1899,6 @@
    "topic_fa": "مقاله پیشنهادی کمبریج و گوگل درباره بحث‌های مخرب",
    "topic": "Recommended paper from Cambridge and Google. (bookmark it) There is",
    "platform": "x",
-   "format": "thread",
-   "hook": "رشته: چگونه یک debat دو عامله‌ی مخرب، مدل را به تأیید واقعه‌ی دروغین وادار می‌کند؟ 🧵",
-   "angle": "۷ توییت بنویسید: مکانیسم تسمیم، نقش ناخالصی‌های بازی‌نظری، و دفاع پیشنهادی مقاله",
-   "why": "نسخه v2 arXiv امروز آپدیت شده و جامعه تحقیق در حال تحلیل نتایج جدید است",
-   "title": "مقاله پیشنهادی کمبریج و گوگل درباره بحث‌های مخرب",
-   "score": 26.1,
-   "confidence": "medium",
-   "source": "llm",
-   "language": "fa",
-   "sources": [
-    "rss",
-    "x"
-   ],
-   "id": 1278,
-   "source_url": "https://x.com/omarsar0/status/2133944381535387959",
-   "source_platform": "x",
-   "source_title": "Recommended paper from Cambridge and Google. (bookmark it) There is still a huge debate about whether to use…",
-   "source_quote": "This work finds that with equal test-time compute on Sonnet 5 and Gemini 3.8 Flash, an optimized single agent matched or beat every multi-agent system they tested, at up to 3x lower cost.",
-   "source_published_at": "2026-12-18T15:16:01+00:00"
-  },
-  {
-   "topic_key": "7bb4b9f8e5b0",
-   "topic_fa": "مقاله پیشنهادی کمبریج و گوگل درباره بحث‌های مخرب",
-   "topic": "Recommended paper from Cambridge and Google. (bookmark it) There is",
-   "platform": "x",
-   "format": "contrarian",
-   "hook": "برخلاف نظر رایج، افزایش تعداد Agent‌ها در debat امنیت را کاهش می‌دهد نه افزایش",
-   "angle": "شاهد arXiv:2611.08756v2 را استخراج کنید و استدلال مخالف را در یک پاراگراف बंद کنید",
-   "why": "مقاله تازه منتشر شده و پیش‌فرض «بیشتر Agent بهتر» را تجربی رد می‌کند",
-   "title": "مقاله پیشنهادی کمبریج و گوگل درباره بحث‌های مخرب",
-   "score": 26.1,
-   "confidence": "medium",
-   "source": "llm",
-   "language": "fa",
-   "sources": [
-    "rss",
-    "x"
-   ],
-   "id": 1279,
-   "source_url": "https://x.com/omarsar0/status/2133944381535387959",
-   "source_platform": "x",
-   "source_title": "Recommended paper from Cambridge and Google. (bookmark it) There is still a huge debate about whether to use…",
-   "source_quote": "They optimized both designs across reasoning, business automation, document research, and software engineering tasks.",
-   "source_published_at": "2026-12-18T15:16:01+00:00"
-  },
-  {
-   "topic_key": "7bb4b9f8e5b0",
-   "topic_fa": "مقاله پیشنهادی کمبریج و گوگل درباره بحث‌های مخرب",
-   "topic": "Recommended paper from Cambridge and Google. (bookmark it) There is",
-   "platform": "x",
    "format": "teardown",
    "hook": "تشریح نمونه واقعی: یک جملۀ طعمه چگونه کل پایپ‌لاین چک‌چکینگ را منحرف می‌سازد",
    "angle": "پایت‌های کد حمله را بازنمایی کنید و فیلتر ورودی که تیم مقاله پیشنهاد می‌دهد پیاده‌سازی کنید",
@@ -2192,58 +1916,8 @@
    "source_url": "https://x.com/omarsar0/status/2133944381535387959",
    "source_platform": "x",
    "source_title": "Recommended paper from Cambridge and Google. (bookmark it) There is still a huge debate about whether to use…",
-   "source_quote": "When the optimizer could build either design, it explored both and usually returned a single agent.",
+   "source_quote": "(bookmark it) There is still a huge debate about whether to use a single-agent vs.",
    "source_published_at": "2026-12-18T15:16:01+00:00"
-  },
-  {
-   "topic_key": "7bb4b9f8e5b0",
-   "topic_fa": "مقاله پیشنهادی کمبریج و گوگل درباره بحث‌های مخرب",
-   "topic": "Recommended paper from Cambridge and Google. (bookmark it) There is",
-   "platform": "x",
-   "format": "checklist",
-   "hook": "چک‌لیست ۵ مرحله برای امروز: احراز هویت Agent، نظارت بر تعادل نش، سنجش انتروپی debat، محدودیت عمق، لاگ کامل",
-   "angle": "هر مرحله را با یک دستور CLI قابل اجرا در محیط توسعه پیاده کنید",
-   "why": "ارائه نسخه v2 arXiv یعنی برداری آسیب‌پذیری فعال است و مهلت اطمینان کوتاه است",
-   "title": "مقاله پیشنهادی کمبریج و گوگل درباره بحث‌های مخرب",
-   "score": 26.1,
-   "confidence": "medium",
-   "source": "llm",
-   "language": "fa",
-   "sources": [
-    "rss",
-    "x"
-   ],
-   "id": 1281,
-   "source_url": "https://arxiv.org/abs/2611.08756",
-   "source_platform": "rss",
-   "source_title": "Debate to Deceive: Poisoning LLM's Fact-Checking via Game-Theoretic Multi-Agent Debate arXiv:2611.08756v2…",
-   "source_quote": "Debate to Deceive: Poisoning LLM's Fact-Checking via Game-Theoretic Multi-Agent Debate arXiv:2611.08756v2 Announce Type: replace Abstract: Knowledge attacks on Large Language Models, such as manipulating fact-checking judgments, pose significant risks to AI reliability.",
-   "source_published_at": "2026-12-16T05:00:00+00:00"
-  },
-  {
-   "topic_key": "7bb4b9f8e5b0",
-   "topic_fa": "مقاله پیشنهادی کمبریج و گوگل درباره بحث‌های مخرب",
-   "topic": "Recommended paper from Cambridge and Google. (bookmark it) There is",
-   "platform": "linkedin",
-   "format": "analysis",
-   "hook": "تحلیل کوتاه: تعادل نش ناهمگام در debat چندعامله چک‌چرکر را به oracle دروغین تبدیل می‌کند",
-   "angle": "شواهد ریاضی مقاله را خلاصه کنید و نتیجه‌گیری عملیاتی برای معماری RAG بنویسید",
-   "why": "نتایج نسخه v2 تازه پذیرفته شده و تیم‌های محصول باید اثر را در Sprint جاری بسنجند",
-   "title": "مقاله پیشنهادی کمبریج و گوگل درباره بحث‌های مخرب",
-   "score": 26.1,
-   "confidence": "medium",
-   "source": "llm",
-   "language": "fa",
-   "sources": [
-    "rss",
-    "x"
-   ],
-   "id": 1282,
-   "source_url": "https://arxiv.org/abs/2611.08756",
-   "source_platform": "rss",
-   "source_title": "Debate to Deceive: Poisoning LLM's Fact-Checking via Game-Theoretic Multi-Agent Debate arXiv:2611.08756v2…",
-   "source_quote": "Existing approaches -- adversarial suffix/template injection and single-agent self-reflection -- lack robustness across diverse defenses and are prone to confirmation bias and costly trial-and-error, respectively.",
-   "source_published_at": "2026-12-16T05:00:00+00:00"
   },
   {
    "topic_key": "700f284719d1",
@@ -2447,32 +2121,6 @@
    "source_published_at": "2026-12-16T20:40:00+00:00"
   },
   {
-   "topic_key": "f5c0cc4e79c6",
-   "topic_fa": "جنسن هوانگ رابطه نامشروع با زن‌های خارجی داشت",
-   "topic": "Jensen Huang admits to at least two more extramarital affairs with",
-   "platform": "x",
-   "format": "checklist",
-   "hook": "اگر می‌خواهی از موج «جنسن هوانگ رابطه نامشروع با زن‌های خارجی داشت» استفاده کنی، این ۵ کار را به ترتیب انجام بده:",
-   "angle": "مراحل نظارت بر رسانه، ارتباط با سهامداران، مشورت حقوقی، بررسی انطباق، و برنامه پیامد را فهرست کنید.",
-   "why": "خبر تازه است و تیم‌های связи و حقوقی باید بلافاصله درگیر شوند.",
-   "title": "جنسن هوانگ رابطه نامشروع با زن‌های خارجی داشت",
-   "score": 15.3,
-   "confidence": "high",
-   "source": "template",
-   "language": "fa",
-   "sources": [
-    "google_news",
-    "reddit",
-    "rss"
-   ],
-   "id": 1292,
-   "source_url": "https://www.reddit.com/r/technology/comments/1yme664/jensen_huang_told_lawmakers_he_had_sex_with/",
-   "source_platform": "reddit",
-   "source_title": "Jensen Huang told lawmakers he had sex with additional foreign women, sources say",
-   "source_quote": "Jensen Huang told lawmakers he had sex with additional foreign women, sources say",
-   "source_published_at": "2026-12-16T16:43:53+00:00"
-  },
-  {
    "topic_key": "3b60c5424448",
    "topic_fa": "موتورهای جدید جمینای لایو منتشر شدند",
    "topic": "Some more major upgrades with two new live models out today: Gemini",
@@ -2505,16 +2153,16 @@
    "topic": "Recommended paper from Cambridge and Google. (bookmark it) There is",
    "platform": "instagram",
    "format": "carousel",
-   "title": "",
+   "title": "مقاله پیشنهادی کمبریج و گوگل درباره بحث‌های مخرب",
    "score": 26.1,
    "confidence": "medium",
    "source": "llm",
    "id": 1294,
-   "source_url": "https://arxiv.org/abs/2611.08756",
-   "source_platform": "rss",
-   "source_title": "Debate to Deceive: Poisoning LLM's Fact-Checking via Game-Theoretic Multi-Agent Debate arXiv:2611.08756v2…",
-   "source_quote": "We propose Debate-to-Deceive (D2D), a multi-agent debate framework grounded in human debate structure and rhetorica",
-   "source_published_at": "2026-12-16T05:00:00+00:00"
+   "source_url": "https://x.com/omarsar0/status/2133944381535387959",
+   "source_platform": "x",
+   "source_title": "Recommended paper from Cambridge and Google. (bookmark it) There is still a huge debate about whether to use…",
+   "source_quote": "This is a fascinating research question.",
+   "source_published_at": "2026-12-18T15:16:01+00:00"
   }
  ],
  "picks": [
