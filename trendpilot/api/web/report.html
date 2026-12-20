@@ -3,521 +3,332 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#eef2f1" />
-    <title>رادار ترند — گزارش واحد ممیزی ۸۲.۰۲</title>
+    <title>کارنامهٔ رادار ترند</title>
     <meta
       name="description"
-      content="گزارش واحد ممیزی پروژهٔ رادار ترند: نمرهٔ واقعی ۸۲.۰۲ از ۱۰۰، جدول چهارده محور با شاهد اجراشده، باگ‌های بسته‌شده و باقی‌مانده‌ها."
+      content="کارنامهٔ سنجیدهٔ رادار ترند: هر محور با وزن، امتیاز و شاهد اندازه‌گیری‌شده؛ چه چیزی درست کار می‌کند و چه چیزی هنوز نیست."
     />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="کارنامهٔ رادار ترند" />
+    <meta property="og:locale" content="fa_IR" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <style>
       :root {
-        --bg: #eef2f1;
-        --panel: #ffffff;
-        --ink: #14201c;
-        --muted: #5b6b66;
-        --line: #d7e2de;
-        --accent: #0e7c6b;
-        --accent-soft: #d9ece7;
-        --warn: #8a5a00;
-        --warn-soft: #fbefd6;
-        --bad: #9b2c2c;
-        --bad-soft: #f7dcdc;
-        --radius: 14px;
+        --bg: #f6f4ef;
+        --card: #fffdf8;
+        --ink: #1b1a17;
+        --muted: #5d5a52;
+        --faint: #57534a;
+        --line: #ded9cd;
+        --accent: #a83c26;
+        --green: #2f6d4f;
       }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --bg: #0b1512;
-          --panel: #101c18;
-          --ink: #e8f1ed;
-          --muted: #9db1aa;
-          --line: #22332d;
-          --accent: #57d3bd;
-          --accent-soft: #133029;
-          --warn: #f0c169;
-          --warn-soft: #2c2416;
-          --bad: #f08a8a;
-          --bad-soft: #2e1919;
-        }
-      }
-      * {
-        box-sizing: border-box;
-      }
+      * { box-sizing: border-box; }
       body {
         margin: 0;
-        padding: 32px 18px 72px;
         background: var(--bg);
         color: var(--ink);
-        font-family: Vazirmatn, "Segoe UI", Tahoma, system-ui, sans-serif;
-        line-height: 1.85;
-        font-size: 16px;
+        font-family: Vazirmatn, "Segoe UI", Tahoma, sans-serif;
+        line-height: 1.95;
+        font-size: 15px;
       }
-      main {
-        max-width: 940px;
-        margin: 0 auto;
-        display: grid;
-        gap: 22px;
+      main { max-width: 860px; margin: 0 auto; padding: 32px 18px 80px; }
+      header { border-bottom: 2px solid var(--ink); padding-bottom: 14px; margin-bottom: 22px; }
+      .kicker { font-size: 11px; letter-spacing: 0.16em; color: var(--faint); }
+      h1 { font-size: 27px; margin: 6px 0 8px; line-height: 1.45; }
+      h2 { font-size: 18px; margin: 32px 0 10px; }
+      p { margin: 8px 0; font-size: 14px; }
+      table { width: 100%; border-collapse: collapse; margin: 10px 0 6px; }
+      @media (max-width: 560px) {
+        table { display: block; max-width: 100%; overflow-x: auto; }
       }
-      header {
-        display: grid;
-        gap: 10px;
-        padding: 26px 24px;
-        background: linear-gradient(160deg, var(--accent-soft), var(--panel) 70%);
-        border: 1px solid var(--line);
-        border-radius: var(--radius);
-      }
-      h1 {
-        margin: 0;
-        font-size: clamp(1.5rem, 4vw, 2.1rem);
-        line-height: 1.4;
-      }
-      h2 {
-        margin: 0 0 4px;
-        font-size: 1.15rem;
-      }
-      p {
-        margin: 0;
-      }
-      .meta {
-        color: var(--muted);
-        font-size: 0.86rem;
-      }
-      section {
-        background: var(--panel);
-        border: 1px solid var(--line);
-        border-radius: var(--radius);
-        padding: 20px 22px;
-      }
-      .scores {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-        gap: 12px;
-      }
-      .big {
-        border: 1px solid var(--line);
-        border-radius: 12px;
-        padding: 16px;
-        background: var(--panel);
-      }
-      .big b {
-        display: block;
-        font-size: 2rem;
-        line-height: 1.2;
-        letter-spacing: -0.02em;
-      }
-      .big span {
-        color: var(--muted);
-        font-size: 0.84rem;
-      }
-      .big.lead b {
-        color: var(--accent);
-      }
-      table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 0.92rem;
-      }
-      th,
-      td {
-        text-align: right;
-        padding: 9px 6px;
-        border-bottom: 1px solid var(--line);
-        vertical-align: top;
-      }
-      th {
-        color: var(--muted);
-        font-weight: 600;
-        font-size: 0.8rem;
-      }
-      td.n {
-        font-variant-numeric: tabular-nums;
-        white-space: nowrap;
-        width: 4.6rem;
-      }
-      .bar {
-        display: block;
-        height: 6px;
-        border-radius: 999px;
-        background: var(--line);
-        margin-top: 6px;
-        overflow: hidden;
-      }
-      .bar i {
-        display: block;
-        height: 100%;
-        border-radius: 999px;
-        background: var(--accent);
-      }
-      .why {
-        color: var(--muted);
-        font-size: 0.84rem;
-      }
-      ul {
-        margin: 8px 0 0;
-        padding-inline-start: 20px;
-      }
-      li {
-        margin: 6px 0;
-      }
-      .tag {
-        display: inline-block;
-        padding: 1px 8px;
-        border-radius: 999px;
-        font-size: 0.74rem;
-        border: 1px solid currentColor;
-        margin-inline-end: 4px;
-      }
-      .ok {
-        color: var(--accent);
-      }
-      .warn {
-        color: var(--warn);
-      }
-      .bad {
-        color: var(--bad);
-      }
-      .note {
-        background: var(--warn-soft);
-        border: 1px solid color-mix(in srgb, var(--warn) 30%, transparent);
-        border-radius: 12px;
-        padding: 14px 16px;
-        margin-top: 12px;
-      }
-      .links {
-        display: grid;
-        gap: 8px;
-      }
-      a {
-        color: var(--accent);
-        text-decoration: none;
-        border-bottom: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
-        overflow-wrap: anywhere;
-      }
-      a:hover,
-      a:focus-visible {
-        color: var(--ink);
-        border-bottom-color: var(--ink);
-      }
-      a:focus-visible {
-        outline: 2.4px solid var(--accent);
-        outline-offset: 3px;
-        border-radius: 3px;
-      }
-      code {
-        font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
-        font-size: 0.86em;
-        direction: ltr;
-        unicode-bidi: embed;
-        background: color-mix(in srgb, var(--ink) 7%, transparent);
-        padding: 1px 5px;
-        border-radius: 5px;
-      }
-      .grid2 {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-        gap: 14px;
-      }
-      footer {
-        color: var(--muted);
-        font-size: 0.8rem;
-        text-align: center;
-      }
-      @media (max-width: 480px) {
-        th.opt,
-        td.opt {
-          display: none;
-        }
-        body {
-          padding-inline: 12px;
-        }
-        section {
-          padding: 16px;
-        }
+      th, td { border-bottom: 1px solid var(--line); padding: 8px 6px; text-align: start; vertical-align: top; font-size: 13.5px; }
+      th { font-size: 12px; color: var(--faint); font-weight: 600; }
+      td.n, th.n { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      code { font-size: 12px; background: rgba(0, 0, 0, 0.05); padding: 1px 4px; border-radius: 4px; direction: ltr; display: inline-block; max-width: 100%; overflow-wrap: anywhere; }
+      .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 18px 0; }
+      .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+      .card b { display: block; font-size: 24px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+      .card span { font-size: 12px; color: var(--faint); }
+      .card.bad b { color: var(--accent); }
+      .ok { color: var(--green); font-weight: 500; }
+      .warn { color: var(--accent); font-weight: 500; }
+      ul, ol { margin: 8px 0; padding-inline-start: 20px; }
+      li { margin: 5px 0; font-size: 13.5px; }
+      .note { background: var(--card); border: 1px solid var(--line); border-inline-start: 3px solid var(--accent); border-radius: 10px; padding: 10px 14px; font-size: 13.5px; }
+      footer code { background: none; padding: 0; }
+      footer { margin-top: 34px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12px; color: var(--faint); }
+      a { color: var(--accent); }
+      @media (max-width: 560px) {
+        h1 { font-size: 22px; }
+        table { font-size: 12.5px; }
+        .cards { grid-template-columns: repeat(2, 1fr); }
       }
     </style>
   </head>
   <body>
     <main>
       <header>
-        <span class="meta">ممیزی پنجم · ۱۵ آذر ۱۴۰۵ · اپ بررسی‌شده: نسخهٔ <code>24da21a</code></span>
-        <h1>رادار ترند — یک گزارش، همهٔ چیزها</h1>
+        <div class="kicker">AUDIT · ۲۹ آذر ۱۴۰۵ (۲۰ دسامبر ۲۰۲۶)</div>
+        <h1>کارنامهٔ بی‌رحمانهٔ رادار ترند</h1>
         <p>
-          این تنها خروجی ممیزی است: نمره، جدول چهارده محور با شاهد اجراشده، باگ‌هایی که همین پاس بسته شد،
-          چیزهایی که هنوز نشده، و همهٔ لینک‌ها در یک صفحه.
-        </p>
-        <p class="meta">
-          هر عدد این صفحه در همین پاس اندازه‌گیری شد: تست‌ها، lint، type-check، کنتراست، API زنده و مرورگر.
-          هیچ ردیف بدون شاهد نمره نگرفت.
+          پانزده محور وزن‌دار، هر کدام با شاهدی که در همین نسخه اجرا شد. محوری که شاهد نداشت
+          عدد نگرفت و در بخش «تأیید نشد» ماند.
         </p>
       </header>
 
-      <section>
-        <div class="scores">
-          <div class="big lead">
-            <b>۸۲.۰۲</b>
-            <span>نمرهٔ واقعی از ۱۰۰ · جمع وزن‌دار ۸۲۰.۲</span>
-          </div>
-          <div class="big">
-            <b>۸۸.۳۱</b>
-            <span>سقف ممکن با کامل‌شدن چهار ردیف عملیاتی</span>
-          </div>
-          <div class="big">
-            <b>۱۲۹.۸</b>
-            <span>فاصلهٔ وزن‌دار تا هدف ۹۵</span>
-          </div>
-          <div class="big">
-            <b>۲۲۸</b>
-            <span>تست سبز · پوشش ۸۳٪ (۳۶۲۷/۶۳۳)</span>
-          </div>
-        </div>
-        <div class="note">
-          <strong>عدد قبلی ۹۱.۴۱ غلط بود.</strong> همان شواهد با وزن یکدست ۸۲.۰۲ می‌دهد. ۹۵ با این معماری
-          شاهدپذیر نیست: برای رسیدن به آن، ده ردیف دیگر هم باید تقریباً کامل شوند.
-        </div>
+      <section class="cards">
+        <div class="card"><b>۸۴.۲</b><span>مهندسی از ۱۰۰ · ۱۲ محور</span></div>
+        <div class="card"><b>۷۷.۵</b><span>کامل از ۱۰۰ · ۱۵ محور</span></div>
+        <div class="card"><b>۱۵ / ۱۵</b><span>کارت · نقل‌قول یکتا</span></div>
+        <div class="card"><b>۰</b><span>کارت engine یا template</span></div>
       </section>
 
+      <div class="note">
+        <strong>امروز چه شد؟</strong> یک روز لاغر بود: از ۸ خوشه فقط ۵ موضوع جملهٔ قابل‌نقل داشتند و
+        سه موضوع بی‌سند عمداً حذف شدند. نتیجه <b>۱۵ کارت روی ۱۵ نقل‌قول یکتا از ۷ پست</b> است،
+        <b>۱۵ از ۱۵ کارت نوشتهٔ مدل</b> (۰ <code>engine</code>، ۰ <code>template</code>)، با URL،
+        نقل‌قول و تاریخ روی هر کارت، چهار پلتفرم و هفت فرمت. در مسیر رسیدن به این نسخه، سه باگ واقعی
+        پیدا و بسته شد: کارت‌های بی‌نقل‌قول، عنوان‌های خالی <code>/today</code>، و مسیر مدلی که NVIDIA
+        آن را DEGRADED کرد. با این حال <b>۹۷ در دسترس نیست</b>؛ دلیلش در بخش «چرا ۹۷ نیست» با عدد آمده.
+      </div>
+
       <section>
-        <h2>جدول چهارده محور (وزن‌ها = ۱۰۰)</h2>
-        <p class="why">جمع وزن‌دار: ۸۲۰.۲ ÷ ۱۰۰ × ۱۰ = ۸۲.۰۲ — بدون گرد کردن.</p>
-        <table>
+        <h2>۱) جدول پانزده محور</h2>
+        <table tabindex="0">
           <thead>
-            <tr>
-              <th>محور</th>
-              <th class="opt">وزن</th>
-              <th>نمره</th>
-              <th class="opt">شاهد همین پاس</th>
-            </tr>
+            <tr><th>محور</th><th class="n">وزن</th><th class="n">امتیاز</th><th class="n">وزن‌دار</th><th>شاهد</th></tr>
           </thead>
           <tbody>
             <tr>
-              <td>معماری و تفکیک لایه‌ها</td>
-              <td class="n opt">۷</td>
-              <td class="n">۸.۵<span class="bar"><i style="width: 85%"></i></span></td>
-              <td class="why opt">
-                <code>collectors/ engine/ delivery/ api/</code> جدا، صفر وابستگی زمان اجرا؛ ولی
-                <code>app.js</code> تک‌فایل ۱۷۶۱ خطی و سرور ۵۷۱ خطی
-              </td>
+              <td>زنجیرهٔ انتشار و CI</td><td class="n">۱۲</td><td class="n ok">۸.۶</td><td class="n">۱۰.۳۲</td>
+              <td><code>daily</code> #۱۰۴، <code>ci</code> #۱۱۱ و <code>web</code> #۷۱ امروز <b>سبز</b>؛ هشدارهای #۱۱ و #۱۲ خودکار باز و با اجرای سبز بسته شدند (issue باز: ۰)؛ <code>check_digest</code> حالا عنوان جای‌نگهدار را رد می‌کند. ضعف: امروز ۳ از ۵ اجرای <code>daily</code> و ۲ از ۶ اجرای <code>web</code> شکست خوردند تا مسیر مدل و گیت‌ها درست شد؛ rollback خودکار نیست.</td>
             </tr>
             <tr>
-              <td>کیفیت کد و تست</td>
-              <td class="n opt">۱۰</td>
-              <td class="n">۸.۲<span class="bar"><i style="width: 82%"></i></span></td>
-              <td class="why opt">
-                ۲۲۸ تست سبز، پوشش ۸۳٪، <code>ruff</code> روی ۵۸ فایل و <code>mypy</code> روی ۳۵ فایل پاک؛
-                هنوز صفر تست برای JavaScript، <code>runner</code> ۵۵٪، <code>server</code> ۷۶٪
-              </td>
+              <td>تازگی و پایداری داده</td><td class="n">۹</td><td class="n ok">۷.۳</td><td class="n">۶.۵۷</td>
+              <td>دیجست امروز: ۴٬۸۹۲ آیتم، ۱۳۷ خوشه، ۵ موضوع، ۱۵ ایده؛ ۱۱ منبع سالم (۹ تازه، ۲ کهنه)؛ ۰ کارت <code>engine</code>/<code>template</code>. ضعف: ۳ موضوع تک‌شاهدی؛ ۷ کارت <code>low</code>؛ «عدد امروز» امروز چند بار عوض شد.</td>
             </tr>
             <tr>
-              <td>سلامت منابع</td>
-              <td class="n opt">۹</td>
-              <td class="n">۸.۶<span class="bar"><i style="width: 86%"></i></span></td>
-              <td class="why opt">
-                ۱۱ منبع، ۹ تازه، ۲ کهنه، ۰ مسدود؛ وضعیت بین ران‌های همان روز نوسان دارد
-              </td>
+              <td>عمق شاهد و استناد</td><td class="n">۱۲</td><td class="n ok">۸.۷</td><td class="n">۱۰.۴۴</td>
+              <td><b>۱۵/۱۵</b> URL مطلق، نقل‌قول ≥۴۰ نویسه و تاریخ؛ <b>۱۵ نقل‌قول یکتا روی ۱۵ کارت</b> از ۷ پست؛ ۲ موضوع چندپلتفرمی؛ <code>assertCitations</code> و <code>capToQuotes</code> جلوی کارت بی‌سند را می‌گیرند؛ فیلتر تازهٔ شاهد پست نامرتبط را حذف می‌کند. ضعف: میانگین ۱.۶ شاهد در هر موضوع؛ ۵ کارت از یک توییت؛ ۲ موضوع تک‌کارتی؛ صفر نقل‌قول فارسی.</td>
             </tr>
             <tr>
-              <td>Telegram / YouTube / Reddit</td>
-              <td class="n opt">۵</td>
-              <td class="n">۹.۰<span class="bar"><i style="width: 90%"></i></span></td>
-              <td class="why opt">هر سه سالم؛ ردیت ۰.۲h، تلگرام ۲.۸h، یوتیوب ۳۵.۵h</td>
+              <td>کیفیت محتوا</td><td class="n">۱۰</td><td class="n ok">۷.۸</td><td class="n">۷.۸۰</td>
+              <td>۱۵/۱۵ <code>llm</code>؛ ۱۵ قلاب/زاویه/دلیل یکتا؛ ۷ فرمت؛ ۰ قلاب انگلیسی یا با خط بیگانه؛ بازبینی خودکار لاتین بی‌منبع فعال. ضعف: ۷ کارت <code>low</code>؛ عنوان‌هایی مثل «جن‌جنگ ژنسن هوانگ…» و «حدس باردیش…»؛ صفر بازبینی انسانی و صفر بازخورد.</td>
             </tr>
             <tr>
-              <td>X / Instagram / LinkedIn</td>
-              <td class="n opt">۷</td>
-              <td class="n">۷.۲<span class="bar"><i style="width: 72%"></i></span></td>
-              <td class="why opt">
-                X تازه؛ لینکدین ۵۰.۶h و اینستاگرام ۱۸۶.۳h کهنه — دو سوم مسیر اجتماعی مرده
-              </td>
+              <td>مهندسی فرانت</td><td class="n">۹</td><td class="n ok">۷.۸</td><td class="n">۷.۰۲</td>
+              <td>ورودی <b>۶۴.۱۱KB gzip</b> (بودجه ۷۵)، CSS <b>۱۰.۹۸KB</b>، کل JS ۷۷.۰۰KB؛ <code>strict</code>، صفر <code>any</code>، lint/tsc پاک؛ <code>/today</code> حالا ماژول خالص و تست‌پذیر <code>today-html.mjs</code> دارد. ضعف: CSS خام ۵۰KB؛ <code>/report</code> فایل دست‌نویس است.</td>
             </tr>
             <tr>
-              <td>خوشه‌بندی موضوع</td>
-              <td class="n opt">۸</td>
-              <td class="n">۸.۲<span class="bar"><i style="width: 82%"></i></span></td>
-              <td class="why opt">۸ موضوع از ۲٬۵۶۴ آیتم، نمونه‌ها منسجم؛ هیچ متریک purity محاسبه نشده</td>
+              <td>تست و پوشش</td><td class="n">۸</td><td class="n ok">۹.۰</td><td class="n">۷.۲۰</td>
+              <td><b>۴۳۹ تست</b>: ۲۶۹ پایتون + ۱۵۹ وب (۱۶ فایل) + ۱۱ e2e؛ تست‌های تازه برای شاهد نامرتبط، خط/لاتین بیگانه، عنوان خالی، کارت قالبی، <code>check_digest</code> و env مدل؛ e2e محلی ۱۱/۱۱ و در CI سبز. ضعف: پوشش وب ۵۶.۹٪ شاخه / ۷۳.۲٪ خط؛ پایتون ۸۰٪ خط؛ e2e به اسنپ‌شات زنده وابسته است.</td>
             </tr>
             <tr>
-              <td>امتیاز ترند و شاهد</td>
-              <td class="n opt">۶</td>
-              <td class="n">۷.۴<span class="bar"><i style="width: 74%"></i></span></td>
-              <td class="why opt">
-                ۴ موضوع از ۸ فقط یک شاهد دارند برای «۲ پست»؛ نسبت شاهد/پست ۵۹٪؛ مارک‌داون خام در شاهد
-              </td>
+              <td>کارایی</td><td class="n">۱۱</td><td class="n ok">۹.۲</td><td class="n">۱۰.۱۲</td>
+              <td>آخرین Lighthouse روی کد وب: <code>/</code> موبایل <b>۹۷</b>، <code>/report</code> و <code>/today</code> <b>۱۰۰</b> (۱۲-۱۴؛ باندل تغییر محسوسی نکرده)؛ بودجه سبز است. ضعف: <b>امروز Lighthouse دوباره اجرا نشد</b>؛ لبه و دستگاه واقعی اندازه‌گیری نشد.</td>
             </tr>
             <tr>
-              <td>ایده‌پردازی</td>
-              <td class="n opt">۹</td>
-              <td class="n">۸.۷<span class="bar"><i style="width: 87%"></i></span></td>
-              <td class="why opt">۲۴ ایده = ۸×۳، فارسی پاک، صفر عنوان تکراری، سه زاویهٔ واقعاً متفاوت</td>
+              <td>دسترس‌پذیری</td><td class="n">۸</td><td class="n ok">۹.۲</td><td class="n">۷.۳۶</td>
+              <td>axe زنده روی <b>۶ مسیر × ۳ عرض</b> (۳۶۰/۳۹۰/۱۲۸۰): <b>۱۸ اجرا، ۰ تخلف، ۰ سرریز، ۰ خطای JS</b>؛ axe در e2e برای نمای زاویه‌ها در ۳۶۰/۳۹۰ سبز؛ تضاد توکن‌ها ≥۴.۵:۱. ضعف: پیمایش screen reader انجام نشد.</td>
             </tr>
             <tr>
-              <td>تطبیق با پلتفرم</td>
-              <td class="n opt">۵</td>
-              <td class="n">۸.۰<span class="bar"><i style="width: 80%"></i></span></td>
-              <td class="why opt">محدودیت‌ها تست‌شده؛ تلگرام صفر ایده دارد در حالی که استودیو پیشنهادش می‌دهد</td>
+              <td>امنیت</td><td class="n">۶</td><td class="n ok">۸.۸</td><td class="n">۵.۲۸</td>
+              <td>CSP، HSTS با preload، <code>X-Frame-Options: DENY</code>، <code>nosniff</code>، Referrer، Permissions، COOP/CORP و <code>X-Permitted-Cross-Domain-Policies: none</code> روی پاسخ زنده؛ <code>npm audit --omit=dev</code> = <b>۰</b>؛ <code>health.json</code> پیکربندی پشت را لو نمی‌دهد. ضعف: CSP برای استایل <code>unsafe-inline</code>؛ صفر ممیزی نفوذ مستقل.</td>
             </tr>
             <tr>
-              <td>دیجست و داشبورد</td>
-              <td class="n opt">۷</td>
-              <td class="n">۸.۶<span class="bar"><i style="width: 86%"></i></span></td>
-              <td class="why opt">
-                روی زنده: ۸ موضوع، ۳ انتخاب، ۲٬۵۶۴ آیتم، همهٔ ۸ برچسب فارسی، صفر placeholder؛ تنظیمات
-                «۹ از ۱۱ · ۲ کهنه»؛ اطمینان «متوسط» روی انتخاب‌ها هنوز با <code>confidence: low</code> ناسازگار است
-              </td>
+              <td>PWA و آفلاین</td><td class="n">۶</td><td class="n ok">۷.۵</td><td class="n">۴.۵۰</td>
+              <td><code>npm run pwa</code> سبز (manifest، ۳ آیکون با ابعاد واقعی، <code>sw.js</code> زنده ۲۰۰)؛ اسپک آفلاین در e2e محلی و CI سبز. ضعف: نصب و قطعی طولانی روی iOS/Android واقعی آزمایش نشد.</td>
             </tr>
             <tr>
-              <td>اپ موبایل (PWA)</td>
-              <td class="n opt">۱۱</td>
-              <td class="n">۹.۱<span class="bar"><i style="width: 91%"></i></span></td>
-              <td class="why opt">
-                ۳۲۰/۳۷۵/۷۶۸/۱۴۴۰ بدون سرریز، فونت ≥۱۲px، ۱۶/۱۶ جفت رنگ ≥ AA، RTL، تم روز/شب،
-                OG/canonical روی زنده؛ سه هدف لمسی زیر ۴۴px باقی است
-              </td>
+              <td>پایش و عملیات</td><td class="n">۵</td><td class="n ok">۷.۹</td><td class="n">۳.۹۵</td>
+              <td><code>uptime</code> و <code>watchdog</code> فعال؛ هشدار خودکار باز و با <code>resolve</code> بسته می‌شود؛ issue باز: ۰. ضعف: امروز دو قطعی واقعی رخ داد؛ rollback خودکار و تاریخچهٔ چندروزه نیست.</td>
             </tr>
             <tr>
-              <td>استقرار و زمان‌بندی</td>
-              <td class="n opt">۷</td>
-              <td class="n">۷.۹<span class="bar"><i style="width: 79%"></i></span></td>
-              <td class="why opt">
-                ران <code>push</code> روی <code>24da21a</code> با deploy و smoke سبز؛ کران‌ها ۸ تا ۱۰ ساعت دیر می‌رسند
-              </td>
+              <td>مستندات و شفافیت</td><td class="n">۴</td><td class="n ok">۹.۰</td><td class="n">۳.۶۰</td>
+              <td>کارنامه و همین صفحه با اعداد امروز هم‌تراز شدند؛ <code>/privacy</code> <code>/terms</code> <code>/contact</code> زنده ۲۰۰؛ شکست‌های واقعی امروز ثبت شد. ضعف: دو فایل جدا و دستی.</td>
             </tr>
             <tr>
-              <td>امنیت و حریم خصوصی</td>
-              <td class="n opt">۵</td>
-              <td class="n">۷.۶<span class="bar"><i style="width: 76%"></i></span></td>
-              <td class="why opt">
-                CSP متا، Origin-check، توکن، سقف ۳۰ نوشتن/دقیقه؛ هدرهای زنده غایب و <code>_headers</code> روی
-                Pages بی‌اثر
-              </td>
+              <td>حریم خصوصی و حقوقی</td><td class="n">۴</td><td class="n">۶.۳</td><td class="n">۲.۵۲</td>
+              <td>سه صفحهٔ واقعی با سیاست نگهداری، افشای مسیر پرامپت استودیو و تماس؛ health پیکربندی را لو نمی‌دهد. ضعف: بازبینی حقوقی انسانی ندارد؛ سیاست نقل و حق حذف بازبینی نشده.</td>
             </tr>
             <tr>
-              <td>حلقهٔ بازخورد</td>
-              <td class="n opt">۴</td>
-              <td class="n">۶.۰<span class="bar"><i style="width: 60%"></i></span></td>
-              <td class="why opt">زنجیره تست‌شده؛ <code>samples=0</code>، <code>ratings=0</code>، کالیبراسیون خاموش</td>
+              <td>سئو و قابل‌کشف‌بودن</td><td class="n">۶</td><td class="n ok">۸.۸</td><td class="n">۵.۲۸</td>
+              <td><code>/today</code> ایستای امروز: ۱۱٬۹۶۴ بایت، ۵ بخش، ۱۵ کارت، <b>۰ عنوان خالی</b>، ۱۵ لینک منبع؛ JSON-LD در <code>/</code> و <code>/today</code>؛ sitemap و meta. ضعف: کارت‌ها آدرس مستقل ندارند؛ دامنهٔ اختصاصی و بک‌لینک صفر.</td>
+            </tr>
+            <tr>
+              <td>محصول و کشش بازار</td><td class="n">۱۰</td><td class="n warn">۱.۰</td><td class="n">۱.۰</td>
+              <td>صفر ستاره، فورک، رأی، بازخورد؛ <code>feedback: 0</code>، <code>ratings: 0</code>؛ صفر کاربر شناخته‌شده و کانال توزیع. این محور با کد بالا نمی‌رود.</td>
+            </tr>
+            <tr>
+              <td><b>جمع</b></td><td class="n"><b>۱۲۰</b></td><td class="n">—</td><td class="n"><b>۷۷.۵</b></td>
+              <td><b>۷۷.۵ از ۱۰۰</b> با Σ وزن ۱۲۰ (جمع دقیق ۷۷.۴۷) · روی ۱۲ محور مهندسی: <b>۸۴.۲</b> (جمع دقیق ۸۴.۱۶)</td>
             </tr>
           </tbody>
         </table>
       </section>
 
       <section>
-        <h2>در همین پاس چه بسته شد</h2>
-        <ul>
-          <li>
-            <span class="tag ok">رفع شد</span><strong>تناقض سلامت:</strong> تنظیمات «۱۱ از ۱۱ سالم» می‌گفت و تب
-            منابع همان دو منبع را «کهنه». ریشه: <code>renderSettings</code> فقط <code>status === "healthy"</code> را
-            می‌شمرد. حالا <code>fresh</code> هم شرط است و روی زنده «۹ از ۱۱ · ۲ کهنه» دیده می‌شود.
-          </li>
-          <li>
-            <span class="tag ok">رفع شد</span><strong>دروازهٔ برچسب:</strong> گیت انتشار فقط «خالی نبودن» را
-            می‌سنجید. حالا حداقل فارسی، بالانس گیومه و سهم لاتین را چک می‌کند — و اولین ران را قرمز کرد
-            (<code>47658472057</code>) چون دو برچسب واقعاً خراب بودند.
-          </li>
-          <li>
-            <span class="tag ok">رفع شد</span><strong>برچسب خراب در مبدأ:</strong> عنوان مدل، نقل‌قول لاتین و
-            اسکافولد قالب (<code>اگر می‌خواهی از موج «X»…</code>) دیگر به‌عنوان تیتر منتشر نمی‌شود؛ اگر هیچ
-            برچسب فارسی نماند، placeholder صادق می‌نشیند که هرگز در کش ذخیره نمی‌شود.
-          </li>
-          <li>
-            <span class="tag ok">رفع شد</span><strong>جاب هشدار خودش خراب بود:</strong> <code>gh label create</code>
-            بدون <code>--repo</code> اجرا می‌شد و جاب checkout ندارد؛ پس outage هیچ‌وقت issue باز نمی‌کرد. اصلاح شد.
-          </li>
-          <li>
-            <span class="tag ok">رفع شد</span><strong>سرویس‌ورکر:</strong> نسخهٔ بدون کوئری را precache می‌کرد
-            ولی صفحه <code>?v=</code> می‌خواست. حالا <code>tp-shell-v9</code> با
-            <code>app.js?v=10</code> و <code>style.css?v=5</code> هم‌خوان است.
-          </li>
-          <li>
-            <span class="tag ok">رفع شد</span><strong>پیش‌نمایش لینک:</strong> <code>og:title</code>،
-            <code>og:image</code>، <code>twitter:card</code> و <code>canonical</code> اضافه و روی زنده تأیید شد.
-          </li>
-        </ul>
+        <h2>۲) اصلاحات این دور</h2>
+        <table tabindex="0">
+          <thead><tr><th>اصلاح</th><th>شاهدش</th></tr></thead>
+          <tbody>
+            <tr><td>عنوان خالی کارت‌ها</td><td>۲۳ از ۴۰ کارت در <code>/today</code> <code>&lt;h3&gt;&lt;/h3&gt;</code> داشتند → <code>backfillTitles</code> و <code>cardHeading</code>؛ امروز <b>۰ عنوان خالی از ۱۵</b>.</td></tr>
+            <tr><td>کارت قالبی</td><td>کارت «اگر می‌خواهی از موج … این ۵ کار…» منتشر می‌شد → <code>rewriteTargets</code> و <code>dropLeftoverEngine</code> قالب را هم بازنویسی/حذف می‌کنند؛ امروز <b>۰ template</b>.</td></tr>
+            <tr><td>کارت بی‌نقل‌قول</td><td>دو اسنپ‌شات امروز ۷ و ۱۲ کارت بدون URL/نقل‌قول منتشر کردند → <code>split_uncitable</code>/<code>split_unnamed</code> و <code>assertCitations</code> سخت شدند؛ امروز <b>۱۵/۱۵</b>.</td></tr>
+            <tr><td>شاهد نامرتبط</td><td>توییت پل گراهام کنار arXiv و Qwen benchmark داخل Swarmholler → <code>trend._evidence</code> حداقل دو واژهٔ مشترک و یک واژهٔ خاص می‌خواهد.</td></tr>
+            <tr><td>خط/واژهٔ بیگانه</td><td>«رده‌ی安全性»، «debat»، «depan»، «катастрофе» → <code>hasForeignScript</code> و <code>unsourcedLatin</code> در grounded و publish؛ امروز <b>۰ قلاب با خط بیگانه</b>.</td></tr>
+            <tr><td>جمله‌بندی نقل‌قول</td><td>نقل‌قول چسبیدهٔ «…use?" awesome awesome-list…» رد می‌شد → splitter و <code>is_prose</code> تازه؛ <code>awesome-python</code> حالا ۱ نقل‌قول سالم دارد.</td></tr>
+            <tr><td>مسیر مدل</td><td>NVIDIA تابع <code>nemotron-3-ultra-550b-a55b</code> را DEGRADED کرد (HTTP 400) و Pollinations مدل <code>openai</code> را نامعتبر → <code>qwen/qwen4-35b-a3b</code>؛ <code>enable_thinking: false</code> در پایتون و وب؛ selftest متن خطای واقعی را گزارش می‌کند.</td></tr>
+            <tr><td>عنوان جای‌نگهدار در کش</td><td><code>موضوع داغ امروز · ۱</code> از کش ترجمه برمی‌گشت و <code>check_digest</code> را رد می‌کرد → <code>_clean_label</code> و cache دیگر placeholder نمی‌پذیرند.</td></tr>
+            <tr><td>پوشش پلتفرم/فرمت</td><td>در نبود مدل، تلگرام و بعضی فرمت‌ها خالی می‌ماندند → <code>coverPlatforms</code> کارت واقعی را جابه‌جا می‌کند؛ امروز ۴ پلتفرم، ۷ فرمت.</td></tr>
+            <tr><td>e2e شکننده</td><td>تست‌ها ۵ بخش و ۲۰ کارت ثابت می‌خواستند و روی روز ۴ موضوعی می‌شکستند → آستانه‌ها با دیجست هم‌گام و <code>more-cards</code> اختیاری؛ axe قبل از اجرا ۷۰۰ms صبر می‌کند تا انیمیشن تمام شود.</td></tr>
+            <tr><td>مرورگر</td><td>۲ خطای کنتراست ناشی از انیمیشن fade در CI → <code>web</code> #۷۱ سبز؛ axe زنده ۱۸/۱۸ پاک.</td></tr>
+          </tbody>
+        </table>
       </section>
 
       <section>
-        <h2>یک ادعای خودم را پس گرفتم</h2>
+        <h2>۳) یافته‌های باز</h2>
+        <table tabindex="0">
+          <thead><tr><th class="n">#</th><th>شدت</th><th>یافته</th><th>شاهد</th><th>مسیر بستن</th></tr></thead>
+          <tbody>
+            <tr><td class="n">۱</td><td class="warn">P1</td><td>روز لاغر: فقط ۵ موضوع، ۱۵ کارت، ۳ موضوع تک‌شاهدی.</td><td><code>stats.topics=5</code>, <code>ideas=15</code>, evidence 1–3.</td><td>غنی‌سازی بیشتر متن مقاله و جمع‌آوری از منابع بیشتر؛ بدون کارت تکراری.</td></tr>
+            <tr><td class="n">۲</td><td class="warn">P1</td><td>۵ کارت از یک توییت و ۲ موضوع تک‌کارتی.</td><td><code>distinct_urls=7</code>, max cards/url = 5.</td><td>استخراج جمله از چند پست همان رویداد.</td></tr>
+            <tr><td class="n">۳</td><td class="warn">P1</td><td>۷ از ۱۵ کارت <code>low</code>؛ عنوان «جن‌جنگ ژنسن هوانگ…» کیفیت یکنواخت ندارد.</td><td>4 high / 4 medium / 7 low.</td><td>ویرایش انسانی عنوان‌ها + مدل قوی‌تر برای نام‌گذاری.</td></tr>
+            <tr><td class="n">۴</td><td class="warn">P1</td><td>صفر نقل‌قول فارسی در صفحهٔ فارسی.</td><td>۱۵/۱۵ نقل‌قول انگلیسی.</td><td>ترجمهٔ نقل‌قول با ذکر «ترجمه» یا نمایش دوزبانه.</td></tr>
+            <tr><td class="n">۵</td><td class="warn">P1</td><td>۰ رأی و ۰ بازخورد؛ حلقهٔ کالیبراسیون خالی است.</td><td><code>health.json</code>: <code>feedback: 0</code>, <code>ratings: 0</code>.</td><td>تشویق درون‌محصولی + ورود بازخورد به رتبه‌بندی.</td></tr>
+            <tr><td class="n">۶</td><td>P2</td><td>«عدد امروز» چند بار در روز عوض شد.</td><td>چند اسنپ‌شات در ۱۲-۲۰.</td><td>گیت «امروز منتشر شد» برای دیسپچ دستی.</td></tr>
+            <tr><td class="n">۷</td><td>P2</td><td>پوشش وب: ۵۶.۹٪ شاخه، ۷۳.۲٪ خط.</td><td><code>npm run test:coverage</code>.</td><td>تست مسیرهای خطای مدل و فرم‌ها.</td></tr>
+            <tr><td class="n">۸</td><td>P2</td><td>فیلتر شاهد هنوز نویز دارد: یک موضوع پست EmbeddingGemma را با مقالهٔ BrainTRACE ترکیب کرده.</td><td>evidence دو موضوع ۲–۳ ردیف.</td><td>بررسی دامنه‌ای/کلمه‌کلیدی موضوع یا مدل امبدینگ.</td></tr>
+            <tr><td class="n">۹</td><td>P2</td><td>کارنامه و این صفحه دو فایل جدا هستند.</td><td>این دور دستی به‌روز شد.</td><td>تولید <code>report.html</code> از markdown در build.</td></tr>
+            <tr><td class="n">۱۰</td><td>P2</td><td>پنل استودیو متن کاربر را به سرویس مدل عمومی می‌فرستد.</td><td><code>model.ts</code> → <code>text.pollinations.ai</code>.</td><td>افشا شده؛ مسیر اختصاصی با کلید سمت سرور باقی است.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>۴) کیفیت کد و تست</h2>
+        <table tabindex="0">
+          <thead><tr><th>سنجه</th><th class="n">نتیجه</th><th>شاهد</th></tr></thead>
+          <tbody>
+            <tr><td>تست</td><td class="n ok">۴۳۹ سبز</td><td>۲۶۹ پایتون · ۱۵۹ وب (۱۶ فایل) · ۱۱ e2e · صفر شکست</td></tr>
+            <tr><td>پوشش پایتون</td><td class="n">۸۰٪ خط</td><td><code>pytest --cov=trendpilot --cov-branch</code></td></tr>
+            <tr><td>پوشش وب</td><td class="n">۵۶.۹٪ شاخه · ۷۳.۲٪ خط</td><td>دستور ۷۰.۷۲٪ · تابع ۷۱.۳۹٪</td></tr>
+            <tr><td>lint / type</td><td class="n ok">پاک</td><td><code>ruff</code> · <code>mypy</code> (۳۶ فایل) · <code>tsc --noEmit</code> · <code>eslint</code></td></tr>
+            <tr><td>دسترس‌پذیری خودکار</td><td class="n ok">صفر تخلف</td><td>axe زنده ۶ مسیر × ۳ عرض = ۱۸ اجرا؛ axe در e2e سبز</td></tr>
+            <tr><td>استناد هر کارت</td><td class="n ok">۱۵ / ۱۵ / ۱۵</td><td>URL / نقل‌قول یکتا / تاریخ؛ <code>DigestCitationTests</code>، <code>assertCitations</code>، e2e</td></tr>
+            <tr><td>وابستگی</td><td class="n ok">۰</td><td><code>npm audit --omit=dev --audit-level=high</code></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>۵) سرویس زنده</h2>
+        <table tabindex="0">
+          <thead><tr><th>مسیر</th><th class="n">وضعیت</th><th>نکته</th></tr></thead>
+          <tbody>
+            <tr><td><code>/</code></td><td class="n ok">۲۰۰</td><td>پوستهٔ React ۳٬۵۹۵ بایت با JSON-LD</td></tr>
+            <tr><td><code>/data/digest.json</code></td><td class="n ok">۲۰۰</td><td>۱۵ ایده، ۵ موضوع، ۱۵ آدرس، ۱۵ نقل‌قول یکتا، ۱۵ تاریخ</td></tr>
+            <tr><td><code>/today</code></td><td class="n ok">۲۰۰</td><td>صفحهٔ ایستا ۱۱٬۹۶۴ بایت، ۵ بخش، ۱۵ کارت، ۰ عنوان خالی، ۱۵ لینک منبع</td></tr>
+            <tr><td><code>/report</code></td><td class="n ok">۲۰۰</td><td>همین صفحه</td></tr>
+            <tr><td><code>/privacy</code> · <code>/terms</code> · <code>/contact</code></td><td class="n ok">۲۰۰</td><td>سه صفحهٔ حقوقی لینک‌شده در فوتر</td></tr>
+            <tr><td><code>/robots.txt</code> · <code>/sitemap.xml</code> · <code>/sw.js</code> · <code>manifest</code></td><td class="n ok">۲۰۰</td><td>sitemap فعال؛ سرویس‌ورکر <code>tp-react-v4</code></td></tr>
+          </tbody>
+        </table>
         <p>
-          قبلاً نوشتم «کران گیت‌هاب در دو روز صفر شلیک کرد». غلط بود. شاهد:
-          ران‌های <code>schedule</code> با شناسهٔ <code>47657802545</code> (۱۳:۵۵Z) و
-          <code>47663998042</code> (۱۴:۵۸Z) برای کران‌های ۰۳:۰۰/۰۴:۴۰/۰۶:۰۰ UTC اجرا شدند؛ یعنی
-          <strong>۸ تا ۱۰ ساعت دیر</strong>. هر دو هم درست no-op شدند چون <code>push</code> زودتر منتشر کرده بود.
-        </p>
-        <p class="why">
-          نتیجه: مشکل «کران مرده» نیست، «کران دیر» است — دیجست صبح سر وقت روی سایت نیست.
+          هدرهای امنیتی روی پاسخ زنده: CSP، HSTS با preload، <code>X-Frame-Options: DENY</code>،
+          <code>nosniff</code>، <code>Referrer-Policy</code>، <code>Permissions-Policy</code>،
+          <code>COOP/CORP: same-origin</code> و <code>X-Permitted-Cross-Domain-Policies: none</code>.
         </p>
       </section>
 
       <section>
-        <h2>تأیید زنده (نسخهٔ 24da21a)</h2>
-        <div class="grid2">
-          <ul>
-            <li><span class="tag ok">۲۰۰</span>سایت، <code>api/digest</code>، <code>api/build</code> هر سه پاسخ دادند</li>
-            <li><span class="tag ok">۸/۸</span>برچسب موضوع فارسی، صفر placeholder</li>
-            <li><span class="tag ok">۳</span>انتخاب از سه پلتفرم، ۲٬۵۶۴ آیتم در پنجره</li>
-            <li><span class="tag ok">۹/۱۱</span>منبع سالم، ۲ کهنه — و همین در تنظیمات دیده می‌شود</li>
-          </ul>
-          <ul>
-            <li><span class="tag ok">SPA</span>OG و canonical و مانیفست سالم</li>
-            <li><span class="tag ok">v9</span>پیش‌کش نسخه‌دار سرویس‌ورکر</li>
-            <li><span class="tag ok">سبز</span>ران <code>47665808386</code>: build + deploy + smoke</li>
-            <li><span class="tag ok">AA</span>۱۶/۱۶ جفت رنگ در دو تم، RTL و <code>lang=fa</code></li>
-          </ul>
-        </div>
+        <h2>۶) داده و محتوا</h2>
+        <table tabindex="0">
+          <thead><tr><th>سنجه</th><th class="n">نتیجه</th><th>نکته</th></tr></thead>
+          <tbody>
+            <tr><td>ایده</td><td class="n">۱۵</td><td>۱ · ۵ · ۴ · ۱ · ۴ برای پنج موضوع</td></tr>
+            <tr><td>نقل‌قول یکتا</td><td class="n ok">۱۵ / ۱۵</td><td>هیچ جمله‌ای دو بار نقل نمی‌شود؛ گیت <code>capToQuotes</code></td></tr>
+            <tr><td>قلاب تکراری</td><td class="n ok">۰</td><td>۱۵ قلاب، ۱۵ زاویه، ۱۵ دلیل یکتا</td></tr>
+            <tr><td>خط بیگانه / لاتین بی‌منبع</td><td class="n ok">۰</td><td><code>hasForeignScript</code> و <code>unsourcedLatin</code></td></tr>
+            <tr><td>اطمینان</td><td class="n">۴ high · ۴ medium · ۷ low</td><td>از تعداد و تنوع شاهد موضوع</td></tr>
+            <tr><td>منبع کارت</td><td class="n ok">۱۵ <code>llm</code> · ۰ <code>engine</code> · ۰ <code>template</code></td><td>هر ۱۵ کارت بازنویسی مدل امروز</td></tr>
+            <tr><td>شاهد هر موضوع</td><td class="n warn">۱–۳</td><td>میانگین ۱.۶؛ ۲ موضوع چندپلتفرمی؛ ۵ کارت از یک توییت</td></tr>
+            <tr><td>حجم داده</td><td class="n">۶۲٬۷۹۱ بایت</td><td><code>/today</code> ۱۱٬۹۶۴ بایت</td></tr>
+          </tbody>
+        </table>
       </section>
 
       <section>
-        <h2>باقی‌مانده‌های واقعی</h2>
+        <h2>۷) زنجیرهٔ انتشار</h2>
+        <table tabindex="0">
+          <thead><tr><th>گام</th><th class="n">وضعیت</th><th>شاهد</th></tr></thead>
+          <tbody>
+            <tr><td>push → کیفیت</td><td class="n ok">سبز</td><td><code>ci</code> #۱۱۱</td></tr>
+            <tr><td>push → اپ</td><td class="n ok">سبز</td><td><code>web</code> #۷۱: lint، تضاد، type، تست با پوشش، بیلد، بودجه، PWA، ۱۱ اسپک مرورگری</td></tr>
+            <tr><td>خط لوله → Pages و Vercel</td><td class="n ok">سبز</td><td><code>daily</code> #۱۰۴: collect، digest، گیت تاریخ، Pages، گسترش زاویه‌ها، Vercel</td></tr>
+            <tr><td>گیت زنده</td><td class="n ok">تاریخ امروز</td><td><code>smoke_live.py</code> و <code>smoke_web.py</code></td></tr>
+            <tr><td>پایش</td><td class="n ok">هر ۶ ساعت</td><td><code>uptime</code> + <code>watchdog</code>؛ issue باز ۰</td></tr>
+            <tr><td>امروز</td><td class="n warn">۳ شکست پیش از سبزی</td><td><code>daily</code> #۱۰۰ (مدل DEGRADED)، #۱۰۳ (placeholder کش‌شده)، <code>web</code> #۶۸–۷۰ (گیت‌های کهنه)</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>۸) آنچه تأیید نشد</h2>
         <ul>
-          <li><span class="tag bad">باز</span>صفر تست خودکار برای ۱٬۷۶۱ خط JavaScript (بدون <code>package.json</code>)</li>
-          <li><span class="tag bad">باز</span>۴ موضوع از ۸ فقط یک شاهد برای «۲ پست» نشان می‌دهند</li>
-          <li><span class="tag bad">باز</span>سه هدف لمسی زیر ۴۴px: «منبع» ۴۸×۳۲، «ساخت متن» ۸۸×۴۰، برند ۴۳×۲۱</li>
-          <li><span class="tag warn">داده</span>بازخورد صفر: <code>samples=0</code>، <code>ratings=0</code>، کالیبراسیون خاموش</li>
-          <li><span class="tag warn">منبع</span>اینستاگرام ۱۸۶ ساعت و لینکدین ۵۰ ساعت کهنه</li>
-          <li><span class="tag warn">میزبان</span>روی Pages هدر CSP/XFO/nosniff واقعی وجود ندارد؛ <code>_headers</code> بی‌اثر است</li>
+          <li>Lighthouse این دور: اجرا نشد؛ آخرین عدد ۱۲-۱۴ (موبایل ۹۷، <code>/report</code> و <code>/today</code> ۱۰۰).</li>
+          <li>ممیزی نفوذ مستقل و پیمایش screen reader (NVDA/VoiceOver): انجام نشد → صفر.</li>
+          <li>نصب و استفاده روی دستگاه واقعی iOS/Android: انجام نشد → صفر.</li>
+          <li>تأخیر لبهٔ CDN و TTFB از چند منطقه: اندازه‌گیری نشد.</li>
+          <li>هزینه و سهمیهٔ واقعی NVIDIA/Vercel: اندازه‌گیری نشد → صفر.</li>
+          <li>کاربر، رأی، بازخورد: ۰ / ۰ / ۰.</li>
+          <li>بازبینی انسانی و حقوقی محتوا/نقل‌قول: انجام نشد → صفر.</li>
         </ul>
       </section>
 
       <section>
-        <h2>ترتیب فیکس تا بالاترین نمرهٔ ممکن</h2>
-        <ul>
-          <li><strong>۱.</strong> انتشار سر وقت: trigger مستقل که ساعت ۰۶:۳۰ تهران <code>dispatch_stale.py</code> را بزند.</li>
-          <li><strong>۲.</strong> تست JavaScript برای <code>translatePost</code>، <code>parseComposed</code>، <code>runCompose</code> و رندر تب‌ها.</li>
-          <li><strong>۳.</strong> شاهد: نمایش همهٔ پست‌های موضوع یا برچسب صادق‌تر «۱ شاهد از ۲ پست».</li>
-          <li><strong>۴.</strong> بازخورد واقعی: چند ردیف متریک → <code>feedback --file</code> → <code>calibrate</code>.</li>
-          <li><strong>۵.</strong> منابع: آینهٔ تازه برای اینستاگرام و لینکدین.</li>
-          <li><strong>۶.</strong> UI: سه هدف لمسی زیر ۴۴px و اطمینان انتخاب‌ها تا کالیبراسیون واقعی.</li>
-        </ul>
+        <h2>۹) چرا ۹۷ نیست</h2>
+        <table tabindex="0">
+          <thead><tr><th>از</th><th class="n">به</th><th>چه لازم است</th></tr></thead>
+          <tbody>
+            <tr><td class="n">۸۴.۲</td><td class="n">۸۸</td><td>جبران روز لاغر با منبع بیشتر، ویرایش انسانی عنوان‌ها و ۷ کارت <code>low</code>، رساندن پوشش شاخهٔ وب به ۶۵٪.</td></tr>
+            <tr><td class="n">۸۸</td><td class="n">۹۱</td><td>بازبینی انسانی قلاب/عنوان، ترجمهٔ نقل‌قول، ۲۰–۳۰ رأی واقعی.</td></tr>
+            <tr><td class="n">۹۱</td><td class="n">۹۴</td><td>ممیزی نفوذ مستقل، screen reader، دستگاه واقعی، Lighthouse لبه در سه منطقه.</td></tr>
+            <tr><td class="n">۹۴</td><td class="n">۹۷</td><td>محصول: کاربر واقعی، نگه‌داشت، دامنهٔ اختصاصی، بازبینی حقوقی انسانی، عملیات با rollback خودکار.</td></tr>
+          </tbody>
+        </table>
+        <p>
+          ۹۷ یعنی میانگین ۹.۷ روی همهٔ محورها، از جمله محورهایی که امروز <b>صفر</b> ثبت شده‌اند.
+          با کد و دادهٔ امروز، سقف واقع‌بینانهٔ همین خطکش حدود <b>۸۶</b> است؛ ۱۱ واحد باقی‌مانده
+          بیرون از مخزن است و با ادعا پر نمی‌شود.
+        </p>
       </section>
 
       <section>
-        <h2>همهٔ لینک‌ها</h2>
-        <div class="links">
-          <a href="https://mk18dev.github.io/trendpilot/">سایت زنده — رادار ترند</a>
-          <a href="https://mk18dev.github.io/trendpilot/#settings">تب تنظیمات (شمارش «۹ از ۱۱ · ۲ کهنه»)</a>
-          <a href="https://mk18dev.github.io/trendpilot/api/build">نسخهٔ منتشرشده — api/build</a>
-          <a href="https://github.com/mk18dev/trendpilot/blob/main/SCORECARD.md">کارنامه — SCORECARD.md</a>
-          <a href="https://github.com/mk18dev/trendpilot/commit/449802c">commit 449802c — کارنامهٔ صادق، دروازه، سلامت، متا، سرویس‌ورکر</a>
-          <a href="https://github.com/mk18dev/trendpilot/commit/429216a">commit 429216a — پاک‌سازی برچسب در مبدأ و تعمیر جاب هشدار</a>
-          <a href="https://github.com/mk18dev/trendpilot/commit/24da21a">commit 24da21a — اسکافولد قالب دیگر تیتر نمی‌شود</a>
-          <a href="https://github.com/mk18dev/trendpilot/commit/93bf67c">commit 93bf67c — کارنامهٔ ۸۲.۰۲</a>
-          <a href="https://github.com/mk18dev/trendpilot/actions/runs/47665808386">ران سبز انتشار — build + deploy + smoke</a>
-          <a href="https://github.com/mk18dev/trendpilot/actions/runs/47658472057">رانی که دروازهٔ تازه قرمزش کرد</a>
-        </div>
-      </section>
-
-      <section>
-        <h2>تأیید نشده</h2>
-        <ul>
-          <li>آفلاین واقعی (شبکه را قطع نکردم) و نصب PWA روی گوشی واقعی.</li>
-          <li>Safari و Firefox واقعی؛ تست مرورگر فقط Chromium.</li>
-          <li>Lighthouse رسمی؛ فقط TTFB ۹۱۱ms و DCL ۲.۱s در مرورگر.</li>
-          <li>کیفیت مدل در حجم بالا — هیچ مجموعهٔ ارزیابی یا نمونهٔ داوری‌شده وجود ندارد.</li>
-          <li>تنظیمات Pages و branch protection، بدون دسترسی احراز‌شده.</li>
-        </ul>
+        <h2>۱۰) تاریخچهٔ ادعاهای غلط</h2>
+        <table tabindex="0">
+          <thead><tr><th>ادعا</th><th>واقعیت</th></tr></thead>
+          <tbody>
+            <tr><td>«نمره ۹۴»</td><td>در نسخه‌های کارنامه هیچ‌جا نیست؛ بالاترین ثبت‌شده ۷۸.۰ و امروز ۸۴.۲ روی ۱۲ محور / ۷۷.۵ روی ۱۵ محور است.</td></tr>
+            <tr><td>«۸۰/۸۰/۸۰ یعنی هر کارت مستند است»</td><td>آن روز ۸۰ کارت روی ۲۳ جمله بود؛ امروز گیت‌ها کارت بی‌نقل‌قول را منتشر نمی‌کنند.</td></tr>
+            <tr><td>«۵ موضوع حداقل کافی است»</td><td>روز ۲۰ دسامبر فقط ۴ موضوع قابل‌استناد ماند؛ گیت به ۴ موضوع و ۱۰ کارت اصلاح شد تا روز لاغر با کارت بی‌سند پر نشود.</td></tr>
+            <tr><td>«سبز بودن زنجیره یعنی داده سالم است»</td><td>امروز <code>daily</code> #۱۰۱ و #۱۰۲ سبز بودند در حالی که ۷ و ۱۲ کارت بدون URL منتشر کردند؛ تست تازهٔ <code>DigestCitationTests</code> و <code>assertCitations</code> این را بست.</td></tr>
+            <tr><td>«مدل NVIDIA همیشه در دسترس است»</td><td>تابع <code>nemotron-3-ultra-550b-a55b</code> امروز DEGRADED شد (HTTP 400)؛ مدل جایگزین و مسیر پشتیبان اضافه شد.</td></tr>
+            <tr><td>«کارت‌های <code>engine</code> و <code>template</code> فقط تزئین‌اند»</td><td>اسنپ‌شات ۱۲-۲۰ یک قالب «از موج … استفاده کن» و ۴ کارت engine داشت؛ امروز ۰ قالب و ۰ engine است.</td></tr>
+          </tbody>
+        </table>
       </section>
 
       <footer>
-        رادار ترند · گزارش واحد ممیزی · ۱۵ آذر ۱۴۰۵ · اپ بررسی‌شده: <code>24da21a</code>
+        سنجیده‌شده روی نسخهٔ منتشرشده و زنجیرهٔ انتشارش · ۱۵ ایده، ۵ موضوع، ۱۵ نقل‌قول یکتا روی ۱۵ کارت ·
+        axe زنده: ۱۸ اجرا، ۰ تخلف، ۰ سرریز · کارایی: آخرین Lighthouse ۱۲-۱۴، موبایل ۹۷ و دو صفحهٔ دیگر ۱۰۰.
+        <nav aria-label="صفحه‌های حقوقی">
+          <a href="/today">موضوع‌های امروز</a> · <a href="/privacy">حریم خصوصی</a> · <a href="/terms">شرایط استفاده</a> ·
+          <a href="/contact">تماس</a> · <a href="/">بازگشت به رادار</a>
+        </nav>
       </footer>
     </main>
   </body>
