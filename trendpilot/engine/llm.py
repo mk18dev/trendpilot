@@ -64,8 +64,13 @@ def _payload(cfg: Config, messages: list[dict[str, str]]) -> dict[str, Any]:
     # NVIDIA NIM answers 200 with a null message when response_format is sent
     # (tested on 2026-12-20 against two of its models), while both endpoints
     # already follow the system prompt's "JSON object only" instruction. Keep
-    # JSON mode for OpenAI-compatible hosts that honour it.
-    if "nvidia" not in _base_url(cfg).lower():
+    # JSON mode for OpenAI-compatible hosts that honour it. Reasoning models
+    # also default to thinking, which made a digest run sit for minutes until
+    # its 120s timeout; the web expand path already disables thinking for the
+    # same reason, so the Python layer must do it too.
+    if "nvidia" in _base_url(cfg).lower():
+        body["chat_template_kwargs"] = {"enable_thinking": False}
+    else:
         body["response_format"] = {"type": "json_object"}
     return body
 

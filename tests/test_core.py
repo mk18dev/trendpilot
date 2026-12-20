@@ -1881,6 +1881,7 @@ class LlmTests(unittest.TestCase):
             body = llm_mod._payload(cfg, [{"role": "user", "content": "x"}])
             self.assertEqual(body["model"], "nvidia/nemotron-3.5-lightning-30b-a3b")
             self.assertNotIn("response_format", body)
+            self.assertEqual(body["chat_template_kwargs"], {"enable_thinking": False})
         finally:
             for name, value in saved.items():
                 if value is None:
