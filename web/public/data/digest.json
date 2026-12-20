@@ -8,19 +8,19 @@
   "clusters": 138,
   "topics": 7,
   "titles_from_model": 0,
-  "ideas": 24,
+  "ideas": 10,
   "citations": {
-   "ideas": 24,
-   "with_url": 12,
-   "with_quote": 12,
-   "with_date": 12,
-   "distinct_quotes": 12,
+   "ideas": 10,
+   "with_url": 10,
+   "with_quote": 10,
+   "with_date": 10,
+   "distinct_quotes": 10,
    "distinct_urls": 5,
    "topics_multi_platform": 1
   },
   "idea_source": {
-   "llm": 10,
-   "engine": 13,
+   "llm": 7,
+   "engine": 2,
    "template": 1
   }
  },
@@ -169,193 +169,6 @@
  },
  "topics": [
   {
-   "key": "982705a00483",
-   "label": "بارسلونا مقابل رئال سوسیداد",
-   "keywords": [
-    "رئال",
-    "سوسیداد",
-    "مقابل",
-    "reus",
-    "fcr"
-   ],
-   "platforms": [
-    "google_trends"
-   ],
-   "post_count": 2,
-   "sources": 1,
-   "velocity": 723.06,
-   "baseline": 3.02,
-   "lift": 240.37,
-   "score": 58.6,
-   "niche": "general",
-   "evidence": [
-    {
-     "platform": "google_trends",
-     "author": "google-trends:IR",
-     "url": "https://trends.google.com/trends/explore?geo=IR&q=%D8%A8%D8%A7%D8%B1%D8%B3%D9%84%D9%88%D9%86%D8%A7%20%D9%85%D9%82%D8%A7%D8%A8%D9%84%20%D8%B1%D8%A6%D8%A7%D9%84%20%D8%B3%D9%88%D8%B3%DB%8C%D8%AF%D8%A7%D8%AF",
-     "title": "بارسلونا مقابل رئال سوسیداد",
-     "engagement": 1443,
-     "age_hours": 6.9,
-     "excerpt": "بارسلونا مقابل رئال سوسیداد",
-     "published_at": "2026-12-19T19:00:00+00:00"
-    }
-   ],
-   "first_seen": 1797442800,
-   "last_seen": 1797706800,
-   "fa": "رونالدو: سرنخ",
-   "ideas": [
-    {
-     "topic_key": "982705a00483",
-     "topic": "بارسلونا مقابل رئال سوسیداد",
-     "title": "رونالدو: سرنخ",
-     "platform": "instagram",
-     "format": "reel",
-     "hook": "رونالدو چرا دیگر می‌تواند گل بنشیند!",
-     "angle": "تحلیل عملکرد رونالدو درClassic El Clásico",
-     "why": "همپوشانی رونالدوی با فشار رئال",
-     "score": 58.6,
-     "confidence": "low",
-     "language": "fa",
-     "topic_fa": "رونالدو: سرنخ",
-     "id": 1315,
-     "sources": [
-      "google_trends"
-     ],
-     "source": "llm"
-    },
-    {
-     "topic_key": "982705a00483",
-     "topic": "بارسلونا مقابل رئال سوسیداد",
-     "title": "رئال اول است",
-     "platform": "x",
-     "format": "thread",
-     "hook": "رونالدو ۳ گل در ۲Classic El Classic زده است",
-     "angle": "ارقام تاریخی بازی‌های رئال سوسیداد",
-     "why": "رونالدو ۹۰٪ گل‌های رئال سوسیداد را زده",
-     "score": 58.6,
-     "confidence": "low",
-     "language": "fa",
-     "topic_fa": "رونالدو: سرنخ",
-     "id": 1316,
-     "sources": [
-      "google_trends"
-     ],
-     "source": "engine"
-    },
-    {
-     "topic_key": "982705a00483",
-     "topic": "بارسلونا مقابل رئال سوسیداد",
-     "title": "واقعیت رئال",
-     "platform": "linkedin",
-     "format": "analysis",
-     "hook": "امروز «رونالدو: سرنخ» در چند منبع بالا آمد؛ تحلیل کوتاه:",
-     "angle": "تحلیل آماری عملکرد رونالدو",
-     "why": "رونالدو ۱۰ گل در ۱۲Classic El Classic زده",
-     "score": 58.6,
-     "confidence": "low",
-     "language": "fa",
-     "topic_fa": "رونالدو: سرنخ",
-     "id": 1317,
-     "sources": [
-      "google_trends"
-     ],
-     "source": "engine"
-    }
-   ]
-  },
-  {
-   "key": "00cc1f0538a1",
-   "label": "hermes-agent",
-   "keywords": [
-    "ai-agents",
-    "claude-code"
-   ],
-   "platforms": [
-    "github"
-   ],
-   "post_count": 2,
-   "sources": 1,
-   "velocity": 279206.76,
-   "baseline": 29841.48,
-   "lift": 10.36,
-   "score": 50.3,
-   "niche": "ai",
-   "evidence": [
-    {
-     "platform": "github",
-     "author": "NousResearch",
-     "url": "https://github.com/NousResearch/hermes-agent",
-     "title": "NousResearch/hermes-agent: The agent that grows with you ai ai-agent ai-agents anthropic chatgpt claude…",
-     "engagement": 525557,
-     "age_hours": 0.1,
-     "excerpt": "NousResearch/hermes-agent: The agent that grows with you ai ai-agent ai-agents anthropic chatgpt claude claude-code codex hermes hermes-agent llm nous-research openai",
-     "published_at": "2026-12-20T01:50:42+00:00"
-    }
-   ],
-   "first_seen": 1797675278,
-   "last_seen": 1797731442,
-   "fa": "هیرب‌ساز AI",
-   "ideas": [
-    {
-     "topic_key": "00cc1f0538a1",
-     "topic": "hermes-agent",
-     "title": "هیرب‌ساز AI",
-     "platform": "x",
-     "format": "thread",
-     "hook": "هیرب‌ساز، کدام بخش کدنویسی را برای شما باز می‌کند؟",
-     "angle": "هیرب‌ساز را روی پروژه‌ای تست کنید که دقیقاً نیازهای شما را چالش‌برانگیز می‌کند",
-     "why": "فقط کد تولید شده، پروژه شما را تغییر نمی‌دهد",
-     "score": 50.3,
-     "confidence": "low",
-     "language": "fa",
-     "topic_fa": "هیرب‌ساز AI",
-     "id": 1318,
-     "sources": [
-      "github"
-     ],
-     "source": "llm"
-    },
-    {
-     "topic_key": "00cc1f0538a1",
-     "topic": "hermes-agent",
-     "title": "هیرب‌ساز AI",
-     "platform": "x",
-     "format": "checklist",
-     "hook": "اگر می‌خواهی از موج «hermes-agent» استفاده کنی، این ۵ کار را به همین ترتیب انجام بده:",
-     "angle": "چک‌لیست عملی که امروز قابل اجراست",
-     "why": "۲ پست · ۱ پلتفرم · ۱۰.۴ برابر نرخ معمول · امتیاز ۵۰",
-     "score": 50.3,
-     "confidence": "low",
-     "language": "fa",
-     "topic_fa": "هیرب‌ساز AI",
-     "id": 1319,
-     "sources": [
-      "github"
-     ],
-     "source": "engine"
-    },
-    {
-     "topic_key": "00cc1f0538a1",
-     "topic": "hermes-agent",
-     "title": "هیرب‌ساز AI",
-     "platform": "linkedin",
-     "format": "story",
-     "hook": "دو سال پیش درباره «hermes-agent» تصمیم اشتباهی گرفتم. هزینه‌اش این بود و درسش این:",
-     "angle": "داستان کوتاه با یک تصمیم و درسی که هزینه داشت",
-     "why": "۲ پست · ۱ پلتفرم · ۱۰.۴ برابر نرخ معمول · امتیاز ۵۰ زاویهٔ انسانی این خبر در قالب روایت بهتر شنیده می‌شود.",
-     "score": 50.3,
-     "confidence": "low",
-     "language": "fa",
-     "topic_fa": "هیرب‌ساز AI",
-     "id": 1320,
-     "sources": [
-      "github"
-     ],
-     "source": "engine"
-    }
-   ]
-  },
-  {
    "key": "9bc431657ecf",
    "label": "Gemini Helium combines best-in-class intelligence with speed and",
    "keywords": [
@@ -441,31 +254,6 @@
     },
     {
      "topic_key": "9bc431657ecf",
-     "topic": "Gemini Helium combines best-in-class intelligence with speed and",
-     "title": "تکنولوژی نو",
-     "platform": "instagram",
-     "format": "reel",
-     "hook": "بزرگترین تغییر در Gemini Helium",
-     "angle": "راهکار برای بهینه‌سازی سرعت",
-     "why": "جذب مخاطب جوان با بصری",
-     "score": 43.3,
-     "confidence": "low",
-     "language": "fa",
-     "topic_fa": "هواپیمای هولیکوپتر",
-     "source_url": "https://x.com/sundarpichai/status/2133963942745776573",
-     "source_platform": "x",
-     "source_title": "Gemini Helium combines best-in-class intelligence with speed and efficiency for high-volume workloads…",
-     "source_quote": "Compared with Gemini Hydrogen, Helium delivers stronger performance at lower latency and cost.",
-     "source_published_at": "2026-12-18T16:33:45+00:00",
-     "id": 1323,
-     "sources": [
-      "rss",
-      "x"
-     ],
-     "source": "engine"
-    },
-    {
-     "topic_key": "9bc431657ecf",
      "topic_fa": "هواپیمای هولیکوپتر",
      "topic": "Gemini Helium combines best-in-class intelligence with speed and",
      "platform": "x",
@@ -486,7 +274,7 @@
      "source_url": "https://x.com/sundarpichai/status/2133963942745776573",
      "source_platform": "x",
      "source_title": "Gemini Helium combines best-in-class intelligence with speed and efficiency for high-volume workloads…",
-     "source_quote": "At its default thinking setting, it matches Hydrogen’s top intelligence score while using over 40% fewer output tokens, and completes coding turns up to 2x faster in our internal tests at xhigh.",
+     "source_quote": "Compared with Gemini Hydrogen, Helium delivers stronger performance at lower latency and cost.",
      "source_published_at": "2026-12-18T16:33:45+00:00"
     },
     {
@@ -511,102 +299,8 @@
      "source_url": "https://x.com/sundarpichai/status/2133963942745776573",
      "source_platform": "x",
      "source_title": "Gemini Helium combines best-in-class intelligence with speed and efficiency for high-volume workloads…",
-     "source_quote": "Rolling out today in the Gemini API, in @GoogleAIStudio, Ge",
+     "source_quote": "At its default thinking setting, it matches Hydrogen’s top intelligence score while using over 40% fewer output tokens, and completes coding turns up to 2x faster in our internal tests at xhigh.",
      "source_published_at": "2026-12-18T16:33:45+00:00"
-    }
-   ]
-  },
-  {
-   "key": "22f7b68c17b5",
-   "label": "Quantified Self MCP — доступ к вашим персональным данным о здоровье с",
-   "keywords": [
-    "windsurf",
-    "quantified",
-    "self",
-    "cursor"
-   ],
-   "platforms": [
-    "telegram"
-   ],
-   "post_count": 2,
-   "sources": 1,
-   "velocity": 346.5,
-   "baseline": 98.3,
-   "lift": 4.52,
-   "score": 34.3,
-   "niche": "ai",
-   "evidence": [
-    {
-     "platform": "telegram",
-     "author": "github",
-     "url": "https://t.me/github/12057",
-     "title": "Quantified Self MCP — доступ к вашим персональным данным о здоровье с помощью искусственного интеллекта…",
-     "engagement": 589,
-     "age_hours": 4.2,
-     "excerpt": "Quantified Self MCP — доступ к вашим персональным данным о здоровье с помощью искусственного интеллекта, учитывающего доказательную базу, — локальное хранилище, детерминированная аналитика и оговорки, чтобы агент ИИ не мог представить слабые или неполные данные в качестве убедительного вывода. Локальный сервер Model Context Protocol (MCP) для экспорта данных о здоровье (Apple Health, Health Auto Export, Garmin, Fitbit, Oura, Health Connect, Google Fit, WHOOP v2 JSON и CSV). Каждый аналитический результат сопровождается указанием источника, проверкой покрытия/пробелов и ClaimEvidence уровнем — ",
-     "published_at": "2026-12-19T21:45:12+00:00"
-    }
-   ],
-   "first_seen": 1797442397,
-   "last_seen": 1797716712,
-   "fa": "دسترسی شخصی داده‌های سلامت",
-   "ideas": [
-    {
-     "topic_key": "22f7b68c17b5",
-     "topic": "Quantified Self MCP — доступ к вашим персональным данным о здоровье с",
-     "title": "Технологии здоровья",
-     "platform": "linkedin",
-     "format": "analysis",
-     "hook": "چرا داده‌های سلامت شما هنوز «اتصال به چاشنی» باقی است؟",
-     "angle": "یک حرکت عملی برای باز کردن دسترسی شخصی",
-     "why": "انتقال داده‌ها بدون مداخله دستی",
-     "score": 34.3,
-     "confidence": "low",
-     "language": "fa",
-     "topic_fa": "دسترسی شخصی داده‌های سلامت",
-     "id": 1324,
-     "sources": [
-      "telegram"
-     ],
-     "source": "llm"
-    },
-    {
-     "topic_key": "22f7b68c17b5",
-     "topic": "Quantified Self MCP — доступ к вашим персональным данным о здоровье с",
-     "title": "دسترسی شخصی داده‌های سلامت",
-     "platform": "telegram",
-     "format": "roundup",
-     "hook": "سه چیز مهم امروز، و نظر من درباره «Quantified Self MCP — доступ к вашим…»:",
-     "angle": "جمع‌بندی سه خبر مهم امروز با نظر شخصی",
-     "why": "۲ پست · ۱ پلتفرم · ۴.۵ برابر نرخ معمول · امتیاز ۳۴",
-     "score": 34.3,
-     "confidence": "low",
-     "language": "fa",
-     "topic_fa": "دسترسی شخصی داده‌های سلامت",
-     "id": 1325,
-     "sources": [
-      "telegram"
-     ],
-     "source": "engine"
-    },
-    {
-     "topic_key": "22f7b68c17b5",
-     "topic": "Quantified Self MCP — доступ к вашим персональным данным о здоровье с",
-     "title": "دسترسی شخصی داده‌های سلامت",
-     "platform": "linkedin",
-     "format": "story",
-     "hook": "دو سال پیش درباره «Quantified Self MCP — доступ к вашим…» تصمیم اشتباهی گرفتم. هزینه‌اش این بود و درسش این:",
-     "angle": "داستان کوتاه با یک تصمیم و درسی که هزینه داشت",
-     "why": "۲ پست · ۱ پلتفرم · ۴.۵ برابر نرخ معمول · امتیاز ۳۴ زاویهٔ انسانی این خبر در قالب روایت بهتر شنیده می‌شود.",
-     "score": 34.3,
-     "confidence": "low",
-     "language": "fa",
-     "topic_fa": "دسترسی شخصی داده‌های سلامت",
-     "id": 1326,
-     "sources": [
-      "telegram"
-     ],
-     "source": "engine"
     }
    ]
   },
@@ -659,45 +353,12 @@
      "sources": [
       "github"
      ],
-     "source": "engine"
-    },
-    {
-     "topic_key": "1eac14fad444",
-     "topic": "awesome-python",
-     "title": "پایتون پنهان",
-     "platform": "linkedin",
-     "format": "analysis",
-     "hook": "بهترین کاربری پایتون چه می‌تواند باشد؟",
-     "angle": "کارriere",
-     "why": "مهندسان داده ۴۰٪ وقتشان را روی این کارها می‌کنند",
-     "score": 14.1,
-     "confidence": "low",
-     "language": "fa",
-     "topic_fa": "پایتون کاوش",
-     "id": 1328,
-     "sources": [
-      "github"
-     ],
-     "source": "engine"
-    },
-    {
-     "topic_key": "1eac14fad444",
-     "topic": "awesome-python",
-     "title": "پایتون پدیده",
-     "platform": "instagram",
-     "format": "reel",
-     "hook": "۳ خط کد که پروژه شما را تغییر می‌دهد",
-     "angle": "طراحی",
-     "why": "این کتابخانه در اخرین آپدیت Instagram معرفی شد",
-     "score": 14.1,
-     "confidence": "low",
-     "language": "fa",
-     "topic_fa": "پایتون کاوش",
-     "id": 1329,
-     "sources": [
-      "github"
-     ],
-     "source": "engine"
+     "source": "engine",
+     "source_url": "https://github.com/vinta/awesome-python",
+     "source_platform": "github",
+     "source_title": "vinta/awesome-python: The definitive list that answers \"I want to do X in Python, which tool should I use?\"…",
+     "source_quote": "vinta/awesome-python: The definitive list that answers \"I want to do X in Python, which tool should I use?",
+     "source_published_at": "2026-12-19T14:27:41+00:00"
     }
    ]
   },
@@ -771,54 +432,6 @@
     },
     {
      "topic_key": "f7616eb6f618",
-     "topic": "Gemini Titanium is our new frontier cybersecurity model with",
-     "title": "پهنای امنیت",
-     "platform": "linkedin",
-     "format": "post",
-     "hook": "چرا Titanium Gemini modular architecture futureproof است",
-     "angle": "پایداری架構 در برابر威脅‌های evolving",
-     "why": "کاهش ۶۰٪ هزینه security update با Fairwind integration",
-     "score": 10.2,
-     "confidence": "medium",
-     "language": "fa",
-     "topic_fa": "Gemini Titanium: امنیت سایبری که قبل از حمله پیش‌بینی می‌کند",
-     "source_url": "https://x.com/sundarpichai/status/2133230996388827377",
-     "source_platform": "x",
-     "source_title": "Gemini Titanium is our new frontier cybersecurity model with state-of-the-art performance built for the…",
-     "source_quote": "Titanium leads ExploitBench PLUS at 63.5% (testing whether AI agents can exploit known bugs in Chrome's JS engine) and tops CWE-bench v2 at patching vulnerabilities with 77.1% pass@1.",
-     "source_published_at": "2026-12-16T16:01:17+00:00",
-     "id": 1331,
-     "sources": [
-      "x"
-     ],
-     "source": "engine"
-    },
-    {
-     "topic_key": "f7616eb6f618",
-     "topic": "Gemini Titanium is our new frontier cybersecurity model with",
-     "title": "بازتاب از جلوی آینه",
-     "platform": "instagram",
-     "format": "reel",
-     "hook": "Gemini Titanium: چرا امنیت شما قدیمی است؟",
-     "angle": "تکنولوژی Titanium vs روش‌های سنتی",
-     "why": "افزایش ۳۰٪ engagement با Fairwind visual storytelling",
-     "score": 10.2,
-     "confidence": "medium",
-     "language": "fa",
-     "topic_fa": "Gemini Titanium: امنیت سایبری که قبل از حمله پیش‌بینی می‌کند",
-     "source_url": "https://x.com/sundarpichai/status/2133230996388827377",
-     "source_platform": "x",
-     "source_title": "Gemini Titanium is our new frontier cybersecurity model with state-of-the-art performance built for the…",
-     "source_quote": "Available to approved partners through Fairwind Beacon, a new dedicated tier of our Fairwind",
-     "source_published_at": "2026-12-16T16:01:17+00:00",
-     "id": 1332,
-     "sources": [
-      "x"
-     ],
-     "source": "engine"
-    },
-    {
-     "topic_key": "f7616eb6f618",
      "topic_fa": "Gemini Titanium: امنیت سایبری که قبل از حمله پیش‌بینی می‌کند",
      "topic": "Gemini Titanium is our new frontier cybersecurity model with",
      "platform": "x",
@@ -835,11 +448,11 @@
       "x"
      ],
      "id": 1342,
-     "source_url": "https://x.com/sundarpichai/status/2133230999920345423",
+     "source_url": "https://x.com/sundarpichai/status/2133230996388827377",
      "source_platform": "x",
-     "source_title": "We've started rolling out Titanium to teams inside Google, leading security researchers and Fairwind Beacon…",
-     "source_quote": "We've started rolling out Titanium to teams inside Google, leading security researchers and Fairwind Beacon partners like CrowdStrike, Snowflake, and Zscaler with strong early results.",
-     "source_published_at": "2026-12-16T16:01:18+00:00"
+     "source_title": "Gemini Titanium is our new frontier cybersecurity model with state-of-the-art performance built for the…",
+     "source_quote": "Titanium leads ExploitBench PLUS at 63.5% (testing whether AI agents can exploit known bugs in Chrome's JS engine) and tops CWE-bench v2 at patching vulnerabilities with 77.1% pass@1.",
+     "source_published_at": "2026-12-16T16:01:17+00:00"
     }
    ]
   },
@@ -968,120 +581,6 @@
  ],
  "ideas": [
   {
-   "topic_key": "982705a00483",
-   "topic": "بارسلونا مقابل رئال سوسیداد",
-   "title": "رونالدو: سرنخ",
-   "platform": "instagram",
-   "format": "reel",
-   "hook": "رونالدو چرا دیگر می‌تواند گل بنشیند!",
-   "angle": "تحلیل عملکرد رونالدو درClassic El Clásico",
-   "why": "همپوشانی رونالدوی با فشار رئال",
-   "score": 58.6,
-   "confidence": "low",
-   "language": "fa",
-   "topic_fa": "رونالدو: سرنخ",
-   "id": 1315,
-   "sources": [
-    "google_trends"
-   ],
-   "source": "llm"
-  },
-  {
-   "topic_key": "982705a00483",
-   "topic": "بارسلونا مقابل رئال سوسیداد",
-   "title": "رئال اول است",
-   "platform": "x",
-   "format": "thread",
-   "hook": "رونالدو ۳ گل در ۲Classic El Classic زده است",
-   "angle": "ارقام تاریخی بازی‌های رئال سوسیداد",
-   "why": "رونالدو ۹۰٪ گل‌های رئال سوسیداد را زده",
-   "score": 58.6,
-   "confidence": "low",
-   "language": "fa",
-   "topic_fa": "رونالدو: سرنخ",
-   "id": 1316,
-   "sources": [
-    "google_trends"
-   ],
-   "source": "engine"
-  },
-  {
-   "topic_key": "982705a00483",
-   "topic": "بارسلونا مقابل رئال سوسیداد",
-   "title": "واقعیت رئال",
-   "platform": "linkedin",
-   "format": "analysis",
-   "hook": "امروز «رونالدو: سرنخ» در چند منبع بالا آمد؛ تحلیل کوتاه:",
-   "angle": "تحلیل آماری عملکرد رونالدو",
-   "why": "رونالدو ۱۰ گل در ۱۲Classic El Classic زده",
-   "score": 58.6,
-   "confidence": "low",
-   "language": "fa",
-   "topic_fa": "رونالدو: سرنخ",
-   "id": 1317,
-   "sources": [
-    "google_trends"
-   ],
-   "source": "engine"
-  },
-  {
-   "topic_key": "00cc1f0538a1",
-   "topic": "hermes-agent",
-   "title": "هیرب‌ساز AI",
-   "platform": "x",
-   "format": "thread",
-   "hook": "هیرب‌ساز، کدام بخش کدنویسی را برای شما باز می‌کند؟",
-   "angle": "هیرب‌ساز را روی پروژه‌ای تست کنید که دقیقاً نیازهای شما را چالش‌برانگیز می‌کند",
-   "why": "فقط کد تولید شده، پروژه شما را تغییر نمی‌دهد",
-   "score": 50.3,
-   "confidence": "low",
-   "language": "fa",
-   "topic_fa": "هیرب‌ساز AI",
-   "id": 1318,
-   "sources": [
-    "github"
-   ],
-   "source": "llm"
-  },
-  {
-   "topic_key": "00cc1f0538a1",
-   "topic": "hermes-agent",
-   "title": "هیرب‌ساز AI",
-   "platform": "x",
-   "format": "checklist",
-   "hook": "اگر می‌خواهی از موج «hermes-agent» استفاده کنی، این ۵ کار را به همین ترتیب انجام بده:",
-   "angle": "چک‌لیست عملی که امروز قابل اجراست",
-   "why": "۲ پست · ۱ پلتفرم · ۱۰.۴ برابر نرخ معمول · امتیاز ۵۰",
-   "score": 50.3,
-   "confidence": "low",
-   "language": "fa",
-   "topic_fa": "هیرب‌ساز AI",
-   "id": 1319,
-   "sources": [
-    "github"
-   ],
-   "source": "engine"
-  },
-  {
-   "topic_key": "00cc1f0538a1",
-   "topic": "hermes-agent",
-   "title": "هیرب‌ساز AI",
-   "platform": "linkedin",
-   "format": "story",
-   "hook": "دو سال پیش درباره «hermes-agent» تصمیم اشتباهی گرفتم. هزینه‌اش این بود و درسش این:",
-   "angle": "داستان کوتاه با یک تصمیم و درسی که هزینه داشت",
-   "why": "۲ پست · ۱ پلتفرم · ۱۰.۴ برابر نرخ معمول · امتیاز ۵۰ زاویهٔ انسانی این خبر در قالب روایت بهتر شنیده می‌شود.",
-   "score": 50.3,
-   "confidence": "low",
-   "language": "fa",
-   "topic_fa": "هیرب‌ساز AI",
-   "id": 1320,
-   "sources": [
-    "github"
-   ],
-   "source": "engine"
-  },
-  {
    "topic_key": "9bc431657ecf",
    "topic": "Gemini Helium combines best-in-class intelligence with speed and",
    "title": "هواپیمای هولیکوپتر",
@@ -1132,88 +631,6 @@
    "source": "llm"
   },
   {
-   "topic_key": "9bc431657ecf",
-   "topic": "Gemini Helium combines best-in-class intelligence with speed and",
-   "title": "تکنولوژی نو",
-   "platform": "instagram",
-   "format": "reel",
-   "hook": "بزرگترین تغییر در Gemini Helium",
-   "angle": "راهکار برای بهینه‌سازی سرعت",
-   "why": "جذب مخاطب جوان با بصری",
-   "score": 43.3,
-   "confidence": "low",
-   "language": "fa",
-   "topic_fa": "هواپیمای هولیکوپتر",
-   "source_url": "https://x.com/sundarpichai/status/2133963942745776573",
-   "source_platform": "x",
-   "source_title": "Gemini Helium combines best-in-class intelligence with speed and efficiency for high-volume workloads…",
-   "source_quote": "Compared with Gemini Hydrogen, Helium delivers stronger performance at lower latency and cost.",
-   "source_published_at": "2026-12-18T16:33:45+00:00",
-   "id": 1323,
-   "sources": [
-    "rss",
-    "x"
-   ],
-   "source": "engine"
-  },
-  {
-   "topic_key": "22f7b68c17b5",
-   "topic": "Quantified Self MCP — доступ к вашим персональным данным о здоровье с",
-   "title": "Технологии здоровья",
-   "platform": "linkedin",
-   "format": "analysis",
-   "hook": "چرا داده‌های سلامت شما هنوز «اتصال به چاشنی» باقی است؟",
-   "angle": "یک حرکت عملی برای باز کردن دسترسی شخصی",
-   "why": "انتقال داده‌ها بدون مداخله دستی",
-   "score": 34.3,
-   "confidence": "low",
-   "language": "fa",
-   "topic_fa": "دسترسی شخصی داده‌های سلامت",
-   "id": 1324,
-   "sources": [
-    "telegram"
-   ],
-   "source": "llm"
-  },
-  {
-   "topic_key": "22f7b68c17b5",
-   "topic": "Quantified Self MCP — доступ к вашим персональным данным о здоровье с",
-   "title": "دسترسی شخصی داده‌های سلامت",
-   "platform": "telegram",
-   "format": "roundup",
-   "hook": "سه چیز مهم امروز، و نظر من درباره «Quantified Self MCP — доступ к вашим…»:",
-   "angle": "جمع‌بندی سه خبر مهم امروز با نظر شخصی",
-   "why": "۲ پست · ۱ پلتفرم · ۴.۵ برابر نرخ معمول · امتیاز ۳۴",
-   "score": 34.3,
-   "confidence": "low",
-   "language": "fa",
-   "topic_fa": "دسترسی شخصی داده‌های سلامت",
-   "id": 1325,
-   "sources": [
-    "telegram"
-   ],
-   "source": "engine"
-  },
-  {
-   "topic_key": "22f7b68c17b5",
-   "topic": "Quantified Self MCP — доступ к вашим персональным данным о здоровье с",
-   "title": "دسترسی شخصی داده‌های سلامت",
-   "platform": "linkedin",
-   "format": "story",
-   "hook": "دو سال پیش درباره «Quantified Self MCP — доступ к вашим…» تصمیم اشتباهی گرفتم. هزینه‌اش این بود و درسش این:",
-   "angle": "داستان کوتاه با یک تصمیم و درسی که هزینه داشت",
-   "why": "۲ پست · ۱ پلتفرم · ۴.۵ برابر نرخ معمول · امتیاز ۳۴ زاویهٔ انسانی این خبر در قالب روایت بهتر شنیده می‌شود.",
-   "score": 34.3,
-   "confidence": "low",
-   "language": "fa",
-   "topic_fa": "دسترسی شخصی داده‌های سلامت",
-   "id": 1326,
-   "sources": [
-    "telegram"
-   ],
-   "source": "engine"
-  },
-  {
    "topic_key": "1eac14fad444",
    "topic": "awesome-python",
    "title": "پایتون کاوش",
@@ -1230,45 +647,12 @@
    "sources": [
     "github"
    ],
-   "source": "engine"
-  },
-  {
-   "topic_key": "1eac14fad444",
-   "topic": "awesome-python",
-   "title": "پایتون پنهان",
-   "platform": "linkedin",
-   "format": "analysis",
-   "hook": "بهترین کاربری پایتون چه می‌تواند باشد؟",
-   "angle": "کارriere",
-   "why": "مهندسان داده ۴۰٪ وقتشان را روی این کارها می‌کنند",
-   "score": 14.1,
-   "confidence": "low",
-   "language": "fa",
-   "topic_fa": "پایتون کاوش",
-   "id": 1328,
-   "sources": [
-    "github"
-   ],
-   "source": "engine"
-  },
-  {
-   "topic_key": "1eac14fad444",
-   "topic": "awesome-python",
-   "title": "پایتون پدیده",
-   "platform": "instagram",
-   "format": "reel",
-   "hook": "۳ خط کد که پروژه شما را تغییر می‌دهد",
-   "angle": "طراحی",
-   "why": "این کتابخانه در اخرین آپدیت Instagram معرفی شد",
-   "score": 14.1,
-   "confidence": "low",
-   "language": "fa",
-   "topic_fa": "پایتون کاوش",
-   "id": 1329,
-   "sources": [
-    "github"
-   ],
-   "source": "engine"
+   "source": "engine",
+   "source_url": "https://github.com/vinta/awesome-python",
+   "source_platform": "github",
+   "source_title": "vinta/awesome-python: The definitive list that answers \"I want to do X in Python, which tool should I use?\"…",
+   "source_quote": "vinta/awesome-python: The definitive list that answers \"I want to do X in Python, which tool should I use?",
+   "source_published_at": "2026-12-19T14:27:41+00:00"
   },
   {
    "topic_key": "f7616eb6f618",
@@ -1293,54 +677,6 @@
     "x"
    ],
    "source": "llm"
-  },
-  {
-   "topic_key": "f7616eb6f618",
-   "topic": "Gemini Titanium is our new frontier cybersecurity model with",
-   "title": "پهنای امنیت",
-   "platform": "linkedin",
-   "format": "post",
-   "hook": "چرا Titanium Gemini modular architecture futureproof است",
-   "angle": "پایداری架構 در برابر威脅‌های evolving",
-   "why": "کاهش ۶۰٪ هزینه security update با Fairwind integration",
-   "score": 10.2,
-   "confidence": "medium",
-   "language": "fa",
-   "topic_fa": "Gemini Titanium: امنیت سایبری که قبل از حمله پیش‌بینی می‌کند",
-   "source_url": "https://x.com/sundarpichai/status/2133230996388827377",
-   "source_platform": "x",
-   "source_title": "Gemini Titanium is our new frontier cybersecurity model with state-of-the-art performance built for the…",
-   "source_quote": "Titanium leads ExploitBench PLUS at 63.5% (testing whether AI agents can exploit known bugs in Chrome's JS engine) and tops CWE-bench v2 at patching vulnerabilities with 77.1% pass@1.",
-   "source_published_at": "2026-12-16T16:01:17+00:00",
-   "id": 1331,
-   "sources": [
-    "x"
-   ],
-   "source": "engine"
-  },
-  {
-   "topic_key": "f7616eb6f618",
-   "topic": "Gemini Titanium is our new frontier cybersecurity model with",
-   "title": "بازتاب از جلوی آینه",
-   "platform": "instagram",
-   "format": "reel",
-   "hook": "Gemini Titanium: چرا امنیت شما قدیمی است؟",
-   "angle": "تکنولوژی Titanium vs روش‌های سنتی",
-   "why": "افزایش ۳۰٪ engagement با Fairwind visual storytelling",
-   "score": 10.2,
-   "confidence": "medium",
-   "language": "fa",
-   "topic_fa": "Gemini Titanium: امنیت سایبری که قبل از حمله پیش‌بینی می‌کند",
-   "source_url": "https://x.com/sundarpichai/status/2133230996388827377",
-   "source_platform": "x",
-   "source_title": "Gemini Titanium is our new frontier cybersecurity model with state-of-the-art performance built for the…",
-   "source_quote": "Available to approved partners through Fairwind Beacon, a new dedicated tier of our Fairwind",
-   "source_published_at": "2026-12-16T16:01:17+00:00",
-   "id": 1332,
-   "sources": [
-    "x"
-   ],
-   "source": "engine"
   },
   {
    "topic_key": "a7b098592cdc",
@@ -1439,7 +775,7 @@
    "source_url": "https://x.com/sundarpichai/status/2133963942745776573",
    "source_platform": "x",
    "source_title": "Gemini Helium combines best-in-class intelligence with speed and efficiency for high-volume workloads…",
-   "source_quote": "At its default thinking setting, it matches Hydrogen’s top intelligence score while using over 40% fewer output tokens, and completes coding turns up to 2x faster in our internal tests at xhigh.",
+   "source_quote": "Compared with Gemini Hydrogen, Helium delivers stronger performance at lower latency and cost.",
    "source_published_at": "2026-12-18T16:33:45+00:00"
   },
   {
@@ -1464,7 +800,7 @@
    "source_url": "https://x.com/sundarpichai/status/2133963942745776573",
    "source_platform": "x",
    "source_title": "Gemini Helium combines best-in-class intelligence with speed and efficiency for high-volume workloads…",
-   "source_quote": "Rolling out today in the Gemini API, in @GoogleAIStudio, Ge",
+   "source_quote": "At its default thinking setting, it matches Hydrogen’s top intelligence score while using over 40% fewer output tokens, and completes coding turns up to 2x faster in our internal tests at xhigh.",
    "source_published_at": "2026-12-18T16:33:45+00:00"
   },
   {
@@ -1485,11 +821,11 @@
     "x"
    ],
    "id": 1342,
-   "source_url": "https://x.com/sundarpichai/status/2133230999920345423",
+   "source_url": "https://x.com/sundarpichai/status/2133230996388827377",
    "source_platform": "x",
-   "source_title": "We've started rolling out Titanium to teams inside Google, leading security researchers and Fairwind Beacon…",
-   "source_quote": "We've started rolling out Titanium to teams inside Google, leading security researchers and Fairwind Beacon partners like CrowdStrike, Snowflake, and Zscaler with strong early results.",
-   "source_published_at": "2026-12-16T16:01:18+00:00"
+   "source_title": "Gemini Titanium is our new frontier cybersecurity model with state-of-the-art performance built for the…",
+   "source_quote": "Titanium leads ExploitBench PLUS at 63.5% (testing whether AI agents can exploit known bugs in Chrome's JS engine) and tops CWE-bench v2 at patching vulnerabilities with 77.1% pass@1.",
+   "source_published_at": "2026-12-16T16:01:17+00:00"
   }
  ],
  "picks": [
