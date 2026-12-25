@@ -1,0 +1,24 @@
+{
+  "name": "TrendPilot",
+  "wordmark": {
+    "lead": "Trend",
+    "accent": "Pilot"
+  },
+  "emblem": {
+    "mode": "monogram"
+  },
+  "voice": {
+    "subtitle_fa": "رادار ترند روزانه برای کریتورها",
+    "tagline_fa": "ترند داغ، با شاهد و عدد",
+    "motto_fa": "ایده، با شاهد",
+    "definition_en": "A daily trend radar for content creators: it collects public posts, clusters them into topics, scores each topic with its evidence, and turns it into post ideas.",
+    "definition_fa": "رادار ترند روزانه برای کریتورها: پست‌های عمومی را جمع می‌کند، موضوع‌ها را خوشه می‌کند، با شاهد امتیاز می‌دهد و به ایدهٔ پست تبدیل می‌کند.",
+    "maker": {
+      "lead": "Cooked Up By",
+      "name": "MK18.Dev"
+    }
+  },
+  "home": "https://github.com/mk18dev/trendpilot",
+  "live": "https://trendpilot-eight.vercel.app",
+  "live_label": "Live"
+}
